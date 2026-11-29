@@ -1,0 +1,41 @@
+/* 見本の商品ページ（架空のメーカー）。メーカーの製品情報ページの素直な形にする */
+*{box-sizing:border-box}
+body{margin:0;font-family:"Noto Sans JP",system-ui,sans-serif;color:#0B0B0C;background:#fff;font-size:15px;line-height:1.8;-webkit-text-size-adjust:100%}
+a{color:inherit}
+.in{max-width:1040px;margin:0 auto;padding:0 24px}
+.tw{margin:0;padding:8px 16px;font-size:12.5px;text-align:center;background:#F4F4F6;color:#3A3A40}
+.tw a{font-weight:700;margin-left:8px;white-space:nowrap}
+.mh{border-bottom:1px solid #E1E1E6}
+.mh .in{display:flex;align-items:center;gap:32px;height:60px}
+.mh b{font-size:18px;font-weight:900;letter-spacing:.04em}
+.mh nav{display:flex;gap:24px;font-size:13.5px;color:#5E5E66}
+.bc{font-size:12px;color:#5E5E66;margin:18px 0 0}
+.top{display:grid;grid-template-columns:1fr 300px;gap:40px;align-items:start;margin-top:14px}
+.ser{margin:0;font-size:13px;color:#5E5E66;font-weight:700}
+h1{font-size:30px;line-height:1.4;margin:4px 0 0;font-weight:900}
+.lead{margin:12px 0 0;color:#3A3A40}
+.eol{margin:16px 0 0;padding:10px 14px;border:1px solid #C9C9CF;border-radius:6px;font-size:13.5px;font-weight:700}
+.key{margin:18px 0 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #E1E1E6;border-bottom:1px solid #E1E1E6}
+.key div{padding:12px 12px 12px 0}
+.key dt{font-size:12px;color:#5E5E66}
+.key dd{margin:2px 0 0;font-weight:700;font-size:14.5px}
+.dim{margin:0;border:1px solid #E1E1E6;border-radius:6px;padding:6px 6px 10px;text-align:center}
+.dim svg{display:block;width:100%;height:auto}
+.dim figcaption{font-size:12px;color:#5E5E66}
+h2{font-size:19px;margin:44px 0 0;padding-bottom:8px;border-bottom:2px solid #0B0B0C}
+.spec{width:100%;border-collapse:collapse;font-size:14px}
+.spec th,.spec td{padding:11px 12px;border-bottom:1px solid #E1E1E6;text-align:left;vertical-align:top}
+.spec th{width:11em;font-weight:500;color:#5E5E66;background:#FAFAFB}
+.cat{font-size:12.5px;color:#5E5E66;margin:10px 0 0}
+.mf{margin-top:64px;border-top:1px solid #E1E1E6;font-size:12.5px;color:#5E5E66}
+.mf .in{padding-top:18px;padding-bottom:110px}
+@media (max-width:760px){
+  .in{padding:0 16px}
+  .mh nav{display:none}
+  .top{grid-template-columns:1fr;gap:20px}
+  .dim{max-width:300px}
+  h1{font-size:24px}
+  .key{grid-template-columns:1fr}
+  .key div{padding:8px 0;border-bottom:1px solid #F0F0F3}
+  .spec th{width:7.5em}
+}
