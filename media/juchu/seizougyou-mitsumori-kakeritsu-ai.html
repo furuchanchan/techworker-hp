@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる — TechWorker</title>
+<meta name="description" content="代理店経由で売るメーカーと卸・商社の見積は、曖昧な依頼・仕様選定・相当品・得意先別の掛け率の4段階で詰まります。カネソウ有報や中小企業庁調査をもとに共通構造を整理し、AIで下書きして人が承認する役割分担と、過去の見積30件で精度を確かめる手順を解説します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/seizougyou-mitsumori-kakeritsu-ai">
+<meta property="og:type" content="article">
+<meta property="og:title" content="卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる">
+<meta property="og:description" content="代理店経由で売るメーカーと卸・商社の見積は、曖昧な依頼・仕様選定・相当品・得意先別の掛け率の4段階で詰まります。カネソウ有報や中小企業庁調査をもとに共通構造を整理し、AIで下書きして人が承認する役割分担と、過去の見積30件で精度を確かめる手順を解説します。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/seizougyou-mitsumori-kakeritsu-ai.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/seizougyou-mitsumori-kakeritsu-ai">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる">
+<meta name="twitter:description" content="代理店経由で売るメーカーと卸・商社の見積は、曖昧な依頼・仕様選定・相当品・得意先別の掛け率の4段階で詰まります。カネソウ有報や中小企業庁調査をもとに共通構造を整理し、AIで下書きして人が承認する役割分担と、過去の見積30件で精度を確かめる手順を解説します。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/seizougyou-mitsumori-kakeritsu-ai.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる", "description": "代理店経由で売るメーカーと卸・商社の見積は、曖昧な依頼・仕様選定・相当品・得意先別の掛け率の4段階で詰まります。カネソウ有報や中小企業庁調査をもとに共通構造を整理し、AIで下書きして人が承認する役割分担と、過去の見積30件で精度を確かめる手順を解説します。", "datePublished": "2026-11-29", "dateModified": "2026-11-29", "image": "https://techworker.co.jp/media/juchu/covers/seizougyou-mitsumori-kakeritsu-ai.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/juchu/seizougyou-mitsumori-kakeritsu-ai", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://edinetdb.jp/company/E01448/text?fy=2025", "https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf", "https://www.meti.go.jp/report/whitepaper/mono/2026/pdf/honbun_1_2_3.pdf", "https://techworker.co.jp/gyoumuzuai"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順", "item": "https://techworker.co.jp/media/juchu/seizougyou-mitsumori-kakeritsu-ai"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "掛け率の計算はどう表しますか？", "acceptedAnswer": {"@type": "Answer", "text": "基本は「定価（上代）× 掛け率 ＝ 仕切・売価」です。たとえば定価10,000円で掛け率60%（6掛け）なら6,000円になります。実務では得意先別・商品群別に掛け率が異なり、物件別の特値や数量条件が重なるため管理が複雑になります。"}}, {"@type": "Question", "name": "「同等品」「相当品」「代替品」はどう使い分けますか？", "acceptedAnswer": {"@type": "Answer", "text": "同等品は性能・寸法・規格が元品とほぼ同じ品、相当品は用途を満たすものの仕様に一部差があり客先確認が要る品、代替品は廃番や欠品時に代わりに提案する後継品などを指すのが実務の整理です。AI商品台帳には差が出る条件まで持たせます。"}}, {"@type": "Question", "name": "仕様選定を伴うメーカーと、卸・商社で同じAIの仕組みが使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。メーカーは図面の条件（溝幅・荷重・寸法など）から製品候補を選び代理店別の掛け率で見積を出し、卸・商社は客先の曖昧な品名から品番・相当品を選び得意先別の掛け率で見積を出します。どちらも過去の実績と台帳から候補と根拠を下書きして人が選ぶ構造は同じです。"}}, {"@type": "Question", "name": "AIが見積の金額を間違えるリスクはどう防ぎますか？", "acceptedAnswer": {"@type": "Answer", "text": "AIに自動確定や自動送信をさせず、候補と根拠を下書きする所までに役割を区切ります。さらに導入前に過去の見積30件で検証し、ベテランが直した行の判断を台帳へ足してから本番へ移します。"}}, {"@type": "Question", "name": "ベテランの頭の中にしかルールがない状態でも始められますか？", "acceptedAnswer": {"@type": "Answer", "text": "始められます。最初から完璧なルール表を作るのではなく、過去の見積30件を並べてベテランに「なぜこの品・この掛け率にしたか」を聞き取ることで、台帳に書くべき判断基準が自然に出てきます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="../../gyoumuzuai?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=seizougyou-mitsumori-kakeritsu-ai&amp;utm_content=nav">ギョウムズAIについて</a><a href="../../gyoumuzuai?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=seizougyou-mitsumori-kakeritsu-ai&amp;utm_content=nav_cta" class="subnav__cta">ギョウムズAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順</nav>
+  <img class="art-hero-cover" src="covers/seizougyou-mitsumori-kakeritsu-ai.png" alt="卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">見積・仕様選定</div>
+  <h1>卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順｜過去の実例30件で確かめる</h1>
+  <p class="dek">代理店経由で売るメーカーと卸・商社の見積は、曖昧な依頼・仕様選定・相当品・得意先別の掛け率の4段階で詰まります。カネソウ有報や中小企業庁調査をもとに共通構造を整理し、AIで下書きして人が承認する役割分担と、過去の見積30件で精度を確かめる手順を解説します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.11.29</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#common">なぜ卸・商社とメーカーの見積は、同じ所で詰まるのですか？</a>
+      <a href="#words">掛け率・同等品・相当品・代替品をどう台帳に整理しますか？</a>
+      <a href="#split">AIが下書きする所と、人が承認する所はどう分けますか？</a>
+      <a href="#test30">過去の見積30件で、導入前にどう確かめますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>建材・金物・機械部品・電設資材のように品番が多く仕様選定を伴うメーカーと、それを扱う専門商社・卸売業は、業種名が違っても同じ商流の上と下にいます。建築用金属製品メーカーのカネソウ株式会社は、2025年3月期の有価証券報告書で代理店網を通じた販売構造を次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>「当社は製品販売の大半を全国の代理店、販売店を通じて行っております。その中で販売額は上位20社で７割以上となっており…」</p><footer>出典：<a href="https://edinetdb.jp/company/E01448/text?fy=2025" target="_blank" rel="noopener noreferrer">カネソウ株式会社 有価証券報告書（2025年3月期「事業等のリスク」、EDINET本文転載）</a>（2026年11月29日確認）</footer></blockquote>
+<ul>
+<li><strong>見積の属人化：</strong>中小企業庁の調査報告書（2022年3月、p.149）では「新人は見積ができるようになるまで3年くらいかかる」という現場の声が挙がっています。</li>
+<li><strong>技能継承の壁：</strong>経済産業省「2026年版ものづくり白書」でも、技能継承が「うまくいっている」と答えた企業は1.9%、将来に不安がある企業は85.5%にのぼります。</li>
+</ul>
+<p>この記事では、卸・商社と仕様選定メーカーの見積に共通する4段階の詰まりを整理し、掛け率と相当品の台帳の作り方、AIと人の分担、過去の見積30件で導入前に精度を確かめる手順をまとめます。</p>
+
+<h2 id="common">なぜ卸・商社とメーカーの見積は、同じ所で詰まるのですか？</h2>
+<p class="answer">どちらも「曖昧な依頼を条件に直す → 品番・仕様を選ぶ → 最新原価と相手別の掛け率を当てる → 根拠を添えて見積を出す」という4段階の翻訳がベテランの頭に付いているからです。</p>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-flow-m.png" width="960" height="2024"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" alt="卸・商社とメーカーに共通する4段階の翻訳。1 曖昧な依頼を条件に直す、2 品番・相当品を特定する、3 最新原価と掛率を当てる（強調）、4 根拠を添えて見積を出す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>卸・商社と仕様選定メーカーに共通する見積の4段階です。画像を押すと拡大できます。</figcaption></figure>
+<p>たとえば工事店や設計事務所から1件の引合いが来ると、卸・商社では「曖昧な品名 → 自社品番・相当品 → 最新原価 → 得意先別の掛け率・特値」へと翻訳します。同じ注文の上流にある仕様選定メーカーでは、「図面の条件（溝幅・荷重・材質など） → 適合製品の選定 → 代理店別の掛け率見積」へと翻訳します。</p>
+<p>扱う品目や図面の細かさは違っても、「過去の受注実績と最新の価格・仕様台帳から候補と根拠を引き、相手ごとの掛け率を当てて見積を作る」という仕事の構造は同じです。</p>
+
+<h2 id="words">掛け率・同等品・相当品・代替品をどう台帳に整理しますか？</h2>
+<p class="answer">言葉の使い分けと例外条件を1つのAI商品台帳に書き分けておくと、AIが勝手に置き換える事故を防ぎ、確認が必要な行だけを人へ回せます。</p>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-words-m.png" width="960" height="1730"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" alt="現場で混同しやすい用語の整理。掛け率、同等品、相当品、代替品の実務の意味と、AI商品台帳に持つべき情報を一覧化。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>掛け率と相当品まわりの用語を台帳の項目として整理しました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>言葉</th><th>実務の意味</th><th>AI商品台帳に持つ情報</th></tr>
+    <tr><td>掛け率</td><td>定価（上代）に対する仕切・売価の割合</td><td>得意先別・商品群別の基準掛率と例外理由</td></tr>
+    <tr><td>同等品</td><td>性能・寸法・規格が元品とほぼ同じ品</td><td>承認済みの他社品番の対照表</td></tr>
+    <tr><td>相当品</td><td>用途を満たすが仕様に一部差がある品</td><td>差が出る条件と客先確認の要否</td></tr>
+    <tr><td>代替品</td><td>廃番・欠品時に代わりに提案する品</td><td>後継品番・納期と単価の差分</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの整理。特値の期限と価格改定の扱いは<a href="tokune-kakaku-kaitei-mitsumori.html">価格改定と特値の期限切れで見積がずれる理由</a>を参照してください。</p>
+<p>掛け率の計算自体は「定価 × 掛け率」と単純ですが、現場では得意先ランク、商品群、数量帯、物件特値が重なります。また、他社品番からの置き換えでは「性能が完全一致する同等品」なのか「一部仕様が変わる相当品（客先承認が必須）」なのかを分けておかないと、見積のミスが納品後のクレームに直結します。</p>
+<div class="tw-lead" data-offer="gyomuzu-templates" data-campaign="seizougyou-mitsumori-kakeritsu-ai" data-pos="mid"></div>
+
+<h2 id="split">AIが下書きする所と、人が承認する所はどう分けますか？</h2>
+<p class="answer">AIは依頼の読解、仕様・品番の候補3案出し、基準掛率と特値期限の照合までを受け持ち、最終の選定・単価の確定・取引先への送信は人が決めます。</p>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-split-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" alt="人とAIの役割分担。依頼の読解・仕様選定・掛率照合・見積書送付の4工程ごとに、AIが下書きする範囲と人が決める範囲を対比。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>見積業務におけるAIの下書き範囲と人の承認範囲の分担です。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>工程</th><th>AIが受け持つ所</th><th>人が決める所</th></tr>
+    <tr><td>依頼の読解</td><td>FAX・メール・図面から条件と数量を抜き出す</td><td>抜けや曖昧な指示を取引先へ確認する</td></tr>
+    <tr><td>仕様選定・品番</td><td>過去実績とカタログから候補3案と根拠を出す</td><td>現場の条件に合う1案を選ぶ</td></tr>
+    <tr><td>掛率・特値</td><td>基準掛率と特値期限を照合し、ずれに印を付ける</td><td>相見積や大口の最終単価を決める</td></tr>
+    <tr><td>見積書の送付</td><td>今の書式で下書きと理由ログを作る</td><td>内容を確認・承認し、取引先へ送る</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの整理。FAX受信から基幹連携までの全体フローは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>にまとめています。</p>
+<p>「AIに全自動で値段を決めさせる」と説明すると、現場のベテランから強い抵抗が起きます。一方、「カタログや過去実績から候補3案と根拠を数秒でそろえ、決めるのはこれまでどおりベテラン」という分担にすると、熟練者の判断時間を確保しながら新人の立ち上がりも早められます。</p>
+
+<h2 id="test30">過去の見積30件で、導入前にどう確かめますか？</h2>
+<p class="answer">本番に入れる前に、直近の実際の見積30件を使ってAIに下書きを出させ、ベテランが直した行の理由を台帳に足してから本番へ移します。</p>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-test-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" alt="導入前に過去の見積30件で確かめる5手順。1 過去の見積30件を集める、2 元データと台帳を並べる、3 AIに下書きを出させる、4 ベテランが直した行を見る（強調）、5 全部通る工程から本番へ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>過去の実例30件で導入前に精度を確かめる5手順です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>過去の見積30件を集める：</strong>定番品ばかりの簡単な案件だけでなく、相当品の置換、仕様選定、特値、急ぎ納期が混ざった実例を30件選びます。</li>
+<li><strong>元データと台帳を並べる：</strong>見積書だけでなく、元になったFAX依頼書・図面・品目表・得意先別の掛率表をセットで用意します。</li>
+<li><strong>AIに下書きを出させる：</strong>ベテランが出した最終回答を隠した状態で、AIに候補・根拠・掛け率の下書きを作らせます。</li>
+<li><strong>ベテランが直した行を見る：</strong>AIの答えをベテランが見て直した箇所こそが、今の資料や台帳に書かれていなかった暗黙の判断です。その理由を1行ずつ台帳へ足します。</li>
+<li><strong>全部通る工程から本番へ移す：</strong>TechWorkerのギョウムズAIでも、過去の実例30件すべてを正しく出力できた工程からAIに任せる基準を採っています。合っていない工程は無理に自動化せず、人の確認工程として残します。</li>
+</ol>
+<p data-rel-links>ベテランの頭の中にある判断基準の聞き取り方は<a href="../kenshu/anmokuchi-toha.html">暗黙知とは｜形式知との違いと聞き取りの手順</a>で、属人化を実例で検証する考え方は<a href="../kenshu/zokujinka-kaisho.html">業務の属人化を解消する方法</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">掛け率の計算はどう表しますか？</div><p class="a">基本は「定価（上代）× 掛け率 ＝ 仕切・売価」です。たとえば定価10,000円で掛け率60%（6掛け）なら6,000円になります。実務では得意先別・商品群別に掛け率が異なり、物件別の特値や数量条件が重なるため管理が複雑になります。</p></div>
+<div class="faq"><div class="q">「同等品」「相当品」「代替品」はどう使い分けますか？</div><p class="a">同等品は性能・寸法・規格が元品とほぼ同じ品、相当品は用途を満たすものの仕様に一部差があり客先確認が要る品、代替品は廃番や欠品時に代わりに提案する後継品などを指すのが実務の整理です。AI商品台帳には差が出る条件まで持たせます。</p></div>
+<div class="faq"><div class="q">仕様選定を伴うメーカーと、卸・商社で同じAIの仕組みが使えますか？</div><p class="a">使えます。メーカーは図面の条件（溝幅・荷重・寸法など）から製品候補を選び代理店別の掛け率で見積を出し、卸・商社は客先の曖昧な品名から品番・相当品を選び得意先別の掛け率で見積を出します。どちらも過去の実績と台帳から候補と根拠を下書きして人が選ぶ構造は同じです。</p></div>
+<div class="faq"><div class="q">AIが見積の金額を間違えるリスクはどう防ぎますか？</div><p class="a">AIに自動確定や自動送信をさせず、候補と根拠を下書きする所までに役割を区切ります。さらに導入前に過去の見積30件で検証し、ベテランが直した行の判断を台帳へ足してから本番へ移します。</p></div>
+<div class="faq"><div class="q">ベテランの頭の中にしかルールがない状態でも始められますか？</div><p class="a">始められます。最初から完璧なルール表を作るのではなく、過去の見積30件を並べてベテランに「なぜこの品・この掛け率にしたか」を聞き取ることで、台帳に書くべき判断基準が自然に出てきます。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">直近の見積書と元の依頼書・図面のセットを30件集め、ベテランにしか判断できない行を洗い出すところから始めます。</p>
+<ol>
+<li>定番品・相当品・特値・仕様選定が混ざる直近の見積30件を、元の依頼書や図面とセットで1フォルダに集めます。</li>
+<li>よく問い合わせが来る他社品番の置換（同等品・相当品）を10件だけ書き出し、客先確認が要る条件をメモします。</li>
+<li>主な得意先・代理店の上位10社について、商品群ごとの基準掛け率を1枚の表にまとめます。</li>
+</ol>
+<div class="tw-lead" data-offer="gyomuzu-templates" data-campaign="seizougyou-mitsumori-kakeritsu-ai" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年11月29日。カネソウ株式会社の代理店経由の販売構造（上位20社で7割以上）は2025年3月期有価証券報告書「事業等のリスク」の原文から確認しました。「新人は見積ができるようになるまで3年くらいかかる」は中小企業庁「中小企業の受発注デジタル化に関する調査報告書」（2022年3月、p.149）、技能継承がうまくいっている1.9%・将来に不安85.5%は「2026年版ものづくり白書」第1部第2章第3節（図233-3・図233-5）から確認しました。4段階の翻訳、用語整理、人とAIの分担、30件検証手順はTechWorkerの整理（ギョウムズAIの公式基準を含む）です。</p>
+<ol class="source-list"><li><a href="https://edinetdb.jp/company/E01448/text?fy=2025" target="_blank" rel="noopener noreferrer">カネソウ株式会社 有価証券報告書（2025年3月期、EDINET本文転載）</a></li><li><a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業の受発注デジタル化に関する調査報告書」</a>（2022年3月、p.149）</li><li><a href="https://www.meti.go.jp/report/whitepaper/mono/2026/pdf/honbun_1_2_3.pdf" target="_blank" rel="noopener noreferrer">経済産業省「2026年版ものづくり白書」第1部第2章第3節</a>（2026年5月公表）</li><li><a href="https://techworker.co.jp/gyoumuzuai" target="_blank" rel="noopener noreferrer">TechWorker「ギョウムズAI」</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>ベテランの掛け率と仕様選定を、過去30件からAIの下書きにします。</h3>
+    <p>ギョウムズAIは、見積・受注の業務図と商品台帳の整理から始め、過去の実例30件で確かめた工程からAIに任せます。30分の無料相談では、貴社の見積1件を伺い、どこをAIが下書きしどこを人が決めるかをその場で図にします。</p>
+  </div>
+  <a href="../../gyoumuzuai/contact?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=seizougyou-mitsumori-kakeritsu-ai&amp;utm_content=end" class="btn">30分の無料相談 <i>→</i></a>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="fax-juchu-jidouka.html" class="related-card"><span class="rc-cat">FAX・受注の自動化</span><div class="rc-title">FAX受注をやめずに自動化する手順｜卸・メーカーが取引先を変えずにAIを入れる方法</div></a>
+    <a href="tokune-kakaku-kaitei-mitsumori.html" class="related-card"><span class="rc-cat">特値・価格改定</span><div class="rc-title">価格改定と特値の期限切れで見積がずれる理由｜卸・メーカーが粗利を守る3つの印</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
