@@ -60,6 +60,10 @@ jobs:
       - name: GEO enrich
         run: python3 scripts/geo_enrich.py _site
 
+      # 質問の窓（全ページの右下。assets/ask/ask.js）が答えの根拠にする抜き書きを、公開するページから書き出す（scripts/build_ask.py）
+      - name: Build ask knowledge
+        run: python3 scripts/build_ask.py _site
+
       - name: Font preload in head
         run: python3 scripts/font_head.py _site
 
