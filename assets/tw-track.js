@@ -49,3 +49,13 @@ window.twIntent = function () {
     return out;
   } catch (e) { return {}; }
 };
+
+// 質問の窓（右下の「AIに質問する」）を全ページに出す。本体は /assets/ask/ask.js。
+// 英語のページと、別の窓を載せているソクトウAI のページには出さない
+(function () {
+  if (/^\/(en|personas|sokutou)(\/|\.|$)/.test(location.pathname)) return;
+  var s = document.createElement('script');
+  s.src = '/assets/ask/ask.js?v=20261130a';
+  s.defer = true;
+  document.head.appendChild(s);
+})();
