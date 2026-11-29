@@ -2,9 +2,20 @@
 // 役割の分け方：AI は「どの品番の・どの項目を見せるか」と短い答えの文を決める。
 // 表の値は、この関数が台帳から写す。答えの文に台帳に無い数字・品番があれば、文を捨てて表だけを返す。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。回数の上限。無ければ AI を呼ばない）
-import LEDGER_DEMO from '../../sokutou/ledger/demo.json' with { type: 'json' };
+// 台帳は公開している /sokutou/ledger/<名前>.json を1つの元にする（見本ページの仕様表も同じ物を読む）。
+const LEDGER_NAMES = ['demo'];
+const loaded = {};
 
-const LEDGERS = { demo: LEDGER_DEMO };
+// 本番：サイトの静的ファイルから台帳を読む（1回読んだら覚えておく）
+async function loadLedger(env, request, name) {
+  if (!LEDGER_NAMES.includes(name)) return null;
+  if (!loaded[name]) {
+    const r = await env.ASSETS.fetch(new URL(`/sokutou/ledger/${name}.json`, request.url));
+    if (!r.ok) throw new Error(`ledger ${name}: ${r.status}`);
+    loaded[name] = await r.json();
+  }
+  return loaded[name];
+}
 
 const ALLOWED_ORIGINS = new Set(['https://techworker.co.jp', 'https://www.techworker.co.jp']);
 const MODEL = 'claude-haiku-5-5';
@@ -69,8 +80,7 @@ ${ledgerText(ledger)}`;
 }
 
 // 入力を整え、AI に送る本文を作る（本番の関数と、手元の検証の両方がこれを使う）
-export function buildRequest(body) {
-  const ledger = LEDGERS[(body && body.ledger) || 'demo'];
+export function buildRequest(body, ledger) {
   if (!ledger) return { error: 'unknown_ledger' };
   const turns = Array.isArray(body.messages) ? body.messages.slice(-MAX_TURNS) : [];
   const messages = [];
@@ -209,7 +219,8 @@ export async function onRequestPost({ request, env }) {
 
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, reason: 'invalid_json' }, 400); }
-  const req = buildRequest(body || {});
+  const ledger = await loadLedger(env, request, (body && body.ledger) || 'demo');
+  const req = buildRequest(body || {}, ledger);
   if (req.error) return json({ ok: false, reason: req.error }, 400);
   if (!env.ANTHROPIC_API_KEY) return json({ ok: false, reason: 'not_configured' }, 503);
   if (await overLimit(env, request.headers.get('CF-Connecting-IP'))) return json({ ok: false, reason: 'rate_limited' }, 429);
