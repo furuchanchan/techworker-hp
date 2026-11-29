@@ -20,9 +20,11 @@ const CTAS = ['none', 'demo', 'sim', 'report'];
 const SCHEMA = {
   type: 'object',
   additionalProperties: false,
-  required: ['answer', 'sources', 'unknown', 'cta', 'next'],
+  required: ['answer', 'title', 'points', 'sources', 'unknown', 'cta', 'next'],
   properties: {
     answer: { type: 'string' },
+    title: { type: 'string' },
+    points: { type: 'array', items: { type: 'string' } },
     sources: { type: 'array', items: { type: 'string' } },
     unknown: { type: 'boolean' },
     cta: { type: 'string', enum: CTAS },
@@ -58,6 +60,8 @@ export function systemPrompt(k) {
 - 金額は抜き書きに無い。費用を聞かれたら、抜き書きにある費用の決まり方（何で決まるか、無料の範囲）を答え、金額は実演の場でお伝えすると添える。相場や目安の数字を自分で書かない。
 - 数値・期間・社名・人名は抜き書きの表記のまま書く。自分で計算した値・丸めた値は書かない。相手が言った数字はそのまま引いてよい。
 - answer は結論から書く。160字以内、3文まで、です・ます。相手の会社は「御社」と書く。抜き書きの id（faq-3 など）は answer に書かない。
+- title：答えを一言で言うスライドの見出し。22字以内。問いの形にせず、答えの中身を書く（例：手書きのFAXも1行ずつ読みます）。
+- points：スライドに並べる要点を2〜3個。それぞれ36字以内の短い文で、抜き書きにある事実だけを書く。1つに1つのことを書き、answer と同じ中身でよい。title と同じことは繰り返さない。unknown が true のときは空の配列。
 - sources：根拠にした節の id を1〜3個。答えにいちばん近い順。unknown が true のときは空の配列。
 - cta：答えのあとに勧める入口を1つ。demo＝無料・60分の実演（自社で使えるか・精度・費用・始め方を聞かれたとき）、sim＝効果の試算（どれだけ時間や売上が変わるかを聞かれたとき）、report＝卸・商社のAI活用レポート（業界の動きや他社の事例を聞かれたとき）、none＝どれも合わないとき。
 - next：相手が次に聞きそうな質問を2つ。どちらも抜き書きで答えられる物にし、24字以内の問いの形で書く。いま答えた質問と同じ物は入れない。
@@ -150,12 +154,17 @@ export function finalize(req, out) {
     answer = FALLBACK_ANSWER;
     verified = false;
   }
+  // スライドの見出しと要点：数字が根拠に無い物は出さない
+  const clean = (x, n) => (x || '').toString().trim().replace(/\s+/g, ' ').slice(0, n);
+  let title = clean(out && out.title, 40);
+  if (unknown || !title || !grounded(title, items, userText)) title = '';
+  const points = unknown ? [] : ((out && out.points) || []).map((x) => clean(x, 70)).filter((x) => x && grounded(x, items, userText)).slice(0, 3);
   const hint = `${question} ${verified ? answer : ''}`;
-  const sources = unknown ? [] : items.map((it) => ({ id: it.id, page: it.page, head: it.head, url: it.url, lines: excerpt(it, hint) }));
+  const sources = unknown ? [] : items.map((it) => ({ id: it.id, page: it.page, head: it.head, url: it.url, lines: excerpt(it, hint), img: it.img || '', cap: it.cap || '' }));
   const cta = unknown ? 'ask' : CTAS.includes(out && out.cta) ? out.cta : 'none';
   const asked = norm(userText);
   const next = [...new Set(((out && out.next) || []).map((s) => (s || '').toString().trim()).filter((s) => s && s.length <= 40 && !asked.includes(norm(s))))].slice(0, 2);
-  return { ok: true, answer, verified, unknown, sources, cta, next };
+  return { ok: true, answer, verified, unknown, title, points, sources, cta, next };
 }
 
 function corsHeaders(request) {
