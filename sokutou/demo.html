@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>汎用インバータ VFA-007｜見本電機（ソクトウAIの見本ページ）</title>
+<link rel="canonical" href="https://techworker.co.jp/sokutou/demo">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/sokutou/demo.css?v=20261129a">
+</head>
+<body>
+<p class="tw">これは TechWorker「ソクトウAI」の見本です。見本電機は架空の会社で、品番と仕様は見本です。<a href="/sokutou">ソクトウAIの説明へ戻る</a></p>
+<header class="mh"><div class="in"><b>見本電機</b><nav aria-label="見本のメニュー"><span>製品情報</span><span>ダウンロード</span><span>サポート</span><span>お問い合わせ</span></nav></div></header>
+<main class="in">
+<p class="bc">製品情報 ／ インバータ ／ VFAシリーズ ／ VFA-007</p>
+<div class="top">
+<div>
+<p class="ser">VFAシリーズ</p>
+<h1>汎用インバータ VFA-007</h1>
+<p class="lead">三相200V・0.75kW。ファン・ポンプ・コンベヤの速度を変える汎用インバータです。</p>
+<p class="eol" id="eol"></p>
+<dl class="key" id="key"></dl>
+</div>
+<figure class="dim"><svg viewBox="0 0 300 300" role="img" aria-label="VFA-007 の外形図。幅108ミリ、高さ128ミリ、取付穴ピッチ96×118ミリ">
+<rect x="96" y="60" width="108" height="128" fill="#fff" stroke="#0B0B0C" stroke-width="1.5"/>
+<g fill="none" stroke="#0B0B0C" stroke-width="1.2"><circle cx="102" cy="65" r="3"/><circle cx="198" cy="65" r="3"/><circle cx="102" cy="183" r="3"/><circle cx="198" cy="183" r="3"/></g>
+<rect x="118" y="80" width="64" height="34" fill="none" stroke="#8C8C92"/><rect x="118" y="126" width="64" height="44" fill="none" stroke="#8C8C92"/>
+<g stroke="#5E5E66" stroke-width="1" fill="none"><path d="M96 208v14M204 208v14M96 215h108"/><path d="M102 232v14M198 232v14M102 239h96"/><path d="M224 60h14M224 188h14M231 60v128"/><path d="M250 65h14M250 183h14M257 65v118"/></g>
+<g font-size="11" fill="#3A3A40" text-anchor="middle" font-family="inherit"><text x="150" y="211">108</text><text x="150" y="258">96（取付穴）</text><text x="231" y="50">128</text><text x="262" y="200">118</text></g>
+</svg><figcaption>外形図（正面・単位 mm）</figcaption></figure>
+</div>
+<h2>仕様</h2>
+<table class="spec" id="spec"><tbody></tbody></table>
+<p class="cat" id="cat"></p>
+</main>
+<footer class="mf"><div class="in">見本電機（架空の会社）｜この見本ページは <a href="/">株式会社TechWorker</a> が作成しました。</div></footer>
+<script>
+fetch('/sokutou/ledger/demo.json').then(function(r){return r.json()}).then(function(d){
+  var p=d.products.find(function(x){return x.id==='VFA-007'});
+  function row(parent,tag1,tag2,a,b){var tr=document.createElement(parent==='dl'?'div':'tr'),x=document.createElement(tag1),y=document.createElement(tag2);x.textContent=a;y.textContent=b;tr.appendChild(x);tr.appendChild(y);return tr}
+  document.getElementById('eol').textContent=p.v.status+'。後継品：'+p.v.successor;
+  ['motor','input','out_a'].forEach(function(k){document.getElementById('key').appendChild(row('dl','dt','dd',d.specs.find(function(s){return s.key===k}).label,p.v[k]))});
+  var tb=document.querySelector('#spec tbody');
+  d.specs.forEach(function(s){var tr=row('t','th','td',s.label,p.v[s.key]);tr.firstChild.scope='row';tb.appendChild(tr)});
+  document.getElementById('cat').textContent='出典：'+d.title+' p.'+p.page;
+});
+</script>
+<!-- ここから下の1行が、ソクトウAIを載せるタグです -->
+<script src="/sokutou/widget.js" data-ledger="demo" data-product="VFA-007" async></script>
+</body>
+</html>
