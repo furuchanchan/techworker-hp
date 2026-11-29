@@ -240,6 +240,31 @@ LABS = {
                  "gijutsu-shokei-ai-now", "gijutsu-shokei-ai-steps", "gijutsu-shokei-ai-ai",
                  "zokujinka-kaisho-now", "zokujinka-kaisho-steps"],
     },
+    # 受注AIラボ（2026-11-29）：/media/juchu/ の記事すべて。卸・商社・代理店網のメーカーの見積と受注の実務。案内はギョウムズAI。TechWorker の色
+    "juchu": {
+        "name": "受注AIラボ",
+        "colors": ["#FAFBFC", "#F0F2F5", "#E6E9EE", "#D5D9E0", "#11161D", "#2B323C", "#5A6677",
+                   "#005EFF", "#0050D9", "#005EFF", "#0047C2", "#EDF0F4", "#D9DEE5", "250,251,252"],
+        "color_note": "TechWorker の色（地 #FAFBFC・差し色 #005EFF）",
+        "title": "受注AIラボ｜卸・商社・メーカーの見積と受注の現場でAIを使う実務メディア",
+        "desc": ("卸売業・専門商社・代理店経由で売るメーカーの見積と受注の現場で、AIを定着させるための実務メディアです。"
+                 "FAX受注の自動化、特値の期限管理と価格改定の反映、得意先別の掛け率、相当品の照合、仕様選定と見積の下書きを、公的調査や有価証券報告書の一次資料をもとに解説します。"),
+        "h1": "受注の現場を、",
+        "h1_rest": '<span class="nw">AIで回る<br class="sp">形にする。</span>',
+        "line": "卸・商社・メーカーの、見積と受注の現場でAIを使うときの判断を扱うメディアです。",
+        "lead": "FAX受注の自動化、特値の期限管理と価格改定の反映、得意先別の掛け率、相当品の照合、仕様選定と見積の下書きを、一次資料と実務の手順で書いています。",
+        "train_anchor": "",
+        "train_name": "ギョウムズAI",
+        "train_text": "見積・受注の業務図と商品台帳の整理から始め、貴社の生成AI環境で実務に根づくAIを構築し、毎月の検証と改善まで弊社が担います。",
+        "cta": {"url": "../../gyoumuzuai", "k": "受注の業務をAIにする", "btn": "ギョウムズAIを見る"},
+        "offer": "gyomuzu-templates",
+        "docs": [("cases", "2026年版 生成AI活用事例集")],
+        "about_who": "業務図と商品台帳を起点にAIエージェントを作るギョウムズAIを提供する",
+        "about": "記事は中小企業庁・経済産業省の調査、各社の有価証券報告書や公式発表などの一次資料をもとに書き、確認した日付を記事に書いています。",
+        "figs": ["fax-juchu-jidouka-now", "fax-juchu-jidouka-diff", "fax-juchu-jidouka-steps", "fax-juchu-jidouka-check",
+                 "tokune-kakaku-kaitei-mitsumori-profit", "tokune-kakaku-kaitei-mitsumori-words", "tokune-kakaku-kaitei-mitsumori-causes", "tokune-kakaku-kaitei-mitsumori-marks",
+                 "seizougyou-mitsumori-kakeritsu-ai-flow", "seizougyou-mitsumori-kakeritsu-ai-words", "seizougyou-mitsumori-kakeritsu-ai-split", "seizougyou-mitsumori-kakeritsu-ai-test"],
+    },
 }
 
 # 研修へ案内するラボの既定。研修以外へ案内するラボは LABS に cta（行き先・上の札・釦の字）を書く

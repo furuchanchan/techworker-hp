@@ -105,6 +105,8 @@
     codex: function () { return Object.assign({}, CONTRACT, { sub: DIAG }); },
     // 暗黙知ラボ（2026-11-23、11-24 に zokujinka- を足した）：一覧と記事（/media/kenshu/ の anmokuchi-・gijutsu-shokei-・company-brain-・zokujinka-）は業務図と同じ案内
     anmokuchi: function () { return OFFERS.gyomuzu(); },
+    // 受注AIラボ（2026-11-29）：卸・商社・メーカーの見積と受注の現場。一覧と記事は業務図と同じ案内
+    juchu: function () { return OFFERS.gyomuzu(); },
     simulation: function () { return Object.assign({}, CASES, { sub: { label: "発売前の検証を相談する", href: "/launch-simulation/", offer: "launch_simulation" } }); }
   };
   // 記事の名前で決まるラボ（フォルダが別のラボと同じ物）。名前の方を先に見る
