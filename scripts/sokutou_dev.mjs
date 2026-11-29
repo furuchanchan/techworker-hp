@@ -25,7 +25,9 @@ function claude(system, prompt) {
 }
 
 export async function answer(body) {
-  const req = buildRequest(body);
+  const name = (body && body.ledger) || 'demo';
+  const ledger = /^[a-z0-9-]+$/.test(name) ? JSON.parse(await readFile(path.join(ROOT, 'sokutou/ledger', `${name}.json`), 'utf8').catch(() => 'null')) : null;
+  const req = buildRequest(body, ledger);
   if (req.error) return { ok: false, reason: req.error };
   const sys = req.api.system[0].text + `\n\n# 出力\n次の JSON だけを返す。前後に文やコードの囲みを付けない。\n${JSON.stringify(req.api.output_config.format.schema)}`;
   const convo = req.api.messages.map((m) => `${m.role === 'user' ? '相手' : '窓口'}：${m.content}`).join('\n');
