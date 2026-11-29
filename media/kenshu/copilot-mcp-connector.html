@@ -107,7 +107,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <h2 id="what">CopilotのMCPコネクタとは何ですか？</h2>
 <p class="answer">社外のサービスや社内のシステムのデータを、MCPでその場で読み書きするCopilotのつなぎ口です。データをMicrosoft 365に取り込む従来のコネクタと並んで使えます。</p>
 <figure class="fig-inline"><a href="figs/copilot-mcp-connector-kata.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-mcp-connector-kata-m.png?v=1" width="960" height="1517"><img src="figs/copilot-mcp-connector-kata.png" alt="2つのつなぎ方の比較。同期型はMicrosoft 365の索引に取り込んで保存し、組織の単位でつなぐ。MCP型はMicrosoft 365にコピーせず、その場で読み書きし、社員が自分のIDでつなぐ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a></figure>
-<p>MCP（Model Context Protocol）は、AIが社外の道具につなぐ共通の方式です。2つのつなぎ方の違いは次のとおりです。</p>
+<p>MCP（Model Context Protocol）は、AIが社外の道具につなぐ共通の方式です。Googleも2026年11月24日に、Gmailやドライブ向けのMCPサーバーの一般提供を発表しました（<a href="google-workspace-mcp-cli.html">Google Workspace MCPとは</a>）。2つのつなぎ方の違いは次のとおりです。</p>
 <blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Synced Copilot connectors index data into Microsoft Graph. Federated Copilot connectors fetch content live; no indexing takes place.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>同期型のCopilotコネクタは、データをMicrosoft Graphの索引に取り込みます。フェデレーテッドのCopilotコネクタは、中身をその場で取りに行き、索引は作りません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn「Federated connectors overview」</a>（2026年11月16日更新、2026年11月23日確認）</footer></blockquote>
 <div class="tbl-wrap">
   <table style="min-width:600px">
