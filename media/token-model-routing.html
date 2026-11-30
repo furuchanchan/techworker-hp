@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】 — TechWorker</title>
+<meta name="description" content="モデルルーティングは、仕事の重さに合わせてAIのモデルを替え、費用を抑える方法です。上と下のモデルの単価は最大80倍違います。各社の単価での計算、GitHubやMicrosoftの自動の振り分け、TechWorkerの11月の実測を2026年12月1日時点で整理します。">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/token-model-routing">
+<meta property="og:type" content="article">
+<meta property="og:title" content="モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】">
+<meta property="og:description" content="モデルルーティングは、仕事の重さに合わせてAIのモデルを替え、費用を抑える方法です。上と下のモデルの単価は最大80倍違います。各社の単価での計算、GitHubやMicrosoftの自動の振り分け、TechWorkerの11月の実測を2026年12月1日時点で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/covers/token-model-routing.png">
+<meta property="og:url" content="https://techworker.co.jp/media/token-model-routing">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/covers/token-model-routing.png">
+<link rel="stylesheet" href="article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】", "description": "モデルルーティングは、仕事の重さに合わせてAIのモデルを替え、費用を抑える方法です。上と下のモデルの単価は最大80倍違います。各社の単価での計算、GitHubやMicrosoftの自動の振り分け、TechWorkerの11月の実測を2026年12月1日時点で整理します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://techworker.co.jp/media/covers/token-model-routing.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/token-model-routing", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://platform.claude.com/docs/en/about-claude/pricing", "https://platform.claude.com/docs/en/about-claude/models/choosing-a-model", "https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence", "https://code.claude.com/docs/en/costs", "https://developers.openai.com/api/docs/pricing", "https://help.openai.com/en/articles/6825453-chatgpt-release-notes", "https://aistudio.google.com/docs/pricing", "https://docs.github.com/en/copilot/concepts/auto-model-selection", "https://docs.github.com/en/copilot/concepts/models/copilot-fusion", "https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router", "https://aws.amazon.com/bedrock/pricing/", "https://lmsys.org/blog/2024-07-01-routellm/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Token ラボ", "item": "https://techworker.co.jp/media/token/"}, {"@type": "ListItem", "position": 4, "name": "モデルルーティングとは", "item": "https://techworker.co.jp/media/token-model-routing"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "モデルルーティングとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "仕事の重さに合わせて、使うAIのモデルを選び分けることです。読む・抜き出す仕事は安いモデルに、作る・判断する仕事は上のモデルに回し、費用と待ち時間を抑えます。"}}, {"@type": "Question", "name": "自動の振り分けを使うと、料金は安くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "GitHub CopilotのAutoとFusionは、選ばれたモデルの料金を払います。Autoは有料プランで10%引き、Fusionは2026年12月31日まで30%引きです。Microsoft FoundryとAmazon Bedrockは、振り分けの料金が別にかかります。"}}, {"@type": "Question", "name": "費用はどれくらい下がりますか？", "acceptedAnswer": {"@type": "Answer", "text": "仕事の中身で変わります。Anthropicの社内の大きなコードの欠陥探しでは、Opus 5.5にSonnet 5.5の補助を付けました。点数はほぼ同じまま、費用は31%下がりました。自社の仕事で2〜4週間測ってから決めます。"}}, {"@type": "Question", "name": "品質は落ちませんか？", "acceptedAnswer": {"@type": "Answer", "text": "落ちる場合があります。Anthropicのコーディングの試験では、Haiku 5.5の補助で費用は32%下がり、合格率は約4ポイント下がりました。お客さまに出す物と最終の判断は、上のモデルに残します。"}}, {"@type": "Question", "name": "ChatGPTにも自動の振り分けはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "OpenAIは、Instantから考えるモデルへの自動の切り替えをやめています。PlusとProは2026年9月14日、EnterpriseとEduは10月28日のリリースノートで発表しました。安全のための自動の切り替えは残ります。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="token/">Token ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="../contact.html" class="subnav__cta">無料相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../index.html">ホーム</a><span class="sep">/</span><a href="index.html">メディア</a><span class="sep">/</span><a href="token/">Token ラボ</a><span class="sep">/</span>モデルルーティングとは</nav>
+  <img class="art-hero-cover" src="covers/token-model-routing.png" alt="モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">料金と計算</div>
+  <h1>モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】</h1>
+  <p class="dek">モデルルーティングは、仕事の重さに合わせてAIのモデルを替え、費用と待ち時間を抑える方法です。各社の単価での計算と自動の振り分けの料金を、2026年12月1日に確かめた公式情報と、TechWorkerの11月の実測で整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.01</span><span class="dot">·</span><span>読了 12分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/token/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">モデルルーティングとは何ですか？</a>
+      <a href="#hiyou">費用はどれだけ変わりますか？</a>
+      <a href="#kakusha">各社の自動の振り分けには、何がありますか？</a>
+      <a href="#kouka">公表されている削減の数字は、どう読めばよいですか？</a>
+      <a href="#techworker">TechWorkerでは、どう使い分けていますか？</a>
+      <a href="#hinshitsu">品質は落ちませんか？どこで止めますか？</a>
+      <a href="#hajimekata">会社で始めるには、何から決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>モデルルーティングは、仕事の重さに合わせて使うAIのモデルを替え、費用と待ち時間を抑える方法です。読む・抜き出す仕事は安いモデルに、作る・判断する仕事は上のモデルに回します。</p>
+<ul>
+<li><strong>単価の差：</strong>Claude Opus 5.5とHaiku 5.5の単価は、10万トークンまでの依頼で40倍違います。入力100万トークンあたり4ドルと0.10ドルです。</li>
+<li><strong>自動の振り分け：</strong>GitHub、Microsoft、AWSの製品に、モデルを自動で選ぶ機能があります。料金のかかり方は、製品ごとに違います。</li>
+<li><strong>自社の実測：</strong>TechWorkerの11月の記録では、補助を軽いモデルに回して減った分は全体の約8%でした。金額の約77%は、会話の文脈を読み書きする分でした。</li>
+</ul>
+<p>各社の公式情報（2026年12月1日確認）と、TechWorkerの社内の決まりと実測をもとにまとめます。</p>
+
+<h2 id="toha">モデルルーティングとは何ですか？</h2>
+<p class="answer">仕事ごとに、使うAIのモデルを選び分けることです。人が決まりで分ける方法と、製品が依頼ごとに自動で選ぶ方法があります。</p>
+<figure class="fig-inline"><a href="figs/token-model-routing-toha.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-model-routing-toha-m.png" width="960" height="2030"><img src="figs/token-model-routing-toha.png" alt="モデルルーティングの例。読む・抜き出す仕事はHaiku 5.5、調べて比べる仕事はSonnet 5.5、作る・判断する仕事はOpus 5.5に回す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の振り分けの例を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>Anthropicのモデル選びの文書は、複数のモデルを組み合わせる方法を次のように説明しています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Multimodel strategies pair a lower-cost model with a frontier model so that most tokens are billed at the lower rate.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>複数のモデルを使う方法では、安いモデルと最上位のモデルを組み合わせ、トークンの大半を安い単価で払います。</p><footer>出典：<a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Choosing a model」</a>（2026年12月1日確認）</footer></blockquote>
+<p>振り分け方は大きく2つです。</p>
+<ul>
+<li><strong>決まりで分ける：</strong>仕事の種類ごとに、使うモデルを先に決めます。Claude Codeでは、補助のエージェント（サブエージェント）ごとにモデルを指定できます。</li>
+<li><strong>自動で選ぶ：</strong>製品が依頼の難しさを見て、その場でモデルを選びます。GitHub CopilotのAutoや、Microsoft FoundryのModel routerがこの形です。</li>
+</ul>
+<p>同じ文書には、もう1つ大事な指摘があります。モデルを替えるより、考える深さ（effort）を調整する方が効くことが多い、という点です（原文「Tuning effort is often a better lever than switching models.」）。</p>
+
+<h2 id="hiyou">費用はどれだけ変わりますか？</h2>
+<p class="answer">同じ会社の上と下のモデルで、単価は8〜80倍違います。仕事の6割を一番安いモデル、3割を中位、1割を上のモデルに回すと、費用は約4分の1になる計算です。</p>
+<figure class="fig-inline"><a href="figs/token-model-routing-hiyou.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-model-routing-hiyou-m.png" width="960" height="1371"><img src="figs/token-model-routing-hiyou.png" alt="月1万件の仕事の費用の計算。全部Opus 5.5で1,200ドル、全部Sonnet 5.5で600ドル、Haiku 6割・Sonnet 3割・Opus 1割に振り分けると318ドル。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の計算を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>主な会社のモデルの単価は次のとおりです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>会社</th><th>モデル</th><th>入力</th><th>出力</th></tr>
+    <tr><td rowspan="4">Anthropic</td><td>Claude Fable 5.2</td><td>8ドル</td><td>40ドル</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>4ドル</td><td>20ドル</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td>2ドル</td><td>10ドル</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td>0.10ドル</td><td>0.50ドル</td></tr>
+    <tr><td rowspan="3">OpenAI</td><td>GPT-6.2 Astra</td><td>8ドル</td><td>40ドル</td></tr>
+    <tr><td>GPT-6.2 Sol</td><td>2ドル</td><td>10ドル</td></tr>
+    <tr><td>GPT-6 Luna</td><td>0.10ドル</td><td>0.50ドル</td></tr>
+    <tr><td rowspan="2">Google</td><td>Gemini 4 Carbon</td><td>4ドル</td><td>20ドル</td></tr>
+    <tr><td>Gemini 3.5 Flash-Lite</td><td>0.30ドル</td><td>2.50ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Anthropic「Pricing」、OpenAI「Pricing」（Standard）、Google AI Studio「Pricing」（2026年12月1日確認）。100万トークンあたり、米ドル。Haiku 5.5は10万トークンまでの依頼の単価。Gemini 4 Carbonは12月1日からの単価で、11月30日までは入力2ドル・出力10ドルでした</p>
+<p>AnthropicとOpenAIは、上と下のモデルで80倍の差があります（Haiku 5.5は10万トークンまでの依頼の場合）。Googleは、Gemini 4 Carbonと3.5 Flash-Liteの比較で、入力が約13倍、出力が8倍です。なお、新しいClaudeのモデルは、同じ文章を約30%多いトークンに数えます（Anthropicの料金ページ）。会社をまたいで比べるときは、この差も入れます。</p>
+<p>次は計算の例です。1件あたり入力2万トークン・出力2,000トークンの仕事を、月に1万件動かすと仮定します。</p>
+<div class="tbl-wrap">
+  <table style="min-width:520px">
+    <tr><th>動かし方</th><th>1件の費用</th><th>月1万件</th></tr>
+    <tr><td>全部 Opus 5.5</td><td>0.12ドル</td><td>1,200ドル</td></tr>
+    <tr><td>全部 Sonnet 5.5</td><td>0.06ドル</td><td>600ドル</td></tr>
+    <tr><td>全部 Haiku 5.5</td><td>0.003ドル</td><td>30ドル</td></tr>
+    <tr><td>振り分け（Haiku 6割・Sonnet 3割・Opus 1割）</td><td>平均0.0318ドル</td><td>318ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの計算。単価はAnthropic「Pricing」（2026年12月1日確認）。件数・トークン数・振り分けの割合は仮定です</p>
+<p>振り分けると、全部をOpus 5.5で動かすときの約27%です。残りの4割をすべてOpus 5.5に回すと、約42%になります。ただし、軽いモデルで失敗した仕事を上のモデルでやり直すと、その分の費用と時間が足されます。6割を軽いモデルに回せるかは、仕事によって違います。</p>
+<p>主要な生成AIの法人契約の料金比較表と、社内利用ルールの雛形は、下の枠から受け取れます。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="token-model-routing" data-pos="mid"></div>
+
+<h2 id="kakusha">各社の自動の振り分けには、何がありますか？</h2>
+<p class="answer">GitHub、Microsoft、AWSの製品に、モデルを自動で選ぶ機能があります。GitHub Copilotは、選ばれたモデルの料金を払います。FoundryとBedrockは、振り分けの料金が別にかかります。</p>
+<figure class="fig-inline"><a href="figs/token-model-routing-kakusha.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-model-routing-kakusha-m.png" width="960" height="2643"><img src="figs/token-model-routing-kakusha.png" alt="各社の自動の振り分け。GitHub CopilotのAutoは10%引き、Fusionは12月31日まで30%引き、Microsoft 365 CopilotのAutoは既定、Microsoft FoundryのModel routerは振り分け料とモデルの料金、Amazon Bedrockは1,000件で1ドル。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の表の5つを図にしました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:760px">
+    <tr><th>製品</th><th>何をするか</th><th>料金</th><th>管理者が決められること</th></tr>
+    <tr><td>GitHub Copilot Auto</td><td>依頼ごとに、使えるモデルから選ぶ</td><td>選ばれたモデルの料金。有料プランのCopilot Chatとcloud agentは10%引き</td><td>方針で外したモデルは選ばれない</td></tr>
+    <tr><td>GitHub Copilot Fusion</td><td>軽いモデルの下書きを点検し、足りなければ上のモデルへ上げる。下書きと見直しを別のモデルで分ける形もある</td><td>使った各モデルの料金。Fusion自体の料金はない。有料プランは2026年12月31日まで30%引き</td><td>Fusionが使えるモデルと、既定にするかを決める</td></tr>
+    <tr><td>Microsoft 365 Copilot</td><td>既定で、依頼に合わせてリアルタイムにモデルを選ぶ</td><td>ライセンスの範囲で使う。モデル選択の料金は公式文書に書かれていない</td><td>自動選択を変える管理者設定は書かれていない。利用者は画面でモデルを選び直せる</td></tr>
+    <tr><td>Microsoft Foundry Model router</td><td>依頼の難しさを見て、最大45のモデルから選ぶ（2026年11月18日時点。リージョンで変わる）</td><td>振り分けの料金（入力100万トークンごと）と、選ばれたモデルの料金</td><td>使えるモデルを絞る。Auto（プレビュー）を止める</td></tr>
+    <tr><td>Amazon Bedrock Intelligent Prompt Routing</td><td>同じ系統の2つのモデルから、質と費用の釣り合いが良い方へ送る</td><td>1,000件で1ドル</td><td>使う2つのモデルを決める。対応はAmazon NovaやMeta Llamaなどで、英語の依頼向け</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：GitHub Docs「Auto model selection」「Copilot Fusion」、GitHub Changelog（2026年10月28日）、Microsoft Learn、AWS「Amazon Bedrock pricing」とユーザーガイド（2026年12月1日確認）</p>
+<p>GitHubはFusionの料金を次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“When you use Copilot Fusion, you’re billed for each model it uses, at that model’s standard rate. There’s no separate charge for Copilot Fusion.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Copilot Fusionを使うと、使った各モデルについて、そのモデルの通常の単価で請求されます。Copilot Fusionそのものの料金はかかりません。</p><footer>出典：<a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">GitHub Docs「Copilot Fusion」</a>（2026年12月1日確認）</footer></blockquote>
+<p>FusionのHighとMaxは、1つの仕事に複数のモデルを使うことがあります。そのため、Standardより多くのAIクレジットを使う場合があると、同じ文書に書かれています。</p>
+<p>ChatGPTは逆の動きです。OpenAIは、Instantから考えるモデルへの自動の切り替えをやめています。PlusとProは2026年9月14日、EnterpriseとEduは10月28日のリリースノートで発表しました。安全のための自動の切り替えは残ります。ほかのプランは、リリースノートに書かれていません。</p>
+<p>Claude Codeは、補助のエージェントごとにモデルを決める形です。Anthropicの文書は、簡単な補助の仕事に <code>model: haiku</code> を指定するよう勧めています。</p>
+
+<h2 id="kouka">公表されている削減の数字は、どう読めばよいですか？</h2>
+<p class="answer">各社の数字は、条件を決めた試験の結果です。比べる相手と仕事が違うため、自社の仕事で測り直す前提で読みます。</p>
+<ul>
+<li><strong>Anthropic：</strong>1つの文脈に収まらない大きなコードの欠陥探しで、Opus 5.5の下にSonnet 5.5の補助を付けました。Opus 5.5（既定の深さ）だけの場合より費用は31%下がり、点数はほぼ同じでした。</li>
+<li><strong>Anthropicの別の試験：</strong>コーディングの課題で、Opus 5.5にHaiku 5.5の補助を付けると、1回の費用が32%下がり、合格率は約4ポイント下がりました。Anthropicは、深さを下げる方法の代わりにはなるが、それより良くはないと書いています。</li>
+<li><strong>AWS：</strong>Intelligent Prompt Routingで、精度を落とさずに費用を最大30%下げられると書いています。何と比べた数字かは書かれていません。</li>
+<li><strong>RouteLLM（LMSYSなどの研究、2024年）：</strong>GPT-4 TurboとMixtral 8x7Bの間で振り分けました。GPT-4だけの場合と比べ、性能の95%を保ったまま費用を下げました。下げ幅はMT Benchで85%超、MMLUで45%、GSM8Kで35%です。MMLUは、追加の学習データを入れた場合の数字です。</li>
+</ul>
+<p>RouteLLMの数字は今より前の世代のモデルの組み合わせです。試験によって下げ幅が35%から85%まで開くことから、仕事の種類で効き目が大きく変わると分かります。Anthropicも、自社の数字は目安だと書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“These results are Anthropic-internal (Benchmarks referenced) and directional, not guarantees, so measure on your own workload with the four-step method.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>これらの結果はAnthropicの社内の試験によるもので、傾向を示す目安です。保証ではないため、4つの手順で自社の仕事で測ってください。</p><footer>出典：<a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Optimizing for cost and intelligence」</a>（2026年12月1日確認）</footer></blockquote>
+
+<h2 id="techworker">TechWorkerでは、どう使い分けていますか？</h2>
+<p class="answer">読む仕事はHaiku 5.5、資料を突き合わせる調査はSonnet 5.5に回します。作る仕事と判断はOpus 5.5です。最上位のFableは、代表がその回に名指ししたときだけ使います。</p>
+<figure class="fig-inline"><a href="figs/token-model-routing-techworker.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-model-routing-techworker-m.png" width="960" height="1695"><img src="figs/token-model-routing-techworker.png" alt="TechWorkerの2026年11月の実測。APIの単価で換算すると、Opus 5.5が3,055ドル、Fable 5.2が2,560ドル、Sonnet 5.5が342ドル、Fable 5.1が201ドル、Haiku 5.5が6ドル。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の11月の実測を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>ここからはTechWorkerの実例です。社内ではClaude Codeで、資料作り、Webサイトの改修、調べ物、このメディアの記事作りまでを進めています。仕事を受けたAI（主担当）が、一部を補助のAIに渡すときの決まりは次のとおりです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>仕事</th><th>モデル</th><th>例</th></tr>
+    <tr><td>読む・探す・抜き出す</td><td>Claude Haiku 5.5</td><td>ファイルやログの検索、決まったURLを読んで要点を出す</td></tr>
+    <tr><td>複数の資料を突き合わせる調査</td><td>Claude Sonnet 5.5</td><td>情報源を探すところからの調査、公式の文書どうしの照合</td></tr>
+    <tr><td>作る・判断する・お客さんに出す物</td><td>Claude Opus 5.5</td><td>記事・資料・コードを書く、結果をまとめて判断する</td></tr>
+    <tr><td>代表がその回に名指ししたときだけ</td><td>Claude Fable 5.2</td><td>週の利用枠を早く使い切るため、ふだんは使わない</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの社内の決まり（2026年9月から順に決め、10月18日にFableの扱いを加えた）</p>
+<p>下のモデルで足りなかったときの戻し方も決めています。Haikuで前提が足りない・確信が低い・確かめた結果が合わないときは、Sonnetへ戻します。Sonnetで根拠が食い違ったときは、主担当へ戻します。同じ条件で何度もやり直させることはしません。</p>
+<p>2026年11月の1か月分の利用の記録も数えました。対象は代表のMacにある5つのアカウントのClaude Codeの記録です。集計の道具（ccusage）が読めなかった960件は入っていません。</p>
+<p>実際の支払いは定額のプランです。下の金額は、同じ量をAPIの単価で払った場合の額です。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>モデル</th><th>出力トークン</th><th>割合</th><th>APIの単価で換算</th></tr>
+    <tr><td>Claude Opus 5.5</td><td>2,844万</td><td>49%</td><td>3,055ドル</td></tr>
+    <tr><td>Claude Fable 5.2</td><td>1,707万</td><td>29%</td><td>2,560ドル</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td>871万</td><td>15%</td><td>342ドル</td></tr>
+    <tr><td>Claude Haiku 5.5</td><td>241万</td><td>4%</td><td>6ドル</td></tr>
+    <tr><td>Claude Fable 5.1</td><td>128万</td><td>2%</td><td>201ドル</td></tr>
+    <tr><td>合計</td><td>5,791万</td><td>100%</td><td>6,163ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの実測（2026年11月1日〜30日。ccusageで集計し、Anthropicの公式の単価で計算し直した額）</p>
+<p>分かったことは3つです。</p>
+<ul>
+<li><strong>補助を軽いモデルに回した差は約8%：</strong>HaikuとSonnetの分は約350ドルでした。同じトークンをOpus 5.5で動かすと約910ドルです。全体では約6,720ドルが約6,160ドルになった計算です。</li>
+<li><strong>金額の約77%は、文脈の読み書き：</strong>会話が長くなると、AIはそれまでのやりとりを毎回読み直します。この分（キャッシュの書き込みと読み込み）が約4,760ドルでした。出力の分は約1,400ドルです。</li>
+<li><strong>上のモデルの分が大きい：</strong>Fableは名指しの回だけ使う決まりです。それでも5.2と5.1を合わせて約2,760ドルで、全体の45%でした。上のモデルで長い作業を続けると、金額はすぐ膨らみます。</li>
+</ul>
+<p>同じ仕事でも、モデルによってトークンの数は変わります。差の額は目安です。それでも、費用を大きく動かすのは補助のモデル選びより、主担当のモデルと会話の長さだと分かりました。</p>
+
+
+<h2 id="hinshitsu">品質は落ちませんか？どこで止めますか？</h2>
+<p class="answer">落ちる仕事はあります。下のモデルに回すのは、答えを機械で確かめられる仕事か、間違えても人がすぐ気づける仕事に限ります。お客さまに出す物と最終の判断は、上のモデルに残すのが前提です。</p>
+<p>ここからはTechWorkerの考え方です。下のモデルに回してよいかは、次の3つで決めています。</p>
+<ul>
+<li><strong>答えを確かめられるか：</strong>ファイルの検索や決まったページの要点の抜き出しは、元の資料と照らせば正しいかが分かります。こうした仕事は軽いモデルに回します。</li>
+<li><strong>間違いの影響が小さいか：</strong>途中の調べ物は、主担当が使う前に確かめ直します。お客さまに出す文章や、お金・契約に関わる判断は、軽いモデルの結果をそのまま使いません。</li>
+<li><strong>戻す条件を決めてあるか：</strong>確信が低い、根拠が食い違う、確かめた結果が合わない、のどれかが出たら上のモデルへ戻します。戻す条件がないまま回すと、誤りが途中の結果に紛れ込みます。</li>
+</ul>
+<p>Anthropicのコーディングの試験でも、Opus 5.5にHaiku 5.5の補助を付けると、合格率が約4ポイント下がりました。費用の数字だけで決めると、この差を見落とします。</p>
+
+<h2 id="hajimekata">会社で始めるには、何から決めますか？</h2>
+<p class="answer">今の使い方を測り、仕事を3つの重さに分け、既定のモデルと戻す条件を決めます。試す期間を区切って、費用と手戻りの両方を比べます。</p>
+<p>ここからはTechWorkerの提案です。</p>
+<ol>
+<li><strong>今の使い方を測る：</strong>モデルごとの入力・出力のトークン数と金額を、2〜4週間分集めます。APIなら各社の利用量の画面、Claude Codeなら利用の記録から出せます。</li>
+<li><strong>仕事を3つの重さに分ける：</strong>読む・抜き出す仕事、調べて比べる仕事、作る・判断する仕事に分けます。部署ごとに多い仕事を数えます。</li>
+<li><strong>既定のモデルと戻す条件を決める：</strong>重さごとに既定のモデルを1つ決め、上のモデルへ戻す条件を書き出します。</li>
+<li><strong>自動の振り分けを使うか決める：</strong>製品に自動の振り分けがあるなら、先に2つを確かめます。単価の割引と、どのモデルが選ばれたかの記録です。</li>
+<li><strong>費用と手戻りを比べる：</strong>2〜4週間試し、月の金額と、やり直しや人の確認にかかった時間を、試す前と比べます。</li>
+</ol>
+
+
+<p data-rel-links>トークンの単価と月の費用の見積もり方は、<a href="token-cost.html">トークンコストとは</a>で扱っています。使用量を増やすほど良いとする考え方の見直しは、<a href="token-management.html">トークンマキシングとは</a>にまとめました。</p>
+<p data-next-links>Claudeの契約の選び方は、<a href="kenshu/claude-code-cost.html">Claudeの法人契約と料金</a>で説明しています。社内でClaude Codeを広げた記録は、<a href="kenshu/claude-code-shanai-tenkai.html">Claude Codeの社内展開</a>にあります。AIに仕事の手順を渡す仕組みは<a href="kenshu/agent-skills-toha.html">Agent Skillsとは</a>で扱っています。</p>
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">モデルルーティングとは何ですか？</div><p class="a">仕事の重さに合わせて、使うAIのモデルを選び分けることです。読む・抜き出す仕事は安いモデルに、作る・判断する仕事は上のモデルに回し、費用と待ち時間を抑えます。</p></div>
+<div class="faq"><div class="q">自動の振り分けを使うと、料金は安くなりますか？</div><p class="a">GitHub CopilotのAutoとFusionは、選ばれたモデルの料金を払います。Autoは有料プランで10%引き、Fusionは2026年12月31日まで30%引きです。Microsoft FoundryとAmazon Bedrockは、振り分けの料金が別にかかります。</p></div>
+<div class="faq"><div class="q">費用はどれくらい下がりますか？</div><p class="a">仕事の中身で変わります。Anthropicの社内の大きなコードの欠陥探しでは、Opus 5.5にSonnet 5.5の補助を付けました。点数はほぼ同じまま、費用は31%下がりました。自社の仕事で2〜4週間測ってから決めます。</p></div>
+<div class="faq"><div class="q">品質は落ちませんか？</div><p class="a">落ちる場合があります。Anthropicのコーディングの試験では、Haiku 5.5の補助で費用は32%下がり、合格率は約4ポイント下がりました。お客さまに出す物と最終の判断は、上のモデルに残します。</p></div>
+<div class="faq"><div class="q">ChatGPTにも自動の振り分けはありますか？</div><p class="a">OpenAIは、Instantから考えるモデルへの自動の切り替えをやめています。PlusとProは2026年9月14日、EnterpriseとEduは10月28日のリリースノートで発表しました。安全のための自動の切り替えは残ります。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">今月のモデルごとの使用量と金額を出すことから始めます。仕事を重さで分けるのは、その数字を見てからです。</p>
+<ol>
+<li>各社の利用量の画面か利用の記録から、モデルごとの入力・出力・キャッシュのトークンと金額を出します。</li>
+<li>金額の大きいモデルと仕事を3つ選び、軽いモデルに回せるかを2〜4週間試します。</li>
+<li>費用と、やり直しや人の確認にかかった時間を、試す前と比べてから決めます。</li>
+</ol>
+<p>TechWorkerでは、契約とモデルの選び方から、社内で使い続けるための研修までを一緒に組みます。検討段階のご相談だけでも歓迎です。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="token-model-routing" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月1日。単価は各社の料金ページの米ドルの表示で、税や為替は含みません。月1万件の計算の件数・トークン数・割合は仮定です。11月の実測は、代表のMacの5つのアカウントのClaude Codeの記録です。集計の道具が読めなかった960件は含みません。金額はAPIの単価での換算で、実際の支払いではありません。社内の振り分けの決まりはTechWorkerのやり方で、各社の推奨ではありません。Microsoft FoundryのModel routerの振り分けの料金の額は、料金ページで確かめられませんでした。機能と料金は変わるため、導入の時点で公式情報を確認してください。</p>
+<ol class="source-list"><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Pricing」</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/choosing-a-model" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Choosing a model」</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Optimizing for cost and intelligence」</a></li><li><a href="https://code.claude.com/docs/en/costs" target="_blank" rel="noopener noreferrer">Claude Code Docs「Manage costs effectively」</a></li><li><a href="https://code.claude.com/docs/en/sub-agents" target="_blank" rel="noopener noreferrer">Claude Code Docs「Create custom subagents」</a></li><li><a href="https://developers.openai.com/api/docs/pricing" target="_blank" rel="noopener noreferrer">OpenAI「Pricing」</a></li><li><a href="https://help.openai.com/en/articles/6825453-chatgpt-release-notes" target="_blank" rel="noopener noreferrer">OpenAI Help Center「ChatGPT — Release Notes」（2026年9月14日の項）</a></li><li><a href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes" target="_blank" rel="noopener noreferrer">OpenAI Help Center「ChatGPT Enterprise &amp; Edu — Release Notes」（2026年10月28日の項）</a></li><li><a href="https://aistudio.google.com/docs/pricing" target="_blank" rel="noopener noreferrer">Google AI Studio「Pricing」</a></li><li><a href="https://docs.github.com/en/copilot/concepts/auto-model-selection" target="_blank" rel="noopener noreferrer">GitHub Docs「Auto model selection」</a></li><li><a href="https://docs.github.com/en/copilot/concepts/models/copilot-fusion" target="_blank" rel="noopener noreferrer">GitHub Docs「Copilot Fusion」</a></li><li><a href="https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion" target="_blank" rel="noopener noreferrer">GitHub Changelog「Route and orchestrate models with GitHub Copilot Fusion」（2026年10月28日）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn「Microsoft 365 Copilot overview」</a></li><li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/model-router" target="_blank" rel="noopener noreferrer">Microsoft Learn「Model router in Microsoft Foundry」（2026年11月18日更新）</a></li><li><a href="https://aws.amazon.com/bedrock/pricing/" target="_blank" rel="noopener noreferrer">AWS「Amazon Bedrock pricing」</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-routing.html" target="_blank" rel="noopener noreferrer">AWS「Understanding intelligent prompt routing in Amazon Bedrock」</a></li><li><a href="https://lmsys.org/blog/2024-07-01-routellm/" target="_blank" rel="noopener noreferrer">LMSYS「RouteLLM」（2024年7月1日）</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p class="a">上場企業を含む50社超・2,500名の生成AI導入・研修を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<section class="related"><div class="container">
+  <h2 class="rl-h">あわせて読む</h2>
+  <div class="related-grid">
+    <a href="token-management.html" class="related-card"><span class="rc-cat">使用量の見方</span><div class="rc-title">トークンマキシングとは｜意味とMeta・Amazon・Uberの事例、トークンマネジメントとの違い</div></a>
+    <a href="kenshu/claude-code-cost.html" class="related-card"><span class="rc-cat">法人契約を検討する</span><div class="rc-title">Claudeの法人契約と料金｜Team・Enterprise・APIとClaude Codeの選び方</div></a>
+  </div>
+</div></section>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>生成AIの「どの契約で・どのモデルを・どう使うか」を一緒に設計します。</h3>
+    <p>契約とモデルの選定、費用の見積もり、稟議資料の組み立てから、現場が使い続けるための研修まで。上場企業を含む50社超・2,500名の支援知見をもとに整理します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=token-model-routing&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="../contact.html" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a>　／　<a href="../library/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">事例集（無料DL）</a></p>
+<div class="back-list"><a href="token/">← Token ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="token-cost.html" class="related-card"><span class="rc-cat">料金と計算</span><div class="rc-title">トークンコストとは｜生成AIのAPI料金の計算方法と主要モデルの単価表・月額の見積もり例</div></a>
+    <a href="token-management.html" class="related-card"><span class="rc-cat">使い方の見直し</span><div class="rc-title">トークンマキシングとは｜意味とMeta・Amazon・Uberの事例、トークンマネジメントとの違い</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropic、OpenAI、Google、GitHub、Microsoft、Amazon Web Servicesとの提携・後援・承認を受けたものではありません。各製品名は各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="lead.js?v=20261120f" defer></script>
+</body>
+</html>

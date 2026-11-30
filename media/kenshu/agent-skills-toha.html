@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】 — TechWorker</title>
+<meta name="description" content="Agent SkillsはAIに仕事の手順を教えるSKILL.mdのフォルダの決まりです。Claude、Copilot Cowork、GitHub Copilot、Gemini、Codexが同じ形式を使います。書き方と製品ごとの条件、会社で決めることを公式情報（2026年12月1日確認）と自社の実例で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/agent-skills-toha">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】">
+<meta property="og:description" content="Agent SkillsはAIに仕事の手順を教えるSKILL.mdのフォルダの決まりです。Claude、Copilot Cowork、GitHub Copilot、Gemini、Codexが同じ形式を使います。書き方と製品ごとの条件、会社で決めることを公式情報（2026年12月1日確認）と自社の実例で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/agent-skills-toha.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/agent-skills-toha">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/agent-skills-toha.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】", "description": "Agent SkillsはAIに仕事の手順を教えるSKILL.mdのフォルダの決まりです。Claude、Copilot Cowork、GitHub Copilot、Gemini、Codexが同じ形式を使います。書き方と製品ごとの条件、会社で決めることを公式情報（2026年12月1日確認）と自社の実例で整理します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://techworker.co.jp/media/kenshu/covers/agent-skills-toha.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/agent-skills-toha", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation", "https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox", "https://agentskills.io/specification", "https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview", "https://support.claude.com/en/articles/12512180-using-skills-in-claude", "https://code.claude.com/docs/en/skills", "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq", "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-customize", "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development", "https://docs.github.com/en/copilot/concepts/agents/about-agent-skills", "https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from", "https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills", "https://learn.chatgpt.com/docs/build-skills", "https://help.openai.com/en/articles/20001066-skills-in-chatgpt"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "導入ラボ", "item": "https://techworker.co.jp/media/kenshu/"}, {"@type": "ListItem", "position": 4, "name": "Agent Skillsとは", "item": "https://techworker.co.jp/media/kenshu/agent-skills-toha"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Agent Skillsとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIに特定の仕事の手順を教えるための、SKILL.mdというファイルを入れたフォルダの決まりです。Anthropicが2025年12月に仕様を公開しました。2026年10月22日に、Linux Foundationのもとの団体へ寄贈しています。"}}, {"@type": "Question", "name": "同じSKILL.mdを、別の会社の製品でも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "形式は共通です。仕様の6つの項目だけで書けば、claude.aiへの取り込みでもエラーになりません。ただし、allowed-toolsは試験的な項目で、対応は製品ごとに違います。置く場所も製品ごとに違います。"}}, {"@type": "Question", "name": "Agent Skillsに料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "確かめた管理者向けの文書には、スキル専用の料金は書かれていません。使うときのAIの利用料は、製品の契約に従います。Copilot Coworkでは、スキルの呼び出しも使った分に数えます。"}}, {"@type": "Question", "name": "社員が自分で作ったスキルを、管理者は止められますか？", "acceptedAnswer": {"@type": "Answer", "text": "ClaudeのTeam・Enterpriseでは、オーナーが利用者のスキル作成を止められます。ChatGPTのEnterpriseとEduでは、管理者が作成・共有・公開などを権限で分けられます。GitHub Copilotでは、Enterprise Cloudの管理者がスキルの出どころをプラグインと管理設定に限れます。"}}, {"@type": "Question", "name": "MCPとは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "MCPは、AIが外部のサービスを呼び出すための共通の決まりです。スキルは、仕事の手順や参考の資料をAIに渡すためのフォルダです。スキルの中に、MCPのツールを使う手順を書くこともできます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../kenshu/">導入ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../kenshu/">導入ラボ</a><span class="sep">/</span>Agent Skillsとは</nav>
+  <img class="art-hero-cover" src="covers/agent-skills-toha.png" alt="Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】</h1>
+  <p class="dek">Agent SkillsはAIに仕事の手順を教えるSKILL.mdのフォルダの決まりです。Claude、Copilot、Geminiなどが同じ形式を使います。書き方と製品ごとの条件、会社で決めることを、2026年12月1日に確かめた公式情報と、TechWorkerの社内の実例で整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.01</span><span class="dot">·</span><span>読了 11分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/kenshu/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Agent Skillsとは何ですか？</a>
+      <a href="#kakikata">SKILL.mdには何を書きますか？</a>
+      <a href="#seihin">どの製品で使えますか？</a>
+      <a href="#naze">なぜ各社で共通の形式になったのですか？</a>
+      <a href="#techworker">TechWorkerでは、スキルをどう使っていますか？</a>
+      <a href="#kimeru">会社で使う前に、何を決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Agent SkillsはAIに会社の仕事の手順を教えるための、フォルダの決まりです。フォルダにはSKILL.mdというファイルを入れます。Claude、Copilot、Gemini、Codexなどの製品が、同じ形式を使います。</p>
+<ul>
+<li><strong>中身：</strong>SKILL.mdに名前・説明・手順を書き、必要ならスクリプトや資料を同じフォルダに入れます。AIは最初に名前と説明だけを読み、使うと決めてから本文を読みます。</li>
+<li><strong>共通になった経緯：</strong>Anthropicが2025年12月に仕様を公開しました。2026年10月22日に、Linux Foundationのもとの団体へ寄贈しています。70を超える製品が取り込みました。</li>
+<li><strong>会社で決めること：</strong>製品ごとに、置く場所、使える契約、管理者が止められる範囲が違います。誰が置けるかと、どこから入れてよいかを先に決めます。</li>
+</ul>
+<p>各社の公式情報（2026年12月1日確認）と、TechWorkerが社内で使ってきた実例をもとにまとめます。</p>
+
+<h2 id="toha">Agent Skillsとは何ですか？</h2>
+<p class="answer">AIに特定の仕事を教えるためのフォルダです。SKILL.mdという説明書と、必要なスクリプトや資料をひとまとめにします。</p>
+<figure class="fig-inline"><a href="figs/agent-skills-toha-toha.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/agent-skills-toha-toha-m.png" width="960" height="1887"><img src="figs/agent-skills-toha-toha.png" alt="Agent Skillsの3つの層。最初は名前と説明だけを読み、使うと決めたらSKILL.mdの本文を読み、必要なときだけスクリプトや資料を読む。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文のスキルの読まれ方を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>Anthropicは寄贈の発表で、スキルを次のように説明しています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“A skill is a folder containing a SKILL.md file that teaches an agent a specific task or domain, along with any scripts or reference material it needs.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>スキルは、エージェントに特定の作業や分野を教えるSKILL.mdのファイルと、そのために要るスクリプトや参考の資料を入れたフォルダです。</p><footer>出典：<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Anthropic「Donating Agent Skills to the Agentic AI Foundation」</a>（2026年10月22日、2026年12月1日確認）</footer></blockquote>
+<p>スキルの特徴は、読み込む量を段階に分けていることです。AIは起動したときに、入っているすべてのスキルの名前と説明だけを読みます。仕事に合うと判断したときに読むのが、SKILL.mdの本文です。スクリプトや資料のファイルは、本文の手順で要るときだけ開きます。</p>
+<p>Anthropicの開発者向けの文書にも、同じ説明があります。使われるまでは、名前と説明だけが場所を取ります（原文「until a Skill is triggered, only its name and description occupy context」）。そのため、スキルを入れても、ふだんの会話は重くなりにくい作りです。ただし数が多すぎると、製品が説明を短く切ります。上限は、Claude Codeが文脈の1%、Codexが2%です。説明が切れると、スキルが呼ばれにくくなります。</p>
+<p>社内の手順書やマニュアルとの違いは、AIが自分で選んで読む前提で書くことです。いつ使うかを説明に書き、手順は上から順に実行できる形にします。</p>
+
+<h2 id="kakikata">SKILL.mdには何を書きますか？</h2>
+<p class="answer">先頭に名前（name）と説明（description）を書き、その下に手順を書きます。名前は64字まで、説明は1,024字までです。</p>
+<p>いちばん小さいスキルは、フォルダ1つとSKILL.md1つです。たとえば、社内の議事録の形式をそろえるスキルは次のように書けます。</p>
+<pre><code>minutes-format/
+  SKILL.md
+  references/
+    template.md
+
+--- SKILL.mdの中身 ---
+---
+name: minutes-format
+description: 会議のメモから社内の形式の議事録を作るときに使う。決まったこと・宿題・期限を分けて書く。
+---
+# 議事録の作り方
+1. メモから、決まったこと・宿題・次回の予定を抜き出す
+2. references/template.md の見出しの順に並べる
+3. 宿題には担当者と期限を必ず書く</code></pre>
+<p>この例は、TechWorkerが説明のために作った物です。先頭の「---」で囲んだ部分を、フロントマターと呼びます。仕様で決まっている項目は次の6つです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>項目</th><th>必須か</th><th>決まり</th></tr>
+    <tr><td>name</td><td>必須</td><td>64字まで。英小文字・数字・ハイフンだけ。フォルダの名前と同じにする</td></tr>
+    <tr><td>description</td><td>必須</td><td>1,024字まで。何をするスキルか、いつ使うかを書く</td></tr>
+    <tr><td>license</td><td>任意</td><td>ライセンスの名前か、同梱したライセンスのファイル</td></tr>
+    <tr><td>compatibility</td><td>任意</td><td>500字まで。対象の製品や、要る環境を書く</td></tr>
+    <tr><td>metadata</td><td>任意</td><td>作った人や版などを、名前と値の組で書く</td></tr>
+    <tr><td>allowed-tools</td><td>任意</td><td>前もって許可する道具を並べる（試験的な項目）</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Agent Skills「Specification」（2026年12月1日確認）</p>
+<p>仕様が挙げる目安は、名前と説明で約100トークンです。SKILL.mdの本文は、5,000トークン未満・500行未満を勧めています。長い説明は references/ などの別のファイルに分けます。</p>
+<p>製品によっては、独自の項目を足しています。Claude Codeの文書によると、独自の項目を入れたSKILL.mdはclaude.aiでエラーになります。文書は次のように勧めています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Restricting frontmatter to the spec’s six fields avoids the unexpected-key error above.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>フロントマターを仕様の6つの項目に限ると、上の想定外の項目のエラーを避けられます。</p><footer>出典：<a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code Docs「Extend Claude with skills」</a>（2026年12月1日確認）</footer></blockquote>
+<p>複数の製品で使うなら、仕様の6つの項目だけで書くのが基本です。ただし、allowed-toolsは試験的な項目で、対応は製品ごとに違います。</p>
+
+<h2 id="seihin">どの製品で使えますか？</h2>
+<p class="answer">Claude、Copilot Cowork、Gemini、GitHub Copilot、Codexなどで使えます。置く場所と使える契約は、製品ごとに違います。</p>
+<figure class="fig-inline"><a href="figs/agent-skills-toha-seihin.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/agent-skills-toha-seihin-m.png" width="960" height="2321"><img src="figs/agent-skills-toha-seihin.png" alt="同じSKILL.mdを読む5つの製品。Claude、Microsoft 365 Copilot Cowork、GitHub Copilot、Gemini、OpenAIのCodexとChatGPT。置く場所と管理者の設定は製品ごとに違う。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の表の製品を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:760px">
+    <tr><th>製品</th><th>置く場所</th><th>使える契約</th><th>管理者が決められること</th></tr>
+    <tr><td>Claude（Web・デスクトップ）</td><td>Customize の Skills の画面から入れる</td><td>Help CenterはFreeを含む全プランで自作も入れられると書く（開発者向けの文書はPro以上）。どちらもコードの実行をオンにする</td><td>Team・Enterpriseのオーナーが全員に配る。利用者の作成を止める。共有と公開を許すか決める</td></tr>
+    <tr><td>Claude Code</td><td>個人は ~/.claude/skills、プロジェクトは .claude/skills</td><td>Claude Codeを使える契約</td><td>v2.1.273以降でclaude.aiにログインしていれば、アカウントで有効なスキルも同期する。同期は設定で止められる</td></tr>
+    <tr><td>Microsoft 365 Copilot Cowork</td><td>OneDriveの /Documents/Cowork/skills/ にSKILL.mdを置く。1人50個まで</td><td>Microsoft 365 Copilotのライセンスと、使った分の料金</td><td>スキルを入れたプラグインを組織全体へ共有するには、管理者の承認が要る。利用者が作ったスキルの中身はMicrosoftが確かめない</td></tr>
+    <tr><td>GitHub Copilot</td><td>リポジトリの .github/skills・.claude/skills・.agents/skills。個人は ~/.copilot/skills・~/.agents/skills</td><td>クラウドのエージェントは有料プラン。Copilot CLIは全プラン</td><td>2026年11月16日から、Enterprise Cloudの管理者がスキルの出どころをプラグインと管理設定に限れる（Copilot Business・Enterpriseの利用者）</td></tr>
+    <tr><td>Gemini（Geminiアプリ・Workspace・Gemini Enterprise）</td><td>Geminiアプリ・Workspace・Gemini Enterpriseで別々に作る。形式はSKILL.md</td><td>Geminiアプリは全エディション。Workspaceは18歳以上で、Business Starter〜Plus、Enterprise Standard・Plusなど。Gemini Enterpriseは専用のライセンス</td><td>Google 管理コンソールのWorkspace Studioの設定で、使える人と社外への共有を決める</td></tr>
+    <tr><td>OpenAI（Codex・ChatGPT）</td><td>Codexは .agents/skills など。ChatGPTは画面から入れる</td><td>ChatGPTのスキルはBusiness・Enterprise・Healthcare・Edu</td><td>EnterpriseとEduの管理者が、作成・アップロード・共有・公開を権限で分ける。入れたスキルはChatGPTが確認してから使える</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center「Use skills in Claude」、Claude Platform Docs「Agent Skills」、Microsoft Learn「Copilot Cowork common questions」（2026年11月18日更新）、GitHub Docs「Agent skills」、GitHub Changelog（2026年11月16日）、Google Workspace 管理者ヘルプ（2026年11月9日更新）、OpenAI「Build skills」「Skills in ChatGPT」。2026年12月1日確認</p>
+<p>確かめた管理者向けの文書には、スキル専用の料金は書かれていません。各社の料金ページまでは確かめていません。使うときのAIの利用料は、製品の契約に従います。Copilot Coworkでは、スキルの呼び出しも使った分に数えます。Coworkの料金は<a href="copilot-cowork-toha.html">Copilot Coworkの料金とライセンス</a>で扱っています。</p>
+<p>主要な生成AIの法人契約の料金比較表と、社内利用ルールの雛形は、下の枠から受け取れます。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="agent-skills-toha" data-pos="mid"></div>
+<p>表の中で、置き場所が重なっている所があります。GitHub CopilotとCodexは、どちらも .agents/skills を読みます。GitHub Copilotは、リポジトリの中の .claude/skills も読みます。個人用の ~/.claude/skills は読みません。Coworkのスキルの形式も、agentskills.ioの決まりに沿います（Microsoftの開発者向けの文書）。</p>
+<p>Googleの管理者ヘルプには、スキルの形式について次の記述があります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Skills use the open, Markdown-based SKILL.md format.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>スキルは、Markdownで書くオープンなSKILL.mdの形式を使います。</p><footer>出典：<a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills" target="_blank" rel="noopener noreferrer">Google Workspace 管理者ヘルプ「About the transition from Gems to skills」</a>（2026年11月9日更新、2026年12月1日確認）</footer></blockquote>
+<p>ただしGoogleは、ほかの製品との行き来を、今後の相互利用の土台と位置づけています。12月1日時点では、Geminiアプリで作ったスキルはWorkspaceでは使えず、それぞれで作ります。</p>
+<p>Workspaceのスキルの管理者設定は、<a href="google-workspace-skills.html">Google Workspaceのスキルとは</a>で説明しています。Gemからスキルへの移り方は、<a href="gemini-gems.html">GeminiのGemの終了と移行</a>にまとめました。</p>
+
+<h2 id="naze">なぜ各社で共通の形式になったのですか？</h2>
+<p class="answer">Anthropicが2025年12月に仕様を公開し、各社が取り込みました。2026年10月22日に、AnthropicはLinux Foundationのもとの団体へ仕様を寄贈しました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“We’re committed to keeping Agent Skills open, community-driven, and vendor-neutral.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>私たちは、Agent Skillsを開かれた、利用者の集まりが育てる、特定の会社に偏らないものに保つと約束します。</p><footer>出典：<a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Anthropic「Donating Agent Skills to the Agentic AI Foundation」</a>（2026年10月22日、2026年12月1日確認）</footer></blockquote>
+<p>寄贈先は、Agentic AI Foundation（AAIF）という団体です。AnthropicはAAIFを、BlockとOpenAIと一緒に2025年に立ち上げました。発表によると、名前とロゴ、GitHubの組織、agentskills.ioのドメインも渡しました。仕様は、AnthropicやGoogle、OpenAIなどの技術者が個人の立場で保守します。</p>
+<p>同じ発表には、広がりを示す数字もあります。取り込んだ製品は70を超え、ChatGPT、Cursor、GitHub Copilot、VS Codeも含まれます。公開されたスキルは100万、入れられた数は2億8,000万近くです。Linux Foundationも同じ日に、Agent Skillsを含む4つの新しいプロジェクトを発表しました。</p>
+<p>会社にとっての意味は、手順書を製品ごとに書き直す手間が減ることです。今の製品から別の製品へ移るときも、SKILL.mdの中身は持っていけます。ただし、置く場所と管理者の設定は製品ごとに違うため、移すときはその作業が要ります。</p>
+
+<h2 id="techworker">TechWorkerでは、スキルをどう使っていますか？</h2>
+<p class="answer">Claude Codeに97個のスキルを入れ、そのうち19個は自社で書いた業務の手順書です。同じSKILL.mdを、GoogleのGemini CLIも読み込めることを確かめました。</p>
+<figure class="fig-inline"><a href="figs/agent-skills-toha-techworker.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/agent-skills-toha-techworker-m.png" width="960" height="2282"><img src="figs/agent-skills-toha-techworker.png" alt="TechWorkerの実例。Claude Codeに入れているスキルは97個で、うち19個は自社で書いた手順書。LPのスキルには1,586個のファイルがある。Gemini CLIでも14個が同じSKILL.mdのまま読み込めた。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の実測を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>ここからはTechWorkerの実例です。2026年12月1日に、代表の端末のスキルのフォルダを数えました。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>種類</th><th>数</th><th>例</th></tr>
+    <tr><td>自社で書いた業務の手順書</td><td>19個</td><td>営業資料・スライドの作り方、LPの作り方、図解の描き方、調べ物の進め方、契約書の点検、名刺の取り込み、月次の数字の点検</td></tr>
+    <tr><td>公開されているスキルを入れた物</td><td>78個</td><td>Cloudflareのサービスで開発する手順、コードの点検、日本語の推敲</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの実測（2026年12月1日、Claude Codeのスキルのフォルダにある SKILL.md の数）</p>
+<p>使い続けて分かったことは4つです。</p>
+<ul>
+<li><strong>呼ばれるかは説明文で決まる：</strong>AIは最初に名前と説明文だけを読み、仕事に合うスキルを選びます。自社のスキルの説明文は、多くが100〜300字です。「〜するときに使う」と、使う場面と依頼でよく出る言葉を書いています。</li>
+<li><strong>大きな資料を入れても最初は軽い：</strong>LPの作り方のスキルのフォルダには、見本の画像などのファイルが1,586個あります。本文と資料を読むのは、そのスキルを使うと決めたときだけです。</li>
+<li><strong>指摘をスキルに書き足す：</strong>資料・LP・図解・契約書の点検など、7つのスキルが対象です。代表から受けた指摘と、その原因と決まりを書き足していきます。次に同じ仕事をするとき、AIはその決まりを読んでから作ります。</li>
+<li><strong>点検のスクリプトを同梱する：</strong>資料のスキルには、仕上がりを点検するスクリプトを34本入れています。AIは作った後にスクリプトを動かし、落ちた所を直してから渡します。</li>
+</ul>
+<p>形式が共通かどうかも確かめました。GoogleのGemini CLI（版0.70.0）で、<code>gemini skills list</code> を実行しました。32個のスキルを、Agent Skillsとして読み込みました。そのうち14個は、Claude Codeに入れているSKILL.mdと中身が同じファイルです。</p>
+<p>Copilot CoworkとGoogle Workspaceの画面では、同じSKILL.mdをまだ試していません。製品ごとに、置く場所と使える機能が違います。</p>
+
+
+<h2 id="kimeru">会社で使う前に、何を決めますか？</h2>
+<p class="answer">誰が置けるか、どこから入れてよいか、スクリプトの点検、書かない情報、持ち主と見直しの5つを決めます。</p>
+<figure class="fig-inline"><a href="figs/agent-skills-toha-kimeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/agent-skills-toha-kimeru-m.png" width="960" height="1832"><img src="figs/agent-skills-toha-kimeru.png" alt="会社でスキルを使う前に決める5つ。1 誰が置けるか、2 どこから入れてよいか、3 スクリプトを含むスキルの点検、4 書いてはいけない情報、5 持ち主と見直し。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の5つの手順を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>Anthropic、Microsoft、OpenAIは、信頼できる出どころのスキルだけを使うよう求めています。Anthropicの文書には次の記述があります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Use Skills only from trusted sources: those you created yourself or obtained from Anthropic.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>スキルは、信頼できる出どころの物だけを使ってください。自分で作った物か、Anthropicから入手した物です。</p><footer>出典：<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Agent Skills」</a>（2026年12月1日確認）</footer></blockquote>
+<p>Microsoftは、利用者が作ったスキルを確かめないと書いています。GitHubは2026年11月16日から、スキルの出どころをプラグインと管理設定に限る設定を加えました。ChatGPTは入れたスキルを確認してから使える状態にしますが、その確認で自社の点検を省いてよいとは書いていません。</p>
+<p>ここからはTechWorkerの提案です。各社の管理者の設定と、自社で使ってきた経験から、決める順に並べました。</p>
+<ol>
+<li><strong>誰がスキルを置けるかを決める：</strong>全員に配るスキルは、管理者が配る仕組みにそろえます。ClaudeのTeam・Enterpriseの配布や、Coworkのプラグインの配布です。個人が作るスキルを許すかも決めます。</li>
+<li><strong>どこから入れてよいかを決める：</strong>自社で書いた物、製品の会社の公式の物、社内で点検した公開物の3つに絞るのが安全です。公開されているスキルは、入れる前に中身を読みます。</li>
+<li><strong>スクリプトを含むスキルを点検する：</strong>スキルには、AIが動かすスクリプト（プログラム）を入れられます。スクリプトが何を読み、どこへ送るかを、情シスか開発の担当者が見てから配ります。</li>
+<li><strong>書いてはいけない情報を決める：</strong>スキルは社内で共有するファイルです。パスワードや鍵、お客さまの個人情報は書かず、置き場所を書くだけにします。</li>
+<li><strong>持ち主と見直しの頻度を決める：</strong>スキルごとに持ち主を1人決め、業務の手順が変わったら直します。TechWorkerでは、指摘を受けたらスキルに書き足す決まりにしています。</li>
+</ol>
+<p>使われていないAIの使い方の見つけ方は、<a href="shadow-ai-toha.html">シャドーAIとは</a>で扱っています。</p>
+
+<p data-rel-links>スキルと一緒に、AIから社内のシステムを呼び出す仕組みもよく使われます。<a href="copilot-mcp-connector.html">CopilotのMCPコネクタとは</a>と<a href="google-workspace-mcp-cli.html">Google Workspace MCPとは</a>で説明しています。</p>
+<p data-next-links>スキルの作り方の例も公開しています。<a href="/media/agents/expense-check-claude-skills">経費精算の申請を規程どおりに点検するエージェント</a>と、<a href="/media/agents/design-doc-runbook-draft-claude-code-skill">設計書から運用手順書の下書きを作るエージェント</a>です。社内でAIを使い続けるための研修の内容は、<a href="https://kenshu.techworker.co.jp/">生成AI研修（法人向け）</a>のページに載せています。</p>
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Agent Skillsとは何ですか？</div><p class="a">AIに特定の仕事の手順を教えるための、SKILL.mdというファイルを入れたフォルダの決まりです。Anthropicが2025年12月に仕様を公開しました。2026年10月22日に、Linux Foundationのもとの団体へ寄贈しています。</p></div>
+<div class="faq"><div class="q">同じSKILL.mdを、別の会社の製品でも使えますか？</div><p class="a">形式は共通です。仕様の6つの項目だけで書けば、claude.aiへの取り込みでもエラーになりません。ただし、allowed-toolsは試験的な項目で、対応は製品ごとに違います。置く場所も製品ごとに違います。</p></div>
+<div class="faq"><div class="q">Agent Skillsに料金はかかりますか？</div><p class="a">確かめた管理者向けの文書には、スキル専用の料金は書かれていません。使うときのAIの利用料は、製品の契約に従います。Copilot Coworkでは、スキルの呼び出しも使った分に数えます。</p></div>
+<div class="faq"><div class="q">社員が自分で作ったスキルを、管理者は止められますか？</div><p class="a">ClaudeのTeam・Enterpriseでは、オーナーが利用者のスキル作成を止められます。ChatGPTのEnterpriseとEduでは、管理者が作成・共有・公開などを権限で分けられます。GitHub Copilotでは、Enterprise Cloudの管理者がスキルの出どころをプラグインと管理設定に限れます。</p></div>
+<div class="faq"><div class="q">MCPとは何が違いますか？</div><p class="a">MCPは、AIが外部のサービスを呼び出すための共通の決まりです。スキルは、仕事の手順や参考の資料をAIに渡すためのフォルダです。スキルの中に、MCPのツールを使う手順を書くこともできます。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">社内でいちばん繰り返している仕事を1つ選び、その手順をSKILL.mdに書いて、1つの製品で試すことから始めます。</p>
+<ol>
+<li>今使っているAIの製品で、スキルを使える契約と管理者の設定を確かめます。</li>
+<li>繰り返している仕事を1つ選び、仕様の6つの項目だけでSKILL.mdを書きます。</li>
+<li>管理者が配る形で数人に試してもらい、説明文で正しく呼ばれるかを確かめます。</li>
+</ol>
+<p>TechWorkerでは、生成AIの研修を受講者の実際の業務1本から組みます。業務の手順をAIに渡す形にまとめ、30日後に使った人の割合と1件の時間を測って報告します。検討段階のご相談だけでも歓迎です。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="agent-skills-toha" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月1日。Claude Codeのスキルの数とGemini CLIでの読み込みは、代表の端末で2026年12月1日に確かめた結果です。Cowork、Workspace、ChatGPTの画面では、同じSKILL.mdを試していません。製品の表は各社の公式の文書をもとにした物で、画面の日本語の表示名は確かめていません。決める5つはTechWorkerの提案です。機能と条件は変わるため、設定の時点で公式情報を確認してください。</p>
+<ol class="source-list"><li><a href="https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation" target="_blank" rel="noopener noreferrer">Anthropic「Donating Agent Skills to the Agentic AI Foundation」（2026年10月22日）</a></li><li><a href="https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox" target="_blank" rel="noopener noreferrer">The Linux Foundation「Agentic AI Foundation Announces Four New Projects」（2026年10月22日）</a></li><li><a href="https://agentskills.io/specification" target="_blank" rel="noopener noreferrer">Agent Skills「Specification」</a></li><li><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener noreferrer">Claude Platform Docs「Agent Skills」</a></li><li><a href="https://support.claude.com/en/articles/12512180-using-skills-in-claude" target="_blank" rel="noopener noreferrer">Claude Help Center「Use skills in Claude」</a></li><li><a href="https://code.claude.com/docs/en/skills" target="_blank" rel="noopener noreferrer">Claude Code Docs「Extend Claude with skills」</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn「Copilot Cowork common questions」（2026年11月18日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-customize" target="_blank" rel="noopener noreferrer">Microsoft Learn「Customize Copilot Cowork」</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-plugin-development" target="_blank" rel="noopener noreferrer">Microsoft Learn「Build plugins for Copilot Cowork」</a></li><li><a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills" target="_blank" rel="noopener noreferrer">GitHub Docs「Agent skills」</a></li><li><a href="https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from" target="_blank" rel="noopener noreferrer">GitHub Changelog「Control where GitHub Copilot customizations come from」（2026年11月16日）</a></li><li><a href="https://knowledge.workspace.google.com/admin/generative-ai/gemini-app/about-the-transition-to-skills" target="_blank" rel="noopener noreferrer">Google Workspace 管理者ヘルプ「About the transition from Gems to skills」（2026年11月9日更新）</a></li><li><a href="https://learn.chatgpt.com/docs/build-skills" target="_blank" rel="noopener noreferrer">OpenAI「Build skills」</a></li><li><a href="https://help.openai.com/en/articles/20001066-skills-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAI Help Center「Skills in ChatGPT」</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>業務の手順を、AIが使える形にする研修を組みます。</h3>
+    <p>受講者の実際の業務1本を選び、手順を書き出してAIに任せる形まで研修当日に作ります。30日後に使った人の割合と1件の時間を数で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=agent-skills-toha&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../kenshu/">← 導入ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="google-workspace-skills.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Google Workspaceのスキルとは｜既定でオンの管理者設定と、11月30日の展開前に決めること</div></a>
+    <a href="copilot-cowork-toha.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Copilot Coworkの料金とライセンス｜Copilot（月4,497円）＋使った分・Chatとの違い</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropic、Microsoft Corporation、GitHub、Google LLC、OpenAI、The Linux Foundationとの提携・後援・承認を受けたものではありません。Claudeは Anthropicの商標です。Microsoft 365、CopilotはMicrosoft Corporationの商標です。GitHubはGitHub, Inc.の商標です。Google Workspace、GeminiはGoogle LLCの商標です。ChatGPT、CodexはOpenAIの商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
