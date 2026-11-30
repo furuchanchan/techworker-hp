@@ -59,3 +59,24 @@ window.twIntent = function () {
   s.defer = true;
   document.head.appendChild(s);
 })();
+
+// 自動で動かすブラウザ（Playwright など。navigator.webdriver が true）からの申込みの合図は送らない。
+// 対象は GA4 の generate_lead と Meta の Lead だけで、ページビューなどほかの計測はそのまま送る。
+// 2026-11-02〜11-29 の本体の generate_lead 4件のうち3件は画面 1280x720（Playwright の既定）で、Notion の問い合わせに行が無かった
+// （動作確認で /contact の返事を差し替えた送信）。動作確認では、送らなかったことをコンソールの「[tw] skipped」で確かめる
+(function () {
+  try {
+    if (!navigator.webdriver) return;
+    var LEAD = { generate_lead: 1, Lead: 1 };
+    ['gtag', 'fbq'].forEach(function (name) {
+      var orig = window[name];
+      if (typeof orig !== 'function') return;
+      var guarded = function (cmd, ev) {
+        if ((cmd === 'event' || cmd === 'track') && LEAD[ev]) { console.info('[tw] skipped ' + name + ' ' + ev + ' (automated browser)'); return; }
+        return orig.apply(this, arguments);
+      };
+      for (var k in orig) { try { guarded[k] = orig[k]; } catch (e) {} }
+      window[name] = guarded;
+    });
+  } catch (e) {}
+})();

@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <script>
-  // 末尾に「)」「.」「、」などが付いたURL（Markdownのリンクの読み違い）は、外した道筋へ送り直す
-  (function(){try{var p=location.pathname,q=decodeURIComponent(p).replace(/[)\]）」』。、.,]+$/,"");if(q&&q!==decodeURIComponent(p))location.replace(q+location.search+location.hash);}catch(e){}})();
+  // 道筋の後ろに余計な文字が付いたURLは、余計な所を外した道筋へ送り直す。
+  // 例：末尾の「)」「、」（Markdownのリンクの読み違い）、/gyoumuzuai（ギョウムズAI）（説明の文字が続いた）、.pdf,N/A,…（表の写し）。
+  // 当サイトの道筋は英数字と - _ . / ~ だけなので、それ以外の最初の文字から後ろを外す。外して「/」しか残らないときは送らない
+  (function(){try{var d=decodeURIComponent(location.pathname),q=d.replace(/[^A-Za-z0-9\-_.\/~].*$/,"").replace(/\.+$/,"");if(q.length>1&&q!==d)location.replace(q+location.search+location.hash);}catch(e){}})();
 </script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
