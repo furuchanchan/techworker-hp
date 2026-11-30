@@ -2,47 +2,55 @@
 // 入口（右下）→ 開くと、左に答えのスライド（要点と絵→根拠の箇所→次の一歩）・右に会話。答えは /api/ask が、
 // このサイトの本文（/ask/knowledge.json、scripts/build_ask.py が反映のたびに書き出す）だけを根拠に返す。記事のページでは、その記事の本文も読んで答える。
 // 読み込むのは assets/tw-track.js（全ページ共通）。お問い合わせのページには入口を出さない（窓から送った質問を相談欄に入れるだけ）。
+// 製品のサイト（電材卸向けのヒンバンAI・ウケツギAI・研修。2026-11-30〜）も、この1本を読み込んで使う。製品の名前・質問の例・勧める入口は、
+// 各サイトが先に読み込む /ask/conf.js（window.TW_ASK。各サイトの src/ask_build.py が書き出す）で渡す。無い項目は、このサイトの決まりのまま。
+// 答える関数とこの窓の見た目は、このファイルを読み込んだ元（techworker.co.jp）の物を使う。
 (function () {
+  var C = window.TW_ASK || {};
+  // 読み込み元。ほかのサイトから読まれたときは、関数と見た目の定義をこのサイトから取る
+  var HOME = '';
+  try { var from = new URL(document.currentScript.src).origin; if (from !== location.origin) HOME = from; } catch (e) {}
   function start() {
     var PREFILL = 'tw_ask', path = location.pathname;
+    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+    var NAME = C.name || 'TechWorker', CONTACT = C.contact || '/contact';
     // 窓から「担当者に送る」を押した人：お問い合わせの相談欄に、聞いたことを入れておく（本人が見て直せる）
     try {
       var kept = sessionStorage.getItem(PREFILL);
-      var ta = kept && /^\/contact/.test(path) && document.querySelector('form textarea[name=message]');
+      var ta = kept && path.indexOf(CONTACT.split(/[?#]/)[0].replace(/\/$/, '')) === 0 && document.querySelector('form textarea[name=message]');
       if (ta && !ta.value) { ta.value = kept; sessionStorage.removeItem(PREFILL); }
     } catch (e) {}
 
-    if (/^\/(contact|404)/.test(path) || document.querySelector('.aq-launch')) return;
+    if (new RegExp(C.hide || '^/(contact|404)').test(path) || document.querySelector('.aq-launch')) return;
     if (!window.HTMLDialogElement || !window.fetch) return;
 
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = '/assets/ask/ask.css?v=20261130a';
+    css.href = HOME + '/assets/ask/ask.css?v=20261130b';
     document.head.appendChild(css);
 
     // 記事・事例・お知らせ・資料の1ページ（一覧のページは除く）では、そのページのことを聞けるようにする
-    var onPage = /^\/(media|news|agent-cases|library|gyoumuzuai\/docs)\/[^/]+/.test(path);
-    var SAMPLES = [
+    var onPage = new RegExp(C.onPage || '^/(media|news|agent-cases|library|gyoumuzuai/docs)/[^/]+').test(path);
+    var SAMPLES = C.samples ? C.samples.slice() : [
       ['サービスについて', ['どんなサービスがありますか。', 'ギョウムズAIは、何をしてくれますか。', 'Copilot の活用・定着支援では、何をしますか。']],
       ['実績と会社', ['どんな会社を支援してきましたか。', '研修は、どこで申し込めますか。']],
       ['相談の進め方', ['無料相談では、何を話せますか。', '問い合わせると、いつ返信が来ますか。']]
     ];
-    if (onPage) SAMPLES.unshift(['このページについて', ['このページの要点を3つで教えてください。', 'このページに関係するサービスはありますか。']]);
-    var LEAD = onPage ? 'このページや TechWorker について、<br>AIに質問できます' : 'TechWorker について、<br>わからないことを質問できます';
-    var EXAMPLE = onPage ? '例：このページの要点を教えてください' : '例：どんなサービスがありますか';
-    var CTA = {
+    if (onPage) SAMPLES.unshift(['このページについて', ['このページの要点を3つで教えてください。', C.samples ? 'このページは、' + NAME + 'とどう関係しますか。' : 'このページに関係するサービスはありますか。']]);
+    var LEAD = onPage ? 'このページや ' + esc(NAME) + ' について、<br>AIに質問できます' : esc(NAME) + ' について、<br>わからないことを質問できます';
+    var EXAMPLE = onPage ? '例：このページの要点を教えてください' : C.example || '例：どんなサービスがありますか';
+    var CTA = C.cta || {
       contact: ['/contact', '無料相談を申し込む'],
       library: ['/library/', '資料を受け取る（無料）'],
       assess: ['/ai-assessment', 'かんたん診断を受ける（約1分）']
     };
-    var NEXT = {
+    var NONE = ['ほかに確かめたいことは、担当者へ', '聞いたことを相談欄に入れて、お問い合わせへ進めます。'];
+    var NEXT = C.next || {
       contact: ['御社の状況に合わせて、お答えします', 'オンライン30分・無料の相談で、御社のAI活用の状況をうかがい、進め方と費用感をお伝えします。'],
       library: ['社内で回覧できる資料があります', '生成AI活用事例集などの資料を、無料でお渡ししています。'],
-      assess: ['御社の現在地が、約1分でわかります', '6つの質問に答えると、生成AI活用のレベルと次の一手がその場で表示されます。'],
-      none: ['ほかに確かめたいことは、担当者へ', '聞いたことを相談欄に入れて、お問い合わせへ進めます。']
+      assess: ['御社の現在地が、約1分でわかります', '6つの質問に答えると、生成AI活用のレベルと次の一手がその場で表示されます。']
     };
     var MARK = '<svg class="aq-mk" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5.5h16v10.5h-8.2L7.5 19.6V16H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 9.5h8M8 12.5h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
-    var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var track = function (name, p) { if (window.gtag) window.gtag('event', name, p || {}); };
     var wide = function () { return matchMedia('(min-width:861px)').matches; };
 
@@ -52,7 +60,7 @@
     launch.hidden = true;
     launch.innerHTML =
       '<form class="aq-card" autocomplete="off"><p class="aq-lead">' + MARK + '<span>' + LEAD + '</span></p>' +
-      '<div class="aq-row"><input type="text" name="q" maxlength="200" enterkeyhint="send" placeholder="' + EXAMPLE + '" aria-label="TechWorker についての質問"><button type="submit" class="aq-go" aria-label="質問を送る">→</button></div></form>' +
+      '<div class="aq-row"><input type="text" name="q" maxlength="200" enterkeyhint="send" placeholder="' + esc(EXAMPLE) + '" aria-label="' + esc(NAME) + ' についての質問"><button type="submit" class="aq-go" aria-label="質問を送る">→</button></div></form>' +
       '<button type="button" class="aq-pill">' + MARK + '<span>AIに質問する</span></button>';
     document.body.appendChild(launch);
     var fold = function () { launch.classList.toggle('mini', scrollY > innerHeight * 0.5); };
@@ -92,7 +100,7 @@
     function build() {
       dlg = document.createElement('dialog');
       dlg.className = 'aq';
-      dlg.setAttribute('aria-label', 'TechWorker についての質問');
+      dlg.setAttribute('aria-label', NAME + ' についての質問');
       dlg.innerHTML =
         '<div class="aq-in"><section class="aq-sheet" aria-live="polite"></section>' +
         '<section class="aq-chat"><header><b>' + MARK + 'AIに質問する</b><button type="button" class="aq-x" aria-label="閉じる">×</button></header>' +
@@ -118,11 +126,11 @@
         var h = e.target.closest('[data-hand]');
         if (h) hand();
       });
-      bubble('ai', (onPage ? 'このページや TechWorker について' : 'TechWorker について') + '、わからないことを質問できます。このサイトに書いてあることをもとに、AIがお答えします。');
+      bubble('ai', (onPage ? 'このページや ' + NAME + ' について' : NAME + ' について') + '、わからないことを質問できます。このサイトに書いてあることをもとに、AIがお答えします。');
       // スマホは左の面が無いので、よく聞かれる質問を会話の中に出す
       var first = document.createElement('div');
       first.className = 'aq-next aq-first';
-      first.innerHTML = SAMPLES.map(function (g) { return g[1][0]; }).concat([SAMPLES[SAMPLES.length - 1][1][1]]).slice(0, 4).map(function (q) { return '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
+      first.innerHTML = SAMPLES.map(function (g) { return g[1][0]; }).concat([SAMPLES[SAMPLES.length - 1][1][1]]).filter(Boolean).slice(0, 4).map(function (q) { return '<button type="button" data-q="' + esc(q) + '">' + esc(q) + '</button>'; }).join('');
       log.appendChild(first);
       home();
     }
@@ -144,7 +152,7 @@
 
     // 左の面：はじめは、よく聞かれる質問
     function home() {
-      sheet.innerHTML = '<p class="aq-k">TechWorker｜質問の窓</p><h2>よく聞かれる質問</h2><p class="aq-sub">押すと、その場でお答えします。右の欄に、御社の言葉で書いていただいても構いません。</p>' +
+      sheet.innerHTML = '<p class="aq-k">' + esc(NAME) + '｜質問の窓</p><h2>よく聞かれる質問</h2><p class="aq-sub">押すと、その場でお答えします。右の欄に、御社の言葉で書いていただいても構いません。</p>' +
         SAMPLES.map(function (g) {
           return '<h3>' + g[0] + '</h3><ul class="aq-qs">' + g[1].map(function (q) { return '<li><button type="button" data-q="' + esc(q) + '">' + esc(q) + '<i aria-hidden="true">→</i></button></li>'; }).join('') + '</ul>';
         }).join('');
@@ -152,7 +160,7 @@
 
     function ctaHTML(r) {
       var c = CTA[r.cta];
-      var main = c ? '<a class="aq-btn main" href="' + c[0] + '" data-cta="' + r.cta + '">' + c[1] + '</a>' : '';
+      var main = c ? '<a class="aq-btn main" href="' + esc(c[0]) + '" data-cta="' + esc(r.cta) + '">' + esc(c[1]) + '</a>' : '';
       return '<div class="aq-cta">' + main + '<button type="button" class="aq-btn" data-hand>この質問を担当者に送る</button></div>';
     }
 
@@ -173,8 +181,8 @@
         return '<section class="aq-src"><p class="aq-where">' + esc(s.page) + '<i aria-hidden="true">›</i>' + esc(s.head) + '</p><blockquote>' +
           s.lines.map(function (l) { return '<p>' + esc(l) + '</p>'; }).join('') + '</blockquote><a class="aq-read" href="' + esc(s.url) + '" target="_blank" rel="noopener">' + (out ? '製品のサイトで読む →' : 'このページで読む →') + '</a></section>';
       }).join(''));
-      var n = NEXT[r.cta] || NEXT.none;
-      out.push('<p class="aq-k">次の一歩</p><h2>' + n[0] + '</h2><p class="aq-ans">' + n[1] + '</p>' + ctaHTML(r));
+      var n = NEXT[r.cta] || NONE;
+      out.push('<p class="aq-k">次の一歩</p><h2>' + esc(n[0]) + '</h2><p class="aq-ans">' + esc(n[1]) + '</p>' + ctaHTML(r));
       return out;
     }
 
@@ -227,7 +235,7 @@
       var qs = turns.filter(function (t) { return t.role === 'user'; }).slice(-3).map(function (t) { return '・' + t.text; });
       try { sessionStorage.setItem(PREFILL, '【質問の窓で聞いたこと】（' + path + '）\n' + qs.join('\n')); } catch (e) {}
       track('ask_handoff', { page: path });
-      location.href = '/contact#contactForm';
+      location.href = C.contact || '/contact#contactForm';
     }
 
     function ask(q) {
@@ -241,7 +249,7 @@
       turns.push({ role: 'user', text: q });
       var wait = bubble('ai wait', 'サイトの記載を確かめています');
       track('ask_send', { page: path });
-      fetch('/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: turns.slice(-6), page: path }) })
+      fetch(HOME + '/api/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: turns.slice(-6), page: path }) })
         .then(function (res) { return res.json().then(function (j) { j.status = res.status; return j; }); })
         .then(function (r) {
           if (!r.ok) throw r;
@@ -259,7 +267,7 @@
             : 'いま答えを出せませんでした。もう一度お試しいただくか、お問い合わせのページからご連絡ください。';
           var inl = document.createElement('div');
           inl.className = 'aq-inl show';
-          inl.innerHTML = '<div class="aq-cta"><a class="aq-btn" href="/contact">お問い合わせへ</a></div>';
+          inl.innerHTML = '<div class="aq-cta"><a class="aq-btn" href="' + esc(CONTACT) + '">お問い合わせへ</a></div>';
           log.appendChild(inl);
         })
         .then(function () {
