@@ -55,7 +55,7 @@ window.twIntent = function () {
 (function () {
   if (/^\/(en|personas|sokutou)(\/|\.|$)/.test(location.pathname)) return;
   var s = document.createElement('script');
-  s.src = '/assets/ask/ask.js?v=20261130a';
+  s.src = '/assets/ask/ask.js?v=20261130b';
   s.defer = true;
   document.head.appendChild(s);
 })();
