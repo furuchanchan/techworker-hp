@@ -27,7 +27,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】">
 <meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-enterprise-juryo-kakin.png">
-<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<link rel="stylesheet" href="../article.css?v=20261201-c1nowrap">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】", "description": "Claude Enterpriseの従量課金は、席の料金（1人月20ドル・年払い・税抜）に利用枠が含まれず、全利用量をAPI標準料金で払う仕組みです。人数別の年額、TechWorkerの実測、前払いと後払い、組織と個人の支出上限を公式資料（2026年12月1日確認）で整理します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://techworker.co.jp/media/kenshu/covers/claude-enterprise-juryo-kakin.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/pricing", "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan", "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan", "https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans", "https://support.claude.com/en/articles/9266767-what-is-the-team-plan", "https://platform.claude.com/docs/en/about-claude/pricing"]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Claude Enterpriseの従量課金", "item": "https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Enterpriseの席料金に、利用枠は含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "含まれません。席の料金（1人月20ドル・年払い・税抜）は使える権利の分です。Claude、Claude Code、Coworkの利用量は、1トークン目からAPI標準料金で別に請求されます。"}}, {"@type": "Question", "name": "Claude Enterpriseは何人から契約できますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン購入は20席から、営業経由は50席からです。オンライン購入では年の途中に席を減らせません。"}}, {"@type": "Question", "name": "利用量は前払いですか、後払いですか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン購入は前払いのクレジットで、残高が尽きると組織全体の利用が止まります。営業経由とAWS Marketplaceでの購入は、月ごとの後払いです。"}}, {"@type": "Question", "name": "支出の上限は誰ごとに置けますか？", "acceptedAnswer": {"@type": "Answer", "text": "組織全体と個人ごとの2段で置けます。利用者は個人の上限と組織の上限のうち低い方を超えられません。部署ごとの共有予算も置けます。"}}, {"@type": "Question", "name": "Team PremiumとEnterpriseはどちらが安いですか？", "acceptedAnswer": {"@type": "Answer", "text": "1人の月の利用額が80ドルより少なければ、Enterpriseの方が安くなります。80ドルは席の20ドルと足すとTeam Premiumの年払いの1人月100ドルと同じになる額です。Team Standardと比べると、Enterpriseは利用量の分だけ高くなります。"}}]}</script>
@@ -115,12 +115,12 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <h2 id="tanka">利用量の単価はモデルごとにいくらですか？</h2>
 <p class="answer">100万トークンあたり、Claude Opus 5.5は入力4ドル・出力20ドル、Claude Sonnet 5.5は入力2ドル・出力10ドルです。どのモデルを使うかで、同じ仕事の費用が変わります。</p>
 <div class="tbl-wrap">
-  <table style="min-width:560px">
+  <table class="c1-nowrap" style="min-width:680px">
     <tr><th>モデル</th><th>入力</th><th>出力</th><th>キャッシュの読み込み</th></tr>
     <tr><td>Claude Fable 5.2</td><td>8ドル</td><td>40ドル</td><td>0.20ドル</td></tr>
     <tr><td>Claude Opus 5.5</td><td>4ドル</td><td>20ドル</td><td>0.20ドル</td></tr>
     <tr><td>Claude Sonnet 5.5</td><td>2ドル</td><td>10ドル</td><td>0.10ドル</td></tr>
-    <tr><td>Claude Haiku 5.5（入力が10万トークンまで）</td><td>0.10ドル</td><td>0.50ドル</td><td>0.01ドル</td></tr>
+    <tr><td>Claude Haiku 5.5<br>（入力が10万トークンまで）</td><td>0.10ドル</td><td>0.50ドル</td><td>0.01ドル</td></tr>
   </table>
 </div>
 <p class="fig-cap">出典：Claude Docs「Pricing」（2026年12月1日確認）。単位は米ドル、100万トークンあたり、税抜。Haikuは入力が10万トークンを超えると、入力0.50ドル・出力2.50ドルになります。</p>
@@ -133,10 +133,10 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <figure class="fig-inline"><a href="figs/claude-enterprise-juryo-kakin-shisan.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-enterprise-juryo-kakin-shisan-m.png?v=1" width="960" height="1994"><img src="figs/claude-enterprise-juryo-kakin-shisan.png" alt="Claude Enterpriseの年額の出し方。席の年額（20ドル×12か月×人数）に、利用の年額（1人の月の利用額×人数×12か月、試験運用で測る）を足す。稟議には見込みと上限を別の行に書く。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の席の単価と、TechWorkerの見積もり方を図にしました。画像を押すと拡大できます。</figcaption></figure>
 <p>下の表は1人の月の利用額を2通りに置いた年額です。80ドルは席の20ドルと足すとTeam Premium（年払い）と同じ1人月100ドルになる額です。500ドルは比べるための仮の値です。</p>
 <div class="tbl-wrap">
-  <table style="min-width:600px">
+  <table class="c1-nowrap" style="min-width:600px">
     <tr><th>人数</th><th>席だけの年額</th><th>利用が1人月80ドルのとき</th><th>利用が1人月500ドルのとき（仮）</th></tr>
-    <tr><td>20人（オンライン購入の最低）</td><td>4,800ドル</td><td>24,000ドル</td><td>124,800ドル</td></tr>
-    <tr><td>50人（営業経由の最低）</td><td>12,000ドル</td><td>60,000ドル</td><td>312,000ドル</td></tr>
+    <tr><td>20人<br>（オンライン購入の最低）</td><td>4,800ドル</td><td>24,000ドル</td><td>124,800ドル</td></tr>
+    <tr><td>50人<br>（営業経由の最低）</td><td>12,000ドル</td><td>60,000ドル</td><td>312,000ドル</td></tr>
     <tr><td>100人</td><td>24,000ドル</td><td>120,000ドル</td><td>624,000ドル</td></tr>
     <tr><td>150人</td><td>36,000ドル</td><td>180,000ドル</td><td>936,000ドル</td></tr>
     <tr><td>300人</td><td>72,000ドル</td><td>360,000ドル</td><td>1,872,000ドル</td></tr>
@@ -163,7 +163,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <h2 id="team">Teamプランと比べて、どちらが安いですか？</h2>
 <p class="answer">同じ人数なら、利用量の分だけTeam Standardより高くなります。Team Premiumと比べると、1人の月の利用が80ドルより少なければEnterpriseの方が安くなります。</p>
 <div class="tbl-wrap">
-  <table style="min-width:600px">
+  <table class="c1-nowrap" style="min-width:720px">
     <tr><th>契約</th><th>1人の月額（年払い・税抜）</th><th>利用量</th><th>人数</th></tr>
     <tr><td>Team Standard</td><td>20ドル</td><td>席に利用枠がある（Proの1.25倍）</td><td>2〜150人</td></tr>
     <tr><td>Team Premium</td><td>100ドル</td><td>席に利用枠がある（Proの6.25倍）</td><td>2〜150人</td></tr>
@@ -178,7 +178,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <h2 id="shiharai">前払いと後払いは何が違いますか？</h2>
 <p class="answer">オンライン購入（セルフサービス）は利用量を前払いのクレジットで買い、残高が尽きると組織全体の利用が止まります。営業経由は月ごとの後払いで、止まるのは上限に当たったときだけです。</p>
 <div class="tbl-wrap">
-  <table style="min-width:600px">
+  <table class="c1-nowrap" style="min-width:600px">
     <tr><th>項目</th><th>オンライン購入</th><th>営業経由</th></tr>
     <tr><td>最低の席数</td><td>20席</td><td>50席</td></tr>
     <tr><td>利用量の払い方</td><td>前払いのクレジット。残高から引かれる</td><td>月ごとの後払い。請求書がメールで届く</td></tr>
