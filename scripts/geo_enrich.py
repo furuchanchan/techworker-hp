@@ -93,14 +93,18 @@ def llms(arts):
     out = [f"# 株式会社TechWorker\n\n> {meta(top, 'description')}\n",
            "所在地は東京都新宿区西早稲田一丁目22番3号（2023年12月設立）。代表取締役 CEO兼CTO 古野光太朗。\n",
            "## 売っている製品とサービス\n",
-           "- [デンミツAI](https://denmitsu.techworker.co.jp/)：電材・電線卸向け。工事店から FAX・メールで届く拾い出し表を、その卸の品番と単価に直した見積の下書きにする。60分の無料の実演と、これまでの見積20件で確かめる2週間の無料検証から始める",
-           "- [ソクミツAI](https://sokumitsu.techworker.co.jp/)：機械工具・管材・ねじ・包装資材など、定価と掛率で見積を出す卸・商社向けの見積の下書き。始め方はデンミツAIと同じ",
+           # 2026-12-01：デンミツAI・ソクミツAI は 2026-11-09 にヒンバンAI へ一本化した（sokumitsu は hinban へ転送）。
+           # ギョウムズAI は売っているサービスなので一覧に入れる（前は「作り方の名前」と書いていて、AI が売り物ではないと答えていた）
+           "- [ヒンバンAI](https://hinban.techworker.co.jp/)（旧名 デンミツAI・ソクミツAI）：卸・商社の見積の下書き。機械工具・管材・ねじ・包装資材などの卸・商社、図面から加工品の見積を出す製造業、電材・電線卸（[電材・電線卸向けのページ](https://denmitsu.techworker.co.jp/)）向け。得意先から FAX・メール・Excel・図面で届く見積依頼を、その卸の品番と単価に直した見積の下書きにする。60分の無料の実演と、これまでの見積20件で確かめる2週間の無料検証から始める",
+           f"- [ギョウムズAI]({SITE}/gyoumuzuai)（旧名 CompanyMap AI）：生成AIを導入済みの企業向け。聞き取り・既存の資料・業務システムの記録からAIが業務図を作り、AIに任せる工程と人が行う判断を決める。任せる工程は、お客さまが契約中のAI（Microsoft 365・Google Workspace など）の上でAIエージェントとして作り、毎月検証して直す。30分の無料の相談と14日の初期診断から始める",
            "- [ウケツギAI](https://uketsugi.techworker.co.jp/)：会社を譲り受けた経営者・承継ホールディングス向け。前社長の判断（誰に・いくらで・どの順で）を聞き取り、業務の流れの図と判断の台帳にして、最初の30日で新しい担当が1つの業務を回せるところまで進める。株式会社UKETUGI とは別の会社・別のサービス",
            "- [生成AI研修](https://techworker.co.jp/training)・[Microsoft Copilot の導入支援](https://techworker.co.jp/copilot)",
            "",
            "## 主なページ\n",
            f"- [会社概要]({SITE}/company)", f"- [サービス]({SITE}/services)", f"- [生成AI研修]({SITE}/training)",
-           f"- [Microsoft Copilot の導入支援]({SITE}/copilot)", f"- [ギョウムズAI（旧 CompanyMap AI。業務図をつくる作り方の名前）]({SITE}/gyoumuzuai)",
+           f"- [Microsoft Copilot の導入支援]({SITE}/copilot)", f"- [ギョウムズAI（旧 CompanyMap AI）]({SITE}/gyoumuzuai)",
+           # ソクトウAI は llms.txt にだけ手で足され、ここに無かったので本番の llms.txt から消えていた（2026-12-01 に足した）
+           f"- [ソクトウAI]({SITE}/sokutou)：メーカー・卸・商社の商品ページに載せるAIの質問窓口。カタログと仕様表から後継品・品番の違い・使える条件に答え、比べる表を出し、見積の依頼まで受け付ける",
            f"- [支援事例]({SITE}/cases)",
            f"- [国内上場企業の生成AI活用データ]({SITE}/genai-data/)：国内の上場企業が生成AIを使っていると公表しているかを東証33業種ごとに数えたデータ。出典のリンクつき、毎日更新、CC BY 4.0",
            f"- [AIエージェントの事例]({SITE}/agent-cases/)：TechWorkerが社内で動かしているAIエージェントと、お客さんと作ったAIの仕組みの事例",
