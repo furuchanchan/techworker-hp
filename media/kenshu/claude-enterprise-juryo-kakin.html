@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】 — TechWorker</title>
+<meta name="description" content="Claude Enterpriseの従量課金は、席の料金（1人月20ドル・年払い・税抜）に利用枠が含まれず、全利用量をAPI標準料金で払う仕組みです。人数別の年額、TechWorkerの実測、前払いと後払い、組織と個人の支出上限を公式資料（2026年12月1日確認）で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】">
+<meta property="og:description" content="Claude Enterpriseの従量課金は、席の料金（1人月20ドル・年払い・税抜）に利用枠が含まれず、全利用量をAPI標準料金で払う仕組みです。人数別の年額、TechWorkerの実測、前払いと後払い、組織と個人の支出上限を公式資料（2026年12月1日確認）で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-enterprise-juryo-kakin.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-enterprise-juryo-kakin.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】", "description": "Claude Enterpriseの従量課金は、席の料金（1人月20ドル・年払い・税抜）に利用枠が含まれず、全利用量をAPI標準料金で払う仕組みです。人数別の年額、TechWorkerの実測、前払いと後払い、組織と個人の支出上限を公式資料（2026年12月1日確認）で整理します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "image": "https://techworker.co.jp/media/kenshu/covers/claude-enterprise-juryo-kakin.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/pricing", "https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan", "https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan", "https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans", "https://support.claude.com/en/articles/9266767-what-is-the-team-plan", "https://platform.claude.com/docs/en/about-claude/pricing"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Claude Enterpriseの従量課金", "item": "https://techworker.co.jp/media/kenshu/claude-enterprise-juryo-kakin"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Claude Enterpriseの席料金に、利用枠は含まれますか？", "acceptedAnswer": {"@type": "Answer", "text": "含まれません。席の料金（1人月20ドル・年払い・税抜）は使える権利の分です。Claude、Claude Code、Coworkの利用量は、1トークン目からAPI標準料金で別に請求されます。"}}, {"@type": "Question", "name": "Claude Enterpriseは何人から契約できますか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン購入は20席から、営業経由は50席からです。オンライン購入では年の途中に席を減らせません。"}}, {"@type": "Question", "name": "利用量は前払いですか、後払いですか？", "acceptedAnswer": {"@type": "Answer", "text": "オンライン購入は前払いのクレジットで、残高が尽きると組織全体の利用が止まります。営業経由とAWS Marketplaceでの購入は、月ごとの後払いです。"}}, {"@type": "Question", "name": "支出の上限は誰ごとに置けますか？", "acceptedAnswer": {"@type": "Answer", "text": "組織全体と個人ごとの2段で置けます。利用者は個人の上限と組織の上限のうち低い方を超えられません。部署ごとの共有予算も置けます。"}}, {"@type": "Question", "name": "Team PremiumとEnterpriseはどちらが安いですか？", "acceptedAnswer": {"@type": "Answer", "text": "1人の月の利用額が80ドルより少なければ、Enterpriseの方が安くなります。80ドルは席の20ドルと足すとTeam Premiumの年払いの1人月100ドルと同じになる額です。Team Standardと比べると、Enterpriseは利用量の分だけ高くなります。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Claude Enterpriseの従量課金</nav>
+  <img class="art-hero-cover" src="covers/claude-enterprise-juryo-kakin.png" alt="Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">料金と比較</div>
+  <h1>Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限</h1>
+  <p class="dek">Claude Enterpriseの従量課金は、席の料金（1人月20ドル・年払い・税抜）に利用枠が含まれず、全利用量をAPI標準料金で払う仕組みです。人数別の年額、TechWorkerの実測、前払いと後払い、組織と個人の支出上限を公式資料（2026年12月1日確認）で整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.01</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#shikumi">Claude Enterpriseの従量課金は何に払うお金ですか？</a>
+      <a href="#tanka">利用量の単価はモデルごとにいくらですか？</a>
+      <a href="#shisan">人数別の年額はいくらになりますか？</a>
+      <a href="#jissoku">Claude Codeを毎日使うと、利用量はどこまで増えますか？</a>
+      <a href="#team">Teamプランと比べて、どちらが安いですか？</a>
+      <a href="#shiharai">前払いと後払いは何が違いますか？</a>
+      <a href="#jougen">支出の上限はどこにどう置きますか？</a>
+      <a href="#ringi">稟議にはどう書きますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Claude Enterpriseの費用は、席の料金と利用量の2つで決まります。席の料金は1人月20ドル（年払い・税抜、最低20席）です。席には利用枠が含まれず、全員の利用量をAPI標準料金で別に払います。</p>
+<ul>
+<li><strong>年額の出し方：</strong>「20ドル×12か月×人数」に「1人の月の利用額×人数×12か月」を足します。50人なら、席だけで年12,000ドルです。</li>
+<li><strong>払い方：</strong>オンライン購入は利用量を前払いのクレジットで買い、営業経由は月ごとの後払いです。</li>
+<li><strong>上限：</strong>組織と個人の2段で置けます。置かないと、使った分だけ請求が増えます。</li>
+</ul>
+<p>Anthropicの料金ページとヘルプセンターを2026年12月1日に読み、人数別の年額とTechWorkerの実測をまとめました。部署ごとの予算の置き方は<a href="claude-enterprise-yosan-kanri.html">Claude Enterpriseの予算管理</a>で扱っているので、ここでは金額の見積もりに絞ります。</p>
+<figure class="fig-inline"><a href="figs/claude-enterprise-juryo-kakin-shikumi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-enterprise-juryo-kakin-shikumi-m.png?v=1" width="960" height="1779"><img src="figs/claude-enterprise-juryo-kakin-shikumi.png" alt="Claude Enterpriseの費用の3つの要素。席の料金は1人月20ドル（年払い・税抜、最低20席）。利用量は1トークン目から全量をAPI標準料金で払い、モデルで単価が変わる。支出の上限は組織と個人の2段で置き、低い方で止まる。" width="1920" height="1080" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の料金ページとヘルプの記述を図にしました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="shikumi">Claude Enterpriseの従量課金は何に払うお金ですか？</h2>
+<p class="answer">Claude、Claude Code、Coworkで使ったトークンの全量です。席の料金は使える権利の分で、利用量は1トークン目からAPI標準料金で別に請求されます。</p>
+<p>ヘルプセンターは席の料金と利用量の関係を次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“The seat fee gives each person access to Claude on web, desktop, and mobile, plus Claude Code and Cowork, but doesn't include any usage. Every token your team consumes is billed separately at standard API rates.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>席の料金で、各自がWeb・デスクトップ・モバイルのClaude、Claude Code、Coworkを使えるようになります。ただし利用量は含まれません。チームが使ったトークンは、すべてAPI標準料金で別に請求されます。</p><footer>出典：<a href="https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「How am I billed for my Enterprise plan?」</a>（2026年10月14日更新、2026年12月1日確認）</footer></blockquote>
+<p>Teamの席には、席ごとの利用枠があります。Enterpriseの席には利用枠も、席ごとの上限もありません。誰が使った分も、組織の請求にまとめて載ります。</p>
+<p>この仕組みは新しく結ぶEnterpriseの契約すべてに当てはまります。前の契約の席（ChatとChat + Claude Codeの席、StandardとPremiumの席）は、次の更新の時にこの形へ移ります。今の契約がどちらかは、管理画面の Organization settings で席の種類を見ると分かります。</p>
+<p>料金ページでは、Enterpriseは「US$20/seat/month + tax」と税抜で表示されます。日本の利用者には消費税10%が加わります。請求書と適格請求書の扱いは<a href="claude-code-cost.html#pay">Claudeの法人契約と料金の支払い方法の節</a>にまとめています。</p>
+
+<h2 id="tanka">利用量の単価はモデルごとにいくらですか？</h2>
+<p class="answer">100万トークンあたり、Claude Opus 5.5は入力4ドル・出力20ドル、Claude Sonnet 5.5は入力2ドル・出力10ドルです。どのモデルを使うかで、同じ仕事の費用が変わります。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>モデル</th><th>入力</th><th>出力</th><th>キャッシュの読み込み</th></tr>
+    <tr><td>Claude Fable 5.2</td><td>8ドル</td><td>40ドル</td><td>0.20ドル</td></tr>
+    <tr><td>Claude Opus 5.5</td><td>4ドル</td><td>20ドル</td><td>0.20ドル</td></tr>
+    <tr><td>Claude Sonnet 5.5</td><td>2ドル</td><td>10ドル</td><td>0.10ドル</td></tr>
+    <tr><td>Claude Haiku 5.5（入力が10万トークンまで）</td><td>0.10ドル</td><td>0.50ドル</td><td>0.01ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Docs「Pricing」（2026年12月1日確認）。単位は米ドル、100万トークンあたり、税抜。Haikuは入力が10万トークンを超えると、入力0.50ドル・出力2.50ドルになります。</p>
+<p>キャッシュは同じ前提の情報を安い単価で読み直す仕組みです。Claude Codeのように同じファイルを何度も読む使い方では、この安い単価で読む分が多くなります。</p>
+<p>データを米国の中だけで処理する設定（US-only inference）をオンにすると、Claude Opus 4.6・Claude Sonnet 4.6以降のモデルで単価が1.1倍になります。Enterpriseのヘルプにも同じ記述があり、オンライン購入と営業経由のどちらにもかかります。</p>
+<p>モデルごとの使い分けと、トークンの量から費用を出す計算は<a href="../token-cost.html">トークンコストとは</a>で詳しく扱っています。</p>
+
+<h2 id="shisan">人数別の年額はいくらになりますか？</h2>
+<p class="answer">席だけなら1人年240ドルで、50人で年12,000ドルです。利用量は使い方で大きく変わるので、1人の月の上限を決めて、その上限で年額の最大を出します。</p>
+<figure class="fig-inline"><a href="figs/claude-enterprise-juryo-kakin-shisan.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-enterprise-juryo-kakin-shisan-m.png?v=1" width="960" height="1994"><img src="figs/claude-enterprise-juryo-kakin-shisan.png" alt="Claude Enterpriseの年額の出し方。席の年額（20ドル×12か月×人数）に、利用の年額（1人の月の利用額×人数×12か月、試験運用で測る）を足す。稟議には見込みと上限を別の行に書く。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の席の単価と、TechWorkerの見積もり方を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>下の表は1人の月の利用額を2通りに置いた年額です。80ドルは席の20ドルと足すとTeam Premium（年払い）と同じ1人月100ドルになる額です。500ドルは比べるための仮の値です。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>人数</th><th>席だけの年額</th><th>利用が1人月80ドルのとき</th><th>利用が1人月500ドルのとき（仮）</th></tr>
+    <tr><td>20人（オンライン購入の最低）</td><td>4,800ドル</td><td>24,000ドル</td><td>124,800ドル</td></tr>
+    <tr><td>50人（営業経由の最低）</td><td>12,000ドル</td><td>60,000ドル</td><td>312,000ドル</td></tr>
+    <tr><td>100人</td><td>24,000ドル</td><td>120,000ドル</td><td>624,000ドル</td></tr>
+    <tr><td>150人</td><td>36,000ドル</td><td>180,000ドル</td><td>936,000ドル</td></tr>
+    <tr><td>300人</td><td>72,000ドル</td><td>360,000ドル</td><td>1,872,000ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">計算：（20ドル＋1人の月の利用額）×人数×12か月。税抜。席の単価はClaude「Pricing」（2026年12月1日確認）。利用額の80ドルと500ドルは、TechWorkerが置いた比べるための値です。</p>
+<p>円にすると、50人の席だけの年額は1ドル155円で186万円（税込204万6千円）です。為替は仮の値で、請求は米ドルです。</p>
+<p>この表の利用額は実際の平均ではありません。利用額を「上限」として置けば、年額の最大が決まります。上限の置き方は後の節で説明します。</p>
+<p>Claudeの席の数と為替を入れて年額を出す試算と、Team・Enterprise・API従量を1枚で比べるExcelは、記事の最後の枠から受け取れます。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-enterprise-juryo-kakin" data-pos="mid"></div>
+
+<h2 id="jissoku">Claude Codeを毎日使うと、利用量はどこまで増えますか？</h2>
+<p class="answer">TechWorkerの代表1人の記録では、Claude Codeの利用はAPI料金に換算して1日平均約180ドルでした。1日分で、Enterpriseの席料金の9か月分にあたります。</p>
+<figure class="fig-inline"><a href="figs/claude-enterprise-juryo-kakin-jissoku.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-enterprise-juryo-kakin-jissoku-m.png?v=1" width="960" height="1725"><img src="figs/claude-enterprise-juryo-kakin-jissoku.png" alt="TechWorkerの実測（2026年9月）。Enterpriseの席は月20ドルで利用量を含まない。代表1人のClaude Codeの利用はAPI料金に換算して1日平均約180ドル。日による差は200倍以上で、月の額は数日では読めない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>代表の端末の利用記録を集計した結果を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>2026年9月14日〜30日に、代表の端末に残る利用記録を集計ツール（ccusage）でAPI料金に換算しました。当時の契約は個人向けのプランで、この額をそのまま払ったわけではありません。Enterpriseで同じ使い方をしたときに、利用量としていくら数えられるかの目安です。</p>
+<ul>
+<li><strong>1日平均：</strong>約180ドルです。席料金の月20ドルで割ると、1日分が席料金の9か月分にあたります。</li>
+<li><strong>月に直すと：</strong>同じ使い方が30日続けば、180ドル×30日で約5,400ドルです（計算）。</li>
+<li><strong>日による差：</strong>少ない日と多い日で200倍以上の開きがありました。多い日は、大きな改修が重なった日です。</li>
+</ul>
+<p>使い道は自社サービスの開発、このメディアの改修、営業資料の作成、毎朝の自動の集計でした。社員全員がこの使い方をするわけではありません。ただ、Claude Codeを一日中使う人が数人いれば、利用量の大半はその人たちの分になります。</p>
+<p>日による差が200倍あると、数日の記録から月の額は読めません。見積もりには少なくとも2〜4週間の実測を使います。測り方と9月のモデル別の内訳は、<a href="claude-code-cost.html#s2">Claudeの法人契約と料金のTechWorkerの記録</a>に載せています。</p>
+
+<h2 id="team">Teamプランと比べて、どちらが安いですか？</h2>
+<p class="answer">同じ人数なら、利用量の分だけTeam Standardより高くなります。Team Premiumと比べると、1人の月の利用が80ドルより少なければEnterpriseの方が安くなります。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>契約</th><th>1人の月額（年払い・税抜）</th><th>利用量</th><th>人数</th></tr>
+    <tr><td>Team Standard</td><td>20ドル</td><td>席に利用枠がある（Proの1.25倍）</td><td>2〜150人</td></tr>
+    <tr><td>Team Premium</td><td>100ドル</td><td>席に利用枠がある（Proの6.25倍）</td><td>2〜150人</td></tr>
+    <tr><td>Enterprise</td><td>20ドル＋利用量</td><td>利用枠は無く、全量をAPI標準料金で払う</td><td>オンライン購入は20人から、営業経由は50人から</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude「Pricing」、ヘルプセンター「What is the Team plan?」「What is the Enterprise plan?」（2026年12月1日確認）。Teamの利用枠の倍率は5時間ごとの枠で比べた値です。</p>
+<p>Team Standardの席は、同じ20ドルに利用枠が付きます。Enterpriseは同じ20ドルに利用量が足されるので、同じ人が同じ使い方をすれば高くなります。Teamでも、席の利用枠を使い切った後に使用量クレジットを有効にすると、その分はAPI標準料金で払います。</p>
+<p>Enterpriseを選ぶ理由は、値段ではなく管理の機能です。料金ページには、Teamに無いEnterpriseの機能として、SCIM（社内のID管理から利用者を自動で同期する仕組み）、監査ログ、データの保存期間の個別設定、IPアドレスでの接続制限、Compliance APIが並んでいます。150人を超える場合も、Teamでは足りません。</p>
+<p>Teamの席の種類と、月払い・年払いの違いは<a href="claude-code-cost.html#team">Claude Teamプランの料金</a>の節で表にしています。</p>
+
+<h2 id="shiharai">前払いと後払いは何が違いますか？</h2>
+<p class="answer">オンライン購入（セルフサービス）は利用量を前払いのクレジットで買い、残高が尽きると組織全体の利用が止まります。営業経由は月ごとの後払いで、止まるのは上限に当たったときだけです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>項目</th><th>オンライン購入</th><th>営業経由</th></tr>
+    <tr><td>最低の席数</td><td>20席</td><td>50席</td></tr>
+    <tr><td>利用量の払い方</td><td>前払いのクレジット。残高から引かれる</td><td>月ごとの後払い。請求書がメールで届く</td></tr>
+    <tr><td>支払いの手段</td><td>クレジットカード、デビットカード、ACH（米国の銀行振込）</td><td>銀行振込（ACH・電信送金）、クレジットカード。5万ドル以上の請求書は銀行振込だけ</td></tr>
+    <tr><td>通貨</td><td>米ドルだけ</td><td>複数の通貨に対応</td></tr>
+    <tr><td>席を減らす</td><td>年の途中は減らせない（更新の時に減らす）</td><td>担当者と相談</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude ヘルプセンター「What is the Enterprise plan?」「How am I billed for my Enterprise plan?」「Purchase and manage seats on Enterprise plans」（2026年12月1日確認）</p>
+<p>オンライン購入では、全員が同じ残高から使います。1人がたくさん使うと残高が早く減り、尽きると全員が同時に止まります。クレジットの買い足しは、Owner、Primary Owner、課金（Billing）の権限を「Can manage」にしたカスタムの役割を持つ人が行います。ACHで払う場合は、残高の自動の買い足しが使えません。</p>
+<p>営業経由では、減っていく残高がありません。使った分が月の請求書に足されていくので、上限を置かない限り止まりません。AWS Marketplaceで買ったEnterpriseも月ごとの後払いで、AWSの請求で払います。</p>
+<p>年の途中で席を足すと、残りの期間の分が日割りで、その場で請求されます。</p>
+
+<h2 id="jougen">支出の上限はどこにどう置きますか？</h2>
+<p class="answer">Organization settings ＞ Usage で、組織全体の上限と個人ごとの上限を置きます。利用者は自分の上限と組織の上限のうち低い方を超えられません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“These limits work hierarchically, so a user cannot exceed their individual limit or the organization limit, whichever is lower.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>上限は階層で働きます。利用者は個人の上限と組織の上限のうち、低い方を超えられません。</p><footer>出典：<a href="https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「How am I billed for my Enterprise plan?」</a>（2026年12月1日確認）</footer></blockquote>
+<p>上限を置けるのは、Owner、Primary Owner、課金の権限を「Can manage」にしたカスタムの役割を持つ人です。上限に当たったときの動きは、契約で違います。</p>
+<ul>
+<li><strong>オンライン購入：</strong>クレジットが残っていても、上限に当たった人の利用は止まります。</li>
+<li><strong>営業経由：</strong>次の請求期間が始まるか、Ownerが上限を上げるまで止まります。</li>
+</ul>
+<p>上限は「unlimited（無制限）」にもできますが、使った分は請求されます。ヘルプは利用量の課金は止められないと書いています。</p>
+<p>同じ画面には、上限に当たって止まっている人の数、上限に近い人の数、今月に止まった日数の合計が出ます。この数は、上限を上げるかを決める目安になります。</p>
+<p>部署ごとに1つの予算を置く「共有予算」と、案件ごとの集計（コストコード）は<a href="claude-enterprise-yosan-kanri.html">Claude Enterpriseの予算管理</a>で扱っています。</p>
+
+<h2 id="ringi">稟議にはどう書きますか？</h2>
+<p class="answer">席の年額、利用量の見込み、止める上限の3行に分けて書きます。見込みは試験運用の実測から出し、上限は個人の上限から出します。</p>
+<p>ここからはTechWorkerの提案です。公式の仕組みと、上の実測から組みました。</p>
+<ol>
+<li><strong>席の年額：</strong>「20ドル×12か月×席数」です。年の初めにまとめて払います。オンライン購入では年の途中に減らせないので、最初の席数は、使う人が決まっている数にします。</li>
+<li><strong>利用量の見込み：</strong>2〜4週間の試験運用で、1人の月の利用額を測ります。それに人数と12か月を掛けます。Claude Codeを一日中使う人と、チャットだけの人は分けて測ります。</li>
+<li><strong>止める上限：</strong>個人の上限×人数と、組織の上限を書きます。上限に当たったときに誰が上げるか、何日以内に答えるかも書きます。</li>
+</ol>
+<p>見込みと上限は別の行にします。決裁者が知りたいのは「いくらかかりそうか」と「最大でいくらで止まるか」の2つだからです。オンライン購入では残高が尽きると全員が止まるので、クレジットを誰がいつ買い足すかも書きます。</p>
+
+<p data-rel-links>Enterpriseのセキュリティの設定を推奨の値と見比べる手順は、<a href="claude-enterprise-security-center.html">Claude Enterpriseのセキュリティセンター</a>にまとめています。</p>
+<p data-next-links>Claude で作るエージェントの例として、<a href="/media/agents/monthly-budget-variance-memo-claude">月次の実績と予算の差を説明するメモを下書きするエージェント</a>と<a href="/media/agents/expense-check-claude-skills">経費精算の申請を規程どおりに点検するエージェント</a>の作り方を公開しています。Claude Code の研修の対象者・内容・日数・費用の決め方は、<a href="/media/kenshu/claude-code-kenshu-houjin">Claude Codeの法人研修</a>にまとめています。</p>
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Claude Enterpriseの席料金に、利用枠は含まれますか？</div><p class="a">含まれません。席の料金（1人月20ドル・年払い・税抜）は使える権利の分です。Claude、Claude Code、Coworkの利用量は、1トークン目からAPI標準料金で別に請求されます。</p></div>
+<div class="faq"><div class="q">Claude Enterpriseは何人から契約できますか？</div><p class="a">オンライン購入は20席から、営業経由は50席からです。オンライン購入では年の途中に席を減らせません。</p></div>
+<div class="faq"><div class="q">利用量は前払いですか、後払いですか？</div><p class="a">オンライン購入は前払いのクレジットで、残高が尽きると組織全体の利用が止まります。営業経由とAWS Marketplaceでの購入は、月ごとの後払いです。</p></div>
+<div class="faq"><div class="q">支出の上限は誰ごとに置けますか？</div><p class="a">組織全体と個人ごとの2段で置けます。利用者は個人の上限と組織の上限のうち低い方を超えられません。部署ごとの共有予算も置けます。</p></div>
+<div class="faq"><div class="q">Team PremiumとEnterpriseはどちらが安いですか？</div><p class="a">1人の月の利用額が80ドルより少なければ、Enterpriseの方が安くなります。80ドルは席の20ドルと足すとTeam Premiumの年払いの1人月100ドルと同じになる額です。Team Standardと比べると、Enterpriseは利用量の分だけ高くなります。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">Claude Codeを一日中使う人とチャットだけの人を分けて、2〜4週間の利用額を測ることから始めます。</p>
+<ol>
+<li>使う人を、Claude Codeを毎日使う人とチャット中心の人に分けて数えます。</li>
+<li>試験運用の間に、1人の月の利用額を測ります。</li>
+<li>稟議に、席の年額・利用量の見込み・止める上限を3行で書きます。</li>
+</ol>
+<p>TechWorkerでは、契約の選び方と上限の設定から、現場で使い続けるための研修まで一緒に組みます。Claudeの研修は受講者の実際の業務1本から組みます。検討段階のご相談だけでも歓迎です。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-enterprise-juryo-kakin" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月1日。TechWorkerの実測は、代表1人の端末の利用記録（2026年9月14日〜30日）をAPI料金に換算した値で、Enterpriseの実際の請求額ではありません。Enterpriseの管理画面の表示は、TechWorkerの環境では確かめていません。年額の表の利用額（80ドル・500ドル）と稟議の書き方はTechWorkerの提案です。料金と条件は変わるため、契約の時点で公式情報を確認してください。</p>
+<ol class="source-list"><li><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude「Pricing」（Team &amp; Enterprise）</a></li><li><a href="https://support.claude.com/en/articles/11526368-how-am-i-billed-for-my-enterprise-plan" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「How am I billed for my Enterprise plan?」</a></li><li><a href="https://support.claude.com/en/articles/9797531-what-is-the-enterprise-plan" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「What is the Enterprise plan?」</a></li><li><a href="https://support.claude.com/en/articles/13393991-purchase-and-manage-seats-on-enterprise-plans" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「Purchase and manage seats on Enterprise plans」</a></li><li><a href="https://support.claude.com/en/articles/9266767-what-is-the-team-plan" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター「What is the Team plan?」</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude Docs「Pricing」（モデル別の単価・US-only inference）</a></li></ol>
+
+</article>
+</div>
+
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Claudeの契約の選び方から、使い続けるための研修まで組みます。</h3>
+    <p>席の数と上限の決め方、試験運用での利用額の測り方から、研修当日に業務1本をAIに任せる形まで作り、30日後に数で測って報告します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-enterprise-juryo-kakin&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-code-cost.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Claudeの法人契約と料金｜Teamプラン月20ドル〜・請求書払い・日本円の目安</div></a>
+    <a href="claude-enterprise-yosan-kanri.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Claude Enterpriseの予算管理｜部署ごとの共有予算・コストコード・利用レポートの設定</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropic PBCとの提携・後援・承認を受けたものではありません。ClaudeはAnthropic PBCの商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
