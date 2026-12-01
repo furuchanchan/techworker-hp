@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】 — TechWorker</title>
+<meta name="description" content="AWS re:Invent 2026の企業向けAIの発表を、12月1日のCEOの基調講演まで整理します。Claude Managed Agents、Amazon Ergo、AI cost governanceなど20件の提供状態・料金・東京で使えるかと、既定でオンになる変更を公式情報（12月2日確認）でまとめます。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/aws-reinvent-2026-ai">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】">
+<meta property="og:description" content="AWS re:Invent 2026の企業向けAIの発表を、12月1日のCEOの基調講演まで整理します。Claude Managed Agents、Amazon Ergo、AI cost governanceなど20件の提供状態・料金・東京で使えるかと、既定でオンになる変更を公式情報（12月2日確認）でまとめます。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/aws-reinvent-2026-ai.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/aws-reinvent-2026-ai">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/aws-reinvent-2026-ai.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】", "description": "AWS re:Invent 2026の企業向けAIの発表を、12月1日のCEOの基調講演まで整理します。Claude Managed Agents、Amazon Ergo、AI cost governanceなど20件の提供状態・料金・東京で使えるかと、既定でオンになる変更を公式情報（12月2日確認）でまとめます。", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "image": "https://techworker.co.jp/media/kenshu/covers/aws-reinvent-2026-ai.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/aws-reinvent-2026-ai", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates", "https://aws.amazon.com/events/reinvent/sessions/keynotes/", "https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/", "https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/", "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/", "https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html", "https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/", "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html", "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/", "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs", "https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/", "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/", "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/", "https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/", "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview", "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/", "https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/", "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/", "https://aws.amazon.com/assurance/pricing/", "https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/", "https://aws.amazon.com/continuum/pricing/", "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/", "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/", "https://kiro.dev/blog/enterprise-management/", "https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/", "https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "導入ラボ", "item": "https://techworker.co.jp/media/kenshu/"}, {"@type": "ListItem", "position": 4, "name": "AWS re:Invent 2026のAI発表まとめ", "item": "https://techworker.co.jp/media/kenshu/aws-reinvent-2026-ai"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "re:Invent 2026の発表は日本語の公式情報でも読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "12月2日の朝の時点では、AWSの公式の日本語ブログに、KiroやAWS Quickの解説の訳などが一部あるだけです。Bedrock Gateway、AWS Greenlight、Amazon Ergoの日本語の訳は、まだ見つかりませんでした。正確な条件は、英語のWhat's Newの発表文で確かめるのが確実です。"}}, {"@type": "Question", "name": "Claude Managed Agents for Amazon Bedrockの料金は、いくらですか？", "acceptedAnswer": {"@type": "Answer", "text": "プレビューの間は、Claude Managed Agents自体の追加料金はありません。使ったClaudeのモデルとAWSの資源の分だけ課金されます。一般提供の時点で料金が変わることがあると、ドキュメントに書かれています。"}}, {"@type": "Question", "name": "Amazon Ergoを東京リージョンで使うと、日本の中で処理されますか？", "acceptedAnswer": {"@type": "Answer", "text": "日本の中で処理されるとは限りません。東京と大阪からはGlobalのクロスリージョン推論でだけ呼べて、リージョンの中の推論には対応していません。米国の中に限るUSのクロスリージョン推論は、料金が1割高くなります。"}}, {"@type": "Question", "name": "AIの費用はどこまで自動で止められますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI cost governanceで新しい支出を止められるのは、開始の時点ではBedrockのアカウント単位だけです。ユーザーとグループごとの予算はプレビューです。人ごとにドルの上限で止めるには、申込制のプレビューのAmazon Bedrock Gatewayが要ります。"}}, {"@type": "Question", "name": "Data & AIの基調講演の発表はこの記事に入っていますか？", "acceptedAnswer": {"@type": "Answer", "text": "入っていません。Data & AIの基調講演は現地時間12月2日8時30分（日本時間12月3日1時30分）からで、この記事は12月2日の朝までの公式の発表をまとめています。その後の発表はAWSのWhat's Newで確かめてください。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../kenshu/">導入ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../kenshu/">導入ラボ</a><span class="sep">/</span>AWS re:Invent 2026のAI発表まとめ</nav>
+  <img class="art-hero-cover" src="covers/aws-reinvent-2026-ai.png" alt="AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>AWS re:Invent 2026のAI発表まとめ｜東京で使える物・料金と、情シスが今週決めること【2026年12月】</h1>
+  <p class="dek">AWS re:Invent 2026の企業向けAIの発表20件を、提供状態・料金・東京リージョンで使えるかで整理します。AIの費用を止める道具、Claudeのエージェント、既定でオンになる変更、情シスが今週決める5つを、2026年12月2日に確かめた公式情報でまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.02</span><span class="dot">·</span><span>読了 12分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/kenshu/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#zentai">re:Invent 2026では、企業のAIについて何が発表されましたか？</a>
+      <a href="#tokyo">東京リージョンで使えるのは、どれですか？</a>
+      <a href="#hiyou">AIの費用はどう見えて、どこで止められますか？</a>
+      <a href="#model">ClaudeやOpenAIのモデルは、AWSでどう使えるようになりましたか？</a>
+      <a href="#anzen">エージェントの権限と安全では、何が増えましたか？</a>
+      <a href="#kitei">既定でオンになる変更はありますか？</a>
+      <a href="#kimeru">情シスは今週、何を決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>AWS re:Invent 2026で、企業のAIに関わる発表は、エージェントを動かす基盤、AIの費用を止める道具、エージェントを範囲の外に出さない仕組みの3つに分かれます。この記事は現地時間12月1日のCEOの基調講演までの発表を扱います。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“AWS CEO Matt Garman shares new launches and the innovations powering the agentic era, from AI infrastructure to agents.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>AWSのCEOのMatt Garman氏が、AIの基盤からエージェントまで、エージェントの時代を支える新しい発表と技術を紹介します。</p><footer>出典：<a href="https://aws.amazon.com/events/reinvent/sessions/keynotes/" target="_blank" rel="noopener noreferrer">AWS re:Invent：Keynotes（CEOの基調講演の紹介文）</a></footer></blockquote>
+<ul>
+<li><strong>東京で使える物：</strong>Claude Managed Agents for Amazon Bedrock（プレビュー）、AWS Assurance（一般提供）、AI cost governance（追加料金なし）など、20件のうち7件です。AWS Greenlight、AWS Context、AgentCoreのコストの見える化など8件は、東京が対象外です。</li>
+<li><strong>費用：</strong>AIの支出の画面と予算は追加料金なしで使え、Bedrockの新しい支出はアカウント単位で止められます。人ごとにドルの上限を決めるAmazon Bedrock Gatewayは、申込制のプレビューです。</li>
+<li><strong>先に確かめる既定：</strong>Amazon Ergoは東京と大阪からはGlobalのクロスリージョン推論でしか呼べず、処理が日本の外で行われることがあります。Kiroの新しい顧客はエンタープライズ管理が既定でオンになり、CloudFormationのデータ保護の統制は全アカウントでWarnの既定でオンになりました。</li>
+</ul>
+<p>AWSの公式の発表（What's New、AWS News Blog、aboutamazon.com）と製品のドキュメントを、2026年12月2日の朝に読んでまとめました。日本時間12月3日1時30分からのData &amp; AIの基調講演の発表は入っていません。</p>
+
+<h2 id="zentai">re:Invent 2026では、企業のAIについて何が発表されましたか？</h2>
+<p class="answer">エージェントを動かす、AIの費用を止める、エージェントを範囲の外に出さない、の3つに分かれます。どれも、エージェントを本番で動かす企業の困りごとに向けた発表です。</p>
+<figure class="fig-inline"><a href="figs/aws-reinvent-2026-ai-zentai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/aws-reinvent-2026-ai-zentai-m.png" width="960" height="2058"><img src="figs/aws-reinvent-2026-ai-zentai.png" alt="AWS re:Invent 2026の企業向けのAIの発表を3つに分けた図。エージェントを動かす（Claude Managed Agents、Amazon Ergo）、AIの費用を止める（AI cost governance、Amazon Bedrock Gateway）、範囲の外に出さない（AWS Greenlight、IAM for agentsほか）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の発表を3つに分けました。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>エージェントを動かす：</strong>AnthropicのClaudeのエージェントをAWSの中で動かすClaude Managed Agents for Amazon Bedrock（プレビュー）と、Amazonのオープンウェイトのモデル Amazon Ergo（一般提供）が出ました。OpenAIのサイバー防御向けのモデルも、対象の顧客に限ってBedrockで使えます。</li>
+<li><strong>AIの費用を止める：</strong>Bedrock・AWS Quick・Kiroの支出を1画面で見るAI cost governanceが、追加料金なしで始まりました。人ごとのドルの上限とモデルの自動の振り分けを担うAmazon Bedrock Gatewayは、申込制のプレビューです。</li>
+<li><strong>範囲の外に出さない：</strong>承認した規則でエージェントの行動を実行前に止めるAWS Greenlight、エージェントごとのIDを持たせるIAM for agents、組織の全エージェントを一覧にするAgent Registryのfleet viewなどが出ました。</li>
+</ol>
+<p>AWSのニュースブリーフは、今年のre:Inventに6万人超の顧客とパートナーが集まると書いています。基調講演は11月30日の開発者向け、12月1日のCEO（Matt Garman氏）のほか、12月2日にData &amp; AIとパートナー向け、12月3日に技術の基調講演が続きます（いずれも現地時間、<a href="https://aws.amazon.com/events/reinvent/sessions/keynotes/" target="_blank" rel="noopener noreferrer">基調講演の公式ページ</a>）。</p>
+
+<h2 id="tokyo">東京リージョンで使えるのは、どれですか？</h2>
+<p class="answer">発表文か公式ドキュメントに東京の記載があるのは、20件のうち7件です。8件は東京が対象外で、4件はリージョンの記載がありません。</p>
+<figure class="fig-inline"><a href="figs/aws-reinvent-2026-ai-tokyo.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/aws-reinvent-2026-ai-tokyo-m.png" width="960" height="1232"><img src="figs/aws-reinvent-2026-ai-tokyo.png" alt="東京リージョンで使えるかを20件で数えた棒グラフ。東京で使える7件、東京は対象外8件、国外で処理されうる1件、記載なし・未確認4件。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>下の表の東京の欄を数えました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:860px">
+    <tr><th>発表</th><th>何ができるか</th><th>提供状態</th><th>料金（米ドル）</th><th>東京</th></tr>
+    <tr><td>Claude Managed Agents for Amazon Bedrock</td><td>Claudeのエージェントを自社のAWSの中で動かす</td><td>プレビュー</td><td>プレビュー中は追加料金なし（モデルとAWSの資源は課金）</td><td>使える</td></tr>
+    <tr><td>Amazon Ergo</td><td>Amazonのオープンウェイトのモデル</td><td>一般提供</td><td>100万トークンあたり入力1.00・出力3.00</td><td>Global推論のみ</td></tr>
+    <tr><td>Amazon Bedrock Gateway・smart routing</td><td>人ごとに使えるモデルとドルの上限、モデルの自動の振り分け</td><td>申込制のプレビュー</td><td>記載なし</td><td>記載なし</td></tr>
+    <tr><td>OpenAIのDaybreakのモデル</td><td>サイバー防御向けのGPT-6系のモデル</td><td>対象の顧客のみ</td><td>記載なし</td><td>記載なし</td></tr>
+    <tr><td>AI cost governance</td><td>AIの支出の画面と予算。Bedrockの新しい支出の遮断</td><td>提供開始（人・グループごとの予算はプレビュー）</td><td>追加料金なし</td><td>使える</td></tr>
+    <tr><td>AgentCoreのコストの見える化</td><td>エージェントのセッションごとの推定コスト</td><td>プレビュー</td><td>記載なし</td><td><strong>対象外</strong></td></tr>
+    <tr><td>AWS Agent Registryのfleet view</td><td>組織の全エージェントの一覧と、ワンクリックの隔離</td><td>一般提供</td><td>月5,000件まで無料、以降1,000件あたり0.40</td><td>使える</td></tr>
+    <tr><td>AgentCore policyの他社のガードレール</td><td>5社のガードレールで、エージェントの外から許可と拒否を決める</td><td>一般提供</td><td>1リクエスト0.000025＋各社のライセンス</td><td>使える</td></tr>
+    <tr><td>AWS Greenlight</td><td>承認した規則で、エージェントの行動を実行前に止める</td><td>プレビュー</td><td>記載なし</td><td><strong>対象外</strong></td></tr>
+    <tr><td>AWS IAM for agents</td><td>エージェントごとに検証できるID</td><td>プレビュー</td><td>EKS側は追加料金なし</td><td>使える</td></tr>
+    <tr><td>Bedrock Guardrailsのstateful guardrails</td><td>複数のやりとりにまたがる攻撃の検知</td><td>申込制のプレビュー</td><td>記載なし</td><td><strong>対象外</strong></td></tr>
+    <tr><td>AWS Assurance</td><td>SOC 2などの規制の証跡を自動で集め続ける</td><td>一般提供</td><td>60日無料、以降1 APUあたり0.10</td><td>使える</td></tr>
+    <tr><td>AWS Continuumの侵入テスト</td><td>デプロイのたびのペネトレーションテスト</td><td>一般提供</td><td>1タスク時間あたり50</td><td>記載なし</td></tr>
+    <tr><td>AWS Continuumのsupply chain・agents・threats</td><td>パッケージの検査、エージェントの棚卸し、脅威への対応</td><td>プレビュー（一部は申込制）</td><td>一部のみ記載</td><td><strong>対象外</strong></td></tr>
+    <tr><td>AWS Context</td><td>業務の用語と数字の計算方法を、エージェントに渡す</td><td>一般提供</td><td>1 agent-unitあたり0.04（一部は無料）</td><td><strong>対象外</strong></td></tr>
+    <tr><td>AWS QuickのDocs</td><td>AIで作る文書の共同編集</td><td>プレビュー</td><td>記載なし</td><td><strong>対象外</strong></td></tr>
+    <tr><td>Kiroのエンタープライズ管理</td><td>Kiroのモデル・MCP・費用の上限を、規則で管理する</td><td>一般提供</td><td>2席以上は1席月20から</td><td>記載なし</td></tr>
+    <tr><td>Amazon Athena powered by DuckDB</td><td>分析のエンジンをDuckDBにする</td><td>プレビュー</td><td>記載なし</td><td>使える</td></tr>
+    <tr><td>AgentCore payments</td><td>エージェントによる決済</td><td>記載なし</td><td>AgentCore側は追加料金なし</td><td><strong>対象外</strong></td></tr>
+    <tr><td>Amazon WorkSpacesのAIエージェント</td><td>仮想デスクトップの中のエージェント</td><td>プレビュー</td><td>プレビュー中は追加料金なし</td><td><strong>対象外</strong></td></tr>
+  </table>
+</div>
+<p>表の東京の欄は、各発表文の対象リージョンと、AgentCoreの<a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html" target="_blank" rel="noopener noreferrer">公式ドキュメントのリージョンの表</a>で分けました。AgentCore policyの他社のガードレールは、発表文に東京の個別の記載がなく、ポリシーの機能が東京に対応しているという表から読み取りました。大阪リージョンはAmazon ErgoのGlobal推論を除き、今回読んだ発表とドキュメントのどれにも記載がありません。</p>
+<p>国外で処理されうる1件は、Amazon Ergoです。東京と大阪から呼べますが、日本の中で処理されるとは限りません（次の次の節で説明します）。</p>
+
+<h2 id="hiyou">AIの費用はどう見えて、どこで止められますか？</h2>
+<p class="answer">AI cost governanceで、Bedrock・AWS Quick・Kiroの支出を1画面で見て、予算とアラートを決められます。追加料金はなく、Bedrockの新しい支出はアカウント単位で止められます。</p>
+<p>AI cost governanceは、AWS Billing and Cost Managementに加わった機能です。アカウント、リージョン、サービス、モデル、IAMの主体、IAM Identity Centerのユーザーとグループの単位で支出を見られます。日・週・月の予算を、組織、リンクアカウント、ユーザーとグループ（プレビュー）に置き、しきい値でアラートを出せます。止める機能には、まだ範囲の制限があります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“At launch, blocking new spend is only available for Bedrock at the account level.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>開始の時点では、新しい支出の遮断は、Bedrockのアカウント単位だけで使えます。</p><footer>出典：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/" target="_blank" rel="noopener noreferrer">AWS What's New：AI cost governance（2026年12月1日）</a></footer></blockquote>
+<p>人ごとに上限を決めるのは、Amazon Bedrock Gatewayです。OktaやMicrosoft Entra ID、IAMにつなぎ、ユーザー・グループ・IAMロールごとに、使えるモデルと日・週・月のドルの上限を決めます。上限に達した依頼はモデルに届く前に止まります。設定の変更はCloudTrailに残り、依頼ごとの記録は自社のS3に出ます。Bedrockの外のモデルの提供元も、自社の認証情報で同じGatewayを通せます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Amazon Bedrock Gateway and smart routing are available in preview for select customers.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Amazon Bedrock Gatewayとsmart routingは、選ばれた顧客向けのプレビューとして提供されます。</p><footer>出典：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener noreferrer">AWS What's New：Amazon Bedrock Gateway and smart routing（2026年12月1日）</a></footer></blockquote>
+<p>smart routingは、同じモデルの系統の中で、依頼ごとに合うモデルを選びます。本番に切り替える前に、選ばれるモデルと見込みの削減額をshadow modeで確かめられます。申込制のプレビューの対象は、AnthropicとOpenAIのモデルです。</p>
+<figure class="fig-inline"><a href="figs/aws-reinvent-2026-ai-hiyou.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/aws-reinvent-2026-ai-hiyou-m.png" width="960" height="1350"><img src="figs/aws-reinvent-2026-ai-hiyou.png" alt="Bedrockのsmart routingの費用の比較。常に一番上のモデルを使う場合を100とすると、AWSの初期の結果は50から60、AWSの発表文が引用するMonday.comの社内評価は43。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>AWSの発表文の数字を、常に一番上のモデルを使う場合を100として並べました。画像を押すと拡大できます。</figcaption></figure>
+<p>この削減幅はAWSと顧客の自己申告で、第三者の検証ではありません。料金はGatewayの製品ページにも書かれていません。モデルを仕事ごとに使い分ける費用の計算は、<a href="../token-model-routing.html">モデルルーティングとは</a>で、各社の自動の振り分けと並べて説明しています。</p>
+<p>エージェントの単位の費用も見えるようになります。AgentCoreのObservabilityでは、セッション・トレース・スパンごとに、モデル・計算・メモリ・Gateway・ツール別の推定コストが出ます。ただしプレビューで、使えるのは米国の3リージョンだけです。AgentCore Evaluationsは、組み込みの評価器で10分の1、独自の評価器で3分の1に値下げされました。適用日は発表文に書かれていません。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="aws-reinvent-2026-ai" data-pos="mid"></div>
+
+<h2 id="model">ClaudeやOpenAIのモデルは、AWSでどう使えるようになりましたか？</h2>
+<p class="answer">Claude Managed Agents for Amazon Bedrockがプレビューで始まり、東京リージョンでも使えます。OpenAIのDaybreakのモデルは対象の顧客だけで、AmazonのErgoは一般提供です。</p>
+<p>Claude Managed Agentsは、Anthropicが作りAWSが運用する、Claudeのエージェントの実行基盤です。長い時間かかる作業をAWSの中で動かし、入出力のデータもAWSの中に置きます。権限はIAMで決め、記録はCloudTrailとCloudWatchで見ます。道具とコードは、自社のAWSアカウントで動きます。</p>
+<ul>
+<li><strong>料金：</strong>プレビューの間は、Claude Managed Agents自体の追加料金はありません。使ったClaudeのモデルとAWSの資源の分だけ課金されます。ドキュメントには、一般提供の時点で料金が変わることがあると書かれています。</li>
+<li><strong>リージョン：</strong>ドキュメントの対応リージョンの表に、Asia Pacific (Tokyo)があります。大阪は表にありません。</li>
+<li><strong>呼び出し：</strong>IAMロールの認証情報でだけ呼べます。IAMユーザーとルートの認証情報では、HTTP 403で断られます（<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html" target="_blank" rel="noopener noreferrer">Bedrockのドキュメント</a>）。</li>
+</ul>
+<p>Amazon Ergoは、ソフトウェア開発とエージェント向けの推論モデルです。重みはHugging Faceで公開され、商用で使えます。Bedrockの料金は、Globalのクロスリージョン推論で100万トークンあたり入力1.00ドル・出力3.00ドルです。米国の中に限るUSのクロスリージョン推論は、1.10ドル・3.30ドルで1割高くなります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Amazon Ergo-1.0 is available through US Geo and Global cross-Region inference only. In-Region inference is not supported.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Amazon Ergo-1.0は、US GeoとGlobalのクロスリージョン推論でだけ使えます。リージョンの中での推論には対応していません。</p><footer>出典：<a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" target="_blank" rel="noopener noreferrer">Amazon Bedrockのドキュメント：Amazon Ergo 1.0のモデルカード</a></footer></blockquote>
+<p>ドキュメントの表では、東京と大阪はGlobalの列にだけ印があります。東京から呼んでも、処理は世界のどこかのリージョンに振られます。データを日本の中で処理する決まりがある業務では、今は使えません。AWSは他社のモデルより速く安いと発表していますが、AWS自身の評価で、第三者の検証ではありません。</p>
+<p>OpenAIのDaybreakのモデル（Daybreak Red: GPT-6 Cyber、Daybreak Blue: GPT-6 Sol・GPT-6 Luna）は、脆弱性の発見やマルウェアの解析などのサイバー防御向けです。OpenAIへのDaybreakの利用の申込みと、AWSのアカウントチームを通した申請の両方が要ります。東京で使えるかは発表文に書かれていません。AWS Marketplaceで生成AIの契約を買う時の請求元と消費税は、<a href="chatgpt-enterprise-aws-marketplace.html">ChatGPT EnterpriseをAWS Marketplaceで買う</a>で確かめた内容が参考になります。</p>
+
+<h2 id="anzen">エージェントの権限と安全では、何が増えましたか？</h2>
+<p class="answer">一般提供で東京でも使えるのは、Agent Registryのfleet view、AgentCore policyの他社のガードレール、AWS Assuranceの3つです。注目のAWS Greenlightは、東京が対象外のプレビューです。</p>
+<ul>
+<li><strong>AWS Agent Registryのfleet view（一般提供）：</strong>組織の全エージェントを1画面で管理します。AgentCoreに加え、AWS Quick、Amazon EKS、AWS DevOps Agentのエージェントも載ります。AgentCore Runtimeのエージェントは、ワンクリックで隔離できます。EKSの未登録のエージェントの表示はプレビューです。社内で見えていないAIの使い方の見つけ方は、<a href="shadow-ai-toha.html">シャドーAIとは</a>にまとめています。</li>
+<li><strong>AgentCore policyの他社のガードレール（一般提供）：</strong>Check Point Lakera Guard、Netskope AI Guardrails、Rubrik Agent Cloud、SentinelOne Prompt Security、Zscaler AI Guardを、エージェントの外の許可と拒否の判断に組み込めます。各社のライセンスは自社で用意します。</li>
+<li><strong>AWS Assurance（一般提供）：</strong>AWSの資源を調べ続け、SOC 2、PCI DSS、NIST 800-53など15を超える規制の枠組みに証跡を対応づけます。60日の無料期間の後は、1 APUあたり0.10ドルです。料金ページの例では、5つの枠組み（1,000の統制）を200の資源に毎日当てると、月6,100.05ドルです。東京で使えます。</li>
+<li><strong>AWS Greenlight（プレビュー）：</strong>手順書や規制から規則を下書きし、矛盾を自動推論で見つけます。承認した規則はエージェントの外で、実行の前に毎回確かめます。既定は拒否です。Claude CodeとCodexのプラグインとしても使えますが、東京と大阪は対象外です。</li>
+<li><strong>AWS IAM for agents（プレビュー）：</strong>エージェントごとに、検証できるIDを持たせます。IAMのポリシーで参照でき、CloudTrailで追えます。</li>
+<li><strong>AWS Continuum：</strong>旧AWS Security Agentの侵入テストが一般提供になり、1タスク時間あたり50ドルです。新しい顧客は2か月、月400タスク時間まで無料です。パッケージの検査、エージェントの棚卸し、脅威への対応はプレビューで、東京は対象外です。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Approved rules are enforced outside the agent, with deterministic checks on every action before it runs.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>承認された規則はエージェントの外で強制され、各操作の実行前に、毎回同じ結果になる検査が行われます。</p><footer>出典：<a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Greenlight（2026年12月1日）</a></footer></blockquote>
+
+<h2 id="kitei">既定でオンになる変更はありますか？</h2>
+<p class="answer">あります。Kiroの新しい顧客はエンタープライズ管理が既定でオンになり、CloudFormationのデータ保護の統制は全アカウントでWarnの既定でオンになりました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“New Kiro customers get enterprise management by default, and existing customers can now opt in from the Kiro console starting today.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Kiroの新しい顧客は既定でエンタープライズ管理を使い、既存の顧客は今日からKiroのコンソールで選んで有効にできます。</p><footer>出典：<a href="https://kiro.dev/blog/enterprise-management/" target="_blank" rel="noopener noreferrer">Kiro公式ブログ：Enterprise management（2026年11月30日）</a></footer></blockquote>
+<p>Kiroのエンタープライズ管理では、モデル・MCP・道具・サンドボックス・費用の上限を、プロファイル・グループ・ユーザーごとに規則で決めます。モデルとAPIキーの作成は、許可する規則がない限り拒否されます。新しくKiroを入れる組織は、開発者がモデルを選べない状態から始まる点を、先に伝えておきます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Data protection controls that check whether a resource is still in use are enabled by default in Warn mode in every account.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>資源がまだ使われているかを確かめるデータ保護の統制が、すべてのアカウントでWarnモードの既定で有効になります。</p><footer>出典：<a href="https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/" target="_blank" rel="noopener noreferrer">AWS What's New：CloudFormation and CDK proactive controls（2026年11月30日）</a></footer></blockquote>
+<p>Warnでは指摘が出るだけで、デプロイは続きます。Failに切り替えると、使われている資源を消すデプロイを止めます。追加料金はありません。このほか、AWS Glue Data Catalogのリネージが、SageMaker AIと対応するバージョンのEMR・Glueで既定でオンになりました。94件の発表文を読んだ範囲では、今週のre:Inventに関わる提供終了の告知は見つかりませんでした。名前の変更は、AWS Security AgentがAWS Continuum for penetration testingになった1件です。</p>
+
+<h2 id="kimeru">情シスは今週、何を決めますか？</h2>
+<p class="answer">AIの支出の画面を開いて予算を置き、Amazon Ergoの処理が日本の外に出てよいかを決めることから始めます。どちらも申込みが要らず、今日から手を付けられます。</p>
+<figure class="fig-inline"><a href="figs/aws-reinvent-2026-ai-kimeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/aws-reinvent-2026-ai-kimeru-m.png" width="960" height="2034"><img src="figs/aws-reinvent-2026-ai-kimeru.png" alt="情シスが今週決める5つ。1 AIの支出の画面を開く、2 Ergoの扱いを決める、3 Claudeのエージェントを東京で試す、4 申込制の物に申し込むか、5 既定オンの変更を確かめる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>TechWorkerの提案を5つの手順にしました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>会社の状況</th><th>まず決めること</th></tr>
+    <tr><td>BedrockでAIを使い、費用の上限が無い</td><td>AI cost governanceで予算とアラートを置く。人ごとの上限が要るなら、Bedrock Gatewayの申込みを検討する</td></tr>
+    <tr><td>データを日本の中で処理する決まりがある</td><td>Amazon Ergoを使わない、または対象外の業務に限ると決めて、利用の規程に書く</td></tr>
+    <tr><td>Claudeのエージェントを社内で試したい</td><td>Claude Managed Agentsを東京リージョンのプレビューで試す。IAMロールと記録の見方を先に決める</td></tr>
+    <tr><td>エージェントが部署ごとに増えている</td><td>Agent Registryのfleet viewで一覧にし、隔離の手順と担当を決める</td></tr>
+    <tr><td>Kiroを新しく入れる</td><td>既定で拒否になるモデルとAPIキーの規則を、入れる前に書く</td></tr>
+  </table>
+</div>
+<p>表と次の5つの手順は、公式情報をもとにしたTechWorkerの提案で、AWSの公式の手順ではありません。</p>
+<ol>
+<li><strong>AIの支出の画面を開く：</strong>Billing and Cost ManagementのAI Cost Dashboardで、Bedrock・Quick・Kiroの支出を確かめ、月の予算とアラートを置きます。</li>
+<li><strong>Ergoの扱いを決める：</strong>東京からはGlobal推論だけになる点を、データの所在地の規程と照らします。</li>
+<li><strong>Claudeのエージェントを試す：</strong>Claude Managed Agentsを東京のプレビューで1業務だけ試し、一般提供の時の料金の変更に備えて、試した期間の使用量を残します。</li>
+<li><strong>申込制の物に申し込むか決める：</strong>Bedrock Gateway、Bedrock Guardrailsのstateful guardrails、Continuumの各機能は申込制です。東京が対象外の物は、米国のリージョンで試すかも合わせて決めます。</li>
+<li><strong>既定オンの変更を確かめる：</strong>KiroとCloudFormationの既定が、自社の開発の流れを止めないかを確かめます。</li>
+</ol>
+<p>Microsoft 365のCopilotの側でも、11月のIgniteで管理者が決める変更が出ています。両方を使う会社は<a href="ignite-2026-copilot.html">Microsoft Ignite 2026のCopilotまとめ</a>と並べて読むと、今月の作業をまとめられます。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">re:Invent 2026の発表は日本語の公式情報でも読めますか？</div><p class="a">12月2日の朝の時点では、AWSの公式の日本語ブログに、KiroやAWS Quickの解説の訳などが一部あるだけです。Bedrock Gateway、AWS Greenlight、Amazon Ergoの日本語の訳は、まだ見つかりませんでした。正確な条件は、英語のWhat's Newの発表文で確かめるのが確実です。</p></div>
+<div class="faq"><div class="q">Claude Managed Agents for Amazon Bedrockの料金は、いくらですか？</div><p class="a">プレビューの間は、Claude Managed Agents自体の追加料金はありません。使ったClaudeのモデルとAWSの資源の分だけ課金されます。一般提供の時点で料金が変わることがあると、ドキュメントに書かれています。</p></div>
+<div class="faq"><div class="q">Amazon Ergoを東京リージョンで使うと、日本の中で処理されますか？</div><p class="a">日本の中で処理されるとは限りません。東京と大阪からはGlobalのクロスリージョン推論でだけ呼べて、リージョンの中の推論には対応していません。米国の中に限るUSのクロスリージョン推論は、料金が1割高くなります。</p></div>
+<div class="faq"><div class="q">AIの費用はどこまで自動で止められますか？</div><p class="a">AI cost governanceで新しい支出を止められるのは、開始の時点ではBedrockのアカウント単位だけです。ユーザーとグループごとの予算はプレビューです。人ごとにドルの上限で止めるには、申込制のプレビューのAmazon Bedrock Gatewayが要ります。</p></div>
+<div class="faq"><div class="q">Data & AIの基調講演の発表はこの記事に入っていますか？</div><p class="a">入っていません。Data & AIの基調講演は現地時間12月2日8時30分（日本時間12月3日1時30分）からで、この記事は12月2日の朝までの公式の発表をまとめています。その後の発表はAWSのWhat's Newで確かめてください。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">AI Cost Dashboardを開いて月の予算を置き、Amazon Ergoを使ってよい業務を決めることから始めます。</p>
+<ol>
+<li>Billing and Cost ManagementでAIの支出を確かめ、予算とアラートを置きます。</li>
+<li>データの所在地の規程と照らして、Ergoを使ってよい業務を決めます。</li>
+<li>Claude Managed Agentsを試す業務を1つ選び、IAMロールと記録の見方を決めます。</li>
+</ol>
+<p>TechWorkerでは、生成AIの研修を受講者の実際の業務1本から組みます。エージェントに任せる範囲、費用の上限、人が確かめる所を業務ごとに決め、30日後に使った人の割合と1件の時間を測って報告します。検討段階のご相談だけでも歓迎です。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="aws-reinvent-2026-ai" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月2日（日本時間の朝）。AWSのWhat's Newの11月29日以降の発表94件、AWS News Blogの3本、aboutamazon.comのニュースブリーフ、製品の料金ページとドキュメントを読みました。扱うのは現地時間12月1日のCEOの基調講演までで、12月2日以降の基調講演の発表は入っていません。料金は米ドルの表記で、消費税は含みません。東京の欄は、発表文かドキュメントに東京の記載があるかで分けたTechWorkerの集計です。AWSと顧客が示した削減幅と性能は自己申告で、第三者の検証ではありません。会社の状況ごとの目安と5つの手順はTechWorkerの提案です。提供状態と料金は変わることがあるため、使う時点で公式情報を確認してください。</p>
+<ol class="source-list"><li><a href="https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates" target="_blank" rel="noopener noreferrer">aboutamazon.com：AWS re:Invent News Briefing（2026年12月1日更新）</a></li><li><a href="https://aws.amazon.com/events/reinvent/sessions/keynotes/" target="_blank" rel="noopener noreferrer">AWS re:Invent：Keynotes</a></li><li><a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/" target="_blank" rel="noopener noreferrer">AWS News Blog：AWS builds for more ambitious agents（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank" rel="noopener noreferrer">AWS News Blog：AWS is making a higher standard of security possible（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/" target="_blank" rel="noopener noreferrer">AWS What's New：Claude Managed Agents in Amazon Bedrock（プレビュー、2026年12月1日）</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html" target="_blank" rel="noopener noreferrer">Amazon Bedrock User Guide：Claude Managed Agents</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-ergo-open-weight-foundation-model-amazon-bedrock/" target="_blank" rel="noopener noreferrer">AWS What's New：Amazon Ergo（2026年12月1日）</a></li><li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html" target="_blank" rel="noopener noreferrer">Amazon Bedrock User Guide：Amazon Ergo 1.0のモデルカード</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview/" target="_blank" rel="noopener noreferrer">AWS What's New：Amazon Bedrock Gateway and smart routing（2026年12月1日）</a></li><li><a href="https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs" target="_blank" rel="noopener noreferrer">aboutamazon.com：Amazon Bedrock Gateway and smart routing</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/" target="_blank" rel="noopener noreferrer">AWS What's New：AI cost governance（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-agent-fleet-cost-visibility/" target="_blank" rel="noopener noreferrer">AWS What's New：AgentCore agent fleet cost visibility（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-agent-registry-fleet-view-governance/" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Agent Registry fleet view（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/agentcore-policy-3-p-guardrails/" target="_blank" rel="noopener noreferrer">AWS What's New：AgentCore policy third-party guardrails（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Greenlight（プレビュー、2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iam-agent-workload-identity/" target="_blank" rel="noopener noreferrer">AWS What's New：AWS IAM agent and workload identity（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/bedrock-guardrails-stateful-guardrails-preview/" target="_blank" rel="noopener noreferrer">AWS What's New：Amazon Bedrock Guardrails stateful guardrails（2026年11月29日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assurance-ga/" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Assurance（一般提供、2026年12月1日）</a></li><li><a href="https://aws.amazon.com/assurance/pricing/" target="_blank" rel="noopener noreferrer">AWS Assurance Pricing</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-continuous-pentest-ga/" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Continuum continuous penetration testing（2026年12月1日）</a></li><li><a href="https://aws.amazon.com/continuum/pricing/" target="_blank" rel="noopener noreferrer">AWS Continuum Pricing</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/" target="_blank" rel="noopener noreferrer">AWS What's New：AWS Context（一般提供、2026年12月1日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/openai-daybreak-red-6-cyber-blue-6-sol-luna-on-amazon-bedrock/" target="_blank" rel="noopener noreferrer">AWS What's New：OpenAI Daybreak models on Amazon Bedrock（2026年12月1日）</a></li><li><a href="https://kiro.dev/blog/enterprise-management/" target="_blank" rel="noopener noreferrer">Kiro Blog：Enterprise management（2026年11月30日）</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-cdk-proactive-controls/" target="_blank" rel="noopener noreferrer">AWS What's New：CloudFormation and CDK proactive controls（2026年11月30日）</a></li><li><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html" target="_blank" rel="noopener noreferrer">Amazon Bedrock AgentCore Developer Guide：Supported AWS Regions</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>エージェントに任せる範囲と費用の上限を、研修で決めます。</h3>
+    <p>受講者の実際の業務1本を選び、エージェントに任せる範囲、費用の上限、人が確かめる所を研修当日に決めます。30日後に使った人の割合と1件の時間を数で測って報告します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=aws-reinvent-2026-ai&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../kenshu/">← 導入ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="../token-model-routing.html" class="related-card"><span class="rc-cat">料金と計算</span><div class="rc-title">モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け</div></a>
+    <a href="chatgpt-enterprise-aws-marketplace.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">ChatGPT EnterpriseをAWS Marketplaceで買う｜請求元・消費税・EDP枠と稟議で確かめること</div></a>
+    <a href="ignite-2026-copilot.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Microsoft Ignite 2026のCopilotまとめ｜管理者が見る発表とAgent 365・ライセンスの変更</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Amazon Web Services, Inc.、Anthropic、OpenAIとの提携・後援・承認を受けたものではありません。Amazon Web Services、AWS、Amazon Bedrock、Amazon Ergo、Kiroほか本記事に記載のAWSの製品名は、Amazon.com, Inc.またはその関連会社の商標です。ClaudeはAnthropicの商標です。OpenAI、GPTはOpenAIの商標です。そのほかの会社名・製品名は各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>

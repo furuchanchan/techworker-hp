@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】 — TechWorker</title>
+<meta name="description" content="ClaudeのMicrosoft 365コネクタで、メール送信や予定の作成などの書き込みの道具の既定が2026年12月9日以降に変わります。対象の組織、11個の道具、常に許可・承認が必要・ブロックの選び方、Entraの権限の承認を公式情報（12月2日確認）で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-microsoft-365-write-tools">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】">
+<meta property="og:description" content="ClaudeのMicrosoft 365コネクタで、メール送信や予定の作成などの書き込みの道具の既定が2026年12月9日以降に変わります。対象の組織、11個の道具、常に許可・承認が必要・ブロックの選び方、Entraの権限の承認を公式情報（12月2日確認）で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-microsoft-365-write-tools.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-microsoft-365-write-tools">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-microsoft-365-write-tools.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】", "description": "ClaudeのMicrosoft 365コネクタで、メール送信や予定の作成などの書き込みの道具の既定が2026年12月9日以降に変わります。対象の組織、11個の道具、常に許可・承認が必要・ブロックの選び方、Entraの権限の承認を公式情報（12月2日確認）で整理します。", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "image": "https://techworker.co.jp/media/kenshu/covers/claude-microsoft-365-write-tools.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-microsoft-365-write-tools", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector", "https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide", "https://support.claude.com/en/articles/15183774-connect-to-microsoft-365", "https://claude.com/docs/connectors/microsoft/365", "https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities", "https://support.claude.com/en/articles/12138966-release-notes", "https://learn.microsoft.com/en-us/graph/permissions-reference", "https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "ClaudeのMicrosoft 365コネクタの書き込み", "item": "https://techworker.co.jp/media/kenshu/claude-microsoft-365-write-tools"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "12月9日以降、Claudeが勝手にメールを送るようになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "管理者が設定していない道具は、承認が必要になります。チャットとCoworkでは、送る前に利用者に確かめます。自動で承認するモードでは、自動の確認が危険と判定した場合か、組織が承認を求めている場合を除き、確かめずに動くことがあります。この確認は危険な操作を見逃すことがあります。管理者が常に許可にした道具は、このモードや一部の予約したタスクで、誰にも聞かずに使われることがあります。"}}, {"@type": "Question", "name": "今ブロックにしておけば、12月9日以降も止まったままですか？", "acceptedAnswer": {"@type": "Answer", "text": "はい。管理者が保存した設定は残り、ブロックにした道具はブロックのままです。Microsoft 365のコネクタを2つ以上足している組織は、それぞれのコネクタで保存します。"}}, {"@type": "Question", "name": "コネクタを外して足し直すと、対象外になりますか？", "acceptedAnswer": {"@type": "Answer", "text": "ふつうはなりません。公式のページは、外して足し直しても元の足した日がふつうは保たれ、11個の道具の制限も外れないと書いています。"}}, {"@type": "Question", "name": "Claudeが送ったメールだと、あとで分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "Claudeが送るメールには、エージェントが送ったことを示すヘッダーが付きます。コネクタのGraph APIの呼び出しは、組織のMicrosoft 365の監査ログにも残ります。予定・ファイル・Teamsのメッセージには、今はヘッダーのような印が付きません。"}}, {"@type": "Question", "name": "Claude for Outlookのアドインも、同じように変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "12月9日の変更が書かれているのは、Microsoft 365コネクタのページです。Claude for Outlookはアドインで、管理の手順は別のページにあります。アドインの設定はそちらのページで確かめてください。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>ClaudeのMicrosoft 365コネクタの書き込み</nav>
+  <img class="art-hero-cover" src="covers/claude-microsoft-365-write-tools.png" alt="ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】</h1>
+  <p class="dek">ClaudeのMicrosoft 365コネクタは、12月9日以降に書き込みの道具の既定が変わります。対象の組織、制限が外れる11個の道具、管理者が先に保存する設定、Microsoft Entraでの権限の承認を、2026年12月2日に確かめた公式情報で整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.02</span><span class="dot">·</span><span>読了 10分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#kawaru">12月9日に何が変わりますか？</a>
+      <a href="#taisho">自社の組織は対象ですか？</a>
+      <a href="#dougu">どの道具が変わりますか？</a>
+      <a href="#settei">管理者はどこで、何を選びますか？</a>
+      <a href="#entra">Microsoft側では何が要りますか？</a>
+      <a href="#kiroku">Claudeが書き込んだ記録は、どこで確かめますか？</a>
+      <a href="#kimeru">12月9日までに、何を決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>ClaudeのMicrosoft 365コネクタは、2026年12月9日以降に書き込みの道具の既定が変わります。対象は11月9日より前にこのコネクタを足したTeamとEnterpriseの組織です（HIPAAを有効にしている組織を除きます）。</p>
+<ul>
+<li><strong>変わること：</strong>既定でブロックされたまま、管理者が変えていない書き込みの道具は、オンになって承認が必要の状態になります。メールの送信など11個の道具は、管理者が常に許可にした物だけ、利用者も常に許可を選べるようになります。</li>
+<li><strong>変わらないこと：</strong>管理者が保存した設定と、コネクタ全体のブロックは残ります。この変更は書き込みの道具が対象です。読む道具と探す道具は、書き込みを有効にしてもしなくても同じ動きです。</li>
+<li><strong>今週決めること：</strong>使わせない道具は12月9日より前にブロックで保存します。書き込みの権限をMicrosoft Entraで承認していないテナントでは、Claudeの側でオンにしても道具は動きません。</li>
+</ul>
+<p>AnthropicのClaude Help Centerの3ページ（いずれも2026年12月1日更新）を12月2日に読み、その内容をもとにまとめます。TechWorkerの組織では、このコネクタをまだつないでいません。</p>
+
+<h2 id="kawaru">12月9日に何が変わりますか？</h2>
+<p class="answer">管理者が変えていない書き込みの道具が、承認が必要の状態でオンになります。公式の書き方は12月9日以降（on or after）で、当日に切り替わるとは書かれていません。</p>
+<p>Anthropicは設定のページで次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Write tools that are still blocked by default, and that you have not changed, will be turned on and set to Needs approval. To keep a tool off, set it to Blocked.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>既定でブロックされたままで、管理者が変えていない書き込みの道具は、オンになり、承認が必要に設定されます。道具を止めたままにするには、ブロックに設定してください。</p><footer>出典：<a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener noreferrer">Claude Help Center：Set up the Microsoft 365 connector（2026年12月1日更新、12月2日確認）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/claude-microsoft-365-write-tools-kawaru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-microsoft-365-write-tools-kawaru-m.png" width="960" height="1382"><img src="figs/claude-microsoft-365-write-tools-kawaru.png" alt="12月9日までと以降の比較。既定でブロックの書き込みの道具は、使えない状態から、オンで承認が必要の状態に変わる。11個の道具の常に許可は、11月9日以降に管理者が常に許可にした道具だけ利用者が選べる状態から、制限が外れ、個別の設定が無ければ承認が必要になる。管理者が保存した設定はそのまま。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の変更点を表にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>変更は2つが重なっています。</p>
+<ol>
+<li><strong>既定でブロックの書き込みの道具：</strong>書き込みの機能（7月7日）か、Teamsの書き込み（9月）が出る前からコネクタを使っていた組織では、一部の書き込みの道具が既定でブロックされています。管理者が触っていなければ、12月9日以降にオンになり、利用者が使うたびに確かめる状態になります。</li>
+<li><strong>11個の道具の制限：</strong>メールの送信など11個の道具は、管理者が11月9日以降に常に許可で保存した道具を除き、利用者は常に許可を選べません。チャットとCoworkでは、使うたびに利用者に確かめます。12月9日以降、Anthropicはこの制限を外します。管理者が個別に設定していない道具は、コネクタ全体の既定が制限なしでも、承認が必要になります。</li>
+</ol>
+<p>管理者が保存した設定は、どの段でも残ります。ブロックにした道具はブロックのままで、コネクタ全体をブロックしていれば、その道具もすべてブロックのままです。設定は今すぐ変えられ、保存するとすぐに効きます。</p>
+<p>同じ12月9日には、別の既定の変更もあります。新しいバージョンのプロジェクト（beta）が、対象のTeamの組織で12月9日から既定でオンになり始めます。止めたままにするには、オーナーが無効のままにする選択（Keep disabled）を選びます（<a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener noreferrer">リリースノート</a>の2026年11月30日の項）。</p>
+
+<h2 id="taisho">自社の組織は対象ですか？</h2>
+<p class="answer">TeamかEnterpriseの契約で、11月9日より前にコネクタを足し、HIPAAを有効にしていなければ対象です。</p>
+<figure class="fig-inline"><a href="figs/claude-microsoft-365-write-tools-taisho.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-microsoft-365-write-tools-taisho-m.png" width="960" height="2007"><img src="figs/claude-microsoft-365-write-tools-taisho.png" alt="対象を見分ける3つの条件。プランがTeamかEnterprise、11月9日より前にコネクタを足した、HIPAAを有効にしていない。3つとも当てはまる組織が12月9日の変更の対象。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の3つの条件を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>組織の状態</th><th>12月9日の変更</th></tr>
+    <tr><td>Team・Enterpriseで、11月9日より前にコネクタを足した</td><td>対象</td></tr>
+    <tr><td>Team・Enterpriseで、11月9日より後に初めて足した</td><td>対象外（11個の道具の制限がもともと無い）</td></tr>
+    <tr><td>HIPAAを有効にしたTeam・Enterprise</td><td>対象外（既定でブロックの道具はオンにならず、11個の道具の制限も外れない。通知も届かない）</td></tr>
+    <tr><td>Free・Pro・Max・Ultraで、個人のMicrosoftアカウントをつなぐ</td><td>管理者の設定が無い。つないだ時点で書き込みの道具を使える</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center：Set up the Microsoft 365 connector、Microsoft 365 connector security guide（2026年12月1日更新、12月2日確認）</p>
+<p>コネクタを外して足し直しても、対象からは外れません。公式のページは、足し直しても元の足した日がふつうは保たれると書いています。11月9日より後に初めて足した組織では、管理者が道具ごとに常に許可・承認が必要・ブロックを選べます。</p>
+
+<h2 id="dougu">どの道具が変わりますか？</h2>
+<p class="answer">常に許可の制限が外れるのは、Outlookのメール4個、予定4個、Teams3個の計11個です。書き込みの道具は全部で35個あります。</p>
+<figure class="fig-inline"><a href="figs/claude-microsoft-365-write-tools-dougu.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-microsoft-365-write-tools-dougu-m.png" width="960" height="2039"><img src="figs/claude-microsoft-365-write-tools-dougu.png" alt="常に許可の制限が外れる11個の道具。Outlookのメールは送信・転送・下書きの送信・自動返信の設定の4個、Outlookの予定は作成・変更・削除・招待への返答の4個、Teamsはチャットへの送信・チャネルへの投稿・返信の3個。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の11個の道具を、種類ごとに数えました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>道具（公式の識別子）</th><th>できること</th><th>Microsoftの権限</th></tr>
+    <tr><td>outlook_send_mail</td><td>本人としてメールを送る</td><td>Mail.Send</td></tr>
+    <tr><td>outlook_forward_mail</td><td>既存のメールを転送する</td><td>Mail.Send</td></tr>
+    <tr><td>outlook_send_draft</td><td>下書きを送る</td><td>Mail.Send</td></tr>
+    <tr><td>outlook_set_vacation</td><td>自動返信（不在の返信）を設定する</td><td>MailboxSettings.ReadWrite</td></tr>
+    <tr><td>outlook_create_event</td><td>予定を作る</td><td>Calendars.ReadWrite</td></tr>
+    <tr><td>outlook_update_event</td><td>予定を変える</td><td>Calendars.ReadWrite</td></tr>
+    <tr><td>outlook_delete_event</td><td>予定を消す</td><td>Calendars.ReadWrite</td></tr>
+    <tr><td>outlook_respond_to_event</td><td>招待に承諾・辞退・仮承諾で答える</td><td>Calendars.ReadWrite</td></tr>
+    <tr><td>teams_send_chat_message</td><td>既存のチャットにメッセージを送る</td><td>ChatMessage.Send</td></tr>
+    <tr><td>teams_send_channel_message</td><td>チャネルに投稿する、またはスレッドに返信する</td><td>ChannelMessage.Send</td></tr>
+    <tr><td>teams_reply_channel_message</td><td>チャネルのスレッドに返信する</td><td>ChannelMessage.Send</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center：Microsoft 365 connector security guideの書き込みの道具の表（2026年12月1日更新、12月2日確認）。管理画面での表示名は確かめていません。</p>
+<p>残りの24個は、メールの下書きの作成・更新・削除、メールを削除済みアイテムへ移す・戻す道具（3個）、カテゴリや受信ルールの設定、SharePointとOneDriveのファイルの作成・置き換え・移動・削除、Teamsの新しいチャットの開始などです。ファイルの削除はごみ箱へ移す動きで、完全には消しません。Teamsの新しいチャットの開始は11個に入らず、管理者が常に許可にできます。</p>
+<p>書き込みの道具には、公式に次の決まりがあります。</p>
+<ul>
+<li>添付ファイルは送信・転送・下書きのどれでも扱えません。</li>
+<li>Claudeが送るメールには、エージェントが送ったことを示すヘッダーが付きます。予定・ファイル・Teamsのメッセージには、今は印が付きません。</li>
+<li>書き込み・送信・宛先の数に、利用者ごとの上限があります。上限の数は公式の3ページには書かれていません。</li>
+<li>予定を作ったり変えたりすると、Microsoft 365が出席者に招待や更新の通知を自動で送ります。</li>
+</ul>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-microsoft-365-write-tools" data-pos="mid"></div>
+
+<h2 id="settei">管理者はどこで、何を選びますか？</h2>
+<p class="answer">Claudeの組織設定のコネクタの画面で、Microsoft 365の書き込みの道具ごとに、常に許可・承認が必要・ブロックの3つから選びます。保存するとすぐに効きます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>段</th><th>動き</th></tr>
+    <tr><td>常に許可（Always allow）</td><td>誰にも聞かずに使うことがある。自動で承認するモードや、一部の予約したタスク（自動で承認する設定のクラウドの予約タスク、Claude Codeのルーチン）でも使われる。11個の道具は、管理者が常に許可にすると利用者も常に許可を選べるが、自動で承認するモードの外では、利用者が選ぶまでClaudeは確かめる</td></tr>
+    <tr><td>承認が必要（Needs approval）</td><td>利用者が使うたびに確かめる。予約したタスクでは使えなくなることがある</td></tr>
+    <tr><td>ブロック（Blocked）</td><td>使えない</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center：Set up the Microsoft 365 connector（2026年12月1日更新、12月2日確認）。日本語の画面名は日本語版のページの表記です。</p>
+<p>11月9日より前にコネクタを足した組織では、Teamsの送信・投稿・返信の道具は、基本は承認が必要かブロックから選びます。この道具に関する通知が管理画面に出ている組織は、Review write tools、Review tool restrictions、またはToolsのタブで、11個の道具を今すぐ常に許可にできます。常に許可で保存した道具は、その場で制限が外れ、利用者も常に許可を選べます。</p>
+<p>場所は、組織設定（Organization settings）のコネクタ（Connectors）の画面です。Microsoft 365を開くと、コネクタ全体の既定（Default restriction）の行と、道具ごとの設定があります。道具ごとの設定が、コネクタ全体の既定より優先されます。コネクタ全体の既定を制限なしにしても、既定でブロックの道具はオンになりません。</p>
+<p>11個の道具を利用者にも常に許可で使わせるかは、管理者が決めます。公式は次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Users can choose Always allow for one of these tools only if you set that tool to Always allow.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>利用者がこれらの道具のどれかで常に許可を選べるのは、管理者がその道具を常に許可に設定した場合だけです。</p><footer>出典：<a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener noreferrer">Claude Help Center：Set up the Microsoft 365 connector（2026年12月1日更新、12月2日確認）</a></footer></blockquote>
+<p>設定のときは、次の3点に気をつけます。</p>
+<ul>
+<li>Microsoft 365のコネクタを2つ以上足している組織は、それぞれのコネクタで保存します。11月9日より前に常に許可で保存した道具は、保存し直すまで制限が外れません。</li>
+<li>Enterpriseでは、カスタムロールで一部の人だけに書き込みの道具を許せます。ロールの権限とこの画面の設定のうち、厳しい方が効きます。</li>
+<li>Coworkで利用者が常に許可を選ぶには、組織設定でコネクタの道具に常に許可を許す設定（Allow “Always allow” for connector tools）もオンにします。この設定の既定はオフです。</li>
+</ul>
+
+<h2 id="entra">Microsoft側では何が要りますか？</h2>
+<p class="answer">書き込みの機能が出る前にコネクタへ同意したテナントでは、Microsoft Entraの管理者が、追加された権限を1回承認します。承認するまで、書き込みの道具は権限のエラーで止まります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“If your tenant approved the connector before a write permission (mail, calendar, mailbox settings, file writes, or Teams messages) was added, a Microsoft Entra Global Administrator or Application Administrator approves the added permissions once for the tenant. Reconnecting doesn't add them.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>テナントが、書き込みの権限（メール、予定、メールボックスの設定、ファイルの書き込み、Teamsのメッセージ）が足される前にコネクタを承認していた場合は、Microsoft Entraのグローバル管理者かアプリケーション管理者が、足された権限をテナントで1回承認します。つなぎ直しても権限は足されません。</p><footer>出典：<a href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener noreferrer">Claude Docs：Microsoft 365（2026年12月2日確認）</a></footer></blockquote>
+<p>書き込みの機能は2026年7月7日に出て、Teamsへの書き込みは2026年9月に加わりました。その前に同意したテナントが、この承認の対象です。書き込みの道具が使う権限は、次の8つです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:520px">
+    <tr><th>権限</th><th>使う道具</th></tr>
+    <tr><td>Mail.Send</td><td>メールの送信・転送・下書きの送信</td></tr>
+    <tr><td>Mail.ReadWrite</td><td>下書きの作成・更新・削除、メールを削除済みアイテムへ移す・戻す、カテゴリの付け外し</td></tr>
+    <tr><td>Calendars.ReadWrite</td><td>予定の作成・変更・削除・返答</td></tr>
+    <tr><td>MailboxSettings.ReadWrite</td><td>カテゴリの作成・変更・削除、受信ルール、自動返信</td></tr>
+    <tr><td>Files.ReadWrite.All</td><td>OneDriveとSharePointのファイルとフォルダ</td></tr>
+    <tr><td>ChatMessage.Send</td><td>Teamsのチャットへの送信</td></tr>
+    <tr><td>ChannelMessage.Send</td><td>Teamsのチャネルへの投稿・返信</td></tr>
+    <tr><td>Chat.Create</td><td>Teamsの新しいチャットの開始</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center：Set up the Microsoft 365 connector、Microsoft 365 connector security guide（2026年12月1日更新、12月2日確認）</p>
+<p>承認は、Anthropicが案内する管理者の同意のURLを、グローバル管理者かアプリケーション管理者が開き、表示された権限の一覧を承認して行います。承認できたかは、移動先のアドレスにadmin_consent=Trueが入っているかで確かめます。Entra管理センターのエンタープライズ アプリケーション（M365 MCP Server for Claude）の権限の画面にあるGrant admin consentからも、同じ一覧を承認できます。ただしこの画面には、まだ承認していない権限は表示されません。使える人を絞るときは、M365 MCP Server for ClaudeとM365 MCP Client for Claudeの2つのアプリの両方で、割り当てを必須にして対象の人やグループを割り当てます。</p>
+<p>書き込みだけを止めたいときは、Entraで書き込みの権限を取り消せます。ただし、管理者の同意をもう一度実行すると、取り消した権限もすべて戻ります。</p>
+<p>条件付きアクセスは、接続した後の要求がAnthropicの送信元IPから届きます。そのため、場所やネットワークで絞るポリシーとサインインの頻度のポリシーは、そのままでは使えません（Anthropicの検証の結果として、セキュリティガイドに書かれています）。公式は、AnthropicのIPの範囲をそのポリシーの除外に入れる方法を案内しています。ただし除外すると、コネクタの全メンバーの通信にそのポリシーが効かなくなります。デバイスの準拠を求めるポリシーには、この除外を使いません。グループ、MFA、デバイスの準拠のポリシーは使えます。</p>
+<p>なお、Microsoftの<a href="https://learn.microsoft.com/en-us/graph/permissions-reference" target="_blank" rel="noopener noreferrer">権限の一覧</a>では、この8つの委任の権限は、どれも管理者の同意が必須ではありません。一方、コネクタが読み取りに使うChannelMessage.Read.All・ChatMember.Read・OnlineMeetingTranscript.Read.Allは、管理者の同意が必須の権限です。Anthropicは、テナントで管理者が1回同意する手順を案内しています。</p>
+
+<h2 id="kiroku">Claudeが書き込んだ記録は、どこで確かめますか？</h2>
+<p class="answer">コネクタがMicrosoft Graphを呼んだ記録は、組織のMicrosoft 365の監査ログに残ります。Anthropicの側も、認証と道具の実行を記録しています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“All Graph API calls made by the connector are logged in your organization's Microsoft 365 audit log, which you can access through the M365 Compliance Center.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>コネクタが行うGraph APIの呼び出しは、すべて組織のMicrosoft 365の監査ログに記録され、M365のコンプライアンス センターで見られます。</p><footer>出典：<a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener noreferrer">Claude Help Center：Microsoft 365 connector security guide（2026年12月1日更新、12月2日確認）</a></footer></blockquote>
+<p>監査ログには、日時・利用者・操作・対象が残り、保存の期間は組織の監査ログの設定に従います。情報の扱いについて、公式は次のことも書いています。</p>
+<ul>
+<li>コネクタは、質問の途中で要る時にだけデータを取りに行き、ファイルの中身をコネクタの側にためておきません。ただし、保存されたチャットに含まれる道具の呼び出しの結果は残ります。</li>
+<li>権限は委任の権限で、Claudeは利用者本人が見られる物だけを読み書きします。SharePointの共有設定は越えられません。</li>
+<li>コネクタはMicrosoft Purviewのデータ損失防止（DLP）のポリシーを自分では確かめません。</li>
+<li>Enterpriseでは、指定した秘密度ラベルが付いたWord・Excel・PowerPoint・PDF・MP4のファイルとメールを、Claudeが読めないようにできます（beta）。テキストファイルや画像などの形式、予定、Teamsのメッセージは確認の対象外です。検索の結果には、Microsoftの検索インデックスにラベルが入るまで、遮断した物のファイル名やメールの件名が出ることがあります。</li>
+</ul>
+
+<h2 id="kimeru">12月9日までに、何を決めますか？</h2>
+<p class="answer">自社が対象かを確かめ、使わせない道具をブロックで保存し、Entraで書き込みの権限を承認するかを決めます。TechWorkerは、11個の道具を承認が必要から始めることを勧めます。</p>
+<figure class="fig-inline"><a href="figs/claude-microsoft-365-write-tools-kimeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-microsoft-365-write-tools-kimeru-m.png" width="960" height="1916"><img src="figs/claude-microsoft-365-write-tools-kimeru.png" alt="12月9日までに決める5つ。対象か確かめる、道具ごとに段を保存する、使える人を絞る、Entraで権限を承認するか決める、記録の見方を決める。順番はTechWorkerの提案。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>本文の5つの手順を図にしました。順番はTechWorkerの提案です。画像を押すと拡大できます。</figcaption></figure>
+<p>会社の状況ごとの設定の目安は、次のとおりです。これは本文の公式の仕様からTechWorkerが組んだ案で、公式の推奨ではありません。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>会社の状況</th><th>12月9日より前にすること</th></tr>
+    <tr><td>書き込みはまだ使わせない</td><td>書き込みの道具をブロックで保存する。読む・探す道具はそのまま使える。コネクタ全体をブロックにすると、道具はすべてブロックのままになる</td></tr>
+    <tr><td>一部の部署で試す</td><td>11個は承認が必要で保存する。Enterpriseはカスタムロールで試す人に絞る。TeamはEntraの割り当てでコネクタを使う人を絞る</td></tr>
+    <tr><td>全社で使う</td><td>送信・予定・Teamsへの投稿は承認が必要のまま。予約したタスクで送る業務がある道具だけ、持ち主と記録の見方を決めてから常に許可にする</td></tr>
+  </table>
+</div>
+<p>手順は次の5つです。</p>
+<ol>
+<li><strong>対象かを確かめる：</strong>契約、コネクタを足した日、HIPAAの有無を見ます。</li>
+<li><strong>道具ごとに段を保存する：</strong>11個の道具と、既定でブロックの道具を、1つずつ保存します。コネクタが複数あれば、それぞれで保存します。</li>
+<li><strong>使える人を絞る：</strong>Enterpriseは、カスタムロールで書き込みの道具を使える人だけに絞れます。Teamは、Entraの割り当てでコネクタそのものを使える人を絞ります。この場合、読む・探す道具も割り当てた人だけになります。</li>
+<li><strong>Entraで権限を承認するかを決める：</strong>書き込みを使うなら、追加の権限をテナントで1回承認します。使わないなら、承認しないままでも構いません。</li>
+<li><strong>記録の見方を決める：</strong>Microsoft 365の監査ログで、Claudeの書き込みを誰が見るかを決めます。</li>
+</ol>
+<p>社員がAIに渡してよい情報の決め方は、<a href="shadow-ai-toha.html">シャドーAIとは</a>で扱っています。</p>
+
+<p data-rel-links>Google Workspaceで同じように承認と保存先を確かめる手順は、<a href="claude-google-workspace-trial.html">ClaudeをGoogle Docs・Sheets・Slidesで使う</a>にまとめています。Enterpriseのセキュリティの設定を推奨の値と見比べる手順は、<a href="claude-enterprise-security-center.html">Claude Enterpriseのセキュリティセンター</a>で扱っています。</p>
+<p data-next-links>Claude で作るエージェントの例として、<a href="/media/agents/meeting-decisions-action-items-claude-tag">会議の決定事項と宿題を整理するエージェント</a>と<a href="/media/agents/sales-meeting-notes-next-actions-claude">商談のメモから次の打ち手を整理するエージェント</a>の作り方を公開しています。Claude Code の研修の対象者・内容・日数・費用の決め方は、<a href="/media/kenshu/claude-code-kenshu-houjin">Claude Codeの法人研修</a>にまとめています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">12月9日以降、Claudeが勝手にメールを送るようになりますか？</div><p class="a">管理者が設定していない道具は、承認が必要になります。チャットとCoworkでは、送る前に利用者に確かめます。自動で承認するモードでは、自動の確認が危険と判定した場合か、組織が承認を求めている場合を除き、確かめずに動くことがあります。この確認は危険な操作を見逃すことがあります。管理者が常に許可にした道具は、このモードや一部の予約したタスクで、誰にも聞かずに使われることがあります。</p></div>
+<div class="faq"><div class="q">今ブロックにしておけば、12月9日以降も止まったままですか？</div><p class="a">はい。管理者が保存した設定は残り、ブロックにした道具はブロックのままです。Microsoft 365のコネクタを2つ以上足している組織は、それぞれのコネクタで保存します。</p></div>
+<div class="faq"><div class="q">コネクタを外して足し直すと、対象外になりますか？</div><p class="a">ふつうはなりません。公式のページは、外して足し直しても元の足した日がふつうは保たれ、11個の道具の制限も外れないと書いています。</p></div>
+<div class="faq"><div class="q">Claudeが送ったメールだと、あとで分かりますか？</div><p class="a">Claudeが送るメールには、エージェントが送ったことを示すヘッダーが付きます。コネクタのGraph APIの呼び出しは、組織のMicrosoft 365の監査ログにも残ります。予定・ファイル・Teamsのメッセージには、今はヘッダーのような印が付きません。</p></div>
+<div class="faq"><div class="q">Claude for Outlookのアドインも、同じように変わりますか？</div><p class="a">12月9日の変更が書かれているのは、Microsoft 365コネクタのページです。Claude for Outlookはアドインで、管理の手順は別のページにあります。アドインの設定はそちらのページで確かめてください。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">管理画面で自社の組織が対象かを確かめ、11個の道具の段を12月9日より前に保存することから始めます。</p>
+<ol>
+<li>組織設定のコネクタの画面で、Microsoft 365の道具ごとの設定と、コネクタを足した日を確かめます。</li>
+<li>使わせない道具をブロックに、試す道具を承認が必要にして保存します。</li>
+<li>書き込みを使うなら、Entraで追加の権限を承認し、監査ログを見る担当を決めます。</li>
+</ol>
+<p>TechWorkerでは、生成AIの研修を受講者の実際の業務1本から組みます。メールや予定をAIに任せる範囲と、人が確かめる所を業務ごとに決め、30日後に使った人の割合と1件の時間を測って報告します。検討段階のご相談だけでも歓迎です。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-microsoft-365-write-tools" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月2日。Claude Help Centerの3ページは、いずれも2026年12月1日に更新されています。TechWorkerの組織ではMicrosoft 365コネクタをつないでおらず、管理画面の表示名と選択肢は画面で確かめていません。日本語の段の名前は、Help Centerの日本語版のページの表記です。会社の状況ごとの設定の目安と5つの手順はTechWorkerの提案です。設定の内容と日付は変わることがあるため、設定の時点で公式情報を確認してください。</p>
+<ol class="source-list"><li><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener noreferrer">Claude Help Center：Set up the Microsoft 365 connector（2026年12月1日更新）</a></li><li><a href="https://support.claude.com/en/articles/12684923-microsoft-365-connector-security-guide" target="_blank" rel="noopener noreferrer">Claude Help Center：Microsoft 365 connector security guide（2026年12月1日更新）</a></li><li><a href="https://support.claude.com/en/articles/15183774-connect-to-microsoft-365" target="_blank" rel="noopener noreferrer">Claude Help Center：Connect to Microsoft 365（2026年12月1日更新）</a></li><li><a href="https://claude.com/docs/connectors/microsoft/365" target="_blank" rel="noopener noreferrer">Claude Docs：Microsoft 365</a></li><li><a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities" target="_blank" rel="noopener noreferrer">Claude Help Center：Use connectors to extend Claude’s capabilities（日本時間2026年12月2日更新）</a></li><li><a href="https://support.claude.com/en/articles/12138966-release-notes" target="_blank" rel="noopener noreferrer">Claude Help Center：Release notes（2026年7月7日・11月30日の項）</a></li><li><a href="https://learn.microsoft.com/en-us/graph/permissions-reference" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Graph permissions reference（ページの表示の最終更新は2026年9月14日）</a></li><li><a href="https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent" target="_blank" rel="noopener noreferrer">Microsoft Learn：Grant tenant-wide admin consent to an application</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>AIに任せる仕事と、人が確かめる所を、研修で決めます。</h3>
+    <p>受講者の実際の業務1本を選び、メールや予定などAIに任せる範囲と、承認する所を研修当日に決めます。30日後に使った人の割合と1件の時間を数で測って報告します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-microsoft-365-write-tools&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-google-workspace-trial.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">ClaudeをGoogle Docs・Sheets・Slidesで使う｜承認と保存の確認点</div></a>
+    <a href="claude-enterprise-security-center.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Claude Enterpriseのセキュリティセンター｜推奨の設定と見比べる手順【2026】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropic、Microsoft Corporationとの提携・後援・承認を受けたものではありません。Claudeは Anthropicの商標です。Microsoft 365、Outlook、Teams、SharePoint、OneDrive、Microsoft Entra、Microsoft PurviewはMicrosoft Corporationの商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
