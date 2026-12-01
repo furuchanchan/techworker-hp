@@ -56,7 +56,10 @@ def read(path):
     published = re.search(r'"datePublished"\s*:\s*"([^"]+)"', text).group(1)[:10]
     modified = re.search(r'"dateModified"\s*:\s*"([^"]+)"', text)
     kicker = re.search(r'<div class="kicker">(.*?)</div>', text)
-    return {"slug": path.stem, "title": title, "desc": desc, "date": published,
+    # 表紙の名前は og:image に従う（描き直してファイル名を変えた表紙、例 <slug>-v2.png。2026-12-01）
+    og = re.search(r'<meta property="og:image" content="[^"]*/covers/([^"/]+)\.png"', text)
+    return {"slug": path.stem, "cover": og.group(1) if og else path.stem,
+            "title": title, "desc": desc, "date": published,
             "modified": modified.group(1)[:10] if modified else published,
             "cat": html.unescape(kicker.group(1)) if kicker else ""}
 
@@ -146,7 +149,7 @@ def card(d, i, kind, pick=""):
     分類と日付は c-meta に入れる。build_media_audiences.py が c-meta の直後に読者の札を足すので、c-meta の中に span を入れない。"""
     slug, title = i["slug"], esc(i["title"])
     up = f"../{d}/" if d else "../"  # ラボの一覧（media/<ラボ>/）から記事のフォルダへ
-    big, small = f"{up}covers/{slug}.png", f"{up}covers/thumbs/{slug}.jpg"
+    big, small = f"{up}covers/{i['cover']}.png", f"{up}covers/thumbs/{i['cover']}.jpg"
     if kind == "feat":
         img = f'<img src="{big}" alt="{title}" width="1200" height="630" fetchpriority="high">'
         shown = (i["date"] + ("（更新 " + i["modified"] + "）" if i["modified"] > i["date"] else "")).replace("-", ".")
@@ -166,7 +169,7 @@ def render_hub(key, lab, items):
     text = path.read_text()
     d = lab["dir"]
     for i in items:
-        for p in (f'covers/thumbs/{i["slug"]}.jpg', f'covers/{i["slug"]}.png'):
+        for p in (f'covers/thumbs/{i["cover"]}.jpg', f'covers/{i["cover"]}.png'):
             if not (ROOT / "media" / d / p).is_file():
                 raise SystemExit(f"{key}: 表紙が無い media/{d}/{p}")
     feat = next((i for i in items if i["slug"] == lab["featured"]), None)
