@@ -21,15 +21,15 @@
 <meta property="og:type" content="article">
 <meta property="og:title" content="受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計">
 <meta property="og:description" content="FAXやメールの注文書処理にAI-OCRを導入しても「全件目視」や誤出荷が終わらない原因を分解します。品番辞書・承認ゲート・既存販売管理への外付け設計と選定要件6項目を解説。">
-<meta property="og:image" content="https://techworker.co.jp/media/gyomuzu/covers/quotation-draft-review-process-map.png">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/ai-ocr-full-visual-check.png">
 <meta property="og:url" content="https://techworker.co.jp/media/juchu/ai-ocr-full-visual-check">
 <meta property="og:site_name" content="TechWorker">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計">
 <meta name="twitter:description" content="FAXやメールの注文書処理にAI-OCRを導入しても「全件目視」や誤出荷が終わらない原因を分解します。品番辞書・承認ゲート・既存販売管理への外付け設計と選定要件6項目を解説。">
-<meta name="twitter:image" content="https://techworker.co.jp/media/gyomuzu/covers/quotation-draft-review-process-map.png">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/ai-ocr-full-visual-check.png">
 <link rel="stylesheet" href="../article.css?v=20261120d">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計", "description": "FAXやメールの注文書処理にAI-OCRを導入しても全件目視や誤出荷が終わらない原因を分解し、品番辞書・承認ゲート・既存販売管理への外付け設計と選定要件6項目を解説します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ja", "image": "https://techworker.co.jp/media/gyomuzu/covers/quotation-draft-review-process-map.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/ai-ocr-full-visual-check"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計", "description": "FAXやメールの注文書処理にAI-OCRを導入しても全件目視や誤出荷が終わらない原因を分解し、品番辞書・承認ゲート・既存販売管理への外付け設計と選定要件6項目を解説します。", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "inLanguage": "ja", "image": "https://techworker.co.jp/media/juchu/covers/ai-ocr-full-visual-check.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/ai-ocr-full-visual-check"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI-OCRと受注AIは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "AI-OCRは帳票の「文字をテキスト化すること」がゴールです。一方、受注AIは得意先ごとの略称や手書きメモを自社の正式な品番・単価・数量換算へ翻訳し、確認が必要な行だけを人に渡して販売管理システム用のデータ（CSV/API）まで作ります。"}}, {"@type": "Question", "name": "既存の販売管理システム（SMILE V・アラジン・商魂など）を替える必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。受注AIは既存基幹の上流に「品番翻訳と仕分け」を担う外付けレイヤーとして置きます。出口は既存基幹の取り込み形式に合わせたCSV出力やAPI連携にするため、基幹の入れ替えは不要です。"}}, {"@type": "Question", "name": "すべての注文を完全自動にしても誤出荷は起きませんか？", "acceptedAnswer": {"@type": "Answer", "text": "完全自動にすると、略称の曖昧さや単位違い（箱と個など）で誤出荷が起きます。定番の注文は確認ゼロで通し、候補が複数残る行や初回品・特値品だけを「承認ゲート」で止めて原本と並べて数秒で確認する設計が安全です。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計", "item": "https://techworker.co.jp/media/juchu/ai-ocr-full-visual-check"}]}</script>
 <!-- Meta Pixel Code -->
@@ -59,20 +59,21 @@ fbq('init','1264057945446029');fbq('track','PageView');
 </header>
 <div class="subnav">
   <div class="wrap subnav__in">
-    <a class="subnav__name" href="index.html">受注AIラボ</a>
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
     <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://denmitsu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=ai-ocr-full-visual-check&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
   </div>
 </div>
 
 <header class="art-head">
-  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="index.html">受注AIラボ</a><span class="sep">/</span>受注AIとは</nav>
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>受注AIとは</nav>
+  <img class="art-hero-cover" src="covers/ai-ocr-full-visual-check.png" alt="受注AIとは｜AI-OCRを入れても全件目視が終わらない構造と、確認を数秒にする設計" width="1200" height="630" fetchpriority="high" decoding="async">
   <div class="kicker">受注AIの基礎と設計</div>
   <h1>受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計</h1>
   <p class="dek">FAX・メールの注文書処理にAI-OCRを入れても、結局すべての行を目視で直している現場は少なくありません。原因は「文字の読み取り精度」ではなく、品番翻訳と仕分けの構造にあります。</p>
   <div class="a-meta">
     <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.01</span><span class="dot">·</span><span>読了 6分</span>
   </div>
-  <p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
 </header>
 
 <div class="art-layout">
