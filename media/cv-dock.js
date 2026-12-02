@@ -96,7 +96,9 @@
     security: function () { return TRAINING; },
     infra: function () { return TRAINING; },
     claude: function () { return Object.assign({}, CLAUDE_SHEET, { sub: DIAG }); },
-    copilot: function () { return Object.assign({}, COPILOT_SHEET, { sub: DIAG }); },
+    // Copilot ラボ：一覧は追加分シート＋活用度診断。記事（/media/kenshu/ の copilot- など）も追加分シートを主にし、2つ目の入口は研修の相談（2026-12-02）。
+    // 11/23〜11/29、本体の着地の上位5本は Copilot ラボの記事で、研修の相談の枠は表示303・クリック0だった
+    copilot: function () { return Object.assign({}, COPILOT_SHEET, { sub: isHub ? DIAG : { label: "研修を相談する", href: TRAINING.href, offer: TRAINING.offer } }); },
     gemini: function () { return Object.assign({}, CONTRACT, { sub: DIAG }); },
     // Token ラボ（/media/token/ と media 直下の token-* の記事）。記事は複数社のモデルの単価を比べるので、4社の料金比較表つきの稟議パック。
     // 11/23 まで Claude Code のセキュリティの手引きを出していて、11/11〜11/22 の表示 412回・開いた 0回だった
@@ -109,8 +111,16 @@
     juchu: function () { return OFFERS.gyomuzu(); },
     simulation: function () { return Object.assign({}, CASES, { sub: { label: "発売前の検証を相談する", href: "/launch-simulation/", offer: "launch_simulation" } }); }
   };
-  // 記事の名前で決まるラボ（フォルダが別のラボと同じ物）。名前の方を先に見る
-  var bySlug = /^token-/.test(slug) ? "token" : /^codex-/.test(slug) ? "codex" : /^(anmokuchi-|gijutsu-shokei-|company-brain-|zokujinka-)/.test(slug) ? "anmokuchi" : "";
+  // 記事の名前で決まるラボ（フォルダが別のラボと同じ物）。名前の方を先に見る。
+  // 名前の頭は media/audiences.json の labs.<ラボ>.prefixes と同じにする（scripts/check_media_audiences.py が食い違いで止める）。
+  // Claude・Gemini ラボの記事はここに入れず、フォルダ（kenshu）の研修の相談のまま
+  var SLUG_LABS = {
+    token: ["token-"],
+    codex: ["codex-"],
+    anmokuchi: ["anmokuchi-", "gijutsu-shokei-", "company-brain-", "zokujinka-"],
+    copilot: ["copilot-", "github-copilot-", "gpt-6-2-copilot", "ignite-2026-copilot"]
+  };
+  var bySlug = Object.keys(SLUG_LABS).filter(function (k) { return SLUG_LABS[k].some(function (p) { return slug.indexOf(p) === 0; }); })[0] || "";
   var make = OFFERS[bySlug] || OFFERS[seg] || function () { return Object.assign({}, CASES, { sub: DIAG }); };
   var o = make();
   var media = seg || "home";

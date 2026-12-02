@@ -53,6 +53,12 @@ def check():
   if len(filters)!=5:errors.append(hub+': duplicate/missing filters')
   if '/media/audience-filter.js?' not in text or '/media/audience-filter.css?' not in text:errors.append(hub+': assets missing')
   if 'aria-live="polite"' not in text or 'class="audience-empty"' not in text:errors.append(hub+': result or empty state missing')
+ # 右下の申込み枠（media/cv-dock.js の SLUG_LABS）が記事の名前で選ぶラボの頭は、ここの labs.<ラボ>.prefixes と同じにする
+ dock=re.search(r'var SLUG_LABS = \{(.*?)\};',(ROOT/'media/cv-dock.js').read_text(),re.S)
+ if not dock:errors.append('media/cv-dock.js: SLUG_LABS not found')
+ else:
+  for k,v in re.findall(r'(\w+): \[([^\]]*)\]',dock[1]):
+   if k not in labs or re.findall(r'"([^"]+)"',v)!=labs[k]['prefixes']:errors.append(f'media/cv-dock.js: SLUG_LABS.{k} differs from audiences.json labs.{k}.prefixes')
  print(json.dumps({'articles':len(articles),'hubs':len(hubs),'errors':errors},ensure_ascii=False,indent=2))
  return bool(errors)
 if __name__=='__main__':sys.exit(check())
