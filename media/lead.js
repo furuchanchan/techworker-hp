@@ -69,6 +69,18 @@ img: "/library/figs/gyomuzu/accounting.png",
       imgAlt: "経理の月次の締めの業務図の例。各部署・経理担当・経理責任者・AIの段に、工程ごとの担当が並ぶ。",
       url: "/library/gyomuzu-templates.html",
       nl: "gyomuzu"
+    },
+    "hinban-demo": {
+      title: "ヒンバンAI（受注AI）サービス概要資料・実帳票の無料検証",
+      sub: "FAX・メールの注文書から品番・数量・掛率を自動照合／今の販売管理を替えずに外付け導入",
+      points: [
+        "取引先のFAX・メール形式は変えず、AIが明細を下書きし「迷う行だけ」を人が数秒で確認",
+        "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（導入前に実帳票で無料検証）",
+        "導入ステップ・料金目安・セキュリティ要件・既存販売管理（CSV/API）連携の構成資料をすぐにご覧いただけます"
+      ],
+      logos: [["/assets/copilot/microsoft/excel.svg", "Excel"], ["/assets/logos/gmail.png", "メール"]],
+      url: "https://hinban.techworker.co.jp/?utm_source=techworker_media&utm_medium=lead_form&utm_campaign=hinban_demo",
+      nl: "juchu"
     }
   };
 

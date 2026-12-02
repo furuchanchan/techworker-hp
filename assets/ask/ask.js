@@ -13,7 +13,8 @@
   function start() {
     var PREFILL = 'tw_ask', path = location.pathname;
     var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
-    var NAME = C.name || 'TechWorker', CONTACT = C.contact || '/contact';
+    var isJuchu = path.indexOf('/media/juchu') === 0;
+    var NAME = C.name || (isJuchu ? '受注AI・ヒンバンAI' : 'TechWorker'), CONTACT = C.contact || (isJuchu ? 'https://hinban.techworker.co.jp/' : '/contact');
     // 窓から「担当者に送る」を押した人：お問い合わせの相談欄に、聞いたことを入れておく（本人が見て直せる）
     try {
       var kept = sessionStorage.getItem(PREFILL);

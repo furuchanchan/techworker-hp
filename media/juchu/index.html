@@ -136,7 +136,7 @@ body.cl{--bg:#FAFBFC;--bg2:#F0F2F5;--bg3:#E6E9EE;--ln:#D5D9E0;--tx:#11161D;--tx2
 /* 受け取り欄の外枠も外し、段の地にじかに置く（枠のカードを作らない） */
 .c-docs .tw-lead{background:transparent;border:0;box-shadow:none;border-radius:0;padding:0;}
 
-/* 資料の欄（lead.js）と右下の小窓（cv-dock.js）の釦も、黒い地に白い字にしない。光る筋と脈打つ動きは止める */
+/* 資料の欄（lead.js?v=20261202）と右下の小窓（cv-dock.js）の釦も、黒い地に白い字にしない。光る筋と脈打つ動きは止める */
 .cl .tw-lead button,.cl .tw-lead .tl-go,.cl .twd-b,.cl .twd-pill{background:var(--ac-b);color:#fff;box-shadow:none;}
 .cl .tw-lead button:hover,.cl .tw-lead .tl-go:hover,.cl .twd-b:hover,.cl .twd-pill:hover{background:var(--ac-bh);color:#fff;}
 .cl .twd-b{animation:none;}
@@ -253,14 +253,9 @@ body.cl{--bg:#FAFBFC;--bg2:#F0F2F5;--bg3:#E6E9EE;--ln:#D5D9E0;--tx:#11161D;--tx2
 
 <section class="c-docs" id="docs">
   <div class="wrap c-docs__g">
-    <div class="c-docs__side"><h2 class="c-h2">受注AIを試す</h2>
-      <p class="c-docs__k">導入前の検証</p><a class="c-docs__o" href="https://hinban.techworker.co.jp/faq/?utm_source=techworker_media&amp;utm_medium=hub&amp;utm_campaign=juchu&amp;utm_content=docs_faq">よくある質問を見る<svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
-    <div style="background:#fff;border:1px solid var(--ln);border-radius:10px;padding:32px 36px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;">
-      <span style="font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--ac);">弊社の受注AI</span>
-      <h3 style="font:700 24px/1.4 var(--f-min);margin:0;">ヒンバンAI — 実際のFAX・注文書で無料検証</h3>
-      <p style="margin:0;color:var(--tx2);font-size:15px;line-height:1.8;">取引先のFAX・メール形式や今の販売管理システムは変えず、品番の照合・掛率の確認・例外行だけの承認をAIが担います。まずは御社の実際の注文書で精度をお確かめいただけます。</p>
-      <a class="c-btn c-btn--main" data-cta-placement="docs" href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=hub&amp;utm_campaign=juchu&amp;utm_content=docs">ヒンバンAIの詳細・無料デモを見る<svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
-    </div>
+    <div class="c-docs__side"><h2 class="c-h2">資料・無料検証</h2>
+      <p class="c-docs__k">導入前の確認</p><a class="c-docs__o" href="https://hinban.techworker.co.jp/faq/?utm_source=techworker_media&amp;utm_medium=hub&amp;utm_campaign=juchu&amp;utm_content=docs_faq">よくある質問を見る<svg class="arw" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h11M9 3.5 13.5 8 9 12.5"/></svg></a></div>
+    <div class="tw-lead" data-offer="hinban-demo" data-campaign="juchu-lab" data-pos="hub"></div>
   </div>
 </section>
 
@@ -312,7 +307,7 @@ body.cl{--bg:#FAFBFC;--bg2:#F0F2F5;--bg3:#E6E9EE;--ln:#D5D9E0;--tx:#11161D;--tx2
 var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
 document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
 </script>
-<script src="../lead.js?v=20261120f" defer></script>
+<script src="../lead.js?v=20261202" defer></script>
 <script src="/media/article-tracker.js?v=20261120i" defer></script>
 <script>
 // スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
