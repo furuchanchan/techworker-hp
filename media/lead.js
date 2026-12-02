@@ -71,14 +71,17 @@ img: "/library/figs/gyomuzu/accounting.png",
       nl: "gyomuzu"
     },
     "hinban-demo": {
-      title: "ヒンバンAI（受注AI）サービス概要資料・実帳票の無料検証",
-      sub: "FAX・メールの注文書から品番・数量・掛率を自動照合／今の販売管理を替えずに外付け導入",
+      title: "ヒンバンAI（受注AI）— 御社のFAX・注文書で無料デモ検証",
+      sub: "左にFAX原本、右にAIの品番・掛率照合と確認ボタン。今の販売管理を替えずに外付け導入できます",
       points: [
-        "取引先のFAX・メール形式は変えず、AIが明細を下書きし「迷う行だけ」を人が数秒で確認",
+        "取引先のFAX・メール形式はそのまま、AIが明細を下書きし「迷う行だけ」を人が数秒で確認",
         "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（導入前に実帳票で無料検証）",
-        "導入ステップ・料金目安・セキュリティ要件・既存販売管理（CSV/API）連携の構成資料をすぐにご覧いただけます"
+        "お申し込み後、御社の実際の注文書（見本可）を使った無料デモ検証と導入資料をご案内します"
       ],
+      img: "/media/gyomuzu/figs/quotation-draft-review-process-map-source.png",
+      imgAlt: "ヒンバンAIの実際の操作画面。左にFAX注文書の原本、右にAIが照合した品番候補・数量・未確認項目と承認ボタンが並んでいます。",
       logos: [["/assets/copilot/microsoft/excel.svg", "Excel"], ["/assets/logos/gmail.png", "メール"]],
+      cta: "無料デモ検証を申し込む",
       url: "https://hinban.techworker.co.jp/?utm_source=techworker_media&utm_medium=lead_form&utm_campaign=hinban_demo",
       nl: "juchu"
     }
@@ -338,7 +341,7 @@ img: "/library/figs/gyomuzu/accounting.png",
       if (on) other.focus();
     });
     var row = el("div", { class: "tl-row" });
-    var btn = el("button", { type: "submit" }, "資料を受け取る");
+    var btn = el("button", { type: "submit" }, o.cta || "資料を受け取る");
     var fine = el("p", { class: "tl-fine" });
     fine.innerHTML = '送信すると<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとします。しつこい営業はしません。';
     row.appendChild(btn);
@@ -394,7 +397,7 @@ img: "/library/figs/gyomuzu/accounting.png",
           console.error("lead submit failed", x);
           err.textContent = "送信できませんでした。時間をおいてもう一度お試しください。";
           btn.disabled = false;
-          btn.textContent = "資料を受け取る";
+          btn.textContent = o.cta || "資料を受け取る";
         });
     });
 
