@@ -88,13 +88,13 @@ fbq('init','1264057945446029');fbq('track','PageView');
 
 <h2 id="common">なぜ卸・商社とメーカーの見積は、同じ所で詰まるのですか？</h2>
 <p class="answer">どちらも「曖昧な依頼を条件に直す → 品番・仕様を選ぶ → 最新原価と相手別の掛け率を当てる → 根拠を添えて見積を出す」という4段階の翻訳がベテランの頭に付いているからです。</p>
-<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-flow-m.png" width="960" height="2024"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" alt="卸・商社とメーカーに共通する4段階の翻訳。1 曖昧な依頼を条件に直す、2 品番・相当品を特定する、3 最新原価と掛率を当てる（強調）、4 根拠を添えて見積を出す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>卸・商社と仕様選定メーカーに共通する見積の4段階です。画像を押すと拡大できます。</figcaption></figure>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-flow-m.png" width="960" height="2024"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-flow.png" alt="卸・商社とメーカーに共通する4段階の翻訳。1 曖昧な依頼を条件に直す、2 品番・相当品を特定する、3 最新原価と掛率を当てる（強調）、4 根拠を添えて見積を出す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>卸・商社と仕様選定メーカーに共通する見積の4段階です。画像を押すと拡大できます。</figcaption></figure>
 <p>たとえば工事店や設計事務所から1件の引合いが来ると、卸・商社では「曖昧な品名 → 自社品番・相当品 → 最新原価 → 得意先別の掛け率・特値」へと翻訳します。同じ注文の上流にある仕様選定メーカーでは、「図面の条件（溝幅・荷重・材質など） → 適合製品の選定 → 代理店別の掛け率見積」へと翻訳します。</p>
 <p>扱う品目や図面の細かさは違っても、「過去の受注実績と最新の価格・仕様台帳から候補と根拠を引き、相手ごとの掛け率を当てて見積を作る」という仕事の構造は同じです。</p>
 
 <h2 id="words">掛け率・同等品・相当品・代替品をどう台帳に整理しますか？</h2>
 <p class="answer">言葉の使い分けと例外条件を1つのAI商品台帳に書き分けておくと、AIが勝手に置き換える事故を防ぎ、確認が必要な行だけを人へ回せます。</p>
-<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-words-m.png" width="960" height="1730"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" alt="現場で混同しやすい用語の整理。掛け率、同等品、相当品、代替品の実務の意味と、AI商品台帳に持つべき情報を一覧化。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>掛け率と相当品まわりの用語を台帳の項目として整理しました。画像を押すと拡大できます。</figcaption></figure>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-words-m.png" width="960" height="1730"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-words.png" alt="現場で混同しやすい用語の整理。掛け率、同等品、相当品、代替品の実務の意味と、AI商品台帳に持つべき情報を一覧化。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>掛け率と相当品まわりの用語を台帳の項目として整理しました。画像を押すと拡大できます。</figcaption></figure>
 <div class="tbl-wrap">
   <table style="min-width:640px">
     <tr><th>言葉</th><th>実務の意味</th><th>AI商品台帳に持つ情報</th></tr>
@@ -110,7 +110,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 
 <h2 id="split">AIが下書きする所と、人が承認する所はどう分けますか？</h2>
 <p class="answer">AIは依頼の読解、仕様・品番の候補3案出し、基準掛率と特値期限の照合までを受け持ち、最終の選定・単価の確定・取引先への送信は人が決めます。</p>
-<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-split-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" alt="人とAIの役割分担。依頼の読解・仕様選定・掛率照合・見積書送付の4工程ごとに、AIが下書きする範囲と人が決める範囲を対比。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>見積業務におけるAIの下書き範囲と人の承認範囲の分担です。画像を押すと拡大できます。</figcaption></figure>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-split-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-split.png" alt="人とAIの役割分担。依頼の読解・仕様選定・掛率照合・見積書送付の4工程ごとに、AIが下書きする範囲と人が決める範囲を対比。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>見積業務におけるAIの下書き範囲と人の承認範囲の分担です。画像を押すと拡大できます。</figcaption></figure>
 <div class="tbl-wrap">
   <table style="min-width:640px">
     <tr><th>工程</th><th>AIが受け持つ所</th><th>人が決める所</th></tr>
@@ -126,7 +126,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 
 <h2 id="test30">過去の見積30件で、導入前にどう確かめますか？</h2>
 <p class="answer">本番に入れる前に、直近の実際の見積30件を使ってAIに下書きを出させ、ベテランが直した行の理由を台帳に足してから本番へ移します。</p>
-<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-test-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" alt="導入前に過去の見積30件で確かめる5手順。1 過去の見積30件を集める、2 元データと台帳を並べる、3 AIに下書きを出させる、4 ベテランが直した行を見る（強調）、5 全部通る工程から本番へ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>過去の実例30件で導入前に精度を確かめる5手順です。画像を押すと拡大できます。</figcaption></figure>
+<figure class="fig-inline"><a href="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/seizougyou-mitsumori-kakeritsu-ai-test-m.png" width="960" height="1905"><img src="figs/seizougyou-mitsumori-kakeritsu-ai-test.png" alt="導入前に過去の見積30件で確かめる5手順。1 過去の見積30件を集める、2 元データと台帳を並べる、3 AIに下書きを出させる、4 ベテランが直した行を見る（強調）、5 全部通る工程から本番へ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>過去の実例30件で導入前に精度を確かめる5手順です。画像を押すと拡大できます。</figcaption></figure>
 <ol>
 <li><strong>過去の見積30件を集める：</strong>定番品ばかりの簡単な案件だけでなく、相当品の置換、仕様選定、特値、急ぎ納期が混ざった実例を30件選びます。</li>
 <li><strong>元データと台帳を並べる：</strong>見積書だけでなく、元になったFAX依頼書・図面・品目表・得意先別の掛率表をセットで用意します。</li>
