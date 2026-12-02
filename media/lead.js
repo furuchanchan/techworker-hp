@@ -341,7 +341,7 @@ img: "/library/figs/gyomuzu/accounting.png",
       if (on) other.focus();
     });
     var row = el("div", { class: "tl-row" });
-    var btn = el("button", { type: "submit" }, o.cta || "資料を受け取る");
+    var btn = el("button", { type: "submit" }, offer.cta || "資料を受け取る");
     var fine = el("p", { class: "tl-fine" });
     fine.innerHTML = '送信すると<a href="/privacy.html" target="_blank" rel="noopener">プライバシーポリシー</a>に同意したものとします。しつこい営業はしません。';
     row.appendChild(btn);
@@ -397,7 +397,7 @@ img: "/library/figs/gyomuzu/accounting.png",
           console.error("lead submit failed", x);
           err.textContent = "送信できませんでした。時間をおいてもう一度お試しください。";
           btn.disabled = false;
-          btn.textContent = o.cta || "資料を受け取る";
+          btn.textContent = offer.cta || "資料を受け取る";
         });
     });
 
