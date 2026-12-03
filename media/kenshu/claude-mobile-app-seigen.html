@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】 — TechWorker</title>
+<meta name="description" content="Claudeのモバイルアプリは、2026年12月2日からTeamとEnterpriseのオーナーが組織単位で止められます。3つの選択肢とIntune版の条件、設定の場所、スマホのブラウザなど止まらない物、使う人への知らせ方を公式のヘルプで整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-mobile-app-seigen">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】">
+<meta property="og:description" content="Claudeのモバイルアプリは、2026年12月2日からTeamとEnterpriseのオーナーが組織単位で止められます。3つの選択肢とIntune版の条件、設定の場所、スマホのブラウザなど止まらない物、使う人への知らせ方を公式のヘルプで整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-mobile-app-seigen.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-mobile-app-seigen">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-mobile-app-seigen.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】", "description": "Claudeのモバイルアプリは、2026年12月2日からTeamとEnterpriseのオーナーが組織単位で止められます。3つの選択肢とIntune版の条件、設定の場所、スマホのブラウザなど止まらない物、使う人への知らせ方を公式のヘルプで整理します。", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://techworker.co.jp/media/kenshu/covers/claude-mobile-app-seigen.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-mobile-app-seigen", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/changelog/control-claude-mobile-access", "https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps", "https://support.claude.com/ja/articles/18704443", "https://support.claude.com/ja/articles/17203415", "https://dev.classmethod.jp/articles/slug-claude-enterprise-mobile-desktop-web/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Claudeのモバイルアプリを制限する設定", "item": "https://techworker.co.jp/media/kenshu/claude-mobile-app-seigen"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "スマホのブラウザから使うClaudeも止められますか？", "acceptedAnswer": {"@type": "Answer", "text": "この設定では止まりません。ヘルプのよくある質問もスマホのブラウザからは引き続きサインインできると答えています。ブラウザからの利用を絞るには、SSOやIPの許可リストと組み合わせます。"}}, {"@type": "Question", "name": "Androidで、会社が管理する端末だけ使わせられますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月4日の時点では、ヘルプに方法が載っていません。Intune版はEnterpriseのiOSだけなので、非管理アプリをブロックを選ぶと、Androidのアプリは止まります。"}}, {"@type": "Question", "name": "Teamプランで非管理アプリをブロックを選ぶと、どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "スマホのアプリはすべて止まります。TeamはIntune版の対象外で、ヘルプはIntune版が無いまま非管理アプリをブロックを選ぶと、使えるモバイルアプリが無くなると書いています。"}}, {"@type": "Question", "name": "追加の料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "更新履歴とヘルプに、この設定の料金の記載はありません。Intune版を使う場合は、従業員ごとのMicrosoft Intuneのライセンスが要ります。"}}, {"@type": "Question", "name": "制限すると、使う人のチャットの履歴は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "アカウントからは何も消えません。ただし新しいバージョンのアプリでは、スマホに保存されたコピーが消えることがあり、送っていない下書きも含みます。切り替える前に知らせます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Claudeのモバイルアプリを制限する設定</nav>
+  <img class="art-hero-cover" src="covers/claude-mobile-app-seigen.png" alt="Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>Claudeのモバイルアプリを制限する設定｜Team・Enterpriseの3つの選択肢と止まらない物【2026年12月】</h1>
+  <p class="dek">2026年12月2日から、ClaudeのTeamとEnterpriseのオーナーは、スマホのClaudeアプリから組織に入れないように設定できます。3つの選択肢の違い、設定の場所、止まらない物、使う人への知らせ方を、2026年12月4日に確かめた公式のヘルプで整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.04</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Claudeのモバイルアプリの制限とは何ですか？</a>
+      <a href="#taisho">どのプランで、誰が設定できますか？</a>
+      <a href="#sentakushi">3つの選択肢で、何が変わりますか？</a>
+      <a href="#settei">設定はどこで、どう変えますか？</a>
+      <a href="#tomaranai">制限しても、止まらない物は何ですか？</a>
+      <a href="#riyousha">使っている人には、どう見えますか？</a>
+      <a href="#erabu">自社はどれを選べばよいですか？</a>
+      <a href="#kansa">誰がいつ変えたかは、記録に残りますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>2026年12月2日から、ClaudeのTeamとEnterpriseのオーナーは、スマホのClaudeアプリから組織に入れないように設定できます。選べるのは、制限なし・非管理アプリをブロック・すべてのモバイルアプリをブロックの3つです。Web版のClaudeは止まらないので、スマホのブラウザからは使えます。</p>
+<ul>
+<li><strong>どこで変えるか：</strong>組織設定＞機能＞Claude モバイルアプリの、モバイルアプリ制限で選びます。反映まで最大15分かかります。</li>
+<li><strong>誰が対象か：</strong>オーナーを含む組織の全員です。Enterpriseではカスタムロールを使って特定の人だけを制限することもできます。</li>
+<li><strong>先にやること：</strong>使う人への事前の通知は出ません。新しいバージョンのアプリでは、送っていない下書きを含む端末の保存が消えることがあります。切り替える前に知らせます。</li>
+</ul>
+<p>claude.comの更新履歴と、Claudeのヘルプセンターの英語版・日本語版を2026年12月4日に読み、その内容をもとにまとめます。画面の名前は日本語版のヘルプに合わせました。TechWorkerはこの設定を自社の組織で切り替えて試してはいません。</p>
+<figure class="fig-inline"><a href="figs/claude-mobile-app-seigen-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mobile-app-seigen-yoten-m.png" width="960" height="1833"><img src="figs/claude-mobile-app-seigen-yoten.png" alt="Claudeのモバイルアプリの制限の要点。設定の場所は組織設定＞機能＞Claude モバイルアプリで、TeamとEnterpriseのオーナーが変える。選べる設定は、制限なし・非管理アプリをブロック・すべてブロックの3つで、既定は制限なし。止まらない物は、Web版・スマホのブラウザ・Claude Desktopで、止めたいならSSOやIPの制限と組み合わせる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>更新履歴とヘルプセンターから、要点を3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="toha">Claudeのモバイルアプリの制限とは何ですか？</h2>
+<p class="answer">組織のメンバーがスマホのClaudeアプリから組織に入れるかどうかを、オーナーが決める設定です。2026年12月2日に一般提供になりました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Owners on Team and Enterprise plans can now control whether members reach their organization from the Claude mobile apps. There are three options: No restriction, Block unmanaged apps, which allows only Claude for Intune (iOS, on Enterprise plans that have set it up), and Block all mobile apps. On Enterprise, you can also set it for each custom role.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>TeamとEnterpriseのオーナーは、メンバーがClaudeのモバイルアプリから組織に入れるかを決められるようになりました。選択肢は3つです。制限なし、Claude for Intune（iOS。設定を済ませたEnterpriseだけ）だけを許す非管理アプリのブロック、すべてのモバイルアプリのブロックです。Enterpriseではカスタムロールごとにも設定できます。</p><footer>出典：<a href="https://claude.com/changelog/control-claude-mobile-access" target="_blank" rel="noopener noreferrer">claude.com：Control mobile app access for your organization（2026年12月2日）</a></footer></blockquote>
+<p>これまでとの違いもあります。クラスメソッドが2026年9月12日に公開した検証の記事では、組織設定でスマホだけを切り替えられたのはClaude Codeだけでした。チャットとCoworkは、Web版やデスクトップ版とまとめて切り替える形でした。12月2日の設定で、チャットを含むスマホのアプリを、Web版と分けて止められるようになりました。</p>
+
+<h2 id="taisho">どのプランで、誰が設定できますか？</h2>
+<p class="answer">TeamとEnterpriseで使えます。変えられるのは、オーナー、プライマリオーナー、オーナーの権限を持つカスタムロールの人です。特定の人だけを制限する設定は、Enterpriseだけです。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>この設定は Team および Enterprise プランで利用可能です。ロール別の制限は Enterprise プランでのみ利用可能です。</p><footer>出典：<a href="https://support.claude.com/ja/articles/18704443" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター：Claude モバイルアプリへのアクセスを制限する（日本語版、2026年12月2日更新）</a></footer></blockquote>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>項目</th><th>Team</th><th>Enterprise</th></tr>
+    <tr><td>組織の全員に制限する</td><td>できる</td><td>できる</td></tr>
+    <tr><td>カスタムロールで特定の人に制限する</td><td>できない</td><td>できる</td></tr>
+    <tr><td>Intune版（Claude for Intune）</td><td>対象外</td><td>iOSで使える。先に設定が要る</td></tr>
+    <tr><td>変更を監査ログとCompliance APIに残す</td><td>ヘルプに記載なし</td><td>残る</td></tr>
+    <tr><td>この設定の追加の料金</td><td>記載なし</td><td>記載なし</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude ヘルプセンター：Restrict access to Claude mobile apps、Intune 用の Claude をセットアップする（いずれも2026年12月4日確認）。表はTechWorkerが並べました。</p>
+
+<h2 id="sentakushi">3つの選択肢で、何が変わりますか？</h2>
+<p class="answer">制限なしでは、すべてのアプリが使えます。非管理アプリをブロックでは、Intune版のClaudeだけが使えます。すべてのモバイルアプリをブロックでは、スマホのアプリはすべて止まります。</p>
+<figure class="fig-inline"><a href="figs/claude-mobile-app-seigen-sentakushi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mobile-app-seigen-sentakushi-m.png" width="960" height="1325"><img src="figs/claude-mobile-app-seigen-sentakushi.png" alt="3つの選択肢と使えるアプリ。制限なし（既定）では、iOS・Android・Intune版のすべてが使える。非管理アプリをブロックでは、iOSとAndroidは止まり、Intune版だけ使える。すべてのモバイルアプリをブロックでは、3つとも止まる。Intune版はEnterpriseのiOSだけで、先に設定が要る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>ヘルプセンターの表を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Claude for Intune is available for iOS on Enterprise plans, and has to be set up first. Without it, Block unmanaged apps leaves users with no mobile app.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Claude for Intuneは、EnterpriseのiOSで使え、先に設定が要ります。設定が無いまま非管理アプリのブロックを選ぶと、使えるモバイルアプリは無くなります。</p><footer>出典：<a href="https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps" target="_blank" rel="noopener noreferrer">Claude Help Center：Restrict access to Claude mobile apps（2026年12月4日確認）</a></footer></blockquote>
+<p>Intune版はMicrosoft Intuneで端末を管理する組織に向けた、iOS用のClaudeです。使うには、EnterpriseとSSOの設定、従業員ごとのIntuneのライセンス、全員に割り当てたアプリの保護ポリシーなどが要ります。Android向けのIntune版は、ヘルプに載っていません。</p>
+<p>公式の2つの記述を合わせると、Teamの組織で非管理アプリをブロックを選んだ場合、スマホのアプリはすべて止まります。TeamはIntune版の対象外だからです。</p>
+<p>既定は制限なしです。ただし、2026年12月2日以降に初めてHIPAAを有効にした組織は、すべてのモバイルアプリをブロックから始まります。それより前に有効にした組織は、制限なしのままです。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-mobile-app-seigen" data-pos="mid"></div>
+
+<h2 id="settei">設定はどこで、どう変えますか？</h2>
+<p class="answer">組織の全員を制限するときは、組織設定＞機能＞Claude モバイルアプリで選びます。Enterpriseで特定の人だけを制限するときは、カスタムロールの制限タブで選びます。</p>
+<p>組織の全員を制限する手順です。</p>
+<ol>
+<li><strong>画面を開く：</strong>組織設定＞機能＞Claude モバイルアプリに移ります。</li>
+<li><strong>選ぶ：</strong>モバイルアプリ制限の下から、3つのうち1つを選びます。</li>
+<li><strong>確定する：</strong>制限を足す、または厳しくするときは、確認の画面で確定します。反映まで最大15分かかります。</li>
+</ol>
+<p>Enterpriseで特定の人だけを制限する手順です。</p>
+<ol>
+<li><strong>ロールを開く：</strong>組織設定＞ロールで、カスタムロールを作るか開きます。</li>
+<li><strong>制限を選ぶ：</strong>制限タブで選びます。新しいロールは組織が許す機能・コネクタ・モデルをすべて持った状態で始まり、複数のカスタムロールの権限は足し合わされます。保存の前に、その人たちに要らない物を切ります。</li>
+<li><strong>保存する：</strong>保存を押します。</li>
+<li><strong>割り当てる：</strong>ロールをグループに割り当て、そのグループに人を足します。</li>
+<li><strong>役割を替える：</strong>メンバーの画面で、各人のロールをカスタムにします。</li>
+</ol>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“If the organization setting and a user's custom roles differ, the most restrictive option applies. A role can add to your organization's restriction but can't loosen it, and one restricting role is enough to block someone.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>組織の設定とその人のカスタムロールの設定が違うときは、最も厳しい設定が適用されます。ロールは組織の制限に足すことはできますが、緩めることはできません。制限のあるロールが1つあれば、その人は止まります。</p><footer>出典：<a href="https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps" target="_blank" rel="noopener noreferrer">Claude Help Center：Restrict access to Claude mobile apps（2026年12月4日確認）</a></footer></blockquote>
+<p>少数の人にだけスマホのアプリを許すときは、組織の設定を制限なしのままにします。そのうえで、ほかの全員を入れたグループに制限つきのロールを割り当て、その人たちのロールをカスタムにします。</p>
+
+<h2 id="tomaranai">制限しても、止まらない物は何ですか？</h2>
+<p class="answer">Web版のClaude（スマホのブラウザを含む）と、パソコンのClaude Desktopは止まりません。プッシュ通知や、開いている音声通話も、しばらく続くことがあります。</p>
+<figure class="fig-inline"><a href="figs/claude-mobile-app-seigen-tomaranai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mobile-app-seigen-tomaranai-m.png" width="960" height="1560"><img src="figs/claude-mobile-app-seigen-tomaranai.png" alt="制限しても止まらない物。Web版のClaude（スマホのブラウザも含む）、パソコンのアプリのClaude Desktop、返答の短い表示も届くことがあるプッシュ通知、終わるまで続く（最大で約1時間）開いている音声通話。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>ヘルプセンターの今の制限事項から、止まらない物を並べました。画像を押すと拡大できます。</figcaption></figure>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“This setting is a policy control for official Claude apps. It isn't designed to stop a modified app or a custom client, and a restriction may briefly not apply during a service disruption. For stronger controls, use it with SSO, IP allowlisting (public beta, Enterprise plans), and device management.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>この設定は公式のClaudeアプリを対象にした方針の設定です。改造したアプリや独自のクライアントを止めるための物ではありません。サービスが止まっている間は、制限が一時的にかからないことがあります。より強く制御するには、SSO、IPの許可リスト（Enterpriseの公開ベータ）、端末の管理と組み合わせてください。</p><footer>出典：<a href="https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps" target="_blank" rel="noopener noreferrer">Claude Help Center：Restrict access to Claude mobile apps（2026年12月4日確認）</a></footer></blockquote>
+<p>ヘルプが挙げる、ほかの止まらない物は次のとおりです。</p>
+<ul>
+<li><strong>プッシュ通知：</strong>返答の短い表示や、iOSのライブアクティビティが届くことがあります。</li>
+<li><strong>開いている音声通話：</strong>終わるまで続きます。長くて約1時間です。</li>
+<li><strong>開いているClaude CodeとCoworkの画面：</strong>多くは1時間以内に止まります。古いバージョンのアプリでは、開いているClaude Codeのセッションに時間の上限がありません。</li>
+<li><strong>オフラインの端末：</strong>端末に保存されたコピーを持ち続けます。</li>
+</ul>
+<p>私物のスマホから社内の情報を持ち出させないことが目的なら、この設定だけでは足りません。スマホのブラウザからの利用はSSOやIPの許可リストで絞ります。</p>
+
+<h2 id="riyousha">使っている人には、どう見えますか？</h2>
+<p class="answer">チャットの代わりに、このアプリでは利用できないという表示が出ます。事前の通知は出ず、新しいバージョンのアプリでは、送っていない下書きを含む端末の保存が消えることがあります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Newer app versions may also hide your organization and later remove its saved copy from the phone, including unsent drafts. Nothing is deleted from the user's account. Users stay signed in and can still use their personal account or other organizations. They aren't notified ahead of time, so tell them before you turn on a restriction.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>新しいバージョンのアプリでは組織を隠し、あとで端末に保存されたコピーを消すことがあります。送っていない下書きも含みます。その人のアカウントからは何も消えません。サインインは続き、個人のアカウントやほかの組織は使えます。事前の通知は出ないので、制限を入れる前に伝えてください。</p><footer>出典：<a href="https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps" target="_blank" rel="noopener noreferrer">Claude Help Center：Restrict access to Claude mobile apps（2026年12月4日確認）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/claude-mobile-app-seigen-shiraseru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mobile-app-seigen-shiraseru-m.png" width="960" height="1655"><img src="figs/claude-mobile-app-seigen-shiraseru.png" alt="制限を入れる順番。1 使う人に知らせる（事前の通知は出ない）、2 下書きを送らせる（端末の保存が消えることがある）、3 設定を変える（組織設定＞機能）、4 15分待つ（反映は最大15分）、5 止まったか確かめる（アプリとブラウザの両方）。順番はTechWorkerの提案。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>制限を入れる順番を図にしました。順番はTechWorkerの提案です。画像を押すと拡大できます。</figcaption></figure>
+<p>古いバージョンのアプリも止まりますが、ふつうのエラーが出るだけで、保存は消えません。使う人が戸惑わないよう、切り替える日時と、スマホのブラウザや会社のパソコンで使い続けられるかを先に伝えます。</p>
+
+<h2 id="erabu">自社はどれを選べばよいですか？</h2>
+<p class="answer">会社が管理していないスマホで使わせるかどうかと、Intuneで管理するiPhoneがあるかどうかで決めます。以下はTechWorkerの提案です。</p>
+<figure class="fig-inline"><a href="figs/claude-mobile-app-seigen-erabu.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mobile-app-seigen-erabu-m.png" width="960" height="1244"><img src="figs/claude-mobile-app-seigen-erabu.png" alt="自社の選び方。スマホでも使わせるなら制限なしにして、利用のルールを決めて周知する。会社が管理するiPhoneだけ使わせるなら非管理アプリをブロックにして、EnterpriseでIntune版を先に用意する。スマホでは使わせないなら、すべてのモバイルアプリをブロックにして、ブラウザはSSOやIPの制限で絞る。TechWorkerの提案。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>会社の状況ごとの選び方を表にしました。TechWorkerの提案です。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>スマホでも使わせる会社：</strong>制限なしのままにし、社内の利用ルールに、スマホで入力してよい情報を書きます。</li>
+<li><strong>会社が管理するiPhoneだけで使わせる会社：</strong>EnterpriseでIntune版を先に用意し、動くのを確かめてから、非管理アプリをブロックにします。順番を逆にすると、全員のスマホのアプリが止まります。</li>
+<li><strong>スマホでは使わせない会社：</strong>すべてのモバイルアプリをブロックにします。ブラウザからの利用が残るので、SSOやIPの許可リストも合わせて決めます。</li>
+</ul>
+<p>Teamの組織はIntune版を使えません。スマホのアプリを止めるかどうかの二択として考えます。</p>
+
+<h2 id="kansa">誰がいつ変えたかは、記録に残りますか？</h2>
+<p class="answer">Enterpriseでは、設定の変更が監査ログとCompliance APIに残ります。ただし、止められた人がアプリを開いた個々の記録は残りません。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>変えた物</th><th>監査ログの記録</th><th>Compliance APIの記録</th></tr>
+    <tr><td>組織の全員の設定</td><td>org_public_mobile_apps_enabled／disabled、org_managed_mobile_apps_enabled／disabled</td><td>claude_organization_settings_updated</td></tr>
+    <tr><td>ロールの制限</td><td>org_role_permission_added／removed</td><td>rbac_role_permission_added／removed</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claude Help Center：Restrict access to Claude mobile apps の Audit logs and the Compliance API on Enterprise plans（2026年12月4日確認）。Teamで同じ記録が残るかは、ヘルプに書かれていません。</p>
+<p>ロールを管理できる人は、自分にかかっている制限も外せます。外した記録は監査ログに残るので、誰がロールを管理できるかを先に絞ります。</p>
+
+<p data-rel-links>パソコンのClaude Desktopで、特定の機能を端末ごとに止める方法は、<a href="claude-computer-use-houjin.html">Claudeのコンピューター操作を会社で使う</a>でMDMの設定とあわせて扱っています。Enterpriseの推奨の設定と自社の設定を見比べる手順は、<a href="claude-enterprise-security-center.html">Claude Enterpriseのセキュリティセンター</a>にまとめています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">スマホのブラウザから使うClaudeも止められますか？</div><p class="a">この設定では止まりません。ヘルプのよくある質問もスマホのブラウザからは引き続きサインインできると答えています。ブラウザからの利用を絞るには、SSOやIPの許可リストと組み合わせます。</p></div>
+<div class="faq"><div class="q">Androidで、会社が管理する端末だけ使わせられますか？</div><p class="a">2026年12月4日の時点では、ヘルプに方法が載っていません。Intune版はEnterpriseのiOSだけなので、非管理アプリをブロックを選ぶと、Androidのアプリは止まります。</p></div>
+<div class="faq"><div class="q">Teamプランで非管理アプリをブロックを選ぶと、どうなりますか？</div><p class="a">スマホのアプリはすべて止まります。TeamはIntune版の対象外で、ヘルプはIntune版が無いまま非管理アプリをブロックを選ぶと、使えるモバイルアプリが無くなると書いています。</p></div>
+<div class="faq"><div class="q">追加の料金はかかりますか？</div><p class="a">更新履歴とヘルプに、この設定の料金の記載はありません。Intune版を使う場合は、従業員ごとのMicrosoft Intuneのライセンスが要ります。</p></div>
+<div class="faq"><div class="q">制限すると、使う人のチャットの履歴は消えますか？</div><p class="a">アカウントからは何も消えません。ただし新しいバージョンのアプリでは、スマホに保存されたコピーが消えることがあり、送っていない下書きも含みます。切り替える前に知らせます。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">自社のスマホでの利用を許すかを先に決め、使う人に知らせてから設定を変えます。</p>
+<ol>
+<li><strong>今の設定を見る：</strong>組織設定＞機能＞Claude モバイルアプリを開きます。何も変えていなければ、制限なしです。</li>
+<li><strong>社内の利用ルールを決める：</strong>スマホのアプリとブラウザで、それぞれ使ってよいかを書きます。</li>
+<li><strong>知らせてから切り替える：</strong>切り替える日時を伝え、送っていない下書きを片付けてもらってから設定を変えます。</li>
+</ol>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-mobile-app-seigen" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月4日。画面の名前は日本語版のヘルプの訳で、管理画面の実物は確かめていません。TechWorkerはこの設定を自社の組織で切り替えて試していません。Teamで監査ログに同じ記録が残るか、ロールを変えたときの反映の時間は、ヘルプに書かれていません。</p>
+<ol class="source-list"><li><a href="https://claude.com/changelog/control-claude-mobile-access" target="_blank" rel="noopener noreferrer">claude.com：Control mobile app access for your organization（2026年12月2日）</a></li><li><a href="https://support.claude.com/en/articles/18704443-restrict-access-to-claude-mobile-apps" target="_blank" rel="noopener noreferrer">Claude Help Center：Restrict access to Claude mobile apps</a></li><li><a href="https://support.claude.com/ja/articles/18704443" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター：Claude モバイルアプリへのアクセスを制限する（日本語版）</a></li><li><a href="https://support.claude.com/ja/articles/17203415" target="_blank" rel="noopener noreferrer">Claude ヘルプセンター：Intune 用の Claude をセットアップする</a></li><li><a href="https://dev.classmethod.jp/articles/slug-claude-enterprise-mobile-desktop-web/" target="_blank" rel="noopener noreferrer">DevelopersIO（クラスメソッド）：Claude Enterprise プランでモバイルアプリに対してどれだけ制御できるか確認してみた（2026年9月12日）</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Claudeに任せる業務を、研修で先に決めます。</h3>
+    <p>受講者の実際の業務1本を選び、AIに任せる範囲と使う道具を研修当日に決めます。30日後に使った人の割合と1件の時間を数で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-mobile-app-seigen&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-computer-use-houjin.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Claudeのコンピューター操作（computer use）を会社で使う｜Team・Enterpriseの設定とTeamの12月1日の変更</div></a>
+    <a href="claude-enterprise-security-center.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Claude Enterpriseのセキュリティセンター｜推奨の設定と見比べる手順【2026】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropic、Microsoft Corporationとの提携・後援・承認を受けたものではありません。ClaudeはAnthropicの商標です。Microsoft、Microsoft IntuneはMicrosoft Corporationの商標です。iOSはCiscoの米国およびその他の国における商標または登録商標で、ライセンスに基づき使用されています。AndroidはGoogle LLCの商標です。記事中のその他の製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
