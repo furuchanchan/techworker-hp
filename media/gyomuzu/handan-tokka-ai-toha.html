@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="gyomuzu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】 — TechWorker</title>
+<meta name="description" content="判断特化型AIは文章を作らず、選択肢・確率・段階の答えだけを返すAIです。OpenAI・Google・Microsoftの製品、文章を作るAIとの違い、業務図で任せる工程の見分け方を、TechWorkerのメール仕分けの例で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/gyomuzu/handan-tokka-ai-toha">
+<meta property="og:type" content="article">
+<meta property="og:title" content="判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】">
+<meta property="og:description" content="判断特化型AIは文章を作らず、選択肢・確率・段階の答えだけを返すAIです。OpenAI・Google・Microsoftの製品、文章を作るAIとの違い、業務図で任せる工程の見分け方を、TechWorkerのメール仕分けの例で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/gyomuzu/covers/handan-tokka-ai-toha.png">
+<meta property="og:url" content="https://techworker.co.jp/media/gyomuzu/handan-tokka-ai-toha">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/gyomuzu/covers/handan-tokka-ai-toha.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】", "description": "判断特化型AIは文章を作らず、選択肢・確率・段階の答えだけを返すAIです。OpenAI・Google・Microsoftの製品、文章を作るAIとの違い、業務図で任せる工程の見分け方を、TechWorkerのメール仕分けの例で整理します。", "datePublished": "2026-12-04", "dateModified": "2026-12-04", "image": "https://techworker.co.jp/media/gyomuzu/covers/handan-tokka-ai-toha.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/gyomuzu/handan-tokka-ai-toha", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://developers.openai.com/api/docs/guides/decisions", "https://developers.openai.com/api/docs/changelog", "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/", "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742", "https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2154854.html", "https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2147354.html"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "業務図ラボ", "item": "https://techworker.co.jp/media/gyomuzu/"}, {"@type": "ListItem", "position": 4, "name": "判断特化型AIとは", "item": "https://techworker.co.jp/media/gyomuzu/handan-tokka-ai-toha"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "判断特化型AIとChatGPTは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ChatGPTは文章で答え、判断特化型AIは決めた形の答えと確信度だけを返します。主に社内のシステムから呼び出して使う部品で、OpenAIはプログラムを書かずに試せるPlaygroundも用意しています。"}}, {"@type": "Question", "name": "料金はいくらかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "OpenAIとGoogleは、入力100万トークンあたり0.10ドルで、出力には料金がかかりません。1通のメールを1,000トークンと仮定すると、月1万通で約1ドルです。MicrosoftのMicrosoft-Decision-1は、米国・欧州のData Zoneで入力100万トークンあたり0.042ドルです。"}}, {"@type": "Question", "name": "日本語のメールや問い合わせにも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "3社の発表と説明書には、日本語での精度を示す数字がありません。自社の日本語の過去の判断を100件ほど集め、担当者の答えとAIの答えを突き合わせて確かめます。"}}, {"@type": "Question", "name": "キーワードや条件で書いた振り分けと、何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "キーワードや金額の条件で書ける振り分けは、これまでのプログラムの方が確実です。判断特化型AIは同じ意味を違う言葉で書いた文のように、条件で書き切れない仕分けに使います。"}}, {"@type": "Question", "name": "判断特化型AIだけで、業務を自動にできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できません。判断特化型AIが返すのは答えだけです。その答えを受けて予定表に入れる、担当に回すといった処理は、利用する側のシステムが動かします。OpenAIの説明書も、答えが選んだ処理を動かすのはアプリの側だと書いています。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../gyomuzu/">業務図ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="../../gyoumuzuai?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=handan-tokka-ai-toha&amp;utm_content=nav">ギョウムズAIについて</a><a href="../../gyoumuzuai?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=handan-tokka-ai-toha&amp;utm_content=nav_cta" class="subnav__cta">ギョウムズAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../gyomuzu/">業務図ラボ</a><span class="sep">/</span>判断特化型AIとは</nav>
+  <img class="art-hero-cover" src="covers/handan-tokka-ai-toha.png" alt="判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">任せる工程の決め方</div>
+  <h1>判断特化型AIとは｜文章を作るAIとの違いと、業務で任せる工程の見分け方【2026年12月】</h1>
+  <p class="dek">判断特化型AIは文章を作らずに、決めた選択肢・確率・段階の評価だけを返すAIです。3社の製品と料金、文章を作るAIとの違い、業務図の上で任せる工程の見分け方を、2026年12月4日に確かめた公式情報とTechWorkerのメール仕分けの業務図で整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.04</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/gyomuzu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">判断特化型AIとは何ですか？</a>
+      <a href="#chigai">文章を作るAIと何が違いますか？</a>
+      <a href="#seihin">どの会社が出していますか？</a>
+      <a href="#kotei">業務のどの工程に任せますか？</a>
+      <a href="#rei">TechWorkerの社内では、どう分けていますか？</a>
+      <a href="#tashikameru">入れる前に、何を確かめますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>判断特化型AIは文章を作らずに、決めた選択肢・確率・段階の評価だけを返すAIです。2026年10〜11月に、OpenAI・Google・Microsoftがそれぞれ製品を出しました。問い合わせの振り分けや急ぎの度合いの判定のように、文の意味を読んで決める仕分けの工程に向きます。</p>
+<ul>
+<li><strong>何が違うか：</strong>文章を作るAIは文章を返します。判断特化型AIは決めた候補の1つや条件に当てはまる確率と、その確信度を返します。OpenAIとGoogleは出力に料金をかけません。</li>
+<li><strong>どこに使うか：</strong>金額や期限のように条件で決まる工程は、これまでのプログラムに任せます。文章を書く工程は文章を作るAIに、責任を負う決定は人に残します。判断特化型AIに渡すのは、その間にある、文の意味で選ぶ工程です。</li>
+<li><strong>入れる前に：</strong>自社の過去の判断を正解として集め、AIの答えと突き合わせます。確信度が低い物を人に回す線も、その結果から決めます。</li>
+</ul>
+<p>3社の公式の発表と説明書（2026年12月4日確認）をもとにまとめます。TechWorkerは判断特化型AIをまだ業務で使っていません。Claudeで動かしている社内のメール仕分けの業務図を例に、置き換えるならどの工程かを示します。</p>
+<figure class="fig-inline"><a href="figs/handan-tokka-ai-toha-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/handan-tokka-ai-toha-yoten-m.png" width="960" height="1751"><img src="figs/handan-tokka-ai-toha-yoten.png" alt="判断特化型AIの要点。返すものは選択肢・確率・段階。出している会社はOpenAI・Google・Microsoftで、2026年10〜11月に発表や一般提供。向く工程は、問い合わせの担当や急ぎの度合いのように、文の意味で決まる仕分け。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>3社の公式の発表から、要点を3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="toha">判断特化型AIとは何ですか？</h2>
+<p class="answer">文章を作る代わりに、選択肢や確率、段階の評価を返すことに特化したAIです。返した答えを受けて、振り分けや登録の処理を動かすのは、利用する側のシステムです。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>判断特化型AIは、文章を生成する代わりに、選択肢やスコアを返す処理に特化しているのが特徴だ。</p><footer>出典：<a href="https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2154854.html" target="_blank" rel="noopener noreferrer">窓の杜（Impress）：やじうまAIウォッチ 後編（2026年11月10日、柳谷智宣）</a></footer></blockquote>
+<p>OpenAIは自社の判断特化型AIであるDecisions APIを、説明書で次のように紹介しています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“The Decisions API evaluates text, images, and JSON and returns typed answers about 10x faster than the Responses API. Get the probability that a condition is true, a choice from a fixed set, or a score against a rubric.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Decisions APIは文・画像・JSONを評価し、決まった形の答えをResponses APIより約10倍速く返します。条件が当てはまる確率、決めた候補からの選択、評価の基準に沿った段階を得られます。</p><footer>出典：<a href="https://developers.openai.com/api/docs/guides/decisions" target="_blank" rel="noopener noreferrer">OpenAI：Decisions API のガイド（2026年12月4日確認）</a></footer></blockquote>
+<p>答えの形は3つです。Googleも、はい・いいえ、選択、評価の基準での採点の3つを挙げています。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>答えの形</th><th>返すもの</th><th>業務の例</th></tr>
+    <tr><td>条件の判定（predicate）</td><td>条件が当てはまる確率（0〜1）</td><td>このメールは返信が要るか</td></tr>
+    <tr><td>選択（choice）</td><td>決めた候補から1つと、その確信度</td><td>問い合わせを営業・経理・技術のどこに回すか</td></tr>
+    <tr><td>段階の評価（score）</td><td>順序のある段階と、その確信度</td><td>苦情の急ぎの度合いを3段階で付ける</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：OpenAI：Decisions API のガイド（2026年12月4日確認）。業務の例はTechWorkerが付けました。</p>
+
+<h2 id="chigai">文章を作るAIと何が違いますか？</h2>
+<p class="answer">返すものと料金のかけ方が違います。文章を作るAIは文章を返し、出力の量にも料金がかかります。判断特化型AIは決めた形の答えだけを返し、OpenAIとGoogleは出力に料金をかけません。</p>
+<figure class="fig-inline"><a href="figs/handan-tokka-ai-toha-chigai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/handan-tokka-ai-toha-chigai-m.png" width="960" height="1212"><img src="figs/handan-tokka-ai-toha-chigai.png" alt="文章を作るAIと判断特化型AIの比較。返すものは、文章・表・コードと、確率・選択肢・段階と確信度。出力の料金は、出力の量に応じてかかるのと、かからない（OpenAI・Google）。向く仕事は、下書き・要約・分析と、仕分け・振り分け・優先順位。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>OpenAIの説明書とGoogleの発表から、違いを表にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>Microsoftは判断特化型のモデルを出した理由を次のように書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Not every step in an AI application needs a large language model to generate a response. Many high-volume application steps are decisions: classify an input, select an option, assign a score, verify a condition, prioritize an item, or control a workflow.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>AIのアプリのすべての工程に、答えの文を作る大きな言語モデルが要るわけではありません。量の多い工程の多くは判断です。入力を分類する、候補を選ぶ、点を付ける、条件を確かめる、優先順位を付ける、仕事の流れを切り替える、といった工程です。</p><footer>出典：<a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742" target="_blank" rel="noopener noreferrer">Microsoft Tech Community：Introducing Microsoft-Decision-1 in Microsoft Foundry（2026年10月9日）</a></footer></blockquote>
+<p>同じ記事でMicrosoftは、このモデルを単純でくり返しが多く、速さが要る判断に向けた物とし、文章を作る力や長い推論が要る工程には向かないと書いています。OpenAIも項目の書き出しや説明の文を作るときはStructured Outputs、道具を呼ぶときはfunction callingを使うよう案内しています。判断特化型AIは文章を作るAIを置き換える物ではなく、同じ仕事の流れの中で仕分けの工程だけを受け持つ部品です。</p>
+
+<h2 id="seihin">どの会社が出していますか？</h2>
+<p class="answer">2026年12月4日の時点で、OpenAI・Google・Microsoftの3社が出しています。OpenAIは一般提供、Microsoftは公開プレビューです。Googleは発表の記事に提供の段階を書いていません。</p>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>会社</th><th>製品</th><th>時期と段階</th><th>料金（入力100万トークンあたり）</th><th>受け付ける入力</th></tr>
+    <tr><td>OpenAI</td><td>Decisions API（モデルはgpt-6-luna）</td><td>10月6日にベータ、10月22日に一般提供</td><td>0.10ドル（キャッシュなし）。出力は無料</td><td>文・画像・JSON。ファイルと音声は不可</td></tr>
+    <tr><td>Google</td><td>Gemini Decisions API（モデルはGemini Decision 1）</td><td>11月11日に発表</td><td>0.10ドル。出力は無料。Google AI Studioに無料の枠</td><td>文・画像・音声・動画・PDF</td></tr>
+    <tr><td>Microsoft</td><td>Microsoft-Decision-1（Microsoft Foundry）</td><td>10月9日に公開プレビュー</td><td>0.042ドル（米国・欧州のData Zone）。出力の欄はN/A</td><td>発表の記事に一覧なし</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：OpenAI：Decisions API のガイドと変更履歴、Google：Gemini Decisions API の発表（2026年11月11日）、Microsoft Tech Community：Microsoft-Decision-1 の発表（2026年10月9日）。いずれも2026年12月4日確認。表はTechWorkerが並べました。</p>
+<p>このほか、窓の杜はTypeSafe AIのJev、CloudflareのClef、DatabricksのSQL関数であるai_decideを挙げています。1回に出せる問いの数は、OpenAIが400、Googleが1,000までです。</p>
+<p>料金は小さく済みます。たとえば1通のメールを1,000トークンと仮定すると、月1万通は1,000万トークンです。OpenAIかGoogleなら、0.10ドル×10で月約1ドルになります。入れるかどうかを決めるのは料金より、誤った判定をどこで止めるかです。</p>
+<div class="tw-lead" data-offer="gyomuzu-templates" data-campaign="handan-tokka-ai-toha" data-pos="mid"></div>
+
+<h2 id="kotei">業務のどの工程に任せますか？</h2>
+<p class="answer">文の意味を読んで、決めた候補から選ぶ工程や段階を付ける工程です。金額や期限のように条件で決まる工程はこれまでのプログラムに、文章を書く工程は文章を作るAIに、責任を負う決定は人に残します。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>金額や期限など、明確な条件で決まる処理は従来のプログラムに任せ、文章の意味や状況を理解する必要がある判断にAIを活用するとよい。</p><footer>出典：<a href="https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2154854.html" target="_blank" rel="noopener noreferrer">窓の杜（Impress）：やじうまAIウォッチ 後編（2026年11月10日、柳谷智宣）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/handan-tokka-ai-toha-watashisaki.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/handan-tokka-ai-toha-watashisaki-m.png" width="960" height="1304"><img src="figs/handan-tokka-ai-toha-watashisaki.png" alt="工程ごとの渡し先。金額・期限など条件で決まる工程は、これまでのプログラム（例：1万円以上は課長が承認）。文の意味で選ぶ・段階を付ける工程は、判断特化型AI（例：問い合わせの担当を選ぶ）。文章を書く・まとめる工程は、文章を作るAI（例：返信の下書き）。責任を負う決定は、人（例：値引きや契約の可否）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>工程の種類ごとの渡し先を表にしました。1行目は窓の杜の使い分けにそろえています。画像を押すと拡大できます。</figcaption></figure>
+<p>業務図に工程を並べたら、1つずつ次の3つを確かめます。3つすべてに当てはまる工程が、判断特化型AIに渡せる候補です。3つの条件はTechWorkerの整理です。</p>
+<ol>
+<li><strong>入力をAIに渡せる形で用意できる：</strong>メールや問い合わせの本文、申請の文、写真などです。OpenAIは文・画像・JSONだけで、ファイルと音声は受け付けません。Googleは音声・動画・PDFも受け付けます。</li>
+<li><strong>答えを、決めた候補で書ける：</strong>はい・いいえ、決めた部署の名前、3段階の急ぎの度合いのように、答えの形を先に書けることです。答えが文章になる工程は外します。</li>
+<li><strong>誤っても後で直せるか、迷った物を人に回せる：</strong>振り分けの誤りは、受け取った人が直せます。支払い・契約・人事の評価のように、誤りがそのまま外へ出る工程は、人の確認を残します。</li>
+</ol>
+<p>工程ごとに、AIが自動で行う・AIが下書きして人が確認する・人が行うの札を付ける方法は、<a href="ai-task-allocation-process-map.html">AIに任せる業務の決め方</a>で扱っています。判断特化型AIはそのうちAIが自動で行う札の工程を、より速く安く回す手段の1つです。</p>
+
+<h2 id="rei">TechWorkerの社内では、どう分けていますか？</h2>
+<p class="answer">社内のメール仕分けでは、AIが決めるのは届いたメールを5つに分ける所だけです。分けた後の予定表への登録や返信待ちの一覧への記録は決めた手順で動かし、返信は人が書きます。</p>
+<figure class="fig-inline"><a href="figs/handan-tokka-ai-toha-mail.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/handan-tokka-ai-toha-mail-m.png" width="960" height="1964"><img src="figs/handan-tokka-ai-toha-mail.png" alt="TechWorkerのメール仕分けの業務図。AIのレーンは、届いたメールを日時の知らせ・返信が要る・返信は不要・営業や宣伝・取引の通知の5つに分ける工程だけ。決めた手順のレーンは、日時を予定表に入れる、返信が要る物を返信待ちの一覧に載せる、営業・宣伝を受信箱から外す。人のレーンは、返信を書いて送る、迷った物を候補として見る。分ける工程は今はClaudeで動かしており、判断特化型AIへの置き換えは試していない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>社内のメール仕分けを、担当ごとのレーンで描きました。画像を押すと拡大できます。</figcaption></figure>
+<p>TechWorkerでは、代表の受信箱を1日7回、AIが見回っています。運用の記録には2026年11月6日から12月3日までの149回分が残っています。AIは届いたメールを読み、次の5つに分けます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>分け先</th><th>分けた後の処理</th><th>担当</th></tr>
+    <tr><td>日時の知らせ</td><td>相手と日時を予定表に入れる</td><td>決めた手順</td></tr>
+    <tr><td>返信が要る</td><td>返信待ちの一覧に載せ、朝9時と夕方5時に知らせる</td><td>決めた手順。返信は人</td></tr>
+    <tr><td>返信は不要</td><td>受信箱に残す</td><td>人が読む</td></tr>
+    <tr><td>営業・宣伝</td><td>受信箱から外す。続けて届く送り主には振り分けの設定を作る</td><td>決めた手順</td></tr>
+    <tr><td>取引の通知</td><td>触らない</td><td>なし</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：TechWorkerのメール仕分けの手順書と運用の記録（2026年11月6日〜12月3日）</p>
+<p>分け方には誤りの向きを決める決まりを2つ置いています。1つ目はこちらから一度でも送ったことのある相手を営業・宣伝に分けないこと、2つ目は迷ったら受信箱から外さず、記録に候補として書くことです。人からの連絡を見落とす方が、宣伝が1通残るより高くつくからです。</p>
+<p>この決まりは失敗から足しました。運用を始める前は、送り元の会社の単位で受信箱から外す設定があり、ある事務局から届いた面談の日時のメールまで隠れていました。2026年11月6日からは、受信箱の外に入ったメールもAIが読み、日時の知らせや人からの連絡に当たる物は受信箱へ戻しています。</p>
+<p>この業務図で判断特化型AIに置き換えられるのは、5つに分ける工程だけです。入力はメールの本文で、答えは5つの候補のどれかです。分けた後の処理はすでに決めた手順で動いているので、変える必要がありません。返信を書く工程は人か文章を作るAIの仕事のまま残ります。TechWorkerはこの置き換えをまだ試していません。試すときは、過去のメールを人が分け直した結果を正解にして、AIの答えと突き合わせます。</p>
+
+<h2 id="tashikameru">入れる前に、何を確かめますか？</h2>
+<p class="answer">自社の過去の判断を正解として集め、AIの答えと突き合わせます。そのうえで、確信度がどこから上なら自動で進め、それより下は人に回すかの線を決めます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Use labeled examples from your application to set thresholds for routing, filtering, or review. Choose thresholds based on the cost of false positives and false negatives.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>振り分け・絞り込み・人の確認の線は、自社のアプリの正解付きの例を使って決めてください。線は誤って当てはまるとした場合と、誤って外した場合の損失をもとに選びます。</p><footer>出典：<a href="https://developers.openai.com/api/docs/guides/decisions" target="_blank" rel="noopener noreferrer">OpenAI：Decisions API のガイド（2026年12月4日確認）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/handan-tokka-ai-toha-kakushindo.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/handan-tokka-ai-toha-kakushindo-m.png" width="960" height="1002"><img src="figs/handan-tokka-ai-toha-kakushindo.png" alt="窓の杜の試験。OpenAIのDecisions APIでSNSの投稿200件を6.2秒で判定し、確信度の基準を満たした155件と、要確認の45件に分かれた。確信度の基準は筆者が設定した値。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>窓の杜の試験の数字を棒にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>窓の杜の試験では、SNSの投稿200件を6.2秒で判定し、筆者が決めた確信度の基準を満たした155件と、要確認の45件に分かれました。人が見る物を200件から45件に絞れた計算です。入れる前の確かめ方は次の5つの手順で進めます。</p>
+<ol>
+<li><strong>工程を1つ選ぶ：</strong>業務図の中から、前の節の3つの条件に当てはまる工程を1つ選びます。</li>
+<li><strong>答えの候補を書く：</strong>候補の名前と、それぞれに当たる例を1行ずつ書きます。</li>
+<li><strong>過去の判断を集める：</strong>担当者が実際に決めた答えを正解として付けます。窓の杜は過去の案件を100件ほど集めて照合することを勧めています。</li>
+<li><strong>突き合わせて線を決める：</strong>どちら向きの誤りが高くつくかを先に決めます。返信が要るメールを不要と誤る方が高くつくなら、不要の判定は確信度が高い物だけ自動で進めます。</li>
+<li><strong>データを処理する場所を確かめる：</strong>OpenAIの説明書で処理する地域を選べるのは、米国と欧州です。MicrosoftのData Zoneも米国と欧州です。2026年12月4日の時点で、どちらにも日本は載っていません。国内での処理が社内の規程で要るなら、この手順で止まります。</li>
+</ol>
+<p>日本語での精度は自社の過去の判断で確かめるしかありません。3社の発表と説明書には日本語での精度を示す数字がありません（2026年12月4日確認）。</p>
+
+<p data-rel-links>モデルを仕事ごとに使い分けて費用を下げる考え方は、<a href="../token-model-routing.html">モデルルーティングとは</a>で扱っています。AIに出した仕事を合格の基準で点検する流れは、<a href="ai-worker-review-process-map.html">AIの作業者に仕事を出し、合格で点検する</a>の業務図で公開しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">判断特化型AIとChatGPTは何が違いますか？</div><p class="a">ChatGPTは文章で答え、判断特化型AIは決めた形の答えと確信度だけを返します。主に社内のシステムから呼び出して使う部品で、OpenAIはプログラムを書かずに試せるPlaygroundも用意しています。</p></div>
+<div class="faq"><div class="q">料金はいくらかかりますか？</div><p class="a">OpenAIとGoogleは、入力100万トークンあたり0.10ドルで、出力には料金がかかりません。1通のメールを1,000トークンと仮定すると、月1万通で約1ドルです。MicrosoftのMicrosoft-Decision-1は、米国・欧州のData Zoneで入力100万トークンあたり0.042ドルです。</p></div>
+<div class="faq"><div class="q">日本語のメールや問い合わせにも使えますか？</div><p class="a">3社の発表と説明書には、日本語での精度を示す数字がありません。自社の日本語の過去の判断を100件ほど集め、担当者の答えとAIの答えを突き合わせて確かめます。</p></div>
+<div class="faq"><div class="q">キーワードや条件で書いた振り分けと、何が違いますか？</div><p class="a">キーワードや金額の条件で書ける振り分けは、これまでのプログラムの方が確実です。判断特化型AIは同じ意味を違う言葉で書いた文のように、条件で書き切れない仕分けに使います。</p></div>
+<div class="faq"><div class="q">判断特化型AIだけで、業務を自動にできますか？</div><p class="a">できません。判断特化型AIが返すのは答えだけです。その答えを受けて予定表に入れる、担当に回すといった処理は、利用する側のシステムが動かします。OpenAIの説明書も、答えが選んだ処理を動かすのはアプリの側だと書いています。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">自部署の業務図を1枚用意し、工程ごとに3つの条件を当てはめることから始めます。</p>
+<ol>
+<li><strong>業務図を用意する：</strong>無ければ、担当者に聞いて工程と担当を1枚に並べます。</li>
+<li><strong>候補の工程を1つ選ぶ：</strong>3つの条件すべてに当てはまり、件数が多い工程を選びます。</li>
+<li><strong>過去の判断を100件集める：</strong>担当者が付けた答えを正解として残し、AIの答えと突き合わせる準備をします。</li>
+</ol>
+<div class="tw-lead" data-offer="gyomuzu-templates" data-campaign="handan-tokka-ai-toha" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月4日。TechWorkerは判断特化型AIを業務で使っておらず、各社の画面、精度、日本語での動きは確かめていません。料金は各社の公式の表示で、為替と税は含みません。社内のメール仕分けの回数はTechWorkerの運用の記録（2026年11月6日〜12月3日）から数えました。</p>
+<ol class="source-list"><li><a href="https://developers.openai.com/api/docs/guides/decisions" target="_blank" rel="noopener noreferrer">OpenAI：Decisions API のガイド</a></li><li><a href="https://developers.openai.com/api/docs/changelog" target="_blank" rel="noopener noreferrer">OpenAI：API の変更履歴（2026年10月6日・10月22日の項）</a></li><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/" target="_blank" rel="noopener noreferrer">Google：Introducing the Gemini Decisions API（2026年11月11日）</a></li><li><a href="https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/introducing-microsoft-decision-1-in-microsoft-foundry-for-decision-and-classific/4562742" target="_blank" rel="noopener noreferrer">Microsoft Tech Community：Introducing Microsoft-Decision-1 in Microsoft Foundry（2026年10月9日）</a></li><li><a href="https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2154854.html" target="_blank" rel="noopener noreferrer">窓の杜（Impress）：やじうまAIウォッチ 後編（2026年11月10日、柳谷智宣）</a></li><li><a href="https://forest.watch.impress.co.jp/docs/serial/yaaiwatch/2147354.html" target="_blank" rel="noopener noreferrer">窓の杜（Impress）：やじうまAIウォッチ 前編（2026年10月16日、柳谷智宣）</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>部署の仕事の流れを、3つの情報からAIが業務図にします。</h3>
+    <p>ギョウムズAIは、担当者への聞き取り・手元の資料・業務の記録の3つから、AIが工程・担当・使うシステムを1枚の業務図にします。判断特化型AIに渡す工程を選ぶ前の、土台づくりにお使いください。</p>
+  </div>
+  <a href="../../gyoumuzuai?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=handan-tokka-ai-toha&amp;utm_content=end" class="btn">ギョウムズAIを見る <i>→</i></a>
+</div></div>
+<div class="back-list"><a href="../gyomuzu/">← 業務図ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="ai-task-allocation-process-map.html" class="related-card"><span class="rc-cat">任せる工程の決め方</span><div class="rc-title">AIに任せる業務の決め方｜商談業務図で読む、下書きと実行の境界</div></a>
+    <a href="../token-model-routing.html" class="related-card"><span class="rc-cat">費用と使い分け</span><div class="rc-title">モデルルーティングとは｜AIのモデルを仕事で使い分ける費用の計算と、各社の自動の振り分け【2026年12月】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、OpenAI、Google LLC、Microsoft Corporationとの提携・後援・承認を受けたものではありません。OpenAI、ChatGPTはOpenAIの商標です。Gemini、Google AI StudioはGoogle LLCの商標です。Microsoft、Microsoft FoundryはMicrosoft Corporationの商標です。ClaudeはAnthropicの商標です。記事中のその他の製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
