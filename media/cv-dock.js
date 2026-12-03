@@ -77,6 +77,15 @@
       cta: "無料相談を申し込む", mcta: "申し込む", href: "/gyoumuzuai/contact", short: "業務図の無料相談を申し込む", mt: "AIが最初の業務図を作る無料相談（30分）"
     };
   }
+  // 受注AIラボの右下（2026-12-03）。#317 で記事と一覧の申込みをヒンバンAIにそろえたが、右下の枠だけ業務図テンプレート集のままだった。
+  // 中身はヒンバンAIのサイト（hinban.techworker.co.jp、2026-12-03 に確認）に書いてあることだけ。絵は founder-os の offer-specs/offer__hinban.json
+  var HINBAN = {
+    kind: "無料の実演・60分", img: "/media/cv/hinban.jpg?v=20261203", offer: "hinban_demo",
+    title: "御社の見積1〜3件で、ヒンバンAIの下書きを60分でお見せします",
+    points: ["FAX・メール・Excel・図面で届く見積依頼を、御社の品番と単価に直した見積の下書きにします", "承認した見積は、販売管理に取り込むためのファイル（CSV）で受け取れます（PCA 商魂・商管と弥生販売の形を用意）", "2週間の無料検証では、そのまま使えた行と直した行を1枚にまとめてお渡しします"],
+    note: "販売管理を替える必要はありません",
+    cta: "無料の実演を申し込む", mcta: "申し込む", href: "https://hinban.techworker.co.jp/contact/", short: "ヒンバンAIの実演を申し込む", mt: "ヒンバンAIの無料の実演（60分）"
+  };
   // 研修の相談（研修・セキュリティ・エージェント・基盤の記事の右下）。見本は研修サイトに載せている教材の1枚
   var TRAINING = {
     kind: "無料相談・30分", img: "/media/cv/kenshu.jpg?v=20261123-band", offer: "training_consult",
@@ -107,8 +116,8 @@
     codex: function () { return Object.assign({}, CONTRACT, { sub: DIAG }); },
     // 暗黙知ラボ（2026-11-23、11-24 に zokujinka- を足した）：一覧と記事（/media/kenshu/ の anmokuchi-・gijutsu-shokei-・company-brain-・zokujinka-）は業務図と同じ案内
     anmokuchi: function () { return OFFERS.gyomuzu(); },
-    // 受注AIラボ（2026-11-29）：卸・商社・メーカーの見積と受注の現場。一覧と記事は業務図と同じ案内
-    juchu: function () { return OFFERS.gyomuzu(); },
+    // 受注AIラボ（2026-11-29）：卸・商社・メーカーの見積と受注の現場。2026-12-03 に業務図の案内からヒンバンAIの実演へ（#317 の続き）
+    juchu: function () { return HINBAN; },
     simulation: function () { return Object.assign({}, CASES, { sub: { label: "発売前の検証を相談する", href: "/launch-simulation/", offer: "launch_simulation" } }); }
   };
   // 記事の名前で決まるラボ（フォルダが別のラボと同じ物）。名前の方を先に見る。
