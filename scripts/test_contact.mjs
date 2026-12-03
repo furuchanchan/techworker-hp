@@ -90,3 +90,48 @@ test('ホリダシAIの資料の受け取り（部署・役職の欄が無いフ
   assert.equal(res.status, 200);
   assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['問い合わせ種別'].select.name, 'ホリダシAIの資料ダウンロード');
 });
+
+// 本体以外のサイトの申込を送り、Notion の「問い合わせ種別」と Slack の件名の【種別】・「種別」の欄を返す
+async function siteLabels(inquiry_type, source, origin) {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const request = new Request('https://techworker.co.jp/contact', {
+    method: 'POST',
+    headers: { Origin: origin, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ ...FORM, message: '', inquiry_type, source }),
+  });
+  const res = await onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x' } });
+  assert.equal(res.status, 200);
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  const field = slack.blocks.find((b) => b.fields).fields.find((f) => f.text.startsWith('*種別*')).text.replace('*種別*\n', '');
+  return {
+    notion: calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['問い合わせ種別'].select.name,
+    header: slack.blocks[0].text.text,
+    field,
+  };
+}
+
+test('ヒンバンAI のサービス概要資料の申込は、Notion と Slack に資料の名前で出る', async () => {
+  const got = await siteLabels('hinban_deck', 'ヒンバンAI（資料の受け取り）', 'https://hinban.techworker.co.jp');
+  assert.equal(got.notion, 'ヒンバンAI サービス概要資料');
+  assert.equal(got.field, 'ヒンバンAI サービス概要資料');
+  assert.match(got.header, /^【ヒンバンAI サービス概要資料】問い合わせ: /);
+});
+
+test('ほかの種別の札は変わらない', async () => {
+  const cases = [
+    ['sokumitsu_report', 'ヒンバンAI', 'https://hinban.techworker.co.jp', '卸・商社のAI活用レポート', true],
+    ['sokumitsu_demo', 'ヒンバンAI（事前デモ申込）', 'https://hinban.techworker.co.jp', '卸・商社の見積の実演', true],
+    ['sokumitsu_webinar', 'ヒンバンAI', 'https://hinban.techworker.co.jp', '卸・商社の見積AIのウェビナー', true],
+    ['denzai_demo', 'デンミツAI', 'https://denzai.techworker.co.jp', '電材卸の見積の実演', true],
+    ['kenshu_consult', '研修サイト', 'https://kenshu.techworker.co.jp', '研修の相談', true],
+    ['kenshu_document', '研修サイト', 'https://kenshu.techworker.co.jp', '研修の資料ダウンロード', true],
+    ['document', 'HP本体', 'https://techworker.co.jp', '資料請求', false],
+    ['consultation', 'HP本体', 'https://techworker.co.jp', '無料相談', false],
+  ];
+  for (const [type, source, origin, label, tagged] of cases) {
+    const got = await siteLabels(type, source, origin);
+    assert.equal(got.notion, label, type);
+    assert.equal(got.field, label, type);
+    assert.equal(got.header.startsWith(`【${label}】`), tagged, type);
+  }
+});
