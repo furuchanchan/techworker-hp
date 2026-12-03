@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計 — TechWorker</title>
+<meta name="description" content="卸売業のEC化率は43.9%（経済産業省、2025年）で、取引金額の半分以上は電話・FAX・メールなどで受発注されています。ケースで仕入れてバラで売る商品は、注文書の数量をそのまま入れるとずれます。数量・単位・入数を分けて読む手順、入数台帳の持ち方、人に戻す5つの条件を解説します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/tani-irisu-kansan">
+<meta property="og:type" content="article">
+<meta property="og:title" content="受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計">
+<meta property="og:description" content="卸売業のEC化率は43.9%（経済産業省、2025年）で、取引金額の半分以上は電話・FAX・メールなどで受発注されています。ケースで仕入れてバラで売る商品は、注文書の数量をそのまま入れるとずれます。数量・単位・入数を分けて読む手順、入数台帳の持ち方、人に戻す5つの条件を解説します。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/tani-irisu-kansan.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/tani-irisu-kansan">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計">
+<meta name="twitter:description" content="卸売業のEC化率は43.9%（経済産業省、2025年）で、取引金額の半分以上は電話・FAX・メールなどで受発注されています。ケースで仕入れてバラで売る商品は、注文書の数量をそのまま入れるとずれます。数量・単位・入数を分けて読む手順、入数台帳の持ち方、人に戻す5つの条件を解説します。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/tani-irisu-kansan.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計", "description": "卸売業のEC化率は43.9%（経済産業省、2025年）で、取引金額の半分以上は電話・FAX・メールなどで受発注されています。ケースで仕入れてバラで売る商品は、注文書の数量をそのまま入れるとずれます。数量・単位・入数を分けて読む手順、入数台帳の持ち方、人に戻す5つの条件を解説します。", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "inLanguage": "ja", "image": "https://techworker.co.jp/media/juchu/covers/tani-irisu-kansan.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/tani-irisu-kansan"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "販売管理に単位換算の機能があれば、受注の換算ミスは防げますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売管理の換算は登録した入数で数量を直す機能です。注文書のどの数字がどの単位かを決めるのは受け手なので、それだけでは防げません。中小企業庁の報告書（2022年、p.48）も、基幹システムで在庫数量が自動で換算されていても、仕入単位と販売単位の差を理解せずに誤った数量で発注する例があると書いています。"}}, {"@type": "Question", "name": "メーカーが入数を変えたことには、どう気づけばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "入数台帳に適用開始日と出どころ（価格表・カタログの版）を持たせ、メーカーの改定の案内で更新します。GS1 Japanの決まりでは、集合包装の入数を変えると集合包装のコードが新しくなるため、入荷のときに台帳に無いケースのコードが出たら見直しの合図にします。"}}, {"@type": "Question", "name": "単位が書かれていない注文は、どう扱えばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "自動で決めずに止めます。その得意先がその品番を前に注文したときの単位を候補として出し、担当者が決めるか、得意先に確かめます。"}}, {"@type": "Question", "name": "得意先ごとにc/s・CS・函のように書き方が違うのは、どう単位に直せばよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "得意先と書き方の組を単位に直す辞書を持ちます。初めての書き方は人が意味を確かめてから登録し、登録した後は止めずに通します。"}}, {"@type": "Question", "name": "入数台帳は、最初から全品番をそろえる必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "ありません。注文の多い上位の品番と、荷姿ごとに入数が違う品番から載せ、止まった行で見つかった品番を足していきます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計", "item": "https://techworker.co.jp/media/juchu/tani-irisu-kansan"}]}</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+<style>.art-body table.tbl-unit{table-layout:fixed}.art-body table.tbl-unit th,.art-body table.tbl-unit td{word-break:auto-phrase;white-space:normal}@media(max-width:600px){.art-body table.tbl-unit th,.art-body table.tbl-unit td{padding:11px 8px;font-size:14px}}</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="subnav" style="margin-top:0">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=tani-irisu-kansan&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>受注の単位換算ミスを防ぐ方法</nav>
+  <img class="art-hero-cover" src="covers/tani-irisu-kansan.png" alt="受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">単位・入数の換算</div>
+  <h1>受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計</h1>
+  <p class="dek">ケースで仕入れてバラで売る商品は、注文書の数量をそのまま販売管理へ入れると数量がずれます。数量・単位・入数を分けて読む手順、入数台帳の持ち方、人に戻す5つの条件を、中小企業庁・GS1 Japan・経済産業省の一次資料をもとにまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.03</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#why">なぜ注文書の数量は、販売管理の数量とずれるのですか？</a>
+      <a href="#read">注文書の数量は、どう分けて読めばよいですか？</a>
+      <a href="#ledger">入数台帳には、何を持たせればよいですか？</a>
+      <a href="#stop">どんな行を、人に戻せばよいですか？</a>
+      <a href="#erp">販売管理には、どの単位で渡せばよいですか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>注文書の数量を販売管理へ入れるときの換算ミスは、同じ商品が仕入ではケース、販売ではバラのように単位を変えて動くのに、注文書では数量と単位と入数がひとまとまりで届くことから起きます。防ぐには、数量・単位・入数を別々の欄に分けて読み、品番と荷姿ごとの入数台帳で販売管理の単位へ直し、換算の根拠がない行だけを人が確かめます。</p>
+<figure class="fig-inline"><a href="figs/tani-irisu-kansan-answer.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/tani-irisu-kansan-answer-m.png" width="960" height="1998"><img src="figs/tani-irisu-kansan-answer.png" alt="受注の単位換算ミスを防ぐ3つの手当て。1 数量・単位・入数を別の欄に分けて読む、2 品番と荷姿ごとの入数台帳で販売管理の単位に直す、3 換算の根拠がない行だけを人に戻す（強調）。" width="1920" height="1080" loading="eager" decoding="async"></picture></a><figcaption>この記事の答えを3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>同じ商品でも単位が変わる：</strong>中小企業庁の調査報告書（2022年3月、p.48）は、電材卸にはメーカーからケースで仕入れ、電気工事会社へはバラで売る商品があり、仕入単位と販売単位の差から誤った数量で発注する例があると書いています。</li>
+<li><strong>ケースのコードは入数ごとに分かれる：</strong>GS1 Japanの決まりでは、ケースやボールに付ける集合包装用商品コードの先頭1桁（1〜8の8通り）で、荷姿や入数の違いを分けます。入数を変えると集合包装のコードは新しくなりますが、単品のJANコードは変わりません。</li>
+<li><strong>卸売業では取引金額の半分以上がEC以外：</strong>経済産業省の調査（2026年10月21日公表）では、2025年の卸売業のEC化率は43.9%、BtoB-EC市場規模は145兆742億円です。この調査は電話・FAXの取引と、決まった書式によらないメールの受発注をECに数えません。卸売業の取引金額の56.1%（100%から43.9%を引いた値）は、電話・FAX・メール・対面など、EC以外の方法で受発注されています。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>「電材卸業界においては、メーカーからの仕入時はケースで納品されても、電気工事事業者への販売時にはバラ売りする商品もあり、同一商品でもタイミングにより取り扱う単位が異なります。」</p><footer>出典：<a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業の受発注デジタル化に関する調査報告書」</a>（2022年3月、p.48。2026年12月3日確認）</footer></blockquote>
+<p>品名から品番を当てる所は<a href="ai-ocr-full-visual-check.html">受注AIとは｜AI-OCRを入れても全件目視が終わらない構造</a>で、FAX受注の全体の流れは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で扱っています。</p>
+
+<h2 id="why">なぜ注文書の数量は、販売管理の数量とずれるのですか？</h2>
+<p class="answer">1つの商品が仕入・在庫・販売で違う単位を持ち、注文書を書く得意先は自分の使う単位で書くからです。販売管理の換算機能は登録した入数で数量を直しますが、注文書のどの数字がどの単位かを決めるのは受け手です。</p>
+<p>中小企業庁の報告書（p.48）は、基幹システムの上で在庫数量が取扱単位に応じて自動で換算されていても、仕入単位と販売単位の差を理解しないまま誤った数量で発注するといった人の誤りが起きると書いています。原因として挙げているのは、商品の管理の複雑さ、つまりデータの形の複雑さです。</p>
+<figure class="fig-inline"><a href="figs/tani-irisu-kansan-miss.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/tani-irisu-kansan-miss-m.png" width="960" height="1278"><img src="figs/tani-irisu-kansan-miss.png" alt="中小企業庁の調査で、取引先と品種の認識が違ったために出荷・納品ミスが起きたことがある会社の割合。電材卸59.2%（125社が回答、強調）、電気工事業57.6%（92社が回答）、鉄鋼32.5%（157社が回答）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>中小企業庁の調査報告書（2022年3月、p.96・106・114）の数字を図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>同じ報告書の業界別アンケートでは、取引先と品種の認識が違っていたために出荷・納品ミスが起きたことがある会社は、電材卸で59.2%（125社中74社、p.114）、電気工事業で57.6%（92社中53社、p.106）、鉄鋼で32.5%（157社中51社、p.96）でした。設問は品種の認識違いを聞いたもので、単位の取り違えだけの割合は分けていません。それでも電材卸と電気工事業では、半数を超える会社が取引先との品種の認識違いで出荷・納品ミスを経験しています。注文する側の電気工事業でも、現場から電話で発注したときに受発注のミスが起きたことがある会社が69.2%（65社中45社、p.102）あります。</p>
+<p>コードの決まりからも、単位がずれやすい理由が分かります。GS1 Japanはケース・ボール・パレットのような企業間の取引単位に、単品のJANコードとは別の集合包装用商品コード（14桁）を付けると定めています。先頭の1桁は1〜8の8通りで、同じ商品の荷姿や入数の違いを分けます。さらに、集合包装の入数を変えたときは、単品のJANコードはそのままで、集合包装のコードだけが新しくなります（GTINの変更ルールの基準8）。単品のJANコードだけで商品を照合していると、メーカーが入数を変えても台帳の上では何も変わらず、古い入数で換算し続けることになります。</p>
+<p>報告書（p.47）は、ビスやボルトのように1本単位ではJANコードが無い部品もあると書いています。コードで照合できない商品は、品名と単位の書き方から当てるしかありません。</p>
+
+<h2 id="read">注文書の数量は、どう分けて読めばよいですか？</h2>
+<p class="answer">注文書の数量の欄を、数量・単位・入数の3つに分けて読み、販売管理の単位に直した数量を計算します。直した数量と一緒に、注文書の元の書き方も残します。</p>
+<figure class="fig-inline"><a href="figs/tani-irisu-kansan-read.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/tani-irisu-kansan-read-m.png" width="960" height="1229"><img src="figs/tani-irisu-kansan-read.png" alt="注文書の数量の読み方の例。2ケースは2とケースに分けて200個、1c/sは1とケースに分けて100個、5箱（12入）は台帳の入数と合わないので止める、単位の無い100は止める。入数は1箱10個・1ケース10箱の例。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>入数（1箱10個・1ケース10箱）は説明のための例です。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>2ケース：</strong>数量2・単位ケースに分け、台帳の1ケース100個で200個に直します。</li>
+<li><strong>1c/s：</strong>c/sはケースの略し方です。得意先ごとの略し方（c/s、CS、函、BOXなど）は辞書に登録し、初めて出た略し方は人が意味を確かめてから登録します。</li>
+<li><strong>5箱（12入）：</strong>注文書に入数が書かれているときは、台帳の入数と照らします。台帳が1箱10個なら、得意先の手元の資料が古いか、別の品番の可能性があるので止めます。</li>
+<li><strong>100：</strong>単位が書かれていない数字は、個なのか箱なのかを推測で決めません。その得意先がその品番を前に何の単位で注文したかを候補として出し、人が決めます。</li>
+</ul>
+<p>中小企業庁の報告書（p.114）が電材卸の受発注で使う項目として並べた一覧でも、注文数量と数量単位名は別の項目です。ところがFAXやメールの注文書では、2ケースのように1つの欄に混ざって届きます。そのため、受け手の側で同じ分け方をし直す必要があります。</p>
+
+<h2 id="ledger">入数台帳には、何を持たせればよいですか？</h2>
+<p class="answer">品番と荷姿の組ごとに1行を作り、入数・集合包装のコード・入数の適用開始日・バラで売るか・出どころ・得意先の書き方を持たせます。</p>
+<div class="tbl-wrap">
+  <table class="tbl-unit">
+    <colgroup><col style="width:28%"><col style="width:38%"><col style="width:34%"></colgroup>
+    <tr><th>項目</th><th>入れる物（例）</th><th>何に使うか</th></tr>
+    <tr><td>品番と荷姿</td><td>自社の品番、バラ・箱・ケース</td><td>注文書の単位と照らす</td></tr>
+    <tr><td>入数</td><td>箱10個・ケース100個（例）</td><td>販売管理の単位へ直す計算</td></tr>
+    <tr><td>集合包装のコード</td><td>ケースに付いた14桁のコード</td><td>入数の改定に気づく手がかり</td></tr>
+    <tr><td>適用開始日</td><td>入数を変えた日</td><td>改定の前後をまたぐ注文を止める</td></tr>
+    <tr><td>バラで売るか</td><td>売る・売らない</td><td>端数の出る行を止める</td></tr>
+    <tr><td>出どころ</td><td>メーカーの価格表・カタログの版</td><td>入数の根拠を後から確かめる</td></tr>
+    <tr><td>得意先の書き方</td><td>c/s・CS・函・BOX</td><td>略し方を単位に直す</td></tr>
+  </table>
+</div>
+<p class="fig-cap">受注AIラボの整理。入数の値は説明のための例です。</p>
+<p>最初から全品番をそろえる必要はありません。注文の多い上位の品番と、荷姿ごとに入数が違う品番から載せます。メーカーの価格表やカタログで入数を確かめ、出どころの版を行に残しておくと、入数の改定があったときに、どの行を直せばよいかがすぐ分かります。</p>
+<p>入数の改定に気づく手がかりは、集合包装のコードです。GS1 Japanの決まりでは、入数を変えた集合包装には新しいコードが付きます。入荷のときに台帳に無いケースのコードが出たら、入数が変わった合図として台帳を見直します。</p>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="tani-irisu-kansan" data-pos="mid"></div>
+
+<h2 id="stop">どんな行を、人に戻せばよいですか？</h2>
+<p class="answer">換算の根拠がない行だけを止めます。次の5つの条件に当たる行は、台帳どおりに換算せずに担当者へ戻します。</p>
+<figure class="fig-inline"><a href="figs/tani-irisu-kansan-stop.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/tani-irisu-kansan-stop-m.png" width="960" height="1904"><img src="figs/tani-irisu-kansan-stop.png" alt="換算の根拠がない行を止める5つの条件。1 単位の記載がない、2 台帳にない単位・略し方、3 入数が台帳と違う（強調）、4 端数が出る、5 いつもの量と桁が違う。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>人に戻す行の5つの条件です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>単位の記載がない：</strong>数字だけの行は単位を推測で決めません。過去の注文の単位を候補として並べます。</li>
+<li><strong>台帳にない単位・略し方：</strong>初めて出た書き方は、人が意味を確かめてから辞書に登録します。登録した後は、同じ得意先の同じ書き方を止めずに通します。</li>
+<li><strong>入数が台帳と違う：</strong>注文書に書かれた入数が台帳と合わない行は、メーカーの入数の改定か、品番違いの疑いがあります。</li>
+<li><strong>端数が出る：</strong>ケースでしか売らない品にバラの数量が来た行や、入数で割り切れない数量の行は、得意先に確かめる候補です。</li>
+<li><strong>いつもの量と桁が違う：</strong>たとえば、いつも20前後で注文が来る品番に200が来たら、ケースとバラの取り違えを疑います。</li>
+</ol>
+<p>5つの条件に当たらない行は、台帳どおりに換算して先に進めます。全行を目視で確かめる形から、止まった行だけを確かめる形に変えると、確認の手間は止まる行の数で決まるようになります。いつもどおりの行は通し、迷う行だけを人が確かめる考え方は、品番の照合について<a href="ai-ocr-full-visual-check.html">受注AIとは</a>で説明したものと同じです。</p>
+
+<h2 id="erp">販売管理には、どの単位で渡せばよいですか？</h2>
+<p class="answer">販売管理が品番ごとに持つ販売単位に直した数量で渡し、注文書の元の書き方と、換算に使った入数を一緒に残します。</p>
+<p>販売管理には取り込みの形が決まっているため、渡すのは販売単位の数量です。ただし、直した数量だけを残すと、出荷や請求の段階で得意先から注文書の数量と違うと言われたときに、何をどう直したかを追えません。元の書き方（2ケース）、使った入数（1ケース100個）、直した数量（200個）を1行にそろえて残します。</p>
+<p>取引先に単位をそろえてもらう方法もあります。ただ、中小企業庁の報告書（p.54）の流通業界のヒアリングでは、既にあるEDI（企業どうしで受発注のデータを決まった形でやり取りする仕組み）で発注量の単位がシステムの上で固定され、必要な量を発注できないことが課題として挙がっています。得意先の書き方はそのまま受け取り、受け手の側で換算するほうが、取引先の手間を増やしません。</p>
+<p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=tani-irisu-kansan&amp;utm_content=body">ヒンバンAI</a>は、FAX・メールで届く見積依頼を自社の品目表の品番に直した下書きにし、選んだ品番を得意先の書き方とセットで記録します。承認した明細は販売管理に取り込むためのファイル（CSV）で受け取れます。注文書や注文のFAXを販売管理に入れる形にする機能は、開発中です。</p>
+<p data-rel-links>見積と請求の金額のずれは<a href="tokune-kakaku-kaitei-mitsumori.html">価格改定と特値の期限切れで見積がずれる理由</a>で、過去の実例で精度を確かめる進め方は<a href="seizougyou-mitsumori-kakeritsu-ai.html">卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">販売管理に単位換算の機能があれば、受注の換算ミスは防げますか？</div><p class="a">販売管理の換算は登録した入数で数量を直す機能です。注文書のどの数字がどの単位かを決めるのは受け手なので、それだけでは防げません。中小企業庁の報告書（2022年、p.48）も、基幹システムで在庫数量が自動で換算されていても、仕入単位と販売単位の差を理解せずに誤った数量で発注する例があると書いています。</p></div>
+<div class="faq"><div class="q">メーカーが入数を変えたことには、どう気づけばよいですか？</div><p class="a">入数台帳に適用開始日と出どころ（価格表・カタログの版）を持たせ、メーカーの改定の案内で更新します。GS1 Japanの決まりでは、集合包装の入数を変えると集合包装のコードが新しくなるため、入荷のときに台帳に無いケースのコードが出たら見直しの合図にします。</p></div>
+<div class="faq"><div class="q">単位が書かれていない注文は、どう扱えばよいですか？</div><p class="a">自動で決めずに止めます。その得意先がその品番を前に注文したときの単位を候補として出し、担当者が決めるか、得意先に確かめます。</p></div>
+<div class="faq"><div class="q">得意先ごとにc/s・CS・函のように書き方が違うのは、どう単位に直せばよいですか？</div><p class="a">得意先と書き方の組を単位に直す辞書を持ちます。初めての書き方は人が意味を確かめてから登録し、登録した後は止めずに通します。</p></div>
+<div class="faq"><div class="q">入数台帳は、最初から全品番をそろえる必要がありますか？</div><p class="a">ありません。注文の多い上位の品番と、荷姿ごとに入数が違う品番から載せ、止まった行で見つかった品番を足していきます。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">先週届いた注文書を集め、単位が書かれていない行と、略し方や入数つきで書かれた行を数えるところから始めます。</p>
+<ol>
+<li>先週の注文書（FAX・メール）を集め、単位なし・略し方・入数つきの行に印を付けて数えます。</li>
+<li>注文の多い上位の品番について、荷姿ごとの入数をメーカーの価格表やカタログで確かめ、台帳の最初の行にします。</li>
+<li>人に戻す5つの条件を今の確認の手順と並べ、抜けている条件を書き出します。</li>
+</ol>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="tani-irisu-kansan" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月3日。電材卸にケースで仕入れてバラで売る商品があり、仕入単位と販売単位の差で数量を誤る例（p.48）、1本単位ではJANコードが無い部品（p.47）、流通業界でEDIの発注単位が固定されて必要な量を発注できない課題（p.54）、電気工事業で現場から電話で発注したときの受発注ミス69.2%（65社中45社、p.102）、品種の認識違いによる出荷・納品ミスの割合（鉄鋼32.5%・p.96、電気工事業57.6%・p.106、電材卸59.2%・p.114）、受発注の項目で注文数量と数量単位名が別であること（p.114）は、中小企業庁の2022年3月の調査報告書で確かめました。集合包装用商品コードの14桁・先頭1桁の1〜8・入数を変えたときのコードの扱い（基準8）はGS1 Japanの公式ページによります。卸売業のEC化率43.9%・BtoB-EC市場規模145兆742億円（2025年）と、電話・FAX・決まった書式によらないメールをECに含めない定義は、経済産業省の令和7年度調査（2026年10月21日公表、報告書p.13・15・39）によります。56.1%は100%から43.9%を引いた計算です。表と図の入数（1箱10個・1ケース10箱）と注文量の例は説明のための例、3つの手当て・入数台帳の項目・人に戻す5つの条件はTechWorkerの整理です。</p>
+<ol class="source-list"><li><a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業の受発注デジタル化に関する調査報告書」</a>（2022年3月、p.47・48・54・96・102・106・114）</li><li><a href="https://www.gs1jp.org/code/jan/itf.html" target="_blank" rel="noopener noreferrer">GS1 Japan「GTIN（集合包装用商品コード）とITFシンボル」</a></li><li><a href="https://www.gs1jp.org/code/jan/gtin_rules/" target="_blank" rel="noopener noreferrer">GS1 Japan「GTIN（JANコード/集合包装用商品コード）の変更ルール」</a></li><li><a href="https://www.meti.go.jp/press/2026/10/20261021001.html" target="_blank" rel="noopener noreferrer">経済産業省「令和7年度電子商取引に関する市場調査の結果を取りまとめました」</a>（2026年10月21日）</li><li><a href="https://www.meti.go.jp/files/000006536.pdf" target="_blank" rel="noopener noreferrer">経済産業省「令和7年度 電子商取引に関する市場調査 報告書」</a>（2026年10月、p.13・15・39）</li><li><a href="https://hinban.techworker.co.jp/" target="_blank" rel="noopener noreferrer">TechWorker「ヒンバンAI」</a>（2026年12月3日確認）</li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="ai-ocr-full-visual-check.html" class="related-card"><span class="rc-cat">受注AIの基礎と設計</span><div class="rc-title">受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計</div></a>
+    <a href="fax-juchu-jidouka.html" class="related-card"><span class="rc-cat">FAX・受注の自動化</span><div class="rc-title">FAX受注をやめずに自動化する手順｜卸・メーカーが取引先を変えずにAIを入れる方法</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script src="../lead.js?v=20261202b" defer></script>
+</body>
+</html>

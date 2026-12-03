@@ -26,6 +26,7 @@ ALLOW = (
     "ホワイトペーパー。資料請求",
     "white paper compiling",
     "37 client deployments",
+    "65社中45社",  # 中小企業庁の調査の回答数（電気工事業、受注AIラボ tani-irisu-kansan）。自社の支援社数ではない
 )
 
 SKIP_DIRS = {".git", ".github", "node_modules", "_site", ".wrangler", "scripts"}
