@@ -86,7 +86,8 @@ fbq('init','1264057945446029');fbq('track','PageView');
       <li><strong>数量単位のズレ</strong>：注文書は「2箱」「1巻」と書かれているのに、販売管理システムは「本」「m」「個」で登録する必要がある。数量・単位・入数を分けて読む手順は<a href="tani-irisu-kansan.html">受注の単位換算ミスを防ぐ方法</a>で解説している。</li>
       <li><strong>特値・掛率の上書き</strong>：定価×得意先別の掛率に加えて、品目ごとの特値や時期ごとの値上げが重なる。</li>
     </ul>
-    <p>文字の読み取り精度が99%でも、こうした翻訳が外れれば誤出荷につながります。実際に現場では「品種認識違いによる誤出荷」を経験している割合が高く（59.2%）、担当者は結局すべての行を原本と突き合わせる「全件目視」から抜け出せません。</p>
+    <figure class="fig-inline"><a href="figs/ai-ocr-full-visual-check-translate.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ai-ocr-full-visual-check-translate-m.png" width="960" height="1943"><img src="figs/ai-ocr-full-visual-check-translate.png" alt="AI-OCRの後に残る3つの仕事。1 略称・通称を正式な品番に当てる（強調）、2 数量の単位を販売管理の単位に直す、3 定価×掛率に特値や値上げが重なる単価を得意先の単価に直す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>AI-OCRの後に人の手に残る3つの翻訳です。画像を押すと拡大できます。</figcaption></figure>
+    <p>文字の読み取り精度が99%でも、こうした翻訳が外れれば誤出荷につながります。<a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁の調査報告書</a>（2022年3月、p.114）では、取引先と品種の認識が違ったために出荷・納品ミスが起きたことがある電材卸は59.2%（125社中74社）でした。担当者は結局すべての行を原本と突き合わせる「全件目視」から抜け出せません。</p>
 
     <h2 id="s2">受注AIとAI-OCRの決定的な違い</h2>
     <p>受注AIは、文字認識の先に「自社専用の品番・単価辞書」と「確信度による仕分け」を持ちます。従来のAI-OCRとの違いを5つの軸で整理すると次のとおりです。</p>
@@ -149,6 +150,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
     <h2 id="s4">既存の販売管理システムを替えずに外付けする</h2>
     <p>「受発注を自動化するなら、基幹システムごと刷新しないといけないのでは」という相談をよく受けます。しかし、すでに運用が回っている販売管理システム（SMILE V、アラジンオフィス、商魂、弥生、奉行、kintone など）を置き換える必要はありません。</p>
     <p>受注AIは既存基幹の上流に置く<strong>「品番翻訳と仕分けの外付けレイヤー」</strong>として機能します。FAXやメールを取り込み、確認が終わった明細だけを既存基幹の取り込みフォーマット（CSVまたはAPI）で吐き出す構成なら、現場の運用を変えずに短期間で立ち上げられます。</p>
+    <figure class="fig-inline"><a href="figs/ai-ocr-full-visual-check-outboard.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ai-ocr-full-visual-check-outboard-m.png" width="960" height="2108"><img src="figs/ai-ocr-full-visual-check-outboard.png" alt="受注AIを今の販売管理の手前に置く構成。FAX・メールの注文書を取り込み、受注AIが品番の翻訳と仕分けをして要確認の行だけ人が原本と並べて確定し（強調）、今の販売管理（SMILE V・アラジン・商魂・kintone など）へCSV・APIで出す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>確認が終わった明細だけを、今の販売管理の取り込み形式で出します。画像を押すと拡大できます。</figcaption></figure>
 
     <h2 id="s5">見積・受発注AIで失敗しない6つの選定チェックリスト</h2>
     <p>受注AIツールを比較・検討する際は、デモの読み取り精度だけでなく、次の6つの要件を実際の自社帳票で確かめることをおすすめします。</p>
