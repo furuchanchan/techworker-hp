@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定 — TechWorker</title>
+<meta name="description" content="Power BIの単体CopilotとApp Copilotは2027年1月15日に終わり、12月8日から新しいMicrosoft Copilotの設定が既定でオンになります。FabricとMicrosoft 365の管理画面で見る設定、ライセンスごとの違い、費用と権限をMicrosoft Learnで整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-power-bi-shuryo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定">
+<meta property="og:description" content="Power BIの単体CopilotとApp Copilotは2027年1月15日に終わり、12月8日から新しいMicrosoft Copilotの設定が既定でオンになります。FabricとMicrosoft 365の管理画面で見る設定、ライセンスごとの違い、費用と権限をMicrosoft Learnで整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-power-bi-shuryo.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-power-bi-shuryo">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-power-bi-shuryo.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定", "description": "Power BIの単体CopilotとApp Copilotは2027年1月15日に終わり、12月8日から新しいMicrosoft Copilotの設定が既定でオンになります。FabricとMicrosoft 365の管理画面で見る設定、ライセンスごとの違い、費用と権限をMicrosoft Learnで整理します。", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-power-bi-shuryo.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-power-bi-shuryo", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric", "https://learn.microsoft.com/ja-jp/fabric/iq/connectors/copilot-power-bi-fabric", "https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot", "https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-enable-power-bi", "https://learn.microsoft.com/en-us/copilot/manage/copilot-powerbi-copilot-chat", "https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new", "https://mc.merill.net/message/MC1546429"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "Power BIの単体Copilotの終了", "item": "https://techworker.co.jp/media/kenshu/copilot-power-bi-shuryo"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "レポートのペインのCopilotもなくなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なくなりません。Microsoft Learnのよくある質問によると、今回終わるのは単体のPower BI CopilotとApp Copilotで、レポートのペインのCopilotは対象外です。"}}, {"@type": "Question", "name": "Proのワークスペースしかなくても新しいCopilotを使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えます。新しいCopilotは、Premiumのワークスペース、Fabricのワークスペース、Fabricの容量（F SKU）を求めません。使いたいレポートへの権限とライセンス上のアクセスは要ります。"}}, {"@type": "Question", "name": "新しいCopilotに追加の料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "埋め込みに別の料金はかからず、DAXを作る処理にもFabricの容量の単位（CU）は使いません。自社のPremiumかFabricの容量にある意味モデルへのクエリは、その容量を使います。Coworkなどの従量課金は、今までの課金の決まりのままです。"}}, {"@type": "Question", "name": "12月8日以降に単体のCopilotが見えなくなったら、元に戻せますか？", "acceptedAnswer": {"@type": "Answer", "text": "戻せます。Fabricの管理者が単体の設定をオンに戻すと、Power BIのホーム、Teams、モバイルの単体の入口が戻ります。ただし使えるのは2027年1月15日までで、終了日は延びません。"}}, {"@type": "Question", "name": "新しいCopilotの使われ方はどこで見られますか？", "acceptedAnswer": {"@type": "Answer", "text": "容量の負荷はMicrosoft Fabric Capacity Metricsのアプリ、利用の広がりはMicrosoft 365管理センターのMicrosoft Copilotの使用状況のレポート、コンプライアンスの調査はMicrosoft Purviewの監査で見ます。使用状況のレポートには、すべてのbasicの人が入っているとは限りません。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>Power BIの単体Copilotの終了</nav>
+  <img class="art-hero-cover" src="covers/copilot-power-bi-shuryo.png" alt="Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>Power BIの単体Copilotの終了｜2027年1月15日まで。12月8日に既定オンの新しいCopilotで管理者が見る設定</h1>
+  <p class="dek">Power BIの左の欄のCopilotが、Microsoft 365などと同じMicrosoft Copilotに置き換わります。12月8日に既定の設定が入れ替わり、単体は1月15日に終わります。Fabricの管理者とMicrosoft 365の管理者に向けて、2026年12月8日に確かめたMicrosoft Learnで、決めることを整理します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.08</span><span class="dot">·</span><span>読了 18分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Power BIの単体Copilotの終了とは何ですか？</a>
+      <a href="#hiduke">いつ何が変わりますか？</a>
+      <a href="#settei">管理者はどの設定を見ればよいですか？</a>
+      <a href="#license">ライセンスと費用はどう変わりますか？</a>
+      <a href="#kenri">データと権限はどう扱われますか？</a>
+      <a href="#junban">1月15日までに何をどの順で進めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Power BIの単体のCopilotとApp Copilotは、2027年1月15日に終わります。2026年12月8日には、置き換え先のMicrosoft Copilotを使わせる設定が既定でオンになり、単体のCopilotの設定は既定でオフになります。レポートのペインのCopilotは今回の終了の対象外です。</p>
+<ul>
+<li><strong>管理者の作業：</strong>前提の設定を除くと、Fabricの管理ポータルで3つ、Microsoft 365管理センターで1つの設定を見ます。日本のような米国とEUの外のテナントでは、地域をまたぐ処理の設定も関係します。</li>
+<li><strong>費用：</strong>Microsoft Copilotを埋め込むことに別の料金はかかりません。Fabricの容量（F SKU）も、Premiumのワークスペースも要りません。</li>
+<li><strong>期限：</strong>単体の設定をオンに戻しても、使えるのは2027年1月15日までです。</li>
+</ul>
+<p>2026年12月8日に、Microsoft Learnの英語版・日本語版と、Microsoft 365管理センターの告知（MC1546429）の公開の写しを読んでまとめました。管理画面は実物で確かめていません。</p>
+<figure class="fig-inline"><a href="figs/copilot-power-bi-shuryo-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-power-bi-shuryo-yoten-m.png" width="960" height="1512"><img src="figs/copilot-power-bi-shuryo-yoten.png" alt="Power BIの単体Copilotの終了の要点。2026年12月8日に新しいCopilotが既定でオンになり、単体のCopilotの設定は既定でオフになる。2027年1月15日に単体とApp Copilotが終わり、設定を戻しても延びない。レポートのペインのCopilotは今回の終了の対象外。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>要点を3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="toha">Power BIの単体Copilotの終了とは何ですか？</h2>
+<p class="answer">Power BIの中で別に動いていた単体のCopilotを、Microsoft 365などと同じMicrosoft Copilotに置き換える変更です。新しいCopilotはプレビューで、Power BIとFabricの左の欄から開きます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Microsoft Copilot will ultimately replace standalone Power BI Copilot. The preview doesn't immediately remove the standalone experience: the two experiences can coexist during the transition so that you can evaluate the replacement and prepare your users and administrators.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Microsoft Copilotは、最終的に単体のPower BI Copilotを置き換えます。プレビューの段階では単体の体験をすぐには消しません。切り替えの間は2つの体験が並んで使えるので、置き換え先を試し、利用者と管理者の準備ができます。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview)（2026年12月8日確認）</a></footer></blockquote>
+<figure class="fig-inline fig-real"><a href="figs/copilot-power-bi-shuryo-real-entry.png" target="_blank" rel="noopener"><img src="figs/copilot-power-bi-shuryo-real-entry.png" alt="Power BIの画面。左の欄に、従来のPower BI Copilotと新しいCopilotの2つの入口が並び、新しいCopilotを開いた画面の上にはWorkとWebの切り替えがある。" width="2248" height="1257" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：Microsoft Learn「Microsoft Copilot in Power BI and Microsoft Fabric (preview)」に載っている、Microsoftの撮影の画面（2026年12月8日に取得。Microsoft Learnの文書のライセンスはCC BY 4.0）</p>
+<p>画面の左の欄に、従来のPower BI Copilotと、新しいCopilotの2つの入口が並んでいます。両方の設定がオンなら、利用者には入口が2つ見えます。単体の方はPower BIのホームにも出続けます。この画像からは、日本語の画面での名前や、管理画面の場所までは分かりません。</p>
+<p>新しいCopilotではFabric IQで、Power BIのレポートとその元の意味モデル（semantic model）に質問できます。Copilot (Premium)を持つ人はWork IQで、メール、会議、チャット、文書の文脈も同じ会話に入れられます。会話の履歴は対応するMicrosoft Copilotの間で引き継がれます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“No. Copilot in the Power BI report pane isn't retiring as part of this transition. The retirement applies to standalone Power BI Copilot and App Copilot, not the report-pane experience.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>いいえ。Power BIのレポートのペインのCopilotは、今回の切り替えでは終わりません。終わるのは単体のPower BI CopilotとApp Copilotで、レポートのペインの体験は対象外です。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview) の Frequently asked questions</a></footer></blockquote>
+
+<h2 id="hiduke">いつ何が変わりますか？</h2>
+<p class="answer">2026年11月10日に管理センターで告知され、12月8日に既定の設定が入れ替わります。単体のPower BI CopilotとApp Copilotは、2027年1月15日に完全に終わります。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>日付</th><th>何が起きるか</th></tr>
+    <tr><td>2026年11月10日</td><td>管理センターの告知で、単体のCopilotの終了と、Microsoft Copilotが既定でオンになる日が知らされた</td></tr>
+    <tr><td>2026年11月17日</td><td>Microsoft Igniteに合わせたPower BIの機能のブログで、詳しい内容が発表された</td></tr>
+    <tr><td>2026年12月8日</td><td>単体のCopilotの設定が既定でオフに、新しいMicrosoft Copilotの設定が既定でオンになる</td></tr>
+    <tr><td>2027年1月15日</td><td>単体のPower BI CopilotとApp Copilotが終わる。Power BIのホーム、Teams、モバイルの単体の入口も消える</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview) の Transition from standalone Power BI Copilot（2026年12月8日確認）。表はTechWorkerが日本語にしました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“If you turn off the standalone setting before retirement, the standalone entry point and experiences on Power BI Home, Teams, and mobile are removed. Re-enabling the setting restores those experiences only until January 15, 2027; it doesn't extend the retirement date.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>終了の前に単体の設定をオフにすると、Power BIのホーム、Teams、モバイルの単体の入口と体験は消えます。設定をオンに戻しても、戻るのは2027年1月15日までで、終了日は延びません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview)（2026年12月8日確認）</a></footer></blockquote>
+<p>終わる日の書き方は、公式の資料の間でそろっていません。1月15日と日付まで書いているのは、Microsoft Learnのこのページです。11月10日に出た告知（MC1546429）は、本文で2027年1月初め、日程の欄で1月中旬と書いています。Power BIの11月の新機能のページは、2027年1月末までに終える予定と書いています。</p>
+<p>TechWorkerの提案は、1月の初めに単体が使えなくなっても利用者が困らないよう、社内の期限を早い方の書き方に合わせ、年内に新しいCopilotへの切り替えを終えることです。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-power-bi-shuryo" data-pos="mid"></div>
+
+<h2 id="settei">管理者はどの設定を見ればよいですか？</h2>
+<p class="answer">前提になる設定を除くと、Fabricの管理ポータルのテナント設定で3つ、Microsoft 365管理センターで1つの、合わせて4つです。新しいCopilotの設定は単体の設定とは別の物で、組織全体か、指定したセキュリティグループに効かせます。</p>
+<figure class="fig-inline"><a href="figs/copilot-power-bi-shuryo-settei.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-power-bi-shuryo-settei-m.png" width="960" height="1298"><img src="figs/copilot-power-bi-shuryo-settei.png" alt="管理者が見る4つの設定。新しいMicrosoft Copilotの設定はFabricで12月8日からオン。単体のPower BI Copilotの設定はFabricで12月8日からオフ。Fabric data in Microsoft CopilotはMicrosoft 365管理センターで既定で有効。地域をまたぐAzure OpenAIの処理はFabricで既定でオフで、米国とEUの外のテナントはオンが要る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>2つの管理画面の設定を1つの表にしました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>設定（英語版の表記）</th><th>場所</th><th>既定</th><th>何に効くか</th></tr>
+    <tr><td>Users can use Copilot and other features powered by Azure OpenAI</td><td>Fabricの管理ポータル &gt; テナント設定</td><td>有効</td><td>新しいCopilotと単体のCopilotの両方の前提</td></tr>
+    <tr><td>Users can access Microsoft Copilot available in Power BI and Fabric</td><td>Fabricの管理ポータル &gt; テナント設定</td><td>12月8日からオン</td><td>新しいCopilotの入口</td></tr>
+    <tr><td>Users can access a standalone, cross-item Copilot in Power BI experience (preview)</td><td>Fabricの管理ポータル &gt; テナント設定</td><td>12月8日からオフ</td><td>単体のCopilot。1月15日まで</td></tr>
+    <tr><td>Data sent to Azure OpenAI can be processed outside your capacity's geographic region, compliance boundary, or national cloud instance</td><td>Fabricの管理ポータル &gt; テナント設定</td><td>オフ</td><td>置き換えのページは、米国とEUの外のテナントでChatがデータで答えるのに要ると書く</td></tr>
+    <tr><td>Fabric data in Microsoft Copilot</td><td>Microsoft 365管理センター &gt; Copilot &gt; 設定 &gt; すべて表示</td><td>有効</td><td>オフだと入口は見えても、Fabricのデータを答えに使えない</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learn の Microsoft Copilot in Power BI and Microsoft Fabric (preview)、Copilot and Agent admin settings、Use Power BI data in Microsoft Copilot（2026年12月8日確認）。日本語の管理画面での表示名は確かめていません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Microsoft 365 administrators must also enable Fabric data available in Microsoft Copilot. If that Microsoft 365 setting is disabled, the entry point might still be visible, but Copilot can't use Fabric data in its responses.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Microsoft 365の管理者は、Fabric data available in Microsoft Copilotも有効にする必要があります。このMicrosoft 365の設定が無効だと、入口は見えていても、CopilotはFabricのデータを答えに使えません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview)</a></footer></blockquote>
+<p>Fabricの管理ポータルの設定はFabricの管理者が、Microsoft 365の設定はMicrosoft 365の管理者が持ちます。会社によっては担当が分かれているため、2人で一緒に確かめます。Microsoft 365側の設定では、使わせる人を、だれにも使わせない、全員、指定したグループ、から選べます。</p>
+<p>Fabricの管理ポータルには、Share Fabric data with your Microsoft 365 servicesという設定もあります。置き換えのページは、リンクや名前でレポートを指定して質問するだけならこの設定は要らず、Microsoft 365の側でPower BIのコンテンツが検索や添付の候補に出るかに関わると書いています。4つの設定には数えていません。</p>
+<p>日本のテナントは米国とEUの外にあるので、地域をまたぐ処理の設定が関係します。置き換えのページは、米国とEUの外のテナントでChatにデータで答えさせるなら、この設定も有効にするよう書いています。一方、Power BIの有効化のページ（Enable Fabric Copilot for Power BI）は、この設定が意味を持つのはAzure OpenAIがその地域で使えない場合だけと書いていて、書き方がそろっていません。オンにすると、Azure OpenAIに送ったデータが容量のある地域の外で処理されることがあります。管理ポータルの説明と社内のデータの持ち出しの決まりを照らしてから、オンにするかを決めます。</p>
+<p>公式の資料の間で食い違っている所もあります。単体のCopilotの設定の既定を、Fabricのテナント設定のページ（Copilot and Agent admin settings）は「無効」と書いています。Power BIの有効化のページは、2025年9月からCopilotをオンにしているテナントでは既定で有効と書いています。12月8日の変更が、管理者が自分で値を選んだテナントにも効くのかは、書かれていません。12月8日以降に、管理ポータルで今の値を見て確かめます。</p>
+<p>もう1つ、Fabricのテナント設定のページは、単体のCopilotの設定がMicrosoft 365のPower BI agentにも効くと書いています。告知（MC1546429）は、終了の時に単体のCopilotのテナント設定そのものも消えると書いています。単体の設定のオフと1月15日の終了がPower BI agentにどう影響するかは、置き換えのページにも告知にも書かれていません。Power BI agentを使っている会社は、Microsoftの窓口に確かめます。</p>
+
+<h2 id="license">ライセンスと費用はどう変わりますか？</h2>
+<p class="answer">新しいCopilotでFabric IQを使うのに、Copilot (Premium)もFabricの容量も要りません。使える機能は各人のMicrosoft Copilotのライセンスで決まり、Power BIのFree、Pro、PPUでは決まりません。</p>
+<figure class="fig-inline"><a href="figs/copilot-power-bi-shuryo-license.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-power-bi-shuryo-license-m.png" width="960" height="1472"><img src="figs/copilot-power-bi-shuryo-license.png" alt="ライセンスごとに使える物。Copilot（basic）は、Fabric IQでデータに聞くのはPower BIとFabricの入口だけ、メールや会議のWork IQは使えない、CoworkとCodeのタブは使えない、Premiumの人を優先するために要求が制限されることがある。Copilot（Premium）は、アプリとウェブでもFabric IQを使え、Work IQを使え、CoworkとCodeのタブも使える所で使え、要求が優先される。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnのライセンスの比較を表にしました。画像を押すと拡大できます。</figcaption></figure>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“A user's Power BI license type, such as Free, Pro, or Premium Per User (PPU), doesn't determine which Microsoft Copilot experience they receive. However, users must still have permission and licensed access to the Power BI or Fabric content they want to use.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>利用者のPower BIのライセンスの種類（Free、Pro、Premium Per User（PPU）など）は、どのMicrosoft Copilotの体験を受けられるかを決めません。ただし、使いたいPower BIやFabricのコンテンツへの権限と、ライセンス上のアクセスは引き続き必要です。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview) の Licensing and available capabilities</a></footer></blockquote>
+<p>Copilot chat（basic）とMicrosoft 365 Copilot（basic）の人も、Power BIとFabricの中の入口からは、Fabric IQでデータに質問できます。Microsoft Copilotのアプリやウェブの側でFabric IQを使うには、Copilot (Premium)が要ります。basicでは選べるモデルが限られ、Premiumの人を優先するために要求が制限されることがあります。</p>
+<p>Proのワークスペースしかないテナントでも、新しいCopilotの入口は出ます。ページは、この要件がCopilot in Fabricの要件とは違うと書いています。</p>
+<p>費用の扱いも、ページのよくある質問に書かれています。Microsoft Copilotを埋め込むことに別の料金はかかりません。ChatもCoworkも、DAXを作る処理にFabricの容量の単位（CU）を使いません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“If the underlying semantic model is hosted on your Premium or Fabric capacity, query execution consumes that model's capacity as interactive usage. If the underlying semantic model is hosted on shared capacity, the query doesn't introduce an additional customer capacity charge.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>元の意味モデルが自社のPremiumかFabricの容量にある場合、クエリの実行は、そのモデルの容量を対話型の利用として使います。元の意味モデルが共有の容量にある場合、そのクエリで顧客の容量の追加の料金は発生しません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview) の How does this integration affect Fabric capacity and billing?</a></footer></blockquote>
+<p>自社の容量を使っている会社では、質問が増えるほど、レポートを操作した時と同じように容量の負荷が増えます。Coworkなどの従量課金の使い方は、今までの課金の決まりのままです。Copilot (Premium)の席の料金と契約の選び方は、<a href="copilot-houjin-keiyaku.html">Microsoft 365 Copilotの法人料金と契約</a>の記事にまとめています。</p>
+
+<h2 id="kenri">データと権限はどう扱われますか？</h2>
+<p class="answer">新しいCopilotは、サインインした人の権限のままで動きます。その人が開けないレポートは使えず、行レベルとオブジェクトレベルのセキュリティ（RLS・OLS）も今までどおり効きます。</p>
+<ul>
+<li><strong>Microsoft Purview：</strong>データ損失防止（DLP）のポリシーは、組織の設定に応じてCopilotとのやりとりの中の機密情報を見つけて制限できます。秘密度ラベルとそのアクセス制御は、対応するコンテンツを今までどおり守ります。監査を有効にしていれば、Copilotの操作を調べられます。</li>
+<li><strong>見せない意味モデル：</strong>意味モデルのCopilotへのアクセスの設定で、特定のモデルをCopilotから隠せます。レポート単位の設定はありません。</li>
+<li><strong>承認済みの物だけ：</strong>単体のCopilotで「Only show approved items」をオンにしていれば、プレビューの間は新しいCopilotもその制限を守ります。</li>
+<li><strong>答えの新しさ：</strong>答えは、意味モデルの最後に成功した更新の時点のデータです。</li>
+<li><strong>Microsoft 365との共有：</strong>Microsoft 365の管理のページは、CopilotがFabricのデータを探して取り出すと、Copilotでの質問のデータがFabricに渡り、Fabricの製品の条件で扱われると書いています。</li>
+</ul>
+<p>使われ方は3か所で見ます。容量の負荷はMicrosoft Fabric Capacity Metricsのアプリで見ます。利用の広がりはMicrosoft 365管理センターのレポート &gt; 使用状況 &gt; Microsoft Copilotで見ますが、すべてのbasicの人が入っているとは限りません。コンプライアンスの調査には、監査を有効にしたMicrosoft Purviewの監査を使います。</p>
+
+<h2 id="junban">1月15日までに何をどの順で進めますか？</h2>
+<p class="answer">TechWorkerの提案は5段です。新しいCopilotを使わせる範囲を決め、地域をまたぐ処理とMicrosoft 365の設定を確かめ、単体を残すかを決めてから、利用者に入口の変化を知らせます。</p>
+<figure class="fig-inline"><a href="figs/copilot-power-bi-shuryo-junban.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-power-bi-shuryo-junban-m.png" width="960" height="1718"><img src="figs/copilot-power-bi-shuryo-junban.png" alt="1月15日までの順番の5段。1、新しいCopilotの範囲を組織全体かセキュリティグループで決める。2、米国とEUの外のテナントは地域をまたぐ処理を確かめる。3、Microsoft 365のFabric data in Microsoft Copilotの設定を確かめる。4、単体を残すか決める。戻しても1月15日まで。5、Home、Teams、モバイルの入口の変化を利用者に知らせる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>順番はTechWorkerの提案です。各手順の中身はMicrosoft Learnの記述です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>範囲を決める：</strong>12月8日から、新しいCopilotの設定は既定でオンです。まず試す部署だけにするなら、セキュリティグループに絞ります。</li>
+<li><strong>地域をまたぐ処理を確かめる：</strong>置き換えのページは、日本のような米国とEUの外のテナントでChatにデータで答えさせるなら、この設定も有効にするよう書いています。データの持ち出しの決まりと照らします。</li>
+<li><strong>Microsoft 365の設定を確かめる：</strong>Fabric data in Microsoft Copilotが有効かを見ます。無効だと、入口が見えていても、データで答えられません。</li>
+<li><strong>単体を残すか決める：</strong>単体に慣れた人のために1月15日まで残すなら、単体の設定をオンに戻します。両方オンの間は、入口が2つ並びます。</li>
+<li><strong>利用者に知らせる：</strong>Power BIのホーム、Teams、モバイルの単体の入口が消えること、左の欄のCopilotを使うこと、レポートのペインのCopilotは残ることを伝えます。</li>
+</ol>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">レポートのペインのCopilotもなくなりますか？</div><p class="a">なくなりません。Microsoft Learnのよくある質問によると、今回終わるのは単体のPower BI CopilotとApp Copilotで、レポートのペインのCopilotは対象外です。</p></div>
+<div class="faq"><div class="q">Proのワークスペースしかなくても新しいCopilotを使えますか？</div><p class="a">使えます。新しいCopilotは、Premiumのワークスペース、Fabricのワークスペース、Fabricの容量（F SKU）を求めません。使いたいレポートへの権限とライセンス上のアクセスは要ります。</p></div>
+<div class="faq"><div class="q">新しいCopilotに追加の料金はかかりますか？</div><p class="a">埋め込みに別の料金はかからず、DAXを作る処理にもFabricの容量の単位（CU）は使いません。自社のPremiumかFabricの容量にある意味モデルへのクエリは、その容量を使います。Coworkなどの従量課金は、今までの課金の決まりのままです。</p></div>
+<div class="faq"><div class="q">12月8日以降に単体のCopilotが見えなくなったら、元に戻せますか？</div><p class="a">戻せます。Fabricの管理者が単体の設定をオンに戻すと、Power BIのホーム、Teams、モバイルの単体の入口が戻ります。ただし使えるのは2027年1月15日までで、終了日は延びません。</p></div>
+<div class="faq"><div class="q">新しいCopilotの使われ方はどこで見られますか？</div><p class="a">容量の負荷はMicrosoft Fabric Capacity Metricsのアプリ、利用の広がりはMicrosoft 365管理センターのMicrosoft Copilotの使用状況のレポート、コンプライアンスの調査はMicrosoft Purviewの監査で見ます。使用状況のレポートには、すべてのbasicの人が入っているとは限りません。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">今日のうちにFabricの管理ポータルで3つの設定の今の値を見て、Microsoft 365の管理者と、地域をまたぐ処理の扱いを決めます。</p>
+<ol>
+<li><strong>今の値を見る：</strong>Fabricの管理ポータル &gt; テナント設定で、新しいCopilot、単体のCopilot、地域をまたぐ処理の3つの値を確かめます。</li>
+<li><strong>2人で決める：</strong>Fabricの管理者とMicrosoft 365の管理者で、使わせる範囲と、Fabric data in Microsoft Copilotの値をそろえます。</li>
+<li><strong>年内に知らせる：</strong>入口が変わることを年内に利用者に伝えます。</li>
+</ol>
+<p>同じように期限のあるCopilotの変更として、<a href="copilot-scheduled-prompts-shuryo.html">Copilotの従来のスケジュールされたプロンプトの終了</a>の記事も公開しています。</p>
+<p data-next-links>Copilot で作るエージェントの例として、<a href="/media/agents/internal-notice-audience-writer-copilot">社内のお知らせ文を読み手に合わせて書き分けるエージェント</a>と<a href="/media/agents/interview-questions-copilot">求人票から面接の質問を作るエージェント</a>の作り方を公開しています。Microsoft 365 Copilot を社内で使い続けるための研修のカリキュラムと進め方は、<a href="https://kenshu.techworker.co.jp/copilot/">Copilot研修（法人向け）</a>のページに載せています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-power-bi-shuryo" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月8日。Microsoft Learnのページは、上に出る日付と下に出る最終更新の日付と、ページの中の更新の記録が食い違うため、確認日だけを書きました。設定の名前は英語版のMicrosoft Learnの表記です。管理画面は、日本語の表示も含めて実物で確かめていません。12月8日の既定の変更が、管理者が自分で値を選んだテナントにも効くか、Power BI agentへの影響、日本向けの料金は、確かめた資料に書かれていません。MC1546429 は、公開の写し（mc.merill.net）で読みました。</p>
+<ol class="source-list"><li><a href="https://learn.microsoft.com/en-us/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Copilot in Power BI and Microsoft Fabric (preview)（2026年12月8日確認）</a></li><li><a href="https://learn.microsoft.com/ja-jp/fabric/iq/connectors/copilot-power-bi-fabric" target="_blank" rel="noopener noreferrer">Microsoft Learn：Power BIおよびFabricにおけるMicrosoft Copilot(プレビュー版)（日本語版、2026年12月8日確認）</a></li><li><a href="https://learn.microsoft.com/en-us/fabric/admin/service-admin-portal-copilot" target="_blank" rel="noopener noreferrer">Microsoft Learn：Copilot and Agent admin settings（Fabricのテナント設定、2026年12月8日確認）</a></li><li><a href="https://learn.microsoft.com/en-us/power-bi/create-reports/copilot-enable-power-bi" target="_blank" rel="noopener noreferrer">Microsoft Learn：Enable Fabric Copilot for Power BI（2026年12月8日確認）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/manage/copilot-powerbi-copilot-chat" target="_blank" rel="noopener noreferrer">Microsoft Learn：Use Power BI data in Microsoft Copilot（2026年12月8日確認）</a></li><li><a href="https://learn.microsoft.com/en-us/power-bi/fundamentals/whats-new" target="_blank" rel="noopener noreferrer">Microsoft Learn：What's new in Power BI（November 2026）</a></li><li><a href="https://mc.merill.net/message/MC1546429" target="_blank" rel="noopener noreferrer">MC1546429：Power BI retiring standalone Copilot experiences (preview)（2026年11月10日公開。公開の写し）</a></li></ol>
+
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Copilotの研修を、受講者の実際の業務1本から組みます。</h3>
+    <p>管理者の設定と社内の決まりの点検から、研修当日に業務1本をAIに任せる形まで作り、30日後に数で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-power-bi-shuryo&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-scheduled-prompts-shuryo.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilotの従来のスケジュールされたプロンプトは12月31日で終了｜作り直しとTeamsのAI Workflows</div></a>
+    <a href="copilot-houjin-keiyaku.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Microsoft 365 Copilotの法人料金と契約｜Copilot Chat・Business・大企業向け・従量課金の選び方</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Microsoft Corporationとの提携・後援・承認を受けたものではありません。Microsoft、Microsoft 365、Copilot、Power BI、Microsoft Fabric、Microsoft Purview、TeamsはMicrosoft Corporationの商標です。記事中の画面の画像は、Microsoft LearnにCC BY 4.0で公開されている物を加工せずに載せています。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
