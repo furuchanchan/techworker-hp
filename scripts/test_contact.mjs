@@ -135,3 +135,55 @@ test('ほかの種別の札は変わらない', async () => {
     assert.equal(got.header.startsWith(`【${label}】`), tagged, type);
   }
 });
+
+// ヒンバンAIのセミナーの申込（2026-12-08 から）：電話なし・部署は任意。業種と申込理由はサイトが相談内容の本文に入れて送る
+const WEBINAR = {
+  name: '試験 太郎', company: '試験商事株式会社', email: 'test@example.com', position: '課長', industry: '卸売・商社',
+  inquiry_type: 'sokumitsu_webinar', source: 'ヒンバンAI',
+  message: 'ウェビナーの申込：見積の暗黙知を、AIで引き継ぐ（2027年1月20日（水）15:00〜16:00）／会社名：試験商事株式会社／役職：課長／業種：卸売・商社',
+};
+function postForm(form, env = {}) {
+  const request = new Request('https://techworker.co.jp/contact', {
+    method: 'POST',
+    headers: { Origin: 'https://hinban.techworker.co.jp', 'Content-Type': 'application/json' },
+    body: JSON.stringify(form),
+  });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+}
+
+test('セミナーの申込は電話と部署が無くても受け付け、業種は Notion の相談内容に残る', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT });
+  const res = await postForm(WEBINAR, { ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['役職'].rich_text[0].text.content, '課長');
+  assert.equal(p['部署'], undefined);
+  assert.equal(p['電話番号'], undefined);
+  assert.match(p['相談内容'].rich_text[0].text.content, /業種：卸売・商社/);
+  // 頭の定型の1行だけなら、営業の自動判定にかけない（Slack に流れる）
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  assert.equal(p['Slack通知'].select.name, '届いた');
+});
+
+test('セミナーの申込でも、役職が無ければ受け付けない', async () => {
+  fakeFetch({});
+  const res = await postForm({ ...WEBINAR, position: '' });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, ['position']);
+});
+
+test('セミナーの申込で電話を書いた場合は、今まで通り桁数を確かめる', async () => {
+  fakeFetch({});
+  const res = await postForm({ ...WEBINAR, phone: '123' });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, ['phone']);
+});
+
+test('ほかの種別は、今まで通り電話と部署が無ければ受け付けない', async () => {
+  fakeFetch({});
+  for (const inquiry_type of ['sokumitsu_demo', 'sokumitsu_report', 'consultation']) {
+    const res = await postForm({ ...WEBINAR, inquiry_type });
+    assert.equal(res.status, 400, inquiry_type);
+    assert.deepEqual((await res.json()).fields, ['phone', 'department'], inquiry_type);
+  }
+});
