@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】 — TechWorker</title>
+<meta name="description" content="Microsoft 365管理センターのCopilotの設定に、Coworkが社外へメールを送ることを管理者が決める項目が加わります（MC1583195、12月中旬から順次）。許可・承認が必要・制限の3つの違い、予約タスクと複数の宛先での動き、選び方をまとめます。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-cowork-gaibu-mail">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】">
+<meta property="og:description" content="Microsoft 365管理センターのCopilotの設定に、Coworkが社外へメールを送ることを管理者が決める項目が加わります（MC1583195、12月中旬から順次）。許可・承認が必要・制限の3つの違い、予約タスクと複数の宛先での動き、選び方をまとめます。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-cowork-gaibu-mail.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-cowork-gaibu-mail">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-cowork-gaibu-mail.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】", "description": "Microsoft 365管理センターのCopilotの設定に、Coworkが社外へメールを送ることを管理者が決める項目が加わります（MC1583195、12月中旬から順次）。許可・承認が必要・制限の3つの違い、予約タスクと複数の宛先での動き、選び方をまとめます。", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-cowork-gaibu-mail.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-cowork-gaibu-mail", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://mc.merill.net/message/MC1583195", "https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-admin-governance", "https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/manage-accepted-domains/manage-accepted-domains", "https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector", "https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/59054b35/20260612_resources_standard_guidelines_guideline_01.pdf"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "Copilot Coworkの外部メール送信の設定", "item": "https://techworker.co.jp/media/kenshu/copilot-cowork-gaibu-mail"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何もしないと、Coworkは勝手に社外へメールを送りますか？", "acceptedAnswer": {"@type": "Answer", "text": "既定の許可でも、社外へ出る前に利用者に確かめます。ただし予約タスクは、利用者が1回承認すると、そのタスクの以後の実行では止まらずに送ります。"}}, {"@type": "Question", "name": "社内宛てのメールも止まりますか？", "acceptedAnswer": {"@type": "Answer", "text": "この設定の対象は社外宛てだけです。社外かどうかはテナントの承認済みドメインに入っているかで決まります。社内宛てにも、この設定とは別に、送る前の利用者への確認があります。下書きを作ることは、どの設定でも許されます。"}}, {"@type": "Question", "name": "制限にすると、Coworkが書いたメールはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "社外へは送らず、利用者のOutlookの下書きに保存し、送らなかった理由を利用者に伝えます。利用者は中身を確かめて、自分で送れます。"}}, {"@type": "Question", "name": "自社のテナントには、いつ届きますか？", "acceptedAnswer": {"@type": "Answer", "text": "告知では、全世界（Worldwide）向けの一般提供は2026年12月中旬に始まり、12月下旬に終わる予定です。先行提供のFrontierは12月初めです。テナントごとの日は書かれていません。管理センターのメッセージセンターで MC1583195 を確かめてください。"}}, {"@type": "Question", "name": "Copilot Coworkを使えるのは誰ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Coworkはすでに一般提供になっていて、使用量課金の支出ポリシーでCoworkを選んだ範囲の利用者が使えます。Frontierとプレビューのころのエージェントの一覧での設定は、今は誰が使えるかに効きません。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>Copilot Coworkの外部メール送信の設定</nav>
+  <img class="art-hero-cover" src="covers/copilot-cowork-gaibu-mail.png" alt="Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>Copilot Coworkの外部メール送信の管理者設定｜許可・承認が必要・制限とドメインの例外【2026年12月】</h1>
+  <p class="dek">Copilot Coworkは、利用者に代わって社外へメールを送れます。12月7日の告知で、管理者が、送るたびの承認を求めるか、社外への送信を止めて取引先のドメインだけを例外にするかを選べる設定が予告されました。告知の公開の写しとMicrosoft Learnを読み、3つの設定の違いと選び方をまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.09</span><span class="dot">·</span><span>読了 11分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#kawaru">何が変わりますか？</a>
+      <a href="#chigai">3つの設定は、何が違いますか？</a>
+      <a href="#yoyaku">予約タスクのメールは、どう動きますか？</a>
+      <a href="#gaibu">社外には、どの宛先が入りますか？</a>
+      <a href="#erabu">どの設定を選べばよいですか？</a>
+      <a href="#claude">ClaudeのMicrosoft 365コネクタとは、何が違いますか？</a>
+      <a href="#junban">管理者は今月、何をしますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Microsoft 365管理センターのCopilotの設定に、Copilot Coworkが利用者に代わって社外へメールを送ることを、管理者が決める項目が加わります。2026年12月7日の告知（MC1583195）によると、一般提供は12月中旬に始まり、12月下旬に終わる予定です。</p>
+<ul>
+<li><strong>許可（Allow）：</strong>既定です。社外へ送る前に利用者に確かめますが、予約タスクは1回承認すれば、毎回の実行で送れます。</li>
+<li><strong>承認が必要（Require approval）：</strong>予約タスクを含めて、社外へ送るたびに利用者が確かめます。</li>
+<li><strong>制限（Restrict）：</strong>社外へは送らず、Outlookの下書きに残します。例外にした取引先のドメインにだけ送れます。</li>
+</ul>
+<p>2026年12月9日に、告知の公開の写しとMicrosoft LearnのCoworkの管理のページを読んでまとめました。管理画面は実物で確かめていません。TechWorkerは、社外へ自動で送る使い方を社内で決めるまでは、承認が必要にすることを勧めます。</p>
+<figure class="fig-inline"><a href="figs/copilot-cowork-gaibu-mail-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-cowork-gaibu-mail-yoten-m.png" width="960" height="2015"><img src="figs/copilot-cowork-gaibu-mail-yoten.png" alt="Copilot Coworkの社外メールの3つの設定。許可は既定で、送る前に利用者が確かめ、予約タスクは1回の承認で毎回送れる。承認が必要は、予約タスクも含めて送るたびに利用者が確かめる。制限は社外へ送らず下書きに残し、許したドメインだけ例外にできる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>告知MC1583195の3つの選択肢をまとめました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="kawaru">何が変わりますか？</h2>
+<p class="answer">管理センターのCopilotの設定（Copilot &gt; Settings）に、Allow Copilot to send external emails on behalf of the user という項目が加わります。社外へのメールの扱いを、管理者が3つから選べるようになります。利用者やグループごとに分けられるかは、告知に書かれていません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“If your organization wants more control, a new admin setting lets you require user approval for every external email, even from scheduled tasks, or block external sends entirely.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>組織がもっと管理したい場合は、新しい管理者の設定で、予約タスクからの物も含めて社外へのメールのすべてに利用者の承認を求めるか、社外への送信を完全に止められます。</p><footer>出典：<a href="https://mc.merill.net/message/MC1583195" target="_blank" rel="noopener noreferrer">Microsoft 365 メッセージセンター MC1583195：Restrict External Email sharing for Copilot（2026年12月7日公開。公開の写し）</a></footer></blockquote>
+<p>告知が示す日程は次のとおりです。テナントごとにいつ届くかは書かれていません。</p>
+<div class="tbl-wrap">
+  <table>
+    <tr><th>提供の段階</th><th>告知の予定</th></tr>
+    <tr><td>Frontier（先行提供のプログラム）</td><td>2026年12月初めに始まり、12月初めに終わる</td></tr>
+    <tr><td>一般提供（全世界）</td><td>2026年12月中旬に始まり、12月下旬に終わる</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：MC1583195 の Rollout Schedule（2026年12月9日確認）。告知に書かれた予定です。</p>
+<p>Microsoft LearnのCoworkの管理のページは12月2日の更新で、この設定はまだ載っていません。載っているのは、自動のタスク（決まった時刻や、メール・Teamsの着信をきっかけに動くタスク）がメールを送る前に既定で利用者に承認を求めること、利用者がタスクを作る時に前もって承認できることです。</p>
+
+<h2 id="chigai">3つの設定は、何が違いますか？</h2>
+<p class="answer">違うのは、予約タスクで承認を1回で済ませられるかと、社外へ送れるかの2点です。許可と承認が必要は、どちらも社外へ出る前に利用者が確かめます。制限は社外へ送らず、下書きに残します。</p>
+<div class="tbl-wrap">
+  <table style="min-width:680px">
+    <tr><th>設定</th><th>社外へ送る前</th><th>予約タスク</th><th>送らなかったメール</th></tr>
+    <tr><td>許可（Allow、既定）</td><td>利用者に確かめる</td><td>1回承認すれば、毎回の実行で送れる。承認はそのタスクだけに効き、利用者はいつでも取り消せる</td><td>告知に記載なし</td></tr>
+    <tr><td>承認が必要（Require approval）</td><td>利用者に確かめる</td><td>1回の承認で済ませる選び方が無くなる。毎回の実行で確かめる</td><td>予約タスクで承認が時間切れなら、下書きに残す</td></tr>
+    <tr><td>制限（Restrict）</td><td>社外へは送らない（例外のドメインを除く）</td><td>例外のドメイン以外へは送らない。例外のドメイン宛ての動きは告知に書かれていない</td><td>下書きに残し、送らなかった理由を利用者に伝える</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：MC1583195 の Impact on Your Organization（2026年12月9日確認）。表はTechWorkerがまとめました。</p>
+<p>制限を選んだ時は、Coworkが送ってよい社外のドメインを一覧にできます。一覧に入れたドメインには、許可か承認が必要かを選べます。ドメインごとに分けて選べるかは、告知の文からは分かりません。対象は送信、返信、全員に返信、転送で、下書きを作ることはどの設定でも許されます。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="copilot-cowork-gaibu-mail" data-pos="mid"></div>
+
+<h2 id="yoyaku">予約タスクのメールは、どう動きますか？</h2>
+<p class="answer">承認が必要にすると、予約タスクは送る手前まで進んで止まり、タスクの持ち主の承認を待ちます。承認が時間切れになっても自動では送らず、メールは下書きに残り、タスクは要対応（Needs attention）になります。</p>
+<figure class="fig-inline"><a href="figs/copilot-cowork-gaibu-mail-yoyaku.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-cowork-gaibu-mail-yoyaku-m.png" width="960" height="1958"><img src="figs/copilot-cowork-gaibu-mail-yoyaku.png" alt="承認が必要にした時の予約タスクの流れ。タスクは送る手前まで進み、持ち主に通知が届く。持ち主は宛先・件名・本文・添付を見て、承認・編集・拒否を選ぶ。承認が時間切れなら自動では送らず、下書きに残してタスクを要対応にする。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>告知の How it works with scheduled tasks の流れを図にしました。画像を押すと拡大できます。</figcaption></figure>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Cowork never sends automatically when an approval times out; the email is saved as a draft and the task is marked "Needs attention."”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>承認が時間切れになった時、Coworkが自動で送ることはありません。メールは下書きに保存され、タスクは要対応（Needs attention）の印が付きます。</p><footer>出典：<a href="https://mc.merill.net/message/MC1583195" target="_blank" rel="noopener noreferrer">Microsoft 365 メッセージセンター MC1583195（How it works with scheduled tasks。公開の写し）</a></footer></blockquote>
+<p>通知を受けたタスクの持ち主は、Coworkの画面で宛先、件名、本文、添付を見て、承認・編集・拒否を選びます。毎朝や毎週の予約タスクで社外へメールを送っている人は、持ち主が見るまでメールが出なくなります。告知は、予約タスクが承認待ちで止まることがあることと、止めたメールが下書きに残ることを、利用者に前もって知らせるよう勧めています。</p>
+<p>ここでの予約タスクは、告知の scheduled tasks の訳です。メールやTeamsの着信をきっかけに動くタスクがこの決まりの対象になるかは、告知に書かれていません。</p>
+<p>時間切れまでの長さは告知に書かれていません。</p>
+
+<h2 id="gaibu">社外には、どの宛先が入りますか？</h2>
+<p class="answer">テナントの承認済みドメイン（accepted domains）に入っていないドメインのアドレスが、すべて社外です。Exchangeと同じ定義です。宛先が複数ある時は一番厳しい決まりが効き、1人でも止まる宛先があればメール全体を送りません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“The strictest rule wins. If any recipient is blocked, the whole message is blocked. Cowork never quietly drops a recipient.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>一番厳しい決まりが優先されます。宛先のうち1人でもブロックされていれば、メール全体がブロックされます。Coworkが知らせずに宛先を外すことはありません。</p><footer>出典：<a href="https://mc.merill.net/message/MC1583195" target="_blank" rel="noopener noreferrer">Microsoft 365 メッセージセンター MC1583195（When a message has several recipients。公開の写し）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/copilot-cowork-gaibu-mail-fukusu.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-cowork-gaibu-mail-fukusu-m.png" width="960" height="1535"><img src="figs/copilot-cowork-gaibu-mail-fukusu.png" alt="制限にして、取引先Aのドメインだけを例外で許可した時の例。宛先が社内の人、取引先A、例外に入れていない取引先Bの3人なら、取引先Bが止まるので、メール全体を送らずに下書きに残す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>告知の決まりを、宛先が3人の例に当てはめました。画像を押すと拡大できます。</figcaption></figure>
+<p>告知は、社内のドメインをどう定めているかを知るために、Exchangeのドメインの一覧（domain lists）を確かめるよう勧めています。承認済みドメインの一覧のことと読めます。この定義から読むと、グループ会社が別のドメインを使い、そのドメインが自社のテナントの承認済みドメインに入っていなければ、グループ会社宛ても社外として扱われます。制限を選ぶ会社はグループ会社のドメインを例外の一覧に入れるかも決めます。この読み方はTechWorkerの読み替えで、告知はグループ会社に触れていません。</p>
+
+<h2 id="erabu">どの設定を選べばよいですか？</h2>
+<p class="answer">TechWorkerは、まず承認が必要にすることを勧めます。既定の許可では、利用者が1回承認すると、予約タスクがその後の実行で止まらずに社外へメールを送れるからです。決まった取引先へ決まったメールを送る使い方が固まったら、制限にして、その取引先だけを例外にします。</p>
+<figure class="fig-inline"><a href="figs/copilot-cowork-gaibu-mail-erabikata.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-cowork-gaibu-mail-erabikata-m.png" width="960" height="1112"><img src="figs/copilot-cowork-gaibu-mail-erabikata.png" alt="TechWorkerの提案。会社の状況ごとの選び方。Coworkを試している段階なら承認が必要。社外とのやりとりが決まった取引先に限られるなら、制限にして取引先のドメインを承認が必要の例外にする。決まった取引先へ定型のメールを予約タスクで送るなら、制限にしてその取引先だけを許可の例外にする。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>TechWorkerの提案の選び方です。画像を押すと拡大できます。</figcaption></figure>
+<p>既定の許可で利用者が予約タスクを1回承認すると、そのタスクは以後の実行で止まらずに社外へメールを送ります。告知は、予約タスクが設定の時に受けた承認を引き継ぎ、繰り返しのメールはひとりでに動くと書いています。告知の書き方では、承認はそのタスクに対する物です。承認の後の実行で、送る前に人が本文を見る場面は、告知に書かれていません。</p>
+<p>デジタル庁の生成AIガイドライン第2.0版は、相手のメールに合わせた返信を職員の確認なしに自動で送る使い方を、高リスクの判定の例に挙げています。民間の会社に従う義務はありません。TechWorkerの勧めも、人が確かめずに社外へ出すメールを高リスクの側に置く、同じ考え方に立っています。判定の問いは<a href="digital-cho-seisei-ai-guideline.html">デジタル庁の生成AIガイドライン第2.0版</a>にまとめています。</p>
+<p>反対の見方もあります。承認が必要にすると、予約タスクが承認待ちで止まり、持ち主が見るまでメールが出ません。社外への定型の連絡をCoworkに任せたい部署では、手間が増えます。TechWorkerは、その部署の予約タスクの本文を何回か人が見て、同じ形で送れると確かめてから、その取引先のドメインを制限の例外で許可にすることを勧めます。例外の許可が既定の許可と同じく、1回の承認で予約タスクを動かせるかは、告知に書かれていません。設定が届いたら確かめます。</p>
+<p>社外とのやりとりが決まった取引先に限られる部署では、制限にして、その取引先のドメインを承認が必要の例外にする手もあります。一覧に無い社外のアドレスにはCoworkから送れなくなり、一覧の取引先へは送るたびに利用者が確かめます。この設定を部署やグループごとに変えられるかは、告知に書かれていません。</p>
+
+<h2 id="claude">ClaudeのMicrosoft 365コネクタとは、何が違いますか？</h2>
+<p class="answer">Copilot Coworkは宛先が社外かどうかで分けます。ClaudeのMicrosoft 365コネクタは、メールを送る道具ごとに、常に許可・毎回確かめる・ブロックの3つから選びます。両方を使う会社は2つの管理画面で別々に決めます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:680px">
+    <tr><th>比べる所</th><th>Copilot Cowork（MC1583195）</th><th>ClaudeのMicrosoft 365コネクタ</th></tr>
+    <tr><td>決める場所</td><td>Microsoft 365管理センターの Copilot &gt; Settings</td><td>Claudeの組織設定（Organization settings）のコネクタ（Connectors）</td></tr>
+    <tr><td>分け方</td><td>宛先が社外か（承認済みドメインかどうか）</td><td>道具ごと（メールの送信など）</td></tr>
+    <tr><td>選択肢</td><td>許可・承認が必要・制限（制限には例外のドメイン）</td><td>常に許可（Always allow）・毎回確かめる（Always ask）・ブロック（Blocked）</td></tr>
+    <tr><td>予約タスク</td><td>許可なら1回の承認で以後も送れる。承認が必要なら毎回待つ</td><td>常に許可なら、自動で承認する設定のクラウドの予約タスクなどで、誰にも聞かずに使うことがある</td></tr>
+    <tr><td>止めた時</td><td>下書きに残し、理由を伝える</td><td>ブロックした道具は使えない。下書きの扱いは資料に書かれていない</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：MC1583195、Claudeヘルプセンター「Set up the Microsoft 365 connector」（2026年12月9日確認）。表はTechWorkerがまとめました。</p>
+<p>2026年11月9日より前にコネクタを足したTeam・Enterpriseの組織では、メールの送信を含む11個の道具で、利用者が常に許可を選べないという制限が、2026年12月9日以降に外れます。11個のうち管理者が個別に設定していない道具は、毎回確かめる状態になります。HIPAAを有効にした組織は、この変更の対象外です。設定の詳細は<a href="claude-microsoft-365-write-tools.html">ClaudeのMicrosoft 365コネクタの書き込みの道具の記事</a>にまとめています。</p>
+
+<h2 id="junban">管理者は今月、何をしますか？</h2>
+<p class="answer">承認済みドメインを確かめ、3つの設定から選び、制限なら例外の取引先を並べ、利用者に知らせます。設定が自社のテナントに届いたら、管理センターで項目を確かめて、決めた設定にします。</p>
+<ol>
+<li>Exchangeの承認済みドメインの一覧を見て、グループ会社のドメインが入っているかを確かめます。</li>
+<li>許可・承認が必要・制限のどれにするかを決めます。</li>
+<li>制限にするなら、例外にする取引先のドメインを並べ、許可にするか承認が必要にするかを決めます。</li>
+<li>予約タスクが承認待ちで止まることがあること、止めたメールが下書きに残ることを、利用者とヘルプデスクに知らせます。</li>
+<li>設定が届いたら、Copilot &gt; Settings に項目が出ているかを確かめ、決めた設定にします。</li>
+</ol>
+<p>1から4は、設定が届く前に進められます。Coworkを誰が使えるかは、使用量課金の支出ポリシーで決まります。使える人と料金の仕組みは<a href="copilot-cowork-toha.html">Copilot Coworkとは</a>にまとめています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">何もしないと、Coworkは勝手に社外へメールを送りますか？</div><p class="a">既定の許可でも、社外へ出る前に利用者に確かめます。ただし予約タスクは、利用者が1回承認すると、そのタスクの以後の実行では止まらずに送ります。</p></div>
+<div class="faq"><div class="q">社内宛てのメールも止まりますか？</div><p class="a">この設定の対象は社外宛てだけです。社外かどうかはテナントの承認済みドメインに入っているかで決まります。社内宛てにも、この設定とは別に、送る前の利用者への確認があります。下書きを作ることは、どの設定でも許されます。</p></div>
+<div class="faq"><div class="q">制限にすると、Coworkが書いたメールはどうなりますか？</div><p class="a">社外へは送らず、利用者のOutlookの下書きに保存し、送らなかった理由を利用者に伝えます。利用者は中身を確かめて、自分で送れます。</p></div>
+<div class="faq"><div class="q">自社のテナントには、いつ届きますか？</div><p class="a">告知では、全世界（Worldwide）向けの一般提供は2026年12月中旬に始まり、12月下旬に終わる予定です。先行提供のFrontierは12月初めです。テナントごとの日は書かれていません。管理センターのメッセージセンターで MC1583195 を確かめてください。</p></div>
+<div class="faq"><div class="q">Copilot Coworkを使えるのは誰ですか？</div><p class="a">Coworkはすでに一般提供になっていて、使用量課金の支出ポリシーでCoworkを選んだ範囲の利用者が使えます。Frontierとプレビューのころのエージェントの一覧での設定は、今は誰が使えるかに効きません。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">Exchangeの承認済みドメインの一覧を開き、グループ会社と主な取引先のドメインを書き出すことから始めます。</p>
+<p>社外へのメールの扱いを決めたら、社内のAI利用ルールにも書き足します。TechWorkerでは社内利用ルールの雛形と、ChatGPT・Claude・Gemini・Copilotの契約の条件を並べた資料をお送りしています。Coworkの使い方を社員に教える研修のご相談も受けています。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="copilot-cowork-gaibu-mail" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月9日。MC1583195 はMicrosoft 365管理センターのメッセージセンターの告知を、公開の写し（mc.merill.net）で読みました。Microsoft LearnのCoworkの管理のページ（12月2日更新）には、この設定はまだ載っていません。管理画面と日本語の表示は、実物で確かめていません。設定の名前は告知の英語の表記で、日本語は説明のための訳です。グループ会社の扱いと選び方はTechWorkerの読み替えと提案です。</p>
+<ol class="source-list"><li><a href="https://mc.merill.net/message/MC1583195" target="_blank" rel="noopener noreferrer">MC1583195：Restrict External Email sharing for Copilot（2026年12月7日公開。公開の写し）</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/cowork/cowork-admin-governance" target="_blank" rel="noopener noreferrer">Microsoft Learn：Manage Copilot Cowork for your organization（2026年12月9日確認）</a></li><li><a href="https://learn.microsoft.com/en-us/exchange/mail-flow-best-practices/manage-accepted-domains/manage-accepted-domains" target="_blank" rel="noopener noreferrer">Microsoft Learn：Manage accepted domains in Exchange Online（2026年12月9日確認）</a></li><li><a href="https://support.claude.com/en/articles/12542951-set-up-the-microsoft-365-connector" target="_blank" rel="noopener noreferrer">Claudeヘルプセンター：Set up the Microsoft 365 connector（2026年12月9日確認）</a></li><li><a href="https://www.digital.go.jp/assets/contents/node/information/field_ref_resources/decb64eb-f26e-41cb-8d37-f3dd173108b8/59054b35/20260612_resources_standard_guidelines_guideline_01.pdf" target="_blank" rel="noopener noreferrer">デジタル庁「行政の進化と革新のための生成AIの調達・利活用に係るガイドライン（第2.0版）」（3.2の例3）</a></li></ol>
+
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>AIの成果物の手戻りが減る頼み方まで、研修で作ります。</h3>
+    <p>受講者の実際の業務1本を題材に、依頼の書き方と送る前の点検を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-cowork-gaibu-mail&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-cowork-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilot Coworkの料金とライセンス｜Copilot（月4,497円）＋使った分・Chatとの違い【2026年11月】</div></a>
+    <a href="claude-microsoft-365-write-tools.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したもので、Microsoft Corporationの見解ではありません。告知とドキュメントからの引用は、公開されているページから出典を示して引いています。Microsoft、Microsoft 365、Microsoft Copilot、Outlook、ExchangeはMicrosoft Corporationの商標です。ClaudeはAnthropic PBCの商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
