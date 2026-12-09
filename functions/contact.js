@@ -44,15 +44,32 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
 const EVENT_FORM_TYPES = new Set(['sokumitsu_webinar']);
 const EVENT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'position'];
 
+// 研修サイトの Copilot 早見表の受け取り（copilot_hayamihyo、2026-12-09）：YouTube の長尺「会社の Copilot でできること」の概要欄から
+// kenshu.techworker.co.jp/copilot/hayamihyo/ に来た人が、PDF 2枚を受け取る。聞くのは会社のメール・お名前・会社名の3つだけ。
+// 会社のメールで受け取ってもらい、どの会社の人かを分かるようにする受け口なので、個人のメール（FREE_MAIL_DOMAINS）は受け付けない。
+// プロバイダのメール（nifty・biglobe・ocn など）は小さな会社が仕事に使うので通す。
+// 画面の側（kenshu-site src/pages/copilot/hayamihyo/index.astro の FREE_MAIL）も同じ一覧で断る。直すときは両方を直す
+const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo']);
+const COMPANY_MAIL_REQUIRED_FIELDS = ['name', 'company', 'email'];
+const FREE_MAIL_DOMAINS = new Set([
+  'gmail.com', 'googlemail.com',
+  'yahoo.co.jp', 'yahoo.com',
+  'outlook.com', 'outlook.jp', 'hotmail.com', 'hotmail.co.jp', 'live.com', 'live.jp', 'msn.com',
+  'icloud.com', 'me.com', 'mac.com',
+  'docomo.ne.jp', 'ezweb.ne.jp', 'au.com', 'softbank.ne.jp', 'i.softbank.jp',
+]);
+const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
+
 function invalidFields(data) {
-  const required = EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
+  const required = COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
+    : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
     : SHORT_FORM_TYPES.has(data.inquiry_type) ? SHORT_FORM_REQUIRED_FIELDS : REQUIRED_FIELDS;
   const bad = required.filter((k) => !data[k]);
   if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) bad.push('email');
@@ -80,6 +97,7 @@ const INQUIRY_MAP = {
   kenshu_consult: '研修の相談',
   kenshu_document: '研修の資料ダウンロード',
   kenshu_check: '研修の点検30分の申込',
+  copilot_hayamihyo: 'Copilot 早見表の受け取り',
 };
 
 // フォームの任意の問い「当社を知ったきっかけ」の選択肢（Notion の「知ったきっかけ」の select と同じ名前）。
@@ -447,6 +465,12 @@ export async function onRequestPost({ request, env }) {
   const invalid = invalidFields(data);
   if (invalid.length) {
     return new Response(JSON.stringify({ error: 'Missing required fields', fields: invalid }), {
+      status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
+    });
+  }
+  // 会社のメールに限る受け口（Copilot 早見表）は、個人のメールを断る。画面は error で「会社のメールアドレスを入れてください」を出す
+  if (COMPANY_MAIL_TYPES.has(data.inquiry_type) && isFreeMail(data.email)) {
+    return new Response(JSON.stringify({ error: 'free_email', fields: ['email'] }), {
       status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
     });
   }
