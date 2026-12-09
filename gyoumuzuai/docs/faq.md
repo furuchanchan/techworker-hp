@@ -7,10 +7,10 @@ updated: 2026-12-09
 
 <div class="qa" markdown="1">
 <details markdown="1"><summary>費用はいくらですか。</summary><div markdown="1">
-30分のご相談は無料です。初期診断（14日）と構築は一回、運用は稼働中の業務ごとの月額です。件数 × 1件の時間 × 時間単価で出した効果の試算と並べて、個別にお見積りします。席や人数ではいただきません。
+30分のご相談は無料です。料金は、業務選定・検証（1か月）、生成AI構築支援（業務ごと）、定着支援（3か月）、保守・運用（月額）の4つです。生成AI構築支援・定着支援・保守・運用は、業務選定・検証の結果をもとに、個別にお見積りします。席や人数ではいただきません。
 </div></details>
 <details markdown="1"><summary>社内のご負担はどの程度ですか。</summary><div markdown="1">
-初期診断では、質問票に1時間、確認会に2時間の計3時間以内です。新しく資料を作っていただく必要はありません。動き始めてからは、月1回の実例の共有と、30分の報告会をお願いします。
+業務選定・検証では、質問票に1時間、確認会に2時間の計3時間以内です。新しく資料を作っていただく必要はありません。動き始めてからは、月1回の実例の共有と、30分の報告会をお願いします。
 </div></details>
 <details markdown="1"><summary>どのAIで動きますか。</summary><div markdown="1">
 御社が契約中の Microsoft 365・Google Workspace などの上に作ります。AIの利用料は御社のご契約のままです。
@@ -18,7 +18,7 @@ updated: 2026-12-09
 <details markdown="1"><summary>AIが間違えたらどうなりますか。</summary><div markdown="1">
 止める条件に当たる件は人に回します。毎月の検証で基準を下回った工程は、人の作業に戻して直します。
 </div></details>
-<details markdown="1"><summary>初期診断だけで終えることはできますか。</summary><div markdown="1">
+<details markdown="1"><summary>業務選定・検証だけで終えることはできますか。</summary><div markdown="1">
 できます。お渡しした業務図・優先順位表・効果の試算は、御社のものです。
 </div></details>
 <details markdown="1"><summary>秘密保持契約は、どちらのひな形を使いますか。</summary><div markdown="1">
@@ -28,7 +28,7 @@ updated: 2026-12-09
 業務図・AIエージェント・記録は、すべて御社のものです。当社側のデータは30日で削除します。
 </div></details>
 <details markdown="1"><summary>どなたに、どれくらいお時間をいただきますか。</summary><div markdown="1">
-窓口の方1名と、その業務の担当者・ベテランの方です。質問票に1時間ほど、確認会に2時間です。報告会には、導入を決める方に出ていただきます。詳しくは[初期診断の14日](/gyoumuzuai/docs/first-two-weeks)をご覧ください。
+窓口の方1名と、その業務の担当者・ベテランの方です。質問票に1時間ほど、確認会に2時間です。報告会には、導入を決める方に出ていただきます。詳しくは[業務選定・検証の1か月](/gyoumuzuai/docs/first-month)をご覧ください。
 </div></details>
 <details markdown="1"><summary>資料がなくても始められますか。</summary><div markdown="1">
 はい。手順書やExcelがあれば使いますが、なくてもお話から業務図を作れます。
