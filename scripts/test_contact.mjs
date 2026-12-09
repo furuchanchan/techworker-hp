@@ -187,3 +187,66 @@ test('ほかの種別は、今まで通り電話と部署が無ければ受け�
     assert.deepEqual((await res.json()).fields, ['phone', 'department'], inquiry_type);
   }
 });
+
+// 研修サイトの Copilot 早見表の受け取り（2026-12-09 から）：会社のメール・お名前・会社名の3つだけで受け付け、個人のメールは断る
+const HAYAMIHYO = {
+  email: 'taro@shiken.co.jp', name: '試験 太郎', company: '試験株式会社',
+  inquiry_type: 'copilot_hayamihyo', source: '研修サイト', website: '',
+  message: '資料の請求：会社の Copilot 早見表（PDF 2枚）',
+  intent_referrer: 'https://www.youtube.com/', intent_landing: '/copilot/hayamihyo/', intent_landing_title: '会社の Copilot 早見表｜TechWorker 法人向け生成AI研修',
+  intent_utm: 'youtube|video|datsu-tesagyo-entry-long', intent_pages: '/copilot/hayamihyo/', intent_visits: '1',
+};
+function postKenshu(form, env = {}) {
+  const request = new Request('https://techworker.co.jp/contact', {
+    method: 'POST',
+    headers: { Origin: 'https://kenshu.techworker.co.jp', 'Content-Type': 'application/json' },
+    body: JSON.stringify(form),
+  });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+}
+
+test('Copilot 早見表は電話・部署・役職が無くても受け付け、種別と UTM が Notion に残る', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT });
+  const res = await postKenshu(HAYAMIHYO, { ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, 'Copilot 早見表の受け取り');
+  assert.equal(p['メール'].email, 'taro@shiken.co.jp');
+  assert.equal(p['UTM'].rich_text[0].text.content, 'youtube|video|datsu-tesagyo-entry-long');
+  assert.equal(p['電話番号'], undefined);
+  // 本文は定型の1行だけなので、営業の自動判定にかけない
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks[0].text.text, /^【Copilot 早見表の受け取り】問い合わせ: /);
+});
+
+test('Copilot 早見表は個人のメールを断り、Notion にも Slack にも送らない', async () => {
+  const calls = fakeFetch({});
+  for (const email of ['a@gmail.com', 'a@Yahoo.CO.JP', 'a@yahoo.com', 'a@outlook.jp', 'a@hotmail.co.jp', 'a@live.com', 'a@msn.com', 'a@icloud.com', 'a@me.com', 'a@mac.com', 'a@docomo.ne.jp', 'a@ezweb.ne.jp', 'a@au.com', 'a@softbank.ne.jp', 'a@i.softbank.jp']) {
+    const res = await postKenshu({ ...HAYAMIHYO, email });
+    assert.equal(res.status, 400, email);
+    assert.deepEqual(await res.json(), { error: 'free_email', fields: ['email'] }, email);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('Copilot 早見表は、プロバイダのメールと会社のメールの似た名前は通す', async () => {
+  for (const email of ['a@nifty.com', 'a@biglobe.ne.jp', 'a@ocn.ne.jp', 'a@gmail-labo.co.jp', 'a@mail.au.com.example.jp']) {
+    fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+    const res = await postKenshu({ ...HAYAMIHYO, email });
+    assert.equal(res.status, 200, email);
+  }
+});
+
+test('Copilot 早見表でも、会社名が無ければ受け付けない', async () => {
+  fakeFetch({});
+  const res = await postKenshu({ ...HAYAMIHYO, company: '' });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, ['company']);
+});
+
+test('個人のメールを断るのは Copilot 早見表だけで、研修の資料の申込は今まで通り通す', async () => {
+  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const res = await postKenshu({ ...FORM, email: 'a@gmail.com', inquiry_type: 'kenshu_document', source: '研修サイト', message: '' });
+  assert.equal(res.status, 200);
+});
