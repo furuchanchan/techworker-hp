@@ -206,8 +206,8 @@ function postKenshu(form, env = {}) {
 }
 
 test('Copilot 早見表は電話・部署・役職が無くても受け付け、種別と UTM が Notion に残る', async () => {
-  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT });
-  const res = await postKenshu(HAYAMIHYO, { ANTHROPIC_API_KEY: 'a' });
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT, 'https://api.resend.com': { body: { id: 'em_1' } } });
+  const res = await postKenshu(HAYAMIHYO, { ANTHROPIC_API_KEY: 'a', RESEND_API_KEY: 'r' });
   assert.equal(res.status, 200);
   const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
   assert.equal(p['問い合わせ種別'].select.name, 'Copilot 早見表の受け取り');
@@ -249,4 +249,64 @@ test('個人のメールを断るのは Copilot 早見表だけで、研修の�
   fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
   const res = await postKenshu({ ...FORM, email: 'a@gmail.com', inquiry_type: 'kenshu_document', source: '研修サイト', message: '' });
   assert.equal(res.status, 200);
+});
+
+// 早見表は入れたアドレスに PDF のリンクをメールで送り（2026-12-09 から）、送れなかったときだけ画面で PDF を渡す
+const PDF = 'https://kenshu.techworker.co.jp/dl/copilot-hayamihyo-2026-12.pdf';
+const notionMessage = (calls) => calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['相談内容'].rich_text[0].text.content;
+
+test('Copilot 早見表は入れたアドレスにリンクをメールで送り、画面には PDF を返さない', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_1' } } });
+  const res = await postKenshu(HAYAMIHYO, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['taro@shiken.co.jp']);
+  assert.equal(mail.subject, '会社の Copilot 早見表（PDF）');
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.ok(mail.text.startsWith('試験株式会社\n試験 太郎 様\n'));
+  assert.ok(mail.text.includes(PDF) && mail.html.includes(PDF));
+  assert.ok(mail.text.includes('https://kenshu.techworker.co.jp/contact/?utm_source=copilot-hayamihyo&utm_medium=email#apply'));
+  assert.match(notionMessage(calls), /\n早見表のメール：送った（em_1）$/);
+  // メールを送ってから Slack・Notion に送る（どちらにも送れたかの1行が載る）
+  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  assert.match(calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body.blocks.find((b) => b.text?.text?.startsWith('*相談内容*')).text.text, /早見表のメール：送った/);
+});
+
+test('Copilot 早見表は Resend が送信の枠を超えて断ったら、画面で PDF を渡し、送れなかったことを Notion に残す', async () => {
+  for (const name of ['daily_quota_exceeded', 'monthly_quota_exceeded']) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { statusCode: 429, name, message: 'quota' } } });
+    const res = await postKenshu(HAYAMIHYO, { RESEND_API_KEY: 'r' });
+    assert.equal(res.status, 200, name);
+    assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: PDF }, name);
+    assert.match(notionMessage(calls), new RegExp(`早見表のメール：送れず（Resend 429 ${name}）。画面で PDF を渡した$`), name);
+  }
+});
+
+test('Copilot 早見表は Resend への通信が落ちても、鍵が無くても、画面で PDF を渡す', async () => {
+  let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': new TypeError('network') });
+  let res = await postKenshu(HAYAMIHYO, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: PDF });
+  assert.match(notionMessage(calls), /送れず（Resend TypeError）/);
+
+  calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  res = await postKenshu(HAYAMIHYO);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: PDF });
+  assert.match(notionMessage(calls), /送れず（RESEND_API_KEY が無い）/);
+});
+
+test('Copilot 早見表のメールの HTML は、入れた名前と会社名をそのまま組み込まない', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_2' } } });
+  await postKenshu({ ...HAYAMIHYO, name: '<b>太郎</b>', company: 'A&B "商事"' }, { RESEND_API_KEY: 'r' });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.ok(mail.html.includes('A&amp;B &quot;商事&quot;<br>&lt;b&gt;太郎&lt;/b&gt; 様'));
+  assert.ok(!mail.html.includes('<b>太郎</b>'));
+});
+
+test('早見表のほかの申込ではメールを送らず、返事も今まで通り', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const res = await postKenshu({ ...FORM, inquiry_type: 'kenshu_document', source: '研修サイト', message: '' }, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
 });

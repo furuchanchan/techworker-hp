@@ -67,6 +67,77 @@ const FREE_MAIL_DOMAINS = new Set([
 ]);
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
+// 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
+// どの会社の人かが確かめられないため。鍵（RESEND_API_KEY）と差出人のアドレスは、メディアのメール配信（functions/api/newsletter.js と
+// founder-os の scripts/newsletter/config.json）と同じ物を使う。Resend が送れなかったとき（送信の枠を超えた 429 を含む）だけ、
+// 返事に pdf を付けて画面で PDF を渡し、送れなかったことを相談内容の1行（Notion と Slack）に残す。受け取れない人を出さないため
+const HAYAMIHYO_PDF = 'https://kenshu.techworker.co.jp/dl/copilot-hayamihyo-2026-12.pdf';
+const HAYAMIHYO_CONSULT = 'https://kenshu.techworker.co.jp/contact/?utm_source=copilot-hayamihyo&utm_medium=email#apply';
+const MAIL_FROM = '株式会社TechWorker <media@news.techworker.co.jp>';
+const MAIL_REPLY_TO = 'info@techworker.co.jp';
+
+const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function hayamihyoMail(data) {
+  const lines = [
+    data.company,
+    `${data.name} 様`,
+    '',
+    '会社の Copilot 早見表（PDF 2枚）のリンクをお送りします。',
+    HAYAMIHYO_PDF,
+    '',
+    '社内で Copilot を広めたい方・研修を頼みたい方は、30分の相談をお申し込みください。',
+    HAYAMIHYO_CONSULT,
+    '',
+    '株式会社TechWorker',
+    'https://kenshu.techworker.co.jp/',
+    '',
+    'お心当たりが無い場合は、このメールを破棄してください。',
+  ];
+  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const html = [
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
+    `<p>会社の Copilot 早見表（PDF 2枚）のリンクをお送りします。<br>${a(HAYAMIHYO_PDF, HAYAMIHYO_PDF)}</p>`,
+    `<p>社内で Copilot を広めたい方・研修を頼みたい方は、30分の相談をお申し込みください。<br>${a(HAYAMIHYO_CONSULT, '30分の相談を申し込む')}</p>`,
+    `<p>株式会社TechWorker<br>${a('https://kenshu.techworker.co.jp/', 'https://kenshu.techworker.co.jp/')}</p>`,
+    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
+  ].join('\n');
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: '会社の Copilot 早見表（PDF）',
+    text: lines.join('\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
+  };
+}
+
+// 送れたら { ok: true, id }、送れなければ { ok: false, detail }（例 'Resend 429 daily_quota_exceeded'）を返す。投げない
+async function sendHayamihyoMail(data, apiKey) {
+  if (!apiKey) return { ok: false, detail: 'RESEND_API_KEY が無い' };
+  try {
+    const res = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      signal: AbortSignal.timeout(8000),
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(hayamihyoMail(data)),
+    });
+    const body = await res.text();
+    // 送信の枠の使った数。1日の数は無料のプランのときだけ付く（Resend の Usage Limits）
+    console.log('Resend quota:', res.headers.get('x-resend-daily-quota') ?? '-', res.headers.get('x-resend-monthly-quota') ?? '-');
+    let parsed = {};
+    try { parsed = JSON.parse(body); } catch {}
+    if (!res.ok) {
+      console.error('Resend send failed:', res.status, body.slice(0, 500));
+      return { ok: false, detail: `Resend ${res.status} ${parsed.name || ''}`.trim() };
+    }
+    return { ok: true, id: parsed.id || '' };
+  } catch (err) {
+    console.error('Resend send failed:', err.name, err.message);
+    return { ok: false, detail: `Resend ${err.name}` };
+  }
+}
+
 function invalidFields(data) {
   const required = COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
     : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
@@ -484,6 +555,14 @@ export async function onRequestPost({ request, env }) {
   if (data.intent_referrer)       data.intent_referrer       = normalizeReferrer(String(data.intent_referrer));
   if (data.intent_first_referrer) data.intent_first_referrer = normalizeReferrer(String(data.intent_first_referrer));
 
+  // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
+  let mail = null;
+  if (data.inquiry_type === 'copilot_hayamihyo') {
+    mail = await sendHayamihyoMail(data, env.RESEND_API_KEY);
+    const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
+    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
+  }
+
   // 営業・売り込みと判定した送信は Slack に流さず、Notion に「営業（自動判定）」で残す。
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは朝の1通に出る件数から Notion を見る）
@@ -516,7 +595,9 @@ export async function onRequestPost({ request, env }) {
 
   // lead: 申込みとして数えてよいか。営業と判定した送信は false にし、画面側で GA4・Meta の申込みを送らない
   // （2026-10-20〜26 は generate_lead 11件がすべて営業の送信で、本物の申込みは0件だった）
-  return new Response(JSON.stringify({ success: true, lead: !salesReason }), {
+  // mailed: 早見表をメールで送れたか。送れなかったときだけ pdf を付け、画面で PDF を開けるようにする
+  const mailResult = mail ? (mail.ok ? { mailed: true } : { mailed: false, pdf: HAYAMIHYO_PDF }) : {};
+  return new Response(JSON.stringify({ success: true, lead: !salesReason, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },
   });
 }
