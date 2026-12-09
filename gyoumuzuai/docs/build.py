@@ -32,7 +32,7 @@ PAGES: list[tuple[str, list[tuple[str, str]]]] = [
     ]),
     ("進め方", [
         ("how-it-works", "進め方と分担"),
-        ("first-two-weeks", "初期診断の14日"),
+        ("first-month", "業務選定・検証の1か月"),
         ("collecting", "業務の情報の集め方"),
         ("deliverables", "お渡しするもの"),
         ("reading-the-map", "業務図の読み方"),
@@ -221,7 +221,7 @@ def llms_txt(metas: dict[str, dict[str, str]]) -> str:
     lines = [
         "# ギョウムズAI Docs",
         "",
-        "> ギョウムズAI（株式会社TechWorker）は、業務図を起点に、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）でAIエージェントを作り、毎月の検証と改善まで当社が担うサービスです。14日間の初期診断でAIに任せる業務と効果を決め、1業務ずつ広げます。",
+        "> ギョウムズAI（株式会社TechWorker）は、業務図を起点に、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）でAIエージェントを作り、毎月の検証と改善まで当社が担うサービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。",
         "",
         "各ページは .md でも読めます。",
         "",
