@@ -323,8 +323,8 @@ test('ヒンバンAI の資料の申込は、入れたアドレスに資料の�
   assert.equal(mail.reply_to, 'info@techworker.co.jp');
   assert.ok(mail.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
   // 置いている PDF（2026-12-09 の正本）の枚数と合わせる
-  assert.ok(!/34枚/.test(mail.text + mail.html));
-  for (const s of [DECK_PDF, '資料（PDF・40枚）', 'https://hinban.techworker.co.jp/contact.html', '090-9258-5636', '平日 9:00〜18:00']) {
+  assert.ok(!/34枚|40枚/.test(mail.text + mail.html));
+  for (const s of [DECK_PDF, '資料（PDF・41枚）', 'https://hinban.techworker.co.jp/contact.html', '090-9258-5636', '平日 9:00〜18:00']) {
     assert.ok(mail.text.includes(s), s);
     assert.ok(mail.html.includes(s), s);
   }
