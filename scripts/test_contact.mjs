@@ -304,6 +304,82 @@ test('Copilot 早見表のメールの HTML は、入れた名前と会社名を
   assert.ok(!mail.html.includes('<b>太郎</b>'));
 });
 
+// ヒンバンAI のサービス概要資料（2026-12-09 から）：申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。営業と判定した送信には送らない
+const DECK = {
+  company: '試験商事株式会社', department: '営業部', position: '課長', name: '試験 花子', email: 'hanako@shiken-shoji.co.jp', phone: '03-1234-5678',
+  inquiry_type: 'hinban_deck', source: 'ヒンバンAI（資料の受け取り）', website: '',
+};
+const DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
+
+test('ヒンバンAI の資料の申込は、入れたアドレスに資料のリンクをメールで送り、Notion と Slack に送れたことを残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_h1' } } });
+  const res = await postForm(DECK, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['hanako@shiken-shoji.co.jp']);
+  assert.equal(mail.subject, '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け');
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.ok(mail.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
+  for (const s of [DECK_PDF, 'https://hinban.techworker.co.jp/contact.html', '090-9258-5636', '平日 9:00〜18:00']) {
+    assert.ok(mail.text.includes(s), s);
+    assert.ok(mail.html.includes(s), s);
+  }
+  // 署名の Web の行は URL だけ。本文にかぎ括弧を使わない
+  assert.match(mail.text, /\n株式会社TechWorker\n電話 090-9258-5636\nhttps:\/\/hinban\.techworker\.co\.jp\/\n/);
+  assert.ok(!/[「」]/.test(mail.text));
+  // 本文が定型だけなので営業の判定にかけず、メールを送ってから Slack・Notion に送る
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  assert.match(notionMessage(calls), /^資料のメール：送った（em_h1）$/);
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, 'ヒンバンAI サービス概要資料');
+  assert.equal(p['Slack通知'].select.name, '届いた');
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks[0].text.text, /^【ヒンバンAI サービス概要資料】問い合わせ: /);
+  assert.match(slack.blocks.find((b) => b.text?.text?.startsWith('*相談内容*')).text.text, /資料のメール：送った/);
+});
+
+test('ヒンバンAI の資料の申込でも、営業と判定したらメールを送らない', async () => {
+  const calls = fakeFetch({ 'https://api.anthropic.com': SALES_VERDICT, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+  const res = await postForm({ ...DECK, message: '貴社のお役に立てると思い、広告枠のご提案です' }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: false });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+  assert.ok(!calls.some((c) => c.url.startsWith('https://hooks.slack.test')));
+});
+
+test('ヒンバンAI の資料は、Resend が断っても受付は成功にし、送れなかったことを Notion に残す（画面で PDF は渡さない）', async () => {
+  let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { statusCode: 429, name: 'daily_quota_exceeded' } } });
+  let res = await postForm(DECK, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false });
+  assert.match(notionMessage(calls), /^資料のメール：送れず（Resend 429 daily_quota_exceeded）。手で送る$/);
+
+  calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  res = await postForm(DECK);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false });
+  assert.match(notionMessage(calls), /送れず（RESEND_API_KEY が無い）/);
+});
+
+test('ヒンバンAI の資料のメールの HTML は、入れた名前と会社名をそのまま組み込まない', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_h2' } } });
+  await postForm({ ...DECK, name: '<img src=x>', company: 'A&B' }, { RESEND_API_KEY: 'r' });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.ok(mail.html.includes('A&amp;B<br>&lt;img src=x&gt; 様'));
+  assert.ok(!mail.html.includes('<img src=x>'));
+});
+
+test('ヒンバンAI のほかの申込（事前デモ・レポート）ではメールを送らない', async () => {
+  for (const inquiry_type of ['sokumitsu_demo', 'sokumitsu_report']) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+    const res = await postForm({ ...DECK, inquiry_type }, { RESEND_API_KEY: 'r' });
+    assert.deepEqual(await res.json(), { success: true, lead: true }, inquiry_type);
+    assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')), inquiry_type);
+  }
+});
+
 test('早見表のほかの申込ではメールを送らず、返事も今まで通り', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
   const res = await postKenshu({ ...FORM, inquiry_type: 'kenshu_document', source: '研修サイト', message: '' }, { RESEND_API_KEY: 'r' });
