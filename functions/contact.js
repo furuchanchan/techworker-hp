@@ -112,15 +112,63 @@ function hayamihyoMail(data) {
   };
 }
 
+// ヒンバンAI のサービス概要資料（hinban_deck、2026-12-09 から）：申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。
+// それまでは受け口が送らず、届いてから人が 12/2 版をメールで送っていた。営業と判定した送信には送らない。
+// 送る PDF は 12/2 版の標準版34枚の p.19 の数字だけを社内試験の表記に直した 12/5 版（~/Downloads/ヒンバンAI_資料改訂設計_2026-12-01/35_…12-05.pdf）。
+// 置き場は sokumitsu-site の public/dl/94645831a0/（検索に出さない。Worker が PDF に X-Robots-Tag: noindex を付ける）。資料を替えたら、PDF とこの URL を一緒に替える。
+// 送れなかったときは、相談内容の1行（Notion と Slack）に残し、今まで通り人が送る
+const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
+const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
+const HINBAN_TEL = '090-9258-5636';
+
+function hinbanDeckMail(data) {
+  const lines = [
+    data.company,
+    `${data.name} 様`,
+    '',
+    'ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。',
+    '資料（PDF・34枚）は次のリンクからダウンロードできます。',
+    HINBAN_DECK_PDF,
+    '',
+    '御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。',
+    HINBAN_DEMO,
+    '',
+    `お電話でのご相談も受け付けています。${HINBAN_TEL}（平日 9:00〜18:00）`,
+    '',
+    '株式会社TechWorker',
+    `電話 ${HINBAN_TEL}`,
+    'https://hinban.techworker.co.jp/',
+    '',
+    'お心当たりが無い場合は、このメールを破棄してください。',
+  ];
+  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const html = [
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
+    `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF・34枚）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
+    `<p>御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
+    `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
+    `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
+    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
+  ].join('\n');
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け',
+    text: lines.join('\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
+  };
+}
+
 // 送れたら { ok: true, id }、送れなければ { ok: false, detail }（例 'Resend 429 daily_quota_exceeded'）を返す。投げない
-async function sendHayamihyoMail(data, apiKey) {
+async function sendMail(message, apiKey) {
   if (!apiKey) return { ok: false, detail: 'RESEND_API_KEY が無い' };
   try {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       signal: AbortSignal.timeout(8000),
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify(hayamihyoMail(data)),
+      body: JSON.stringify(message),
     });
     const body = await res.text();
     // 送信の枠の使った数。1日の数は無料のプランのときだけ付く（Resend の Usage Limits）
@@ -558,7 +606,7 @@ export async function onRequestPost({ request, env }) {
   // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
   if (data.inquiry_type === 'copilot_hayamihyo') {
-    mail = await sendHayamihyoMail(data, env.RESEND_API_KEY);
+    mail = await sendMail(hayamihyoMail(data), env.RESEND_API_KEY);
     const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
@@ -569,6 +617,13 @@ export async function onRequestPost({ request, env }) {
   const verdict = written ? await classifySales(data, env.ANTHROPIC_API_KEY) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
+
+  // ヒンバンAI のサービス概要資料は、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
+  if (data.inquiry_type === 'hinban_deck' && !salesReason) {
+    mail = await sendMail(hinbanDeckMail(data), env.RESEND_API_KEY);
+    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
+    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
+  }
 
   // Slack に届かなくても受付は Notion に残し、送った人には受付の画面を出す。
   // 届かなかったことは Notion の「Slack通知」に「届かず」で残し、朝の1通の件数で気づく
@@ -595,8 +650,10 @@ export async function onRequestPost({ request, env }) {
 
   // lead: 申込みとして数えてよいか。営業と判定した送信は false にし、画面側で GA4・Meta の申込みを送らない
   // （2026-10-20〜26 は generate_lead 11件がすべて営業の送信で、本物の申込みは0件だった）
-  // mailed: 早見表をメールで送れたか。送れなかったときだけ pdf を付け、画面で PDF を開けるようにする
-  const mailResult = mail ? (mail.ok ? { mailed: true } : { mailed: false, pdf: HAYAMIHYO_PDF }) : {};
+  // mailed: 早見表・ヒンバンAI の資料をメールで送れたか。早見表は送れなかったときだけ pdf を付け、画面で PDF を開けるようにする。
+  // ヒンバンAI の資料は送れなくても画面で PDF を渡さない（画面はお礼のページへ移り、人が送る）
+  const mailResult = !mail ? {} : mail.ok ? { mailed: true }
+    : data.inquiry_type === 'copilot_hayamihyo' ? { mailed: false, pdf: HAYAMIHYO_PDF } : { mailed: false };
   return new Response(JSON.stringify({ success: true, lead: !salesReason, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },
   });
