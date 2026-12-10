@@ -44,19 +44,21 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
 const EVENT_FORM_TYPES = new Set(['sokumitsu_webinar']);
 const EVENT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'position'];
 
-// 研修サイトの Copilot 早見表の受け取り（copilot_hayamihyo、2026-12-09）：YouTube の長尺「会社の Copilot でできること」の概要欄から
-// kenshu.techworker.co.jp/copilot/hayamihyo/ に来た人が、PDF 2枚を受け取る。聞くのは会社のメール・お名前・会社名の3つだけ。
+// 研修サイトの早見表の受け取り。YouTube の概要欄から来た人が、会社のメールで PDF を受け取る。聞くのは会社のメール・お名前・会社名の3つだけ。
+// - copilot_hayamihyo（2026-12-09）：長尺「会社の Copilot でできること」→ kenshu.techworker.co.jp/copilot/hayamihyo/（PDF 2枚）
+// - automation_ep01_hayamihyo（2026-12-10）：長尺第1回「Power Automate 入門」→ kenshu.techworker.co.jp/automation/template/ep01/ の下の欄（PDF 1枚）。
+//   Excel テンプレートはメールなしで配り、早見表だけを会社のメールで渡す。種類の名前は YouTube の朝の数字で数えるので変えない
 // 会社のメールで受け取ってもらい、どの会社の人かを分かるようにする受け口なので、個人のメール（FREE_MAIL_DOMAINS）は受け付けない。
 // プロバイダのメール（nifty・biglobe・ocn など）は小さな会社が仕事に使うので通す。
-// 画面の側（kenshu-site src/pages/copilot/hayamihyo/index.astro の FREE_MAIL）も同じ一覧で断る。直すときは両方を直す
-const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo']);
+// 画面の側（kenshu-site の両ページの FREE_MAIL）も同じ一覧で断る。直すときは3か所を直す
+const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo']);
 const COMPANY_MAIL_REQUIRED_FIELDS = ['name', 'company', 'email'];
 const FREE_MAIL_DOMAINS = new Set([
   'gmail.com', 'googlemail.com',
@@ -71,23 +73,39 @@ const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop
 // どの会社の人かが確かめられないため。鍵（RESEND_API_KEY）と差出人のアドレスは、メディアのメール配信（functions/api/newsletter.js と
 // founder-os の scripts/newsletter/config.json）と同じ物を使う。Resend が送れなかったとき（送信の枠を超えた 429 を含む）だけ、
 // 返事に pdf を付けて画面で PDF を渡し、送れなかったことを相談内容の1行（Notion と Slack）に残す。受け取れない人を出さないため
-const HAYAMIHYO_PDF = 'https://kenshu.techworker.co.jp/dl/copilot-hayamihyo-2026-12.pdf';
-const HAYAMIHYO_CONSULT = 'https://kenshu.techworker.co.jp/contact/?utm_source=copilot-hayamihyo&utm_medium=email#apply';
+// 早見表の種類ごとの PDF・相談の入口・件名・本文の言葉。PDF は kenshu-site の public/dl/ に置き、検索に出さない（Worker が .pdf に noindex を付ける）
+const HAYAMIHYO = {
+  copilot_hayamihyo: {
+    pdf: 'https://kenshu.techworker.co.jp/dl/copilot-hayamihyo-2026-12.pdf',
+    consult: 'https://kenshu.techworker.co.jp/contact/?utm_source=copilot-hayamihyo&utm_medium=email#apply',
+    subject: '会社の Copilot 早見表（PDF）',
+    what: '会社の Copilot 早見表（PDF 2枚）',
+    who: '社内で Copilot を広めたい方・研修を頼みたい方',
+  },
+  automation_ep01_hayamihyo: {
+    pdf: 'https://kenshu.techworker.co.jp/dl/automation-ep01-hayamihyo-2026-12.pdf',
+    consult: 'https://kenshu.techworker.co.jp/contact/?utm_source=automation-ep01-hayamihyo&utm_medium=email&utm_campaign=shanai-ai-ep01#apply',
+    subject: 'Power Automate 入門の早見表（PDF）',
+    what: 'Power Automate 入門の早見表（PDF 1枚）',
+    who: '社内で Power Automate を広めたい方・研修を頼みたい方',
+  },
+};
 const MAIL_FROM = '株式会社TechWorker <media@news.techworker.co.jp>';
 const MAIL_REPLY_TO = 'info@techworker.co.jp';
 
 const escapeHtml = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 function hayamihyoMail(data) {
+  const h = HAYAMIHYO[data.inquiry_type];
   const lines = [
     data.company,
     `${data.name} 様`,
     '',
-    '会社の Copilot 早見表（PDF 2枚）のリンクをお送りします。',
-    HAYAMIHYO_PDF,
+    `${h.what}のリンクをお送りします。`,
+    h.pdf,
     '',
-    '社内で Copilot を広めたい方・研修を頼みたい方は、30分の相談をお申し込みください。',
-    HAYAMIHYO_CONSULT,
+    `${h.who}は、30分の相談をお申し込みください。`,
+    h.consult,
     '',
     '株式会社TechWorker',
     'https://kenshu.techworker.co.jp/',
@@ -97,8 +115,8 @@ function hayamihyoMail(data) {
   const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
   const html = [
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
-    `<p>会社の Copilot 早見表（PDF 2枚）のリンクをお送りします。<br>${a(HAYAMIHYO_PDF, HAYAMIHYO_PDF)}</p>`,
-    `<p>社内で Copilot を広めたい方・研修を頼みたい方は、30分の相談をお申し込みください。<br>${a(HAYAMIHYO_CONSULT, '30分の相談を申し込む')}</p>`,
+    `<p>${escapeHtml(h.what)}のリンクをお送りします。<br>${a(h.pdf, h.pdf)}</p>`,
+    `<p>${escapeHtml(h.who)}は、30分の相談をお申し込みください。<br>${a(h.consult, '30分の相談を申し込む')}</p>`,
     `<p>株式会社TechWorker<br>${a('https://kenshu.techworker.co.jp/', 'https://kenshu.techworker.co.jp/')}</p>`,
     '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
   ].join('\n');
@@ -106,7 +124,7 @@ function hayamihyoMail(data) {
     from: MAIL_FROM,
     to: [data.email],
     reply_to: MAIL_REPLY_TO,
-    subject: '会社の Copilot 早見表（PDF）',
+    subject: h.subject,
     text: lines.join('\n'),
     html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
   };
@@ -217,6 +235,7 @@ const INQUIRY_MAP = {
   kenshu_document: '研修の資料ダウンロード',
   kenshu_check: '研修の点検30分の申込',
   copilot_hayamihyo: 'Copilot 早見表の受け取り',
+  automation_ep01_hayamihyo: 'Power Automate 入門の早見表の受け取り',
 };
 
 // フォームの任意の問い「当社を知ったきっかけ」の選択肢（Notion の「知ったきっかけ」の select と同じ名前）。
@@ -587,7 +606,7 @@ export async function onRequestPost({ request, env }) {
       status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
     });
   }
-  // 会社のメールに限る受け口（Copilot 早見表）は、個人のメールを断る。画面は error で「会社のメールアドレスを入れてください」を出す
+  // 会社のメールに限る受け口（早見表）は、個人のメールを断る。画面は error で「会社のメールアドレスを入れてください」を出す
   if (COMPANY_MAIL_TYPES.has(data.inquiry_type) && isFreeMail(data.email)) {
     return new Response(JSON.stringify({ error: 'free_email', fields: ['email'] }), {
       status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
@@ -605,7 +624,7 @@ export async function onRequestPost({ request, env }) {
 
   // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
-  if (data.inquiry_type === 'copilot_hayamihyo') {
+  if (HAYAMIHYO[data.inquiry_type]) {
     mail = await sendMail(hayamihyoMail(data), env.RESEND_API_KEY);
     const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
@@ -653,7 +672,7 @@ export async function onRequestPost({ request, env }) {
   // mailed: 早見表・ヒンバンAI の資料をメールで送れたか。早見表は送れなかったときだけ pdf を付け、画面で PDF を開けるようにする。
   // ヒンバンAI の資料は送れなくても画面で PDF を渡さない（画面はお礼のページへ移り、人が送る）
   const mailResult = !mail ? {} : mail.ok ? { mailed: true }
-    : data.inquiry_type === 'copilot_hayamihyo' ? { mailed: false, pdf: HAYAMIHYO_PDF } : { mailed: false };
+    : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf } : { mailed: false };
   return new Response(JSON.stringify({ success: true, lead: !salesReason, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },
   });
