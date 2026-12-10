@@ -304,6 +304,56 @@ test('Copilot 早見表のメールの HTML は、入れた名前と会社名を
   assert.ok(!mail.html.includes('<b>太郎</b>'));
 });
 
+// 研修サイトの Power Automate 入門の早見表（automation_ep01_hayamihyo、2026-12-10 から）：Copilot 早見表と同じ受け口・同じ判定で、PDF と件名だけが違う
+const EP01 = {
+  email: 'taro@shiken.co.jp', name: '試験 太郎', company: '試験株式会社',
+  inquiry_type: 'automation_ep01_hayamihyo', source: '研修サイト', website: '',
+  message: '資料の請求：Power Automate 入門の早見表（PDF 1枚）',
+  intent_referrer: 'https://www.youtube.com/', intent_landing: '/automation/template/ep01/', intent_landing_title: 'Power Automate 入門の Excel テンプレートと3つの式｜TechWorker 法人向け生成AI研修',
+  intent_utm: 'youtube|video|shanai-ai-ep01', intent_pages: '/automation/template/ep01/', intent_visits: '1',
+};
+const EP01_PDF = 'https://kenshu.techworker.co.jp/dl/automation-ep01-hayamihyo-2026-12.pdf';
+
+test('Power Automate 入門の早見表は、電話・部署・役職なしで受け付け、入れたアドレスにリンクを送り、種別と UTM を Notion と Slack に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_e1' } } });
+  const res = await postKenshu(EP01, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['taro@shiken.co.jp']);
+  assert.equal(mail.subject, 'Power Automate 入門の早見表（PDF）');
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.ok(mail.text.startsWith('試験株式会社\n試験 太郎 様\n\nPower Automate 入門の早見表（PDF 1枚）のリンクをお送りします。\n'));
+  assert.ok(mail.text.includes(EP01_PDF) && mail.html.includes(EP01_PDF));
+  assert.ok(!/Copilot/.test(mail.text + mail.html));
+  assert.ok(mail.text.includes('https://kenshu.techworker.co.jp/contact/?utm_source=automation-ep01-hayamihyo&utm_medium=email&utm_campaign=shanai-ai-ep01#apply'));
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, 'Power Automate 入門の早見表の受け取り');
+  assert.equal(p['UTM'].rich_text[0].text.content, 'youtube|video|shanai-ai-ep01');
+  assert.equal(p['電話番号'], undefined);
+  assert.match(notionMessage(calls), /^資料の請求：Power Automate 入門の早見表（PDF 1枚）\n早見表のメール：送った（em_e1）$/);
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks[0].text.text, /^【Power Automate 入門の早見表の受け取り】問い合わせ: /);
+});
+
+test('Power Automate 入門の早見表も個人のメールを断り、どこにも送らない', async () => {
+  const calls = fakeFetch({});
+  for (const email of ['a@gmail.com', 'a@yahoo.co.jp', 'a@outlook.com', 'a@icloud.com', 'a@docomo.ne.jp']) {
+    const res = await postKenshu({ ...EP01, email });
+    assert.equal(res.status, 400, email);
+    assert.deepEqual(await res.json(), { error: 'free_email', fields: ['email'] }, email);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('Power Automate 入門の早見表は、メールを送れなかったときだけ画面にこの回の PDF を返す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { statusCode: 429, name: 'daily_quota_exceeded', message: 'quota' } } });
+  const res = await postKenshu(EP01, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: EP01_PDF });
+  assert.match(notionMessage(calls), /早見表のメール：送れず（Resend 429 daily_quota_exceeded）。画面で PDF を渡した$/);
+});
+
 // ヒンバンAI のサービス概要資料（2026-12-09 から）：申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。営業と判定した送信には送らない
 const DECK = {
   company: '試験商事株式会社', department: '営業部', position: '課長', name: '試験 花子', email: 'hanako@shiken-shoji.co.jp', phone: '03-1234-5678',
