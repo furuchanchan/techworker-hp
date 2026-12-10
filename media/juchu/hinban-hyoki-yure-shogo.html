@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順 — TechWorker</title>
+<meta name="description" content="注文書の品番は、全角・半角、ハイフンや長音などの横棒、旧品番・他社品番・JANの違いで、販売管理の品番と一致しません。Unicodeの正規化でそろう文字とそろわない横棒、読み替え表の作り方、JANの13桁と14桁の見分け方、人に戻す6つの条件を、中小企業庁の調査報告書とGS1 Japanの資料をもとに解説します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/hinban-hyoki-yure-shogo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順">
+<meta property="og:description" content="注文書の品番は、全角・半角、ハイフンや長音などの横棒、旧品番・他社品番・JANの違いで、販売管理の品番と一致しません。Unicodeの正規化でそろう文字とそろわない横棒、読み替え表の作り方、JANの13桁と14桁の見分け方、人に戻す6つの条件を、中小企業庁の調査報告書とGS1 Japanの資料をもとに解説します。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/hinban-hyoki-yure-shogo.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/hinban-hyoki-yure-shogo">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順">
+<meta name="twitter:description" content="注文書の品番は、全角・半角、ハイフンや長音などの横棒、旧品番・他社品番・JANの違いで、販売管理の品番と一致しません。Unicodeの正規化でそろう文字とそろわない横棒、読み替え表の作り方、JANの13桁と14桁の見分け方、人に戻す6つの条件を、中小企業庁の調査報告書とGS1 Japanの資料をもとに解説します。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/hinban-hyoki-yure-shogo.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順", "description": "注文書の品番は、全角・半角、ハイフンや長音などの横棒、旧品番・他社品番・JANの違いで、販売管理の品番と一致しません。Unicodeの正規化でそろう文字とそろわない横棒、読み替え表の作り方、JANの13桁と14桁の見分け方、人に戻す6つの条件を、中小企業庁の調査報告書とGS1 Japanの資料をもとに解説します。", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "inLanguage": "ja", "image": "https://techworker.co.jp/media/juchu/covers/hinban-hyoki-yure-shogo.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/hinban-hyoki-yure-shogo"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Excelだけで、品番の照合はできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。注文書の列とマスタの列の両方に、全角を半角にするASC関数、大文字にするUPPER関数、横棒を置き換えるSUBSTITUTE関数を同じ順でかけた照合の列を足し、その列で引きます。候補が見つからない行や2つ以上ある行は、人が確かめる行として分けます。"}}, {"@type": "Question", "name": "マスタの正式な品番を、全角・半角でそろえ直してもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "正式な品番は書き換えず、照合の列を別に足すことを勧めます。販売管理の品番を書き換えると、過去の伝票やメーカーへの発注とのつながりが切れるおそれがあります。Unicodeの付属文書（UAX #15）も、正規化は意味に関わる違いまで消すことがあると注意しています。"}}, {"@type": "Question", "name": "注文書にJANしか書かれていないときは、どうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "13桁なら単品、14桁ならケースなどの集合包装のコードです。13桁はチェックデジットで読み違いが無いかを確かめ、読み替え表で自社の品番を引いたうえで、注文書の品名とも合っているかを確かめます。JANを使い回すメーカーがあるという報告もあるためです（中小企業庁の調査報告書、2022年3月、p.53）。"}}, {"@type": "Question", "name": "ハイフンを全部取り除くと、困ることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "別の品番が同じ照合キーになることがあります。AB-12とA-B12は、どちらもAB12になります。照合キーを作ったら、マスタの中で同じキーになる品番の組を先に数え、その組に当たる行は人に戻します。"}}, {"@type": "Question", "name": "得意先ごとの呼び方は、全得意先で共通にしてよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "初めは得意先ごとに持ちます。同じ略称でも、得意先によって指す品番が違うことがあるためです。複数の得意先で同じ品番を指すと確かめた呼び方だけを、共通の行にします。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順", "item": "https://techworker.co.jp/media/juchu/hinban-hyoki-yure-shogo"}]}</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="subnav" style="margin-top:0">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=hinban-hyoki-yure-shogo&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>注文書の品番の表記ゆれを照合する方法</nav>
+  <img class="art-hero-cover" src="covers/hinban-hyoki-yure-shogo.png" alt="注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">品番の照合</div>
+  <h1>注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順</h1>
+  <p class="dek">品番が1文字違うだけで、販売管理の品番は引けません。文字の形・横棒・品番そのものの3つのずれを、正規化、横棒の置き換え、読み替え表、人の確認の4段で当てる手順を、中小企業庁の調査報告書、Unicodeの付属文書、GS1 Japanの資料と、受注AIラボの確認の結果をもとにまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.10</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#why">なぜ注文書の品番は、販売管理の品番とそのまま一致しないのですか？</a>
+      <a href="#width">全角・半角や大文字・小文字は、どうそろえますか？</a>
+      <a href="#hyphen">ハイフンや長音の違いは、なぜ別に直すのですか？</a>
+      <a href="#yomikae">旧品番・他社品番・JANは、どう自社の品番に直しますか？</a>
+      <a href="#modosu">どんな行を、人に戻せばよいですか？</a>
+      <a href="#test">照合の決まりは、どう確かめますか？</a>
+      <a href="#ai">AIには、どこを任せられますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>注文書の品番が販売管理の品番と一致しない原因は、文字の形、記号、品番そのものの3つのずれです。照合は4段で進めます。注文書の品番と自社の品番の両方に同じ変換をかけて文字の形をそろえ、ハイフンや長音などの横棒を1つにまとめ、旧品番・他社品番・JANを読み替え表で自社の品番に直し、候補が1つに決まらない行を人に戻します。変換は照合のために足した列にだけかけ、販売管理に登録してある正式な品番は書き換えません。</p>
+<figure class="fig-inline"><a href="figs/hinban-hyoki-yure-shogo-answer.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/hinban-hyoki-yure-shogo-answer-m.png" width="960" height="1568"><img src="figs/hinban-hyoki-yure-shogo-answer.png" alt="品番の照合は4段で進める。1 文字の形をそろえる（全角・半角、大文字・小文字、空白）、2 横棒をまとめる（ハイフン・マイナス・長音）、3 読み替え表で直す（旧品番・他社品番・JAN・得意先の呼び方）、4 決まらない行は人へ（原本と並べて人が選ぶ。強調）。" width="1920" height="1080" loading="eager" decoding="async"></picture></a><figcaption>この記事の答えを4段にまとめました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>品番の打ち換えは、卸の手作業として残っている：</strong>中小企業庁の調査報告書（2022年3月、p.43）は、電材卸で、自社のオリジナル品番とメーカー品番が違うことや、同じ商品でも受注の品番と発注の品番が違うことから、手作業で打ち換えてシステムやWeb-EDIに登録する属人的な業務が残っているとしています。</li>
+<li><strong>品種の取り違えによる出荷・納品ミスは、電材卸の59.2%が経験：</strong>同じ報告書（p.114）で、取引先と品種の認識が違ったために出荷・納品ミスが起きたことがあると答えた電材卸は、125社中74社（59.2%）でした。</li>
+<li><strong>文字の自動の変換では、横棒の多くがそろわない：</strong>Unicodeの正規化（NFKC）で全角の英数字や半角カナはそろいますが、ハイフン（U+2010）、マイナス記号（U+2212）、長音（ー）はそのまま残ります。受注AIラボがPython 3.15（Unicode 17.0.0のデータ）で確かめた結果です。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>「デジタル化は進んでいるようにも見えますが、自社のオリジナル品番とメーカー品番の差異があることや、同じ商品でも受注品番と発注品番とが異なることで手作業での打ち換えにより、システムや Web-EDI に登録している属人的な面があり、マニュアル対応を行っている業務も存在します。」</p><footer>出典：<a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁 令和3年度「中小企業の受発注のデジタル化推進方策に関する調査」報告書</a>（2022年3月、p.43。2026年12月10日確認）</footer></blockquote>
+<p>略称や品名から品番を当てる所は<a href="ai-ocr-full-visual-check.html">受注AIとは｜AI-OCRを入れても全件目視が終わらない構造</a>で、ケース・箱・バラの数量の直し方は<a href="tani-irisu-kansan.html">受注の単位換算ミスを防ぐ方法</a>で扱っています。この記事は、品番の文字が少し違うだけで一致しない行を、決まりでどう当てるかに絞ります。例に出す品番は説明のための文字列で、実在の商品ではありません。</p>
+
+<h2 id="why">なぜ注文書の品番は、販売管理の品番とそのまま一致しないのですか？</h2>
+<p class="answer">書き手が品番を打つときの文字の形、記号、品番の体系が、自社のマスタと違うからです。ずれを3種類に分けると、それぞれの直し方が決まります。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:22%">種類</th><th style="width:40%">注文書での例</th><th style="width:38%">直し方</th></tr></thead>
+    <tbody>
+      <tr><td>文字の形</td><td>ＡＢＣ１２３（全角）、abc123（小文字）、ABC 123（空白入り）</td><td>両方の品番に同じ正規化と大文字への変換をかける</td></tr>
+      <tr><td>記号</td><td>ABC‐123（ハイフン）、ABC−123（マイナス記号）、ABCー123（長音）</td><td>横棒の仲間を取り除くか、1つの記号に置き換える</td></tr>
+      <tr><td>品番そのもの</td><td>旧品番、他社品番、JAN、得意先の呼び方</td><td>読み替え表で自社の品番に直す</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>品番そのもののずれは業界の調査にも繰り返し出てきます。中小企業庁の調査報告書は、電気工事・電材卸の業界で、メーカーごとに型番や商品コードが違うことや、ビス・ボルトの1本単位のようにJANコードが無い部品があることを、データ化が難しい理由に挙げています（p.47）。電材卸が電気工事会社からの注文を、各電材メーカーの型番に読み替えてから発注している状況も書かれています（p.78）。</p>
+<p>文字が1つ違うだけで止まる仕組みもあります。同じ報告書のヒアリング（p.155）では、電気の業界の事業者が、EDIは商品コードが完全に一致していないとデータを受け取れずエラーで返ってくるため、結局メールで発注し直していると話しています。完全に一致する品番だけを引く仕組みでは、少しでもずれた行がすべて人の手に戻ります。</p>
+
+<h2 id="width">全角・半角や大文字・小文字は、どうそろえますか？</h2>
+<p class="answer">注文書から読んだ品番とマスタの品番の両方に同じ正規化をかけ、照合のための列を作ります。片方だけを変えると、かえって一致しなくなります。</p>
+<p>文字の形のずれはUnicodeの正規化でそろえられます。Unicodeの付属文書UAX #15（Unicode 18.0.0、2026年8月12日）は、見た目は違っても同じ文字を表す組の例として、丸数字の①と1、半角カナのｶとカを挙げています。NFKCは、こうした組を標準の形にそろえる正規化の形式です。受注AIラボの確認では、NFKCをかけると全角の英数字は半角に、全角ハイフン（－）は半角のハイフン（-）に、全角の空白は半角の空白になりました。</p>
+<p>大文字と小文字はNFKCでは変わりません。abc-123はabc-123のままです。照合の列では正規化の後に英字を大文字にそろえ、空白を取り除きます。Excelで作るなら、全角の文字を半角に変えるASC関数と、英字を大文字にするUPPER関数を、注文書の列とマスタの列の両方に同じ順でかけます。</p>
+<p>正規化は照合の列にだけかけます。UAX #15は、NFKCとNFKDは書式の違いを消すため、文章の意味に関わる違いまで消すおそれがあり、どんな文字列にも見境なくかけてはならないとしています。実際に、①は1に、㎜はmmに、ローマ数字のⅡはIIに変わります。販売管理に登録してある正式な品番や品名を書き換えると、過去の伝票やメーカーへの発注とのつながりが切れるおそれもあります。</p>
+
+<h2 id="hyphen">ハイフンや長音の違いは、なぜ別に直すのですか？</h2>
+<p class="answer">正規化をかけても、見た目の似た横棒の多くが別の文字のまま残るからです。照合の列では横棒の仲間をまとめて取り除くか、1つの記号に置き換えます。</p>
+<figure class="fig-inline"><a href="figs/hinban-hyoki-yure-shogo-hyphen.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/hinban-hyoki-yure-shogo-hyphen-m.png" width="960" height="1511"><img src="figs/hinban-hyoki-yure-shogo-hyphen.png" alt="NFKCでそろう文字とそろわない文字。全角のＡＢＣ－１２３はABC-123になりそろう。ハイフン（U+2010）、マイナス記号（U+2212）、長音（ー）はそのまま残りそろわない（強調）。半角の長音は全角の長音になりハイフンにはならない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>受注AIラボがPython 3.15（Unicode 17.0.0のデータ）で確かめた結果です。画像を押すと拡大できます。</figcaption></figure>
+<p>ABCと123の間の横棒だけを変えた文字列にNFKCをかけた結果です。全角ハイフンは半角のハイフンになりましたが、ハイフン（U+2010）、マイナス記号（U+2212）、ダッシュ（U+2013・U+2014）、水平線（U+2015）、長音（ー、U+30FC）は変わりませんでした。半角の長音（ｰ）は全角の長音（ー）になり、ハイフンにはなりません。手書きのFAXを読んだ結果や、得意先が日本語の入力で打った品番には、こうした横棒が混ざることがあります。</p>
+<p>取り除くか置き換えるかは、自社の品番の付け方で決めます。取り除く方が簡単ですが、別の品番が同じ照合キーになることがあります。たとえばAB-12とA-B12は、横棒を取り除くとどちらもAB12です。照合キーを作ったら、マスタの中で同じキーになる品番の組を先に数えます。重なった組の品番が注文書に来たときは、自動で決めずに人に戻します。</p>
+
+<h2 id="yomikae">旧品番・他社品番・JANは、どう自社の品番に直しますか？</h2>
+<p class="answer">注文書での書かれ方と自社の品番の組を1行ずつ持つ読み替え表を作り、照合キーで引きます。行は旧品番、他社品番・相当品、JAN、得意先ごとの呼び方の4種類に分けて持ちます。</p>
+<figure class="fig-inline"><a href="figs/hinban-hyoki-yure-shogo-daicho.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/hinban-hyoki-yure-shogo-daicho-m.png" width="960" height="1365"><img src="figs/hinban-hyoki-yure-shogo-daicho.png" alt="読み替え表の4種類。旧品番は後継の品番へ（後継が2つ以上なら人へ）、他社品番・相当品は候補として出す（仕様は人が確かめる）、JANは13桁なら単品・14桁ならケース（チェックデジットで読み違いを見る。強調）、得意先の呼び方は使う得意先を決めて持つ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>読み替え表に持つ行の種類です。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>旧品番：</strong>メーカーの切り替えの案内をもとに、旧品番と後継の品番を組にします。後継が1つに決まらない旧品番は、自動で決めずに人に戻します。</li>
+<li><strong>他社品番・相当品：</strong>自社が扱う相当品の組を持ちます。相当品は仕様を確かめる必要があるため、候補として出して人が決めます。相当品の整理のしかたは<a href="seizougyou-mitsumori-kakeritsu-ai.html">卸・メーカーの掛け率見積と仕様選定をAIで下書きする手順</a>で説明しています。</li>
+<li><strong>JAN：</strong>GS1 JapanはJANコード（GTIN）を、どの事業者のどの商品かを表す商品識別コードと説明しています。単品を表す標準の13桁は、GS1事業者コード（9桁・10桁・7桁のいずれか）、商品アイテムコード（3桁・2桁・5桁）、チェックデジット1桁でできています。</li>
+<li><strong>得意先ごとの呼び方：</strong>略称や通称は、使う得意先を決めて持ちます。同じ略称でも、得意先によって指す品番が違うことがあるためです。</li>
+</ul>
+<p>JANには、受注で気をつける点が2つあります。1つ目は、ケースの単位のコードが別にあることです。GS1 Japanによると、ケースやボールなど企業間の取引単位には集合包装用商品コード（GTIN-14）が付きます。先頭1桁のインジケータ（1〜8）、中の単品のJANの先頭12桁、計算し直したチェックデジット1桁の、合わせて14桁です。14桁のコードで来た行は、単品ではなくケースで注文されているので、数量の単位も直します。GS1の変更ルールでは集合包装の入数を変えたとき、単品のJANはそのままで、集合包装のコードは新しくなります（基準8）。ケースのコードで注文する得意先がいるなら、入数の変更の案内を読み替え表に反映します。</p>
+<p>2つ目は、JANだけでは品番を決めきれない場合があることです。中小企業庁の報告書は、ボランタリーチェーンの業界で、メーカーによってはJANコードを使い回しているために誤注文が起きていると書いています（p.53）。JANで引いた品番は注文書の品名と合っているかも確かめます。</p>
+<p>JANの読み取りの誤りは最後の1桁で見つけられます。GS1 Japanは13桁のJANの最後の1桁を、前の12桁から計算するチェックデジットとしています。読み取った13桁でチェックデジットが合わなければ、どこかの数字を読み違えています。その行は読み替え表で引かずに人に戻します。</p>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="hinban-hyoki-yure-shogo" data-pos="mid"></div>
+
+<h2 id="modosu">どんな行を、人に戻せばよいですか？</h2>
+<p class="answer">候補が1つに決まらない行と、決まっても根拠の弱い行です。次の6つのどれかに当たる行は自動で確定せず、原本の該当行と並べて人が選びます。</p>
+<figure class="fig-inline"><a href="figs/hinban-hyoki-yure-shogo-modosu.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/hinban-hyoki-yure-shogo-modosu-m.png" width="960" height="1641"><img src="figs/hinban-hyoki-yure-shogo-modosu.png" alt="人に戻す6つの条件。1 候補が見つからない、2 候補が2つ以上ある、3 照合キーが別の品番と重なる、4 JANのチェックデジットが合わない、5 旧品番の後継が2つ以上ある、6 その得意先で初めて見る書かれ方。どれかに当たる行は人が選ぶ（強調）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>自動で確定しない行の条件です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li>照合キーでも読み替え表でも、候補が見つからない</li>
+<li>候補が2つ以上ある</li>
+<li>照合キーがマスタの中で別の品番と重なっている</li>
+<li>JANのチェックデジットが合わない</li>
+<li>旧品番の後継が2つ以上ある</li>
+<li>その得意先で、初めて見る書かれ方である</li>
+</ol>
+<p>すべての行を自動で決めようとすると、導入そのものが止まります。中小企業庁の報告書のヒアリング（p.151）では、電気の業界の事業者がFAXにAI-OCRやRPAを使うことを検討しているものの、100点が取れないため先へ進めず、95点でも残りの5点を考えると投資に見合うか分からないと話しています。照合の仕組みは当たる行を自動で通し、6つの条件に当たる行だけを人が見る形にします。そうすれば100点を待たずに使い始められ、自動で決められない行は人が確かめてから確定します。</p>
+<p>人が選んだ結果は、読み替え表に1行足します。書かれ方、自社の品番、使う得意先に加えて、選んだ人と日付を残します。後で誤りが見つかったときに、どの判断から来たかを追えます。</p>
+
+<h2 id="test">照合の決まりは、どう確かめますか？</h2>
+<p class="answer">過去の注文書と、実際に販売管理へ入った品番を正解にして、4段の決まりで自動で当たった行、人に戻った行、当たったが間違っていた行を数えます。</p>
+<ol>
+<li>直近の注文書と、その注文で販売管理に入った受注データを用意します。</li>
+<li>注文書の品番の書かれ方を、行ごとに抜き出します。</li>
+<li>4段の決まりを通し、自動で当たった行、人に戻った行、当たったが間違っていた行の3つに分けて数えます。</li>
+<li>当たったが間違っていた行を1行ずつ見て、どの段の決まりで誤ったかを確かめ、決まりを直します。</li>
+<li>決まりを直したら、それまでに確かめた過去の注文書をすべて通し直し、前に当たっていた行が崩れていないかを確かめます。</li>
+</ol>
+<p>先に減らすのは、当たったが間違っていた行です。人に戻った行は確認の手間で済みますが、間違って当たった行は人の目を通らないまま出荷に進みます。人に戻った行は、人が選んだ結果を読み替え表に足していけば、同じ書かれ方なら次から人に戻らなくなります。</p>
+
+<h2 id="ai">AIには、どこを任せられますか？</h2>
+<p class="answer">手書きの品番の読み取りと、品番が書かれず品名だけの行の候補出しです。文字の正規化と読み替え表の引き当ては決まりで動かし、AIが出した候補は人の確認を通します。</p>
+<p>正規化と読み替え表は同じ入力に同じ答えを返すので、誤りが見つかったときに、どの決まりを直せばよいかがはっきりしています。一方で、品番が書かれていない行や、仕様の一部が抜けた行は、決まりだけでは当てられません。そこは、過去の受注の実績から候補を出す仕事をAIに任せ、候補に根拠を付けて人が選ぶ形にします。</p>
+<p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=hinban-hyoki-yure-shogo&amp;utm_content=body">ヒンバンAI</a>は、FAX・PDF・メールで届く注文や見積を、自社専用の品番辞書で略称の変換・単位の換算・過去の単価の照合にかけます。定番の行は自動で確定し、迷う行だけを原本の該当行と過去の実績つきで人が選ぶ形にします。人が選んだ言い方は、次から自動で確定します。今の販売管理は入れ替えず、取り込み用のCSVで外付けでつなぎます。</p>
+<p data-rel-links>FAXの注文書を、得意先の送り方を変えずに自動化する流れは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で、見積と請求の金額のずれは<a href="tokune-kakaku-kaitei-mitsumori.html">価格改定と特値の期限切れで見積がずれる理由</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Excelだけで、品番の照合はできますか？</div><p class="a">できます。注文書の列とマスタの列の両方に、全角を半角にするASC関数、大文字にするUPPER関数、横棒を置き換えるSUBSTITUTE関数を同じ順でかけた照合の列を足し、その列で引きます。候補が見つからない行や2つ以上ある行は、人が確かめる行として分けます。</p></div>
+<div class="faq"><div class="q">マスタの正式な品番を、全角・半角でそろえ直してもよいですか？</div><p class="a">正式な品番は書き換えず、照合の列を別に足すことを勧めます。販売管理の品番を書き換えると、過去の伝票やメーカーへの発注とのつながりが切れるおそれがあります。Unicodeの付属文書（UAX #15）も、正規化は意味に関わる違いまで消すことがあると注意しています。</p></div>
+<div class="faq"><div class="q">注文書にJANしか書かれていないときは、どうしますか？</div><p class="a">13桁なら単品、14桁ならケースなどの集合包装のコードです。13桁はチェックデジットで読み違いが無いかを確かめ、読み替え表で自社の品番を引いたうえで、注文書の品名とも合っているかを確かめます。JANを使い回すメーカーがあるという報告もあるためです（中小企業庁の調査報告書、2022年3月、p.53）。</p></div>
+<div class="faq"><div class="q">ハイフンを全部取り除くと、困ることはありますか？</div><p class="a">別の品番が同じ照合キーになることがあります。AB-12とA-B12は、どちらもAB12になります。照合キーを作ったら、マスタの中で同じキーになる品番の組を先に数え、その組に当たる行は人に戻します。</p></div>
+<div class="faq"><div class="q">得意先ごとの呼び方は、全得意先で共通にしてよいですか？</div><p class="a">初めは得意先ごとに持ちます。同じ略称でも、得意先によって指す品番が違うことがあるためです。複数の得意先で同じ品番を指すと確かめた呼び方だけを、共通の行にします。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">先月の注文書から、マスタとそのまま一致しなかった品番を書き出し、ずれの種類ごとに数えるところから始めます。</p>
+<ol>
+<li>先月の注文書から、販売管理の品番とそのまま一致しなかった行を書き出し、文字の形・記号・品番そのものの3種類に分けて数えます。</li>
+<li>マスタに照合の列を足し、正規化と大文字への変換、横棒の置き換えをかけて、同じキーになる品番の組を数えます。</li>
+<li>旧品番・他社品番・JAN・得意先の呼び方のうち、いちばん多かった種類から読み替え表を作り始めます。</li>
+</ol>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="hinban-hyoki-yure-shogo" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月10日。電材卸で自社のオリジナル品番とメーカー品番の差や受注と発注の品番の違いから手作業の打ち換えが残っていること（p.43）、メーカーごとに型番や商品コードが違い、ビス・ボルトの1本単位のようにJANコードが無い部品があること（p.47）、ボランタリーチェーンの業界でJANコードの使い回しによる誤注文が起きていること（p.53）、電材卸が電気工事会社の注文を各電材メーカーの型番に読み替えて発注していること（p.78）、取引先と品種の認識が違って出荷・納品ミスが起きたことがある電材卸が125社中74社（59.2%）であること（p.114）、FAXへのAI-OCR・RPAの導入が100点を取れないため進まないという声（p.151）、EDIは商品コードが完全に一致しないとエラーで返ってくるという声（p.155）は、中小企業庁の令和3年度の調査報告書（2022年3月）によります。見た目は違っても同じ文字を表す組の例と、NFKC・NFKDを見境なくかけてはならないという注意は、Unicode Standard Annex #15（Unicode 18.0.0、2026年8月12日、Revision 58）によります。NFKCで変わる文字と変わらない文字は、受注AIラボがPython 3.15.2（Unicode 17.0.0のデータ）のunicodedataで確かめた結果です。JANコードが事業者と商品を表すことと13桁の構成はGS1 Japanの「GS1事業者コード・GTIN（JANコード）とは」、集合包装用商品コードの14桁の構成とインジケータは「GTIN（集合包装用商品コード）とITFシンボル」、入数を変えたときの扱い（基準8）は「GTIN（JANコード/集合包装用商品コード）の変更ルール」、チェックデジットは「チェックデジットの計算方法」によります。ASC関数の働きはMicrosoftのサポートページによります。照合の4段、読み替え表の4種類、人に戻す6つの条件、確かめ方の手順はTechWorkerの整理です。</p>
+<ol class="source-list"><li><a href="https://www.chusho.meti.go.jp/keiei/gijut/digitalization/download/report_r3.pdf" target="_blank" rel="noopener noreferrer">中小企業庁 令和3年度「中小企業の受発注のデジタル化推進方策に関する調査」報告書</a>（2022年3月、p.43・47・53・78・114・151・155）</li><li><a href="https://www.unicode.org/reports/tr15/" target="_blank" rel="noopener noreferrer">Unicode Consortium「Unicode Standard Annex #15: Unicode Normalization Forms」</a>（Unicode 18.0.0、2026年8月12日、Revision 58）</li><li><a href="https://www.gs1jp.org/code/jan/about_jan.html" target="_blank" rel="noopener noreferrer">GS1 Japan「GS1事業者コード・GTIN（JANコード）とは」</a></li><li><a href="https://www.gs1jp.org/code/jan/itf.html" target="_blank" rel="noopener noreferrer">GS1 Japan「GTIN（集合包装用商品コード）とITFシンボル」</a></li><li><a href="https://www.gs1jp.org/code/jan/gtin_rules/" target="_blank" rel="noopener noreferrer">GS1 Japan「GTIN（JANコード/集合包装用商品コード）の変更ルール」</a>（基準8）</li><li><a href="https://www.gs1jp.org/code/jan/check_digit.html" target="_blank" rel="noopener noreferrer">GS1 Japan「チェックデジットの計算方法」</a></li><li><a href="https://support.microsoft.com/ja-jp/office/asc-%E9%96%A2%E6%95%B0-0b6abf1c-c663-4004-a964-ebc00b723266" target="_blank" rel="noopener noreferrer">Microsoft サポート「ASC 関数」</a></li><li><a href="https://hinban.techworker.co.jp/" target="_blank" rel="noopener noreferrer">TechWorker「ヒンバンAI」</a>（2026年12月10日確認）</li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="ai-ocr-full-visual-check.html" class="related-card"><span class="rc-cat">受注AIの全体像</span><div class="rc-title">受注AIとは｜AI-OCRを入れても「全件目視」が終わらない構造と、確認を数秒にする設計</div></a>
+    <a href="tani-irisu-kansan.html" class="related-card"><span class="rc-cat">単位・入数の換算</span><div class="rc-title">受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script src="../lead.js?v=20261202b" defer></script>
+</body>
+</html>
