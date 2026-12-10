@@ -57,7 +57,7 @@ const EVENT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'position'];
 //   Excel テンプレートはメールなしで配り、早見表だけを会社のメールで渡す。種類の名前は YouTube の朝の数字で数えるので変えない
 // 会社のメールで受け取ってもらい、どの会社の人かを分かるようにする受け口なので、個人のメール（FREE_MAIL_DOMAINS）は受け付けない。
 // プロバイダのメール（nifty・biglobe・ocn など）は小さな会社が仕事に使うので通す。
-// 画面の側（kenshu-site の両ページの FREE_MAIL）も同じ一覧で断る。直すときは3か所を直す
+// 画面の側（kenshu-site src/components/HayamihyoForm.astro の FREE_MAIL）も同じ一覧で断る。直すときは両方を直す
 const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo']);
 const COMPANY_MAIL_REQUIRED_FIELDS = ['name', 'company', 'email'];
 const FREE_MAIL_DOMAINS = new Set([
