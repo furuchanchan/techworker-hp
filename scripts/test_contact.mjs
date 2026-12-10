@@ -194,7 +194,7 @@ const HAYAMIHYO = {
   inquiry_type: 'copilot_hayamihyo', source: '研修サイト', website: '',
   message: '資料の請求：会社の Copilot 早見表（PDF 2枚）',
   intent_referrer: 'https://www.youtube.com/', intent_landing: '/copilot/hayamihyo/', intent_landing_title: '会社の Copilot 早見表｜TechWorker 法人向け生成AI研修',
-  intent_utm: 'youtube|video|datsu-tesagyo-entry-long', intent_pages: '/copilot/hayamihyo/', intent_visits: '1',
+  intent_utm: 'youtube|video|shanai-ai-entry-long', intent_pages: '/copilot/hayamihyo/', intent_visits: '1',
 };
 function postKenshu(form, env = {}) {
   const request = new Request('https://techworker.co.jp/contact', {
@@ -212,7 +212,7 @@ test('Copilot 早見表は電話・部署・役職が無くても受け付け、
   const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
   assert.equal(p['問い合わせ種別'].select.name, 'Copilot 早見表の受け取り');
   assert.equal(p['メール'].email, 'taro@shiken.co.jp');
-  assert.equal(p['UTM'].rich_text[0].text.content, 'youtube|video|datsu-tesagyo-entry-long');
+  assert.equal(p['UTM'].rich_text[0].text.content, 'youtube|video|shanai-ai-entry-long');
   assert.equal(p['電話番号'], undefined);
   // 本文は定型の1行だけなので、営業の自動判定にかけない
   assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
