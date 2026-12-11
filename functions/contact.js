@@ -132,8 +132,8 @@ function hayamihyoMail(data) {
 
 // ヒンバンAI のサービス概要資料（hinban_deck、2026-12-09 から）：申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。
 // それまでは受け口が送らず、届いてから人が 12/2 版をメールで送っていた。営業と判定した送信には送らない。
-// 送る PDF は 2026-12-09 の正本の41枚版（URL は同じ。PDF は sokumitsu-site で差し替える）。その前は同日の40枚版、12/9 までは 12/5 の34枚版を送っていた。
-// 置き場は sokumitsu-site の public/dl/94645831a0/（検索に出さない。Worker が PDF に X-Robots-Tag: noindex を付ける）。資料を替えたら、PDF とこの URL を一緒に替える。
+// 送る PDF は sokumitsu-site の public/dl/94645831a0/ にあり（検索に出さない。Worker が PDF に X-Robots-Tag: noindex を付ける）、正本の差し替えには sokumitsu-site の src/docs_follow.sh が同じ URL のまま追従する。
+// 枚数は差し替えのたびに変わるので、メールの本文には書かない（2026-12-11 から。それまでは「41枚」などと書いていた）。
 // 送れなかったときは、相談内容の1行（Notion と Slack）に残し、今まで通り人が送る
 const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
 const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
@@ -145,7 +145,7 @@ function hinbanDeckMail(data) {
     `${data.name} 様`,
     '',
     'ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。',
-    '資料（PDF・41枚）は次のリンクからダウンロードできます。',
+    '資料（PDF）は次のリンクからダウンロードできます。',
     HINBAN_DECK_PDF,
     '',
     '御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。',
@@ -162,7 +162,7 @@ function hinbanDeckMail(data) {
   const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
   const html = [
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
-    `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF・41枚）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
+    `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
     `<p>御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
     `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
     `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
