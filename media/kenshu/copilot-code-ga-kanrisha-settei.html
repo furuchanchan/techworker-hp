@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ【2026年12月】 — TechWorker</title>
+<meta name="description" content="Microsoft CopilotのCodeタブ（Copilot Code）が12月中旬から一般提供で広がります。使えるのは支出ポリシーにCodeを入れた人だけです。既定は自動承認オン、実行場所はクラウドのみ、端末ではサンドボックス必須。Learnと告知で食い違うローカルのWork IQも整理しました。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-code-ga-kanrisha-settei">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ【2026年12月】">
+<meta property="og:description" content="Microsoft CopilotのCodeタブ（Copilot Code）が12月中旬から一般提供で広がります。使えるのは支出ポリシーにCodeを入れた人だけです。既定は自動承認オン、実行場所はクラウドのみ、端末ではサンドボックス必須。Learnと告知で食い違うローカルのWork IQも整理しました。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-code-ga-kanrisha-settei.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-code-ga-kanrisha-settei">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-code-ga-kanrisha-settei.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ【2026年12月】", "description": "Microsoft CopilotのCodeタブ（Copilot Code）が12月中旬から一般提供で広がります。使えるのは支出ポリシーにCodeを入れた人だけです。既定は自動承認オン、実行場所はクラウドのみ、端末ではサンドボックス必須。Learnと告知で食い違うローカルのWork IQも整理しました。", "datePublished": "2026-12-14", "dateModified": "2026-12-14", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-code-ga-kanrisha-settei.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-code-ga-kanrisha-settei", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://mc.merill.net/message/MC1587361", "https://learn.microsoft.com/en-us/copilot/code/code-admin", "https://learn.microsoft.com/ja-jp/copilot/code/code-admin", "https://learn.microsoft.com/en-us/copilot/code/code-requirements", "https://learn.microsoft.com/en-us/copilot/code/code-secure-local-execution", "https://learn.microsoft.com/en-us/copilot/code/overview", "https://learn.microsoft.com/en-us/copilot/code/use-code", "https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits", "https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview", "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/copilot-code-make-the-power-of-coding-accessible-to-everyone/4562358"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "Copilot Codeの管理者設定", "item": "https://techworker.co.jp/media/kenshu/copilot-code-ga-kanrisha-settei"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Copilot CodeはGitHub Copilotと同じものですか？", "acceptedAnswer": {"@type": "Answer", "text": "別の製品です。Copilot CodeはMicrosoft CopilotアプリのCodeタブで、Microsoft 365 Copilotのライセンスと支出ポリシーで使います。Microsoftは、2つは同じエージェントの技術を土台にし、使い方が違うと説明しています。サインインは職場のMicrosoft Entraのアカウントだけで足り、GitHubのアカウントをつなぐのは任意で、管理者の設定の既定はオフです。"}}, {"@type": "Question", "name": "何もしないと、社員全員がCodeを使えるようになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "なりません。使えるのは、Codeを含む支出ポリシーに入った人だけです。ただし、全員を対象にした支出ポリシーでCodeを選んでいる会社では、全員が使えます。新しいサービスの自動追加がオンのポリシーにCodeが加わるかは公式に書かれていないため、一般提供が届いたら支出ポリシーの一覧を確かめてください。"}}, {"@type": "Question", "name": "Windows 10のパソコンでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "サンドボックスはWindows 10に対応していません。サンドボックスが必須の組織（組織が管理する端末でポリシーを置かない時の既定）では、Windows 10でローカルのセッションは動きません。組織がクラウドのセッションを許していれば、Webの copilot.cloud.microsoft からクラウドで使えます。"}}, {"@type": "Question", "name": "スマホでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "iPhone、iPad、AndroidのMicrosoft Copilotアプリで、クラウドのセッションを使えます。セッションを始める、進み具合を見る、承認に答える、結果を確かめる、ができます。ローカルのセッションはスマホでは使えず、クラウドのセッションを使える権利が要ります。"}}, {"@type": "Question", "name": "自社ではいつから使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "標準リリースの組織は2026年12月中旬から、遅延リリースの組織は2027年1月中旬から、段階的に使えるようになります。告知は、対象の組織すべてが開始の日に使えるわけではないと書いており、テナントごとの日は示していません。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>Copilot Codeの管理者設定</nav>
+  <img class="art-hero-cover" src="covers/copilot-code-ga-kanrisha-settei.png" alt="Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>Copilot Codeの管理者設定｜一般提供の前に決める実行場所・自動承認・Work IQ</h1>
+  <p class="dek">Microsoft CopilotのCodeタブが、2026年12月中旬からFrontierの外の組織にも順に広がります。使えるのは支出ポリシーにCodeを入れた人だけで、既定では自動承認を利用者が選べます。告知の公開の写しとMicrosoft Learnを読み、管理者が決める設定と既定、公式の食い違いをまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.14</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#nani">Copilot Codeとは何で、何が変わりますか？</a>
+      <a href="#dare">誰が使えるようになりますか？</a>
+      <a href="#kitei">管理者の設定の既定は、どうなっていますか？</a>
+      <a href="#workiq">ローカルのWork IQは、オンとオフのどちらですか？</a>
+      <a href="#sandbox">手元の端末で動かす時、何が守られますか？</a>
+      <a href="#plugin">ローカルのプラグインを使っている組織は、何をしますか？</a>
+      <a href="#kiroku">作ったアプリと操作の記録は、どこで見ますか？</a>
+      <a href="#junban">一般提供の前に、管理者は何を決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Microsoft CopilotアプリのCodeタブ（Copilot Code）が一般提供に入り、Frontierプログラムの外の組織にも順に広がります。2026年12月10日の告知（MC1587361）では、標準リリースの組織は12月中旬から、遅延リリースの組織は2027年1月中旬から段階的に使えるようになります。GitHub Copilotとは別の製品です。</p>
+<ul>
+<li><strong>使えるのは、Codeを含む支出ポリシーに入った人だけです。</strong>Codeタブを有効にする別の手順はありません。</li>
+<li><strong>既定では、Codeはクラウドだけで動き、利用者は自動承認を選べます。</strong>手元の端末で動かす時は、サンドボックスが必須です。</li>
+<li><strong>ローカルのプラグインを使う組織は、移行の前にプラグインのポリシーを置きます。</strong>置かないと、今のプラグインが止まるおそれがあります。</li>
+</ul>
+<p>2026年12月14日に、告知の公開の写しと、Microsoft Learnの管理者向けのページ（12月10日更新）を読んでまとめました。管理画面は実物で確かめていません。TechWorkerはCodeを試す人を支出ポリシーで絞り、手元の端末で動かすかを先に決めることを勧めます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Microsoft Copilot Code is reaching general availability, expanding access beyond Frontier to more eligible Microsoft 365 Copilot customers.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Microsoft Copilot Codeは一般提供に入り、Frontierの外の、対象となるMicrosoft 365 Copilotのお客さまに提供を広げます。</p><footer>出典：<a href="https://mc.merill.net/message/MC1587361" target="_blank" rel="noopener noreferrer">Microsoft 365 メッセージセンター MC1587361：Microsoft Copilot Code is now rolling out（2026年12月10日公開。公開の写し）</a></footer></blockquote>
+<figure class="fig-inline"><a href="figs/copilot-code-ga-kanrisha-settei-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-code-ga-kanrisha-settei-yoten-m.png" width="960" height="1665"><img src="figs/copilot-code-ga-kanrisha-settei-yoten.png" alt="Copilot Codeの一般提供の前に管理者が決める4つ。1は使える人で、支出ポリシーにCodeを入れた人だけ。2は動かす場所で、既定はクラウドのみ、手元の端末も許すか。3はローカルのWork IQで、社内のメールや会議を読ませるか。4はローカルのプラグインで、移行の前にポリシーを置かないと止まるおそれ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>告知MC1587361とMicrosoft Learnの管理者向けのページから、管理者が決める4つをまとめました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="nani">Copilot Codeとは何で、何が変わりますか？</h2>
+<p class="answer">Microsoft CopilotアプリのCodeタブで、言葉で頼むとアプリ、ダッシュボード、社内のツール、スクリプトを作ります。今まではFrontierプログラムの組織だけでしたが、一般提供で対象のMicrosoft 365 Copilotの組織に広がります。</p>
+<figure class="fig-inline fig-real"><a href="figs/copilot-code-ga-kanrisha-settei-codetab.png" target="_blank" rel="noopener"><img src="figs/copilot-code-ga-kanrisha-settei-codetab.png" alt="Microsoft CopilotアプリのCodeタブの画面。左にHome、Code、Autopilotの切り替えと、New session、My work、Plugins、Automationsが並ぶ。中央の入力欄には、作業のフォルダ、Local、Interactive、使うモデルの選択がある。" width="936" height="526" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：Microsoft Tech Communityのブログ Copilot Code: Make the power of coding accessible to everyone（2026年10月21日公開）の紹介画像（og:image）に写る画面（2026年12月14日に取得。撮影はMicrosoft）</p>
+<p>画面の入力欄には、Local（手元の端末）とクラウドを選ぶ所と、確認しながら進めるか（Interactive）を選ぶ所があります。管理者の設定はこの選択肢のうち何を利用者に許すかを決めます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>時期</th><th>起きること</th><th>出典</th></tr>
+    <tr><td>2026年10月21日</td><td>Frontierプログラムの組織で提供が始まる</td><td>Tech Communityのブログ</td></tr>
+    <tr><td>2026年12月10日</td><td>一般提供の告知が出る</td><td>MC1587361</td></tr>
+    <tr><td>2026年12月中旬</td><td>標準リリースの組織で段階的に始まる</td><td>MC1587361</td></tr>
+    <tr><td>2027年1月中旬</td><td>遅延リリースの組織で段階的に始まる</td><td>MC1587361</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：MC1587361 の Rollout schedule、Microsoft Tech Community のブログ（2026年12月14日確認）。テナントごとの日は書かれていません。</p>
+<p>告知は、対象の組織すべてが開始の日に使えるわけではないと書いています。自社にいつ届くかは管理センターのメッセージセンターとCopilotアプリの表示で確かめます。Codeで作れるのは、ダッシュボード、社内のツール、静的なWebサイト、データの変換、スクリプトです（Learnの概要のページ）。</p>
+
+<h2 id="dare">誰が使えるようになりますか？</h2>
+<p class="answer">Microsoft 365 Copilotのライセンスがあり、Codeを含むCopilotクレジットの支出ポリシーに入っている人だけです。Codeタブを有効にする別の手順はありません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Users need an eligible Microsoft 365 Copilot license and coverage under an enabled spending policy that includes Code. There's no separate "enable the Code tab" prerequisite.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>利用者には、対象のMicrosoft 365 Copilotのライセンスと、Codeを含む有効な支出ポリシーの対象であることが要ります。Codeタブを有効にする、という別の前提条件はありません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/code/code-admin" target="_blank" rel="noopener noreferrer">Microsoft Learn：Manage Copilot Code for your organization（2026年12月10日更新）</a></footer></blockquote>
+<p>つまり、誰が使えるかは支出ポリシーで決まります。支出ポリシーは管理センターの Copilot &gt; Cost Management で作り、ポリシーごとに使えるエージェントとサービスを選びます。手元の端末で動かす許可とサンドボックスの設定は、この支出ポリシーとは別です。</p>
+<p>見落としやすいのは支出ポリシーの<strong>新しいサービスの自動追加</strong>（Auto-apply new services）です。Learnによると、この切り替えは既定でオンで、オンのポリシーには、新しく対応したCopilotのサービスとエージェントが自動で加わります。一般提供のCodeがこの新しいサービスとして扱われるかは、Learnにも告知にも書かれていません。Coworkのために作った支出ポリシーでこの切り替えがオンなら、Codeが選ばれていないかを確かめ、加えたくないポリシーでは切り替えをオフにします。</p>
+<p>1クレジットの単価は今回読んだLearnのページには載っていません。Copilotの席とクレジットの料金は<a href="copilot-houjin-keiyaku.html">Microsoft 365 Copilotの法人料金と契約</a>に、2027年1月末からCowork・Code・AutopilotがCopilotのライセンスを持つ全員に表示される変更は<a href="copilot-cowork-access-yokyu.html">Copilot Coworkのアクセス要求の設定</a>にまとめています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-code-ga-kanrisha-settei" data-pos="mid"></div>
+
+<h2 id="kitei">管理者の設定の既定は、どうなっていますか？</h2>
+<p class="answer">Learnの表にある7つの設定のうち、既定でオンは自動承認、実行場所（クラウドのみ）、ローカルのWork IQの3つです。GitHubとの接続、ローカルのプラグインのデータ、部品の事前のインストールはオフです。</p>
+<figure class="fig-inline"><a href="figs/copilot-code-ga-kanrisha-settei-kitei.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-code-ga-kanrisha-settei-kitei-m.png" width="960" height="1655"><img src="figs/copilot-code-ga-kanrisha-settei-kitei.png" alt="Copilot Codeの管理者の設定の既定。事前のインストールはオフ、自動承認はオン、実行場所はクラウドのみ、GitHubとの接続はオフ、許可するGitHubは両方、ローカルのWork IQはオン、ローカルのプラグインはオフ。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの管理者向けのページの表を、1枚にまとめました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>設定（Learnの日本語版の名前）</th><th>既定</th><th>決めること</th></tr>
+    <tr><td>Copilot Code コンポーネントをプレインストールする</td><td>オフ</td><td>Copilotアプリの起動時に、Codeの部品を先に入れるか</td></tr>
+    <tr><td>自動承認の設定</td><td>オン</td><td>操作ごとの確認の代わりに、利用者が自動承認を選べるか</td></tr>
+    <tr><td>Copilot コードの実行場所</td><td>オン（クラウドのみ）</td><td>手元の端末、クラウド、その両方のどこで動かせるか</td></tr>
+    <tr><td>GitHub接続</td><td>オフ</td><td>利用者がGitHubのアカウントをつなげるか</td></tr>
+    <tr><td>許可されている Github 接続の一覧</td><td>両方とも</td><td>GitHub.comとGitHub Enterpriseの、どちらにつなげるか</td></tr>
+    <tr><td>ローカル Code セッション内の Work IQ データ</td><td>オン</td><td>端末で動かす時に、Teamsの会話、文書、メール、予定を使えるか</td></tr>
+    <tr><td>ローカル コード セッションのプラグイン データ</td><td>オフ</td><td>端末で動かす時に、オンにしたプラグインのデータを使えるか</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learnの管理者向けのページの表（英語版2026年12月10日更新、日本語版12月11日更新、12月14日確認）。決めることの欄は、表の説明をTechWorkerが短くしたものです。</p>
+<p>自動承認がオンでも、管理者のポリシーとサンドボックスの制限は超えません。Learnは、利用者が Always allow を選んでも、管理者のポリシーとサンドボックスは上書きされないと書いています。実行場所の既定はクラウドだけです。Learnは、このオンは管理者がCopilot Codeの課金を設定している場合だと書き、費用やデータの置き場所を管理するために管理者が絞れるとも書いています。</p>
+<p>告知は、実行場所、ローカルのセッションの自動承認、サンドボックスの設定が、一般提供でMicrosoft Copilotの管理の設定に移ると書き、今の設定がどう引き継がれるかを確かめるよう求めています。管理センターのどの画面に7つの設定が出るかは、12月14日の時点でLearnに書かれていません。端末に配る設定は、Windowsでは管理用テンプレート（copilotapp.admx）をIntuneに取り込み、Microsoft Copilot &gt; [コード] タブ で設定します。macOSでは com.microsoft.Copilot のドメインで設定します。</p>
+
+<h2 id="workiq">ローカルのWork IQは、オンとオフのどちらですか？</h2>
+<p class="answer">公式の2か所が食い違っています。Learnの表は既定をオンと書き、告知はローカルのWork IQには管理者の追加の同意が要ると書いています。クラウドのセッションではどちらも既定でオンです。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Work IQ is enabled by default for cloud coding sessions. Global Admins can configure whether local coding sessions can access organizational data through Work IQ.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>クラウドのコーディングのセッションでは、Work IQは既定で有効です。ローカルのセッションがWork IQを通じて組織のデータを使えるかは、グローバル管理者が設定できます。</p><footer>出典：<a href="https://mc.merill.net/message/MC1587361" target="_blank" rel="noopener noreferrer">MC1587361（2026年12月10日公開。公開の写し）</a>。同じ告知の Compliance considerations には “Local Work IQ access requires additional administrator consent.” とあります。</footer></blockquote>
+<p>Learnの表の ローカル Code セッション内の Work IQ データ は、既定がオンです。使うデータにはMicrosoft GraphとWork IQからの、Teamsの会話、文書、メール、予定表の予定が含まれます。どちらが正しいかは、管理センターの実際の画面で確かめるまで決められません。TechWorkerは端末で動かす人に社内のメールや会議を読ませないなら、既定に任せずオフを選ぶことを勧めます。</p>
+<p>告知はWork IQ MCP ツールの権限も正しく設定するよう求めています。Work IQをローカルで使わせる時は、必要な管理者の同意を済ませます。</p>
+
+<h2 id="sandbox">手元の端末で動かす時、何が守られますか？</h2>
+<p class="answer">組織が管理する端末でポリシーを置かなければ、サンドボックスは必須で、利用者は切れません。ファイルは作業のフォルダに限られ、外への通信は許可した宛先だけです。サンドボックスを作れない時、Codeは動きません。</p>
+<figure class="fig-inline"><a href="figs/copilot-code-ga-kanrisha-settei-sandbox.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-code-ga-kanrisha-settei-sandbox-m.png" width="960" height="1805"><img src="figs/copilot-code-ga-kanrisha-settei-sandbox.png" alt="手元の端末で動かす時のサンドボックスの既定。ポリシーを置かなければサンドボックスは必須で、利用者は切れず、ファイルは作業のフォルダに限られる。外への通信は既定で許可リストのみ。サンドボックスを作れないと、Codeを始めないか、そのコマンドを動かさない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnのサンドボックスの3つのポリシーと動きをまとめました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>ポリシー（値の名前）</th><th>置かない時</th><th>ほかの値</th></tr>
+    <tr><td>Copilotサンドボックスが必要です（CopilotSandboxRequired）</td><td>必須。利用者は切れない</td><td>無効（0）にすると、既定はオンのまま、利用者が切れる</td></tr>
+    <tr><td>Copilot サンドボックス送信ネットワーク アクセス モード（CopilotSandboxOutboundNetworkAccessMode）</td><td>許可リストのみ（2）</td><td>すべて遮断（0）。すべて許可（1）は利用者も宛先を変えられる</td></tr>
+    <tr><td>Copilot サンドボックスの送信ネットワークで許可されるホスト（CopilotSandboxOutboundNetworkAllowedHosts）</td><td>空。許可した機能に要る通信だけ</td><td>セミコロンで区切って書く。先頭のワイルドカード（*.contoso.com）を使える</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learnの管理者向けのページと Sandbox in Copilot Code（2026年12月10日更新、12月14日確認）</p>
+<p>この3つのポリシーはCopilot CodeだけでなくCoworkとAutopilotのローカルの実行にも効きます。クラウドのセッションには効きません。サンドボックスを必須にした時、特定の人を外すには、ポリシーの除外グループに入れます。</p>
+<p>守られない所もあります。Codeが作ったアプリを、利用者がCodeのセッションの外で自分で動かした時は、サンドボックスは効きません。Learnは自分で動かす前に作られたコードを確かめるよう利用者に勧めています。社内のルールには、Codeが作ったアプリを業務の端末で動かす前に誰が確かめるかを書いておきます。</p>
+<p>端末の条件にも注意します。サンドボックスはWindows 11（24H2、25H2、26H2、26H1）で使えます。Macで使えるかはmacOSのバージョン、チップ、端末の管理のポリシーで決まります。Windows 10には対応していません。組織が管理していない端末では、サンドボックスは既定でオンで、利用者が切ったり設定を変えたりできます。サンドボックスが必須の組織で対応していない端末の人は、ローカルのセッションを動かせず、クラウドのセッションが許されていればクラウドで使います。</p>
+
+<h2 id="plugin">ローカルのプラグインを使っている組織は、何をしますか？</h2>
+<p class="answer">移行の前に、別のプラグインのポリシーを置きます。置かないと、今のローカルのプラグインの機能が止まるおそれがあると、告知は書いています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Organizations using local plugins must review the separate plugins policy. If the policy isn't configured before the transition, existing local plugin functionality may be interrupted.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>ローカルのプラグインを使う組織は、別のプラグインのポリシーを確かめる必要があります。移行の前にこのポリシーを設定しないと、今のローカルのプラグインの機能が止まることがあります。</p><footer>出典：<a href="https://mc.merill.net/message/MC1587361" target="_blank" rel="noopener noreferrer">MC1587361（2026年12月10日公開。公開の写し）</a></footer></blockquote>
+<p>Frontierの間にCodeでローカルのプラグインを使っていた組織が対象です。告知は、別のプラグインのポリシーがどこにあるかを書いていません。Learnの表の ローカル コード セッションのプラグイン データ は既定がオフで、端末で動かす時にプラグインのデータを使わせるなら、管理者がオンにします。クラウドのセッションでは、HomeとCoworkで使えるプラグインが、組織のポリシーの範囲で使えます。</p>
+
+<h2 id="kiroku">作ったアプリと操作の記録は、どこで見ますか？</h2>
+<p class="answer">Codeの操作は監査ログに残り、作ったコード、動かしたコマンド、読み書きしたファイルを管理者が見られます。Copilot Managed Runtimeに公開したアプリは、管理センターの Apps &gt; All apps に一覧で出ます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Building doesn't publish it—publishing is a separate step that happens only when you ask for it.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>作っただけでは公開されません。公開は別の手順で、頼んだ時だけ行われます。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/code/use-code" target="_blank" rel="noopener noreferrer">Microsoft Learn：Use Copilot Code（2026年12月10日更新）</a></footer></blockquote>
+<p>人に渡す方法は2つです。クラウドのセッションで作った静的なアプリは、組織の中だけで開けるリンクで共有できます。人が入力して使うアプリは、クラウドのセッションでCopilot Managed Runtimeに公開し、渡す人やグループを選びます（LearnのCopilot Codeの使い方のページによる）。Managed Runtimeのアプリは、どの道具で作ったかに関わらず、管理センターの Apps &gt; All apps で一覧になり、管理者が状態と設定を見られます。</p>
+<p>社員が作ったアプリが増えると、誰が持ち主で、いつまで使うかが分からなくなります。TechWorkerは公開する前に持ち主と見直しの時期を決めるルールを、Codeを広げる前に作ることを勧めます。</p>
+
+<h2 id="junban">一般提供の前に、管理者は何を決めますか？</h2>
+<p class="answer">支出ポリシーでCodeを使う人を決め、実行場所、ローカルのWork IQ、プラグイン、自動承認を許すかを決めます。ローカルのプラグインを使っているなら、移行の前にポリシーを置きます。</p>
+<ol>
+<li>Copilot &gt; Cost Management で支出ポリシーの一覧を開き、Codeを選んだポリシーと、新しいサービスの自動追加がオンのポリシーを書き出します。</li>
+<li>Codeを試す人を決め、その人たちだけが入る支出ポリシーでCodeを選びます。</li>
+<li>実行場所をクラウドだけにするか、手元の端末も許すかを決めます。端末を許すなら、サンドボックスのポリシーと外への通信の宛先を決めます。</li>
+<li>ローカルのWork IQとプラグインのデータを、端末で使わせるかを決めます。ローカルのプラグインを使っていれば、移行の前にプラグインのポリシーを置きます。</li>
+<li>自動承認とGitHubとの接続を、利用者に許すかを決めます。</li>
+<li>告知が求めるとおり、社内の文書を新しい提供の範囲と管理者の設定に合わせて直します。ヘルプデスクの答えも同じ内容にそろえます（TechWorkerの提案）。</li>
+</ol>
+<p>1と2は今日から進められます。3から5は、管理センターに一般提供の設定が出たら、実際の画面で既定を確かめてから決めます。</p>
+<p data-next-links>Copilot で作るエージェントの例として、<a href="/media/agents/company-policy-answer-copilot">社内規程に条文つきで答えるエージェント</a>と<a href="/media/agents/ringi-draft-company-format-copilot">案件メモから稟議書の下書きを社内の書式で作るエージェント</a>の作り方を公開しています。Microsoft 365 Copilot を社内で使い続けるための研修のカリキュラムと進め方は、<a href="https://kenshu.techworker.co.jp/copilot/">Copilot研修（法人向け）</a>のページに載せています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Copilot CodeはGitHub Copilotと同じものですか？</div><p class="a">別の製品です。Copilot CodeはMicrosoft CopilotアプリのCodeタブで、Microsoft 365 Copilotのライセンスと支出ポリシーで使います。Microsoftは、2つは同じエージェントの技術を土台にし、使い方が違うと説明しています。サインインは職場のMicrosoft Entraのアカウントだけで足り、GitHubのアカウントをつなぐのは任意で、管理者の設定の既定はオフです。</p></div>
+<div class="faq"><div class="q">何もしないと、社員全員がCodeを使えるようになりますか？</div><p class="a">なりません。使えるのは、Codeを含む支出ポリシーに入った人だけです。ただし、全員を対象にした支出ポリシーでCodeを選んでいる会社では、全員が使えます。新しいサービスの自動追加がオンのポリシーにCodeが加わるかは公式に書かれていないため、一般提供が届いたら支出ポリシーの一覧を確かめてください。</p></div>
+<div class="faq"><div class="q">Windows 10のパソコンでも使えますか？</div><p class="a">サンドボックスはWindows 10に対応していません。サンドボックスが必須の組織（組織が管理する端末でポリシーを置かない時の既定）では、Windows 10でローカルのセッションは動きません。組織がクラウドのセッションを許していれば、Webの copilot.cloud.microsoft からクラウドで使えます。</p></div>
+<div class="faq"><div class="q">スマホでも使えますか？</div><p class="a">iPhone、iPad、AndroidのMicrosoft Copilotアプリで、クラウドのセッションを使えます。セッションを始める、進み具合を見る、承認に答える、結果を確かめる、ができます。ローカルのセッションはスマホでは使えず、クラウドのセッションを使える権利が要ります。</p></div>
+<div class="faq"><div class="q">自社ではいつから使えますか？</div><p class="a">標準リリースの組織は2026年12月中旬から、遅延リリースの組織は2027年1月中旬から、段階的に使えるようになります。告知は、対象の組織すべてが開始の日に使えるわけではないと書いており、テナントごとの日は示していません。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">管理センターの Copilot &gt; Cost Management で、Codeを選んだ支出ポリシーと、新しいサービスの自動追加がオンのポリシーを確かめることから始めます。</p>
+<p>試す人数が決まったら、Copilotの席とクレジットの上限を、月額と年額で稟議に載せます。TechWorkerでは、人数を入れるとCopilot・Agent 365・クレジットの月額と年額が出るExcelをお送りしています。Codeで社内のツールを作る人に、頼み方と確かめ方を教える研修のご相談も受けています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-code-ga-kanrisha-settei" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月14日。MC1587361 は、Microsoft 365管理センターのメッセージセンターの告知を、公開の写し（mc.merill.net）で読みました。設定の名前と既定は、Microsoft Learnの英語版（12月10日更新）と日本語版（12月11日更新）で確かめました。管理画面は実物で確かめていません。ローカルのWork IQの既定は、Learnと告知で食い違っています。画面の画像は、Microsoft Tech Communityのブログに載る物です。社内のルールと決める順番は、TechWorkerの提案です。</p>
+<ol class="source-list"><li><a href="https://mc.merill.net/message/MC1587361" target="_blank" rel="noopener noreferrer">MC1587361：Microsoft Copilot Code is now rolling out（2026年12月10日公開。公開の写し）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/code/code-admin" target="_blank" rel="noopener noreferrer">Microsoft Learn：Manage Copilot Code for your organization（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/ja-jp/copilot/code/code-admin" target="_blank" rel="noopener noreferrer">Microsoft Learn：組織のCopilot Codeを管理する（日本語版、2026年12月11日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/code/code-requirements" target="_blank" rel="noopener noreferrer">Microsoft Learn：Copilot Code requirements（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/code/code-secure-local-execution" target="_blank" rel="noopener noreferrer">Microsoft Learn：Sandbox in Copilot Code（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/code/overview" target="_blank" rel="noopener noreferrer">Microsoft Learn：Copilot Code overview（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/code/use-code" target="_blank" rel="noopener noreferrer">Microsoft Learn：Use Copilot Code（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn：Managing AI experiences enabled by usage-based billing（支出ポリシーと新しいサービスの自動追加、2026年11月11日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot-managed-runtime/overview" target="_blank" rel="noopener noreferrer">Microsoft Learn：Copilot Managed Runtime（管理センターの Apps &gt; All apps、2026年12月5日更新）</a></li><li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/copilot-code-make-the-power-of-coding-accessible-to-everyone/4562358" target="_blank" rel="noopener noreferrer">Microsoft Tech Community：Copilot Code: Make the power of coding accessible to everyone（2026年10月21日公開）</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Codeで社内のツールを作る人が、安全に使える頼み方まで研修で作ります。</h3>
+    <p>受講者の実際の業務1本を題材に、Codeへの頼み方と、作ったアプリを公開する前の確かめ方を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-code-ga-kanrisha-settei&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-cowork-access-yokyu.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilot Coworkの管理者設定｜2027年1月末に入口が全員に表示、アクセス要求の3つの選び方【2026年12月】</div></a>
+    <a href="copilot-houjin-keiyaku.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Microsoft 365 Copilotの法人料金と契約｜月4,497円・Businessは月3,148円【2026年11月】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したもので、Microsoft Corporationの見解ではありません。告知とドキュメントからの引用と画面の画像は、公開されているページから出典を示して引いています。Microsoft、Microsoft 365、Microsoft Copilot、Microsoft Entra、Microsoft IntuneはMicrosoft Corporationの商標です。GitHubはGitHub, Inc.の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
