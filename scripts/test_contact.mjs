@@ -354,6 +354,56 @@ test('Power Automate 入門の早見表は、メールを送れなかったと�
   assert.match(notionMessage(calls), /早見表のメール：送れず（Resend 429 daily_quota_exceeded）。画面で PDF を渡した$/);
 });
 
+// 研修サイトの Copilot Studio 入門の早見表（automation_ep02_hayamihyo、2026-12-14 から）：第1回と同じ受け口・同じ判定で、PDF と件名だけが違う
+const EP02 = {
+  email: 'taro@shiken.co.jp', name: '試験 太郎', company: '試験株式会社',
+  inquiry_type: 'automation_ep02_hayamihyo', source: '研修サイト', website: '',
+  message: '資料の請求：Copilot Studio 入門の早見表（PDF 1枚）',
+  intent_referrer: 'https://www.youtube.com/', intent_landing: '/automation/template/ep02/', intent_landing_title: 'Copilot Studio 入門の指示のひな形と規程の見本｜TechWorker 法人向け生成AI研修',
+  intent_utm: 'youtube|video|shanai-ai-ep02', intent_pages: '/automation/template/ep02/', intent_visits: '1',
+};
+const EP02_PDF = 'https://kenshu.techworker.co.jp/dl/automation-ep02-hayamihyo-2026-12.pdf';
+
+test('Copilot Studio 入門の早見表は、電話・部署・役職なしで受け付け、入れたアドレスにリンクを送り、種別と UTM を Notion と Slack に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_e2' } } });
+  const res = await postKenshu(EP02, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['taro@shiken.co.jp']);
+  assert.equal(mail.subject, 'Copilot Studio 入門の早見表（PDF）');
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.ok(mail.text.startsWith('試験株式会社\n試験 太郎 様\n\nCopilot Studio 入門の早見表（PDF 1枚）のリンクをお送りします。\n'));
+  assert.ok(mail.text.includes(EP02_PDF) && mail.html.includes(EP02_PDF));
+  assert.ok(!/Power Automate|ep01/.test(mail.text + mail.html));
+  assert.ok(mail.text.includes('https://kenshu.techworker.co.jp/contact/?utm_source=automation-ep02-hayamihyo&utm_medium=email&utm_campaign=shanai-ai-ep02#apply'));
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, 'Copilot Studio 入門の早見表の受け取り');
+  assert.equal(p['UTM'].rich_text[0].text.content, 'youtube|video|shanai-ai-ep02');
+  assert.equal(p['電話番号'], undefined);
+  assert.match(notionMessage(calls), /^資料の請求：Copilot Studio 入門の早見表（PDF 1枚）\n早見表のメール：送った（em_e2）$/);
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks[0].text.text, /^【Copilot Studio 入門の早見表の受け取り】問い合わせ: /);
+});
+
+test('Copilot Studio 入門の早見表も個人のメールを断り、どこにも送らない', async () => {
+  const calls = fakeFetch({});
+  for (const email of ['a@gmail.com', 'a@yahoo.co.jp', 'a@outlook.com', 'a@icloud.com', 'a@docomo.ne.jp']) {
+    const res = await postKenshu({ ...EP02, email });
+    assert.equal(res.status, 400, email);
+    assert.deepEqual(await res.json(), { error: 'free_email', fields: ['email'] }, email);
+  }
+  assert.equal(calls.length, 0);
+});
+
+test('Copilot Studio 入門の早見表は、メールを送れなかったときだけ画面にこの回の PDF を返す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { statusCode: 429, name: 'daily_quota_exceeded', message: 'quota' } } });
+  const res = await postKenshu(EP02, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: EP02_PDF });
+  assert.match(notionMessage(calls), /早見表のメール：送れず（Resend 429 daily_quota_exceeded）。画面で PDF を渡した$/);
+});
+
 // ヒンバンAI のサービス概要資料（2026-12-09 から）：申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。営業と判定した送信には送らない
 const DECK = {
   company: '試験商事株式会社', department: '営業部', position: '課長', name: '試験 花子', email: 'hanako@shiken-shoji.co.jp', phone: '03-1234-5678',
