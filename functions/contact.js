@@ -44,7 +44,7 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
@@ -69,6 +69,11 @@ const FREE_MAIL_DOMAINS = new Set([
   'icloud.com', 'me.com', 'mac.com',
   'docomo.ne.jp', 'ezweb.ne.jp', 'au.com', 'softbank.ne.jp', 'i.softbank.jp',
 ]);
+// ヒンバンAI のお試しの直後の受け口（hinban_try_deck、2026-12-15 から）：お試しの窓で結果を見た人が、会社名とメールだけで、結果と資料（PDF）を受け取る。
+// FAX DM（2026-12-21 配信、QR の着地 hinban.techworker.co.jp/?utm_source=faxdm…#try-window）で来る事務の方が、役職・電話の欄で離れないようにするため。
+// 部署・役職・お名前・電話・本文は任意。電話を書いたときだけ桁数を確かめる。個人のメールも断らない（小さな卸はフリーメールで仕事をしていることがある）
+const LIGHT_FORM_TYPES = new Set(['hinban_try_deck']);
+const LIGHT_FORM_REQUIRED_FIELDS = ['company', 'email'];
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
@@ -187,6 +192,56 @@ function hinbanDeckMail(data) {
   };
 }
 
+// お試しの直後の受け口のメール。資料のリンクは hinban_deck と同じ。試した見本と結果の要約が届いていれば、先ほどお試しいただいた結果として短く添える。
+// 要約は入れた本人以外のアドレスにも届き得るので、短く切り、URL は除いて載せる（よその宛先への宣伝文の踏み台にさせない）
+const mailSafe = (s, max) => String(s ?? '').replace(/https?:\/\/\S+/gi, '').replace(/[\r\t]/g, '').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+
+function hinbanTryDeckMail(data) {
+  const industry = mailSafe(data.try_industry, 60).replace(/\n/g, ' ');
+  const summary = mailSafe(data.try_summary, 300);
+  const who = data.name ? `${data.name} 様` : 'ご担当者様';
+  const tried = industry || summary;
+  const lines = [
+    data.company,
+    who,
+    '',
+    'ヒンバンAI をお試しいただき、ありがとうございます。',
+    'サービス概要資料（PDF）は次のリンクからダウンロードできます。',
+    HINBAN_DECK_PDF,
+    ...(tried ? ['', '先ほどお試しいただいた結果', ...(industry ? [`見本：${industry}`] : []), ...(summary ? [summary] : [])] : []),
+    '',
+    '御社の実際の見積依頼や FAX でどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。帳票を1〜3件お持ちいただければ、その場で品番の照合と下書きを実演します。',
+    HINBAN_DEMO,
+    '',
+    `お電話でのご相談も受け付けています。${HINBAN_TEL}（平日 9:00〜18:00）`,
+    '',
+    '株式会社TechWorker',
+    `電話 ${HINBAN_TEL}`,
+    'https://hinban.techworker.co.jp/',
+    '',
+    'お心当たりが無い場合は、このメールを破棄してください。',
+  ];
+  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const br = (s) => escapeHtml(s).replace(/\n/g, '<br>');
+  const html = [
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(who)}</p>`,
+    `<p>ヒンバンAI をお試しいただき、ありがとうございます。<br>サービス概要資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
+    ...(tried ? [`<p><b>先ほどお試しいただいた結果</b>${industry ? `<br>見本：${escapeHtml(industry)}` : ''}${summary ? `<br>${br(summary)}` : ''}</p>`] : []),
+    `<p>御社の実際の見積依頼や FAX でどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。帳票を1〜3件お持ちいただければ、その場で品番の照合と下書きを実演します。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
+    `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
+    `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
+    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
+  ].join('\n');
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: tried ? '【株式会社TechWorker】ヒンバンAI お試しの結果とサービス概要資料のお届け' : '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け',
+    text: lines.join('\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
+  };
+}
+
 // 送れたら { ok: true, id }、送れなければ { ok: false, detail }（例 'Resend 429 daily_quota_exceeded'）を返す。投げない
 async function sendMail(message, apiKey) {
   if (!apiKey) return { ok: false, detail: 'RESEND_API_KEY が無い' };
@@ -214,7 +269,8 @@ async function sendMail(message, apiKey) {
 }
 
 function invalidFields(data) {
-  const required = COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
+  const required = LIGHT_FORM_TYPES.has(data.inquiry_type) ? LIGHT_FORM_REQUIRED_FIELDS
+    : COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
     : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
     : SHORT_FORM_TYPES.has(data.inquiry_type) ? SHORT_FORM_REQUIRED_FIELDS : REQUIRED_FIELDS;
   const bad = required.filter((k) => !data[k]);
@@ -238,6 +294,8 @@ const INQUIRY_MAP = {
   sokumitsu_report: '卸・商社のAI活用レポート',
   // ヒンバンAI のトップの資料の申込（12/2 版のサービス概要資料）。12/3 まではレポートの種別で送っていて、Notion・Slack に「卸・商社のAI活用レポート」と出ていた
   hinban_deck: 'ヒンバンAI サービス概要資料',
+  // お試しの窓の直後の、会社名とメールだけの受け口。Notion の種別と Slack の件名の【】で、どのフォームから来たかが分かるようにする
+  hinban_try_deck: 'ヒンバンAI お試し直後の資料（会社名・メールのみ）',
   sokumitsu_partner: 'パートナーの個別説明会',
   sokumitsu_webinar: '卸・商社の見積AIのウェビナー',
   kenshu_consult: '研修の相談',
@@ -435,6 +493,35 @@ function firstTouch(data) {
 
 const hasUtm = (utm) => !!(utm && utm.replace(/\|/g, ''));
 
+// 今回の訪問の UTM。フォームが utm_source・utm_medium・utm_campaign・utm_content を送ってきたらそれを使い、
+// 無ければ page_url の問い合わせ文字列、それも無ければ今回の訪問の記録（intent_utm＝source|medium|campaign）から取る。
+// FAX DM（utm_source=faxdm）のように、前に一度サイトに来た人が紙から戻ってきたとき、初回の UTM だけでは今回どこから来たかが分からないため（2026-12-15）
+const UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+function currentUtm(data) {
+  const pick = (get) => Object.fromEntries(UTM_KEYS.map((k) => [k, String(get(k) ?? '').trim().slice(0, 200)]).filter(([, v]) => v));
+  let utm = pick((k) => data[k]);
+  if (!Object.keys(utm).length && data.page_url) {
+    try { const q = new URL(String(data.page_url)).searchParams; utm = pick((k) => q.get(k)); } catch {}
+  }
+  if (!Object.keys(utm).length && hasUtm(data.intent_utm)) {
+    const [s, m, c] = String(data.intent_utm).split('|');
+    utm = pick((k) => ({ utm_source: s, utm_medium: m, utm_campaign: c })[k]);
+  }
+  return utm;
+}
+
+// Notion の「UTM」と Slack に出す1行（例 utm_source=faxdm / utm_medium=offline / utm_campaign=202612 / utm_content=fax_a1_kairan｜初回の訪問 google|cpc|x）。
+// 今回の UTM が無ければ、今まで通り初回の訪問の UTM（source|medium|campaign）だけを出す
+function utmLine(data) {
+  const utm = currentUtm(data);
+  const first = firstTouch(data).intent_utm;
+  const firstUtm = hasUtm(first) ? String(first) : '';
+  if (!Object.keys(utm).length) return firstUtm;
+  const now = Object.entries(utm).map(([k, v]) => `${k}=${v}`).join(' / ');
+  const nowPipe = [utm.utm_source, utm.utm_medium, utm.utm_campaign].map((v) => v || '').join('|');
+  return firstUtm && firstUtm !== nowPipe ? `${now}｜初回の訪問 ${firstUtm}` : now;
+}
+
 // 今回の訪問を1行にまとめる（例: 3回目の訪問（初回 2026-09-12）｜今回の流入元 (direct)（直接）｜/training > /contact）
 function visitSummary(data) {
   const first = data.intent_first_at && Number(data.intent_visits) > 1 ? `（初回 ${data.intent_first_at}）` : '';
@@ -466,7 +553,8 @@ async function saveToNotion(data, apiKey, salesReason, slackStatus) {
   properties['流入チャネル'] = { select: { name: classifyChannel(first) } };
   if (first.intent_referrer)     properties['流入元']      = text(first.intent_referrer);
   if (first.intent_landing)      properties['ランディング'] = text(first.title ? `${first.intent_landing}｜${first.title}` : first.intent_landing);
-  if (hasUtm(first.intent_utm))  properties['UTM']         = text(first.intent_utm);
+  const utm = utmLine(data);
+  if (utm)                       properties['UTM']         = text(utm);
   if (data.intent_landing)       properties['今回の訪問']   = text(visitSummary(data));
 
   const res = await fetch('https://api.notion.com/v1/pages', {
@@ -495,11 +583,12 @@ async function sendSlackNotification(data, webhookUrl) {
     '*行動シグナル*',
     `どこから来たか: ${first.intent_referrer || '(フォームから届いていない)'}（${classifyChannel(first)}）`,
     `入口のページ: ${first.intent_landing ? (first.title ? `${first.intent_landing}｜${first.title}` : first.intent_landing) : '-'}`,
-    ...(hasUtm(first.intent_utm) ? [`UTM: ${first.intent_utm}`] : []),
+    ...(utmLine(data) ? [`UTM: ${utmLine(data)}`] : []),
     ...(data.intent_landing ? [`今回: ${visitSummary(data)}`] : []),
   ].join('\n');
   const typeTag = SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}】` : '';
-  const headerText = `${intent.emoji ? intent.emoji + ' ' + intent.label + '｜' : ''}${typeTag}問い合わせ: ${data.name || '(名前なし)'}`;
+  const who = data.name || (data.company ? `${data.company}（名前なし）` : '(名前なし)');
+  const headerText = `${intent.emoji ? intent.emoji + ' ' + intent.label + '｜' : ''}${typeTag}問い合わせ: ${who}`;
   const payload = {
     text: `${intent.emoji ? intent.emoji + ' ' : ''}${typeTag}HP問い合わせ: ${data.name || '(名前なし)'} / ${data.company || '(会社名なし)'}`,
     blocks: [
@@ -522,6 +611,7 @@ async function sendSlackNotification(data, webhookUrl) {
           { type: 'mrkdwn', text: `*メール*\n${data.email || '-'}` },
           { type: 'mrkdwn', text: `*電話番号*\n${data.phone || '-'}` },
           { type: 'mrkdwn', text: `*知ったきっかけ*\n${data.heard_from || '-'}` },
+          { type: 'mrkdwn', text: `*UTM（今回）*\n${utmLine(data) || '-'}` },
         ],
       },
       {
@@ -608,6 +698,20 @@ export async function onRequestPost({ request, env }) {
     const target = String(data.target ?? '').trim().slice(0, 50);
     data.message = [String(data.message ?? '').trim(), target ? `残したい技術・業務: ${target}` : ''].filter(Boolean).join('\n');
   }
+  // お試しの窓から来た人：試した見本・結果の要約・送ったページ。人が書いた本文ではないので、営業の判定より後に足す
+  {
+    const industry = String(data.try_industry ?? '').trim().slice(0, 100);
+    const summary = String(data.try_summary ?? '').trim().slice(0, 1000);
+    const pageUrl = String(data.page_url ?? '').trim().slice(0, 500);
+    data.message = [
+      String(data.message ?? '').trim(),
+      LIGHT_FORM_TYPES.has(data.inquiry_type) ? 'お試し直後のフォーム（会社名・メールのみ）から' : '',
+      industry ? `試した見本：${industry}` : '',
+      summary ? `お試しの結果：${summary}` : '',
+      pageUrl ? `送ったページ：${pageUrl}` : '',
+    ].filter(Boolean).join('\n');
+    if (data.inquiry_type === 'hinban_try_deck' && !String(data.source ?? '').trim()) data.source = 'ヒンバンAI（お試し直後）';
+  }
   data.heard_from = String(data.heard_from ?? '').trim();
   if (!HEARD_FROM.has(data.heard_from)) data.heard_from = '';
   const invalid = invalidFields(data);
@@ -648,8 +752,8 @@ export async function onRequestPost({ request, env }) {
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
   // ヒンバンAI のサービス概要資料は、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
-  if (data.inquiry_type === 'hinban_deck' && !salesReason) {
-    mail = await sendMail(hinbanDeckMail(data), env.RESEND_API_KEY);
+  if ((data.inquiry_type === 'hinban_deck' || data.inquiry_type === 'hinban_try_deck') && !salesReason) {
+    mail = await sendMail(data.inquiry_type === 'hinban_try_deck' ? hinbanTryDeckMail(data) : hinbanDeckMail(data), env.RESEND_API_KEY);
     const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
