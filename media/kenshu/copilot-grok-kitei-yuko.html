@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】 — TechWorker</title>
+<meta name="description" content="Microsoft 365 CopilotでGrok（SpaceXSI）のモデルがFrontier以外の組織にも広がり、管理者が選ばないと2027年1月21日に対象の組織の全ユーザーで有効になります。止め方と人の絞り方、前の設定との契約の違い、データの扱いを公式情報（12月16日確認）で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-grok-kitei-yuko">
+<meta property="og:type" content="article">
+<meta property="og:title" content="CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】">
+<meta property="og:description" content="Microsoft 365 CopilotでGrok（SpaceXSI）のモデルがFrontier以外の組織にも広がり、管理者が選ばないと2027年1月21日に対象の組織の全ユーザーで有効になります。止め方と人の絞り方、前の設定との契約の違い、データの扱いを公式情報（12月16日確認）で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-grok-kitei-yuko.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-grok-kitei-yuko">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-grok-kitei-yuko.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】", "description": "Microsoft 365 CopilotでGrok（SpaceXSI）のモデルがFrontier以外の組織にも広がり、管理者が選ばないと2027年1月21日に対象の組織の全ユーザーで有効になります。止め方と人の絞り方、前の設定との契約の違い、データの扱いを公式情報（12月16日確認）で整理します。", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-grok-kitei-yuko.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-grok-kitei-yuko", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor", "https://learn.microsoft.com/ja-jp/copilot/implement/spacexsi-subprocessor", "https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-models", "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in-microsoft-copilot/4582112", "https://learn.microsoft.com/en-us/copilot/microsoft-365/connect-to-ai-subprocessor", "https://learn.microsoft.com/en-us/copilot/plan/copilot-subprocessor-overview", "https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits", "https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-workload-copilot"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "CopilotのGrokは1月21日に既定で有効に", "item": "https://techworker.co.jp/media/kenshu/copilot-grok-kitei-yuko"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "何もしないと、1月21日にどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "対象の組織では、再委託先としてのSpaceXSIが「すべてのユーザー」で有効になります。Coworkなどの画面で使うには、別に使った量の課金の設定が要ります。"}}, {"@type": "Question", "name": "日本の会社も対象ですか？", "acceptedAnswer": {"@type": "Answer", "text": "Learnは「対象の顧客」と書くだけで、国の一覧を出していません。GCCの連邦政府の顧客、GCC High、DoD、そのほかのソブリンクラウドは対象外と書かれています。ブログは、提供は地域と組織によって違うことがあると書いています。管理センターの「Microsoft のサブプロセッサとして稼働している AI プロバイダー」を開き、SpaceXSIが出ているかを見ます。"}}, {"@type": "Question", "name": "前に独立した処理者の設定でGrokを使っていました。そのままでよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "前の設定は、新しい再委託先の設定に引き継がれません。再委託先として使うなら、新しい設定で人やグループを割り当て直します。2つの設定は適用される契約が違います。"}}, {"@type": "Question", "name": "一部の部署だけで試せますか？", "acceptedAnswer": {"@type": "Answer", "text": "試せます。「ユーザーとグループ」で人かMicrosoft Entra IDのセキュリティグループを選びます。割り当てのない人はGrokに頼る機能やエージェントを使えません。"}}, {"@type": "Question", "name": "一度止めた後に、また使えるようにできますか？", "acceptedAnswer": {"@type": "Answer", "text": "できます。「ユーザーなし」を保存した後でも、管理者がいつでも有効にできます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>CopilotのGrokは1月21日に既定で有効に</nav>
+  <img class="art-hero-cover" src="covers/copilot-grok-kitei-yuko.png" alt="CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>CopilotのGrokは1月21日に既定で有効に｜管理者が先に決める設定と契約の違い【2026年12月】</h1>
+  <p class="dek">Microsoft 365 CopilotのGrokは、今はすべての組織で無効です。管理者が何も選ばないと、2027年1月21日に対象の組織で全ユーザーに有効になります。12月16日に確かめた公式情報で、選び方、前の設定との違い、データの扱いをまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.16</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#taisho">GrokはCopilotのどこで、何を条件に使えますか？</a>
+      <a href="#settei">1月21日までに、管理者は何を選びますか？</a>
+      <a href="#chigai">前からある「独立した処理者」の設定とは、何が違いますか？</a>
+      <a href="#data">データの扱いと契約では、何を確かめますか？</a>
+      <a href="#hikaku">ClaudeやMistralのモデルとは、扱いがどう違いますか？</a>
+      <a href="#junban">1月21日までに、何をどの順で決めればよいですか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Microsoftは2026年12月15日に、Microsoft 365 CopilotでGrokのモデルを使える組織を、Frontierプログラムの外にも広げ始めました。GrokはSpaceXSIが動かすモデルで、Microsoftの再委託先（サブプロセッサー）として提供されます。</p>
+<ul>
+<li><strong>今はすべての組織で無効です。</strong>管理者がMicrosoft 365 管理センターでいつでもオンにできます。</li>
+<li><strong>2027年1月21日に、選んでいない対象の組織では「すべてのユーザー」で有効になります。</strong>使わせない会社も、それより前に設定を保存しておきます。</li>
+<li><strong>使える画面はCopilot Chat、Copilot Cowork、Word・Excel・PowerPointのCopilot、Copilot Studioです。</strong>使った分はCopilotクレジットで払います。</li>
+</ul>
+<p>2026年12月16日に、Microsoft LearnとMicrosoft Copilotのブログを読んでまとめました。TechWorkerの環境では管理センターの画面を開いていません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Starting on January 21, 2027, SpaceXSI as a subprocessor will be enabled (set to All users) for any eligible customers who haven’t made a selection before that date.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>2027年1月21日から、それまでに選択をしていない対象の顧客では、再委託先としてのSpaceXSIが有効（すべてのユーザー）になります。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn「SpaceXSI as a subprocessor in Microsoft Online Services」</a>（2026年12月15日更新、12月16日確認）</footer></blockquote>
+<figure class="fig-inline"><a href="figs/copilot-grok-kitei-yuko-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-grok-kitei-yuko-yoten-m.png" width="960" height="2013"><img src="figs/copilot-grok-kitei-yuko-yoten.png" alt="Microsoft 365 CopilotのGrokの3つの日付。2026年9月18日はFrontierの組織だけが再委託先として使えた。2026年12月15日にFrontier以外にも広がったが、今はすべての組織で無効。2027年1月21日に、それまでに選んでいない対象の組織では、すべてのユーザーで有効になる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの英語版と日本語版から日付を並べました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="taisho">GrokはCopilotのどこで、何を条件に使えますか？</h2>
+<p class="answer">Copilot Chat、Copilot Cowork、Word・Excel・PowerPointのCopilot、Copilot Studioで使えます。管理者が再委託先の設定でSpaceXSIを許可し、使った分を払う課金を設定しておく必要があります。</p>
+<figure class="fig-inline fig-real"><a href="figs/copilot-grok-kitei-yuko-picker.png" target="_blank" rel="noopener"><img src="figs/copilot-grok-kitei-yuko-picker.png" alt="Microsoft 365 CopilotのCoworkでモデルを選ぶ一覧。Auto、OpenAIのGPT、AnthropicのClaude、Mistral AIのMistral Large 4、SpaceXSIのGrok 4.7が並ぶ。" width="999" height="659" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：Microsoft Copilot Blog「Available today: Mistral Large 4 and more Grok availability in Microsoft Copilot」に載る画面（2026年12月16日に取得。撮影はMicrosoft）</p>
+<p>画面はCopilotのCoworkでモデルを選ぶ一覧です。Auto、GPT、Claude、Mistral Large 4と並んで、SpaceXSIのGrok 4.7が出ています。</p>
+<div class="tbl-wrap">
+  <table style="min-width:560px">
+    <tr><th>項目</th><th>内容</th></tr>
+    <tr><td>使える画面</td><td>Copilot Chat、Copilot Cowork、Word・Excel・PowerPointのCopilot、Copilot Studio</td></tr>
+    <tr><td>管理者の設定</td><td>「Microsoft のサブプロセッサとして稼働している AI プロバイダー」で、SpaceXSIを使える人を選ぶ</td></tr>
+    <tr><td>課金</td><td>使った量に応じた課金で、Copilotクレジットで払う</td></tr>
+    <tr><td>Coworkなどで使うには</td><td>使った量の課金を設定する。設定済みの画面では、追加の設定は要らない</td></tr>
+    <tr><td>使えない環境</td><td>GCCの連邦政府の顧客、GCC High、DoD、そのほかのソブリンクラウド</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learn「SpaceXSI as a subprocessor in Microsoft Online Services」（2026年12月15日更新）、Microsoft Copilot Blog（2026年12月15日）。2026年12月16日確認</p>
+<p>ブログの見出しは「Copilot全体で一般提供」ですが、Learnは今はすべての組織で無効と書いています。再委託先の設定では、管理者がオンにするまで利用者はGrokを選べません。独立した処理者の設定を前から許可している組織では、Copilot StudioとCoworkでGrokを使えます。</p>
+<p>ブログは、GrokとMistral Large 4はどちらも使った量に応じた課金で、Copilotクレジットで払うと書いています。Grokが1回にどれだけのクレジットを使うかは、今回読んだページには書かれていませんでした。Coworkの料金とクレジットの考え方は、<a href="copilot-cowork-toha.html">Copilot Coworkの料金とライセンス</a>にまとめています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-grok-kitei-yuko" data-pos="mid"></div>
+
+<h2 id="settei">1月21日までに、管理者は何を選びますか？</h2>
+<p class="answer">「すべてのユーザー」「ユーザーとグループ」「ユーザーなし」のどれかを選んで保存します。1月21日に自動で有効になるのは、それまでに選んでいない組織です。</p>
+<figure class="fig-inline"><a href="figs/copilot-grok-kitei-yuko-erabu.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-grok-kitei-yuko-erabu-m.png" width="960" height="1902"><img src="figs/copilot-grok-kitei-yuko-erabu.png" alt="Microsoft 365 管理センターでGrokについて選べる3つ。すべてのユーザーは全員がGrokを選べ、1月21日に選んでいない組織はこれになる。ユーザーとグループは指定した人だけが使え、Microsoft Entra IDのセキュリティグループで絞る。ユーザーなしは誰も使えず、使わせない会社はこれを選んで保存する。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの手順から、管理者が選ぶ3つを並べました。どれを選ぶかの勧めはTechWorkerの考えです。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>Microsoft 365 管理センターで、「Copilot」→「設定」→「すべて表示」を開きます。</strong></li>
+<li><strong>「Microsoft のサブプロセッサとして稼働している AI プロバイダー」を選びます。</strong>英語の画面では AI providers operating as Microsoft subprocessors です。</li>
+<li><strong>「Available subprocessors for your organization」で「SpaceXSI」を選びます。</strong></li>
+<li><strong>「SpaceXSI 運用モデルにアクセスできるユーザーを選択する」で、3つのどれかを選び、「保存」を押します。</strong></li>
+</ol>
+<p>操作できるのは、AI管理者かグローバル管理者のロールを持つ人です。画面の名前は日本語のLearnから、手順と日付は12月15日更新の英語のLearnから取りました。日本語のLearnは12月10日に更新されたもので、Frontierの組織だけの説明のままです。機械翻訳のため、実際の画面の表記と違うことがあります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Currently SpaceXSI as a subprocessor is disabled for all customers. You can choose to enable SpaceXSI as a subprocessor in the Microsoft 365 admin center at any time based on your organization's preference.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>今は、再委託先としてのSpaceXSIはすべての顧客で無効です。組織の方針に合わせて、Microsoft 365 管理センターでいつでも有効にできます。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn「SpaceXSI as a subprocessor in Microsoft Online Services」</a>（2026年12月15日更新、12月16日確認）</footer></blockquote>
+<p>「ユーザーなし」を選んで保存した組織は、1月21日の自動の有効化の対象に入らないと、TechWorkerは読んでいます。Learnは「選んでいない顧客」と書くだけで、「ユーザーなし」を保存した場合を名指ししていません。1月21日の後に、設定が保存したままかを開いて確かめることを勧めます。</p>
+<p>人やグループで絞ると、割り当てはプロバイダーごとに効き、Copilotの画面全体に及びます。割り当てのない人はGrokに頼る機能やエージェントも使えません。</p>
+
+<h2 id="chigai">前からある「独立した処理者」の設定とは、何が違いますか？</h2>
+<p class="answer">適用される契約が違います。独立した処理者の設定では、Microsoftの製品条項とデータ保護補遺（DPA）が適用されません。前の設定は、新しい再委託先の設定に引き継がれません。</p>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>項目</th><th>独立した処理者の設定</th><th>再委託先の設定（12月15日から）</th></tr>
+    <tr><td>管理センターの項目</td><td>独立したプロセッサとして動作する AI プロバイダー</td><td>Microsoft のサブプロセッサとして稼働している AI プロバイダー</td></tr>
+    <tr><td>適用される契約</td><td>SpaceXSIの利用規約とデータ処理補遺</td><td>Microsoftの製品条項とDPA（除外の節を除く）</td></tr>
+    <tr><td>使える画面</td><td>Copilot StudioとCopilot Cowork</td><td>Copilot Chat、Cowork、Word・Excel・PowerPoint、Copilot Studio</td></tr>
+    <tr><td>操作できる人</td><td>グローバル管理者</td><td>AI管理者かグローバル管理者</td></tr>
+    <tr><td>オンにする時</td><td>管理者が規約を読んで同意し、使う人を選ぶ</td><td>今はすべての組織で無効。選ばないと1月21日にすべてのユーザー</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Microsoft Learn「Connect to SpaceXSI models (as an independent processor)」「SpaceXSI as a subprocessor in Microsoft Online Services」（どちらも2026年12月15日更新）。2026年12月16日確認</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“This data is processed outside all Microsoft managed environments and audit controls, therefore Microsoft's customer agreements, including the Product Terms and Data Processing Addendum don't apply.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>このデータは、Microsoftが管理するすべての環境と監査の管理の外で処理されます。そのため、製品条項とデータ処理補遺を含むMicrosoftの顧客契約は適用されません。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-models" target="_blank" rel="noopener noreferrer">Microsoft Learn「Connect to SpaceXSI models (as an independent processor)」</a>（2026年12月15日更新、12月16日確認）。独立した処理者の設定についての記述</footer></blockquote>
+<p>前に独立した処理者の設定でGrokを使わせていた会社は、再委託先として使うなら、新しい設定で同じ人やグループを割り当て直します。Learnは、前の設定が自動では引き継がれないと書いています。2つの設定が並ぶ間は、社内の規程がどちらの契約を前提にしているかを確かめます。</p>
+
+<h2 id="data">データの扱いと契約では、何を確かめますか？</h2>
+<p class="answer">除外の節の4つです。認証はSpaceXSIが持ちます。政府・ソブリンのクラウドでは使えず、FedRAMP Highの認可もありません。EUデータ境界と国内処理の約束の対象外です。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“SpaceXSI operated models in Copilot experiences are currently excluded from the EU Data Boundary and in-country processing commitments when applicable.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Copilotの画面でSpaceXSIが動かすモデルは、今は、EUデータ境界と、該当する場合の国内処理の約束の対象外です。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn「SpaceXSI as a subprocessor in Microsoft Online Services」Exclusions</a>（2026年12月15日更新、12月16日確認）</footer></blockquote>
+<p>除外の節の外では、製品条項とDPAが適用され、エンタープライズデータ保護の対象になります。Microsoftの顧客著作権コミットメントも、その約束の対象の製品の中で使う場合に適用されます。</p>
+<p>社内の規程や取引先との契約で、AIの処理を日本の中に限ると決めている会社は、Grokを使わせる前に法務と情報セキュリティの担当で確かめます。自社のテナントにこの約束が当てはまるかは、契約で確かめます。</p>
+<p>保存の場所は別の約束です。Learnのデータの保存場所のページは、既定の地域が日本のテナントでは、Coworkのやりとりの内容を日本の中に保存すると書いています（2026年12月15日更新）。このページは、SpaceXSIが処理する間のデータの扱いを書いていません。Grokの認証と監査の報告書は、SpaceXSIの認証のページで見るよう案内されています。</p>
+
+<h2 id="hikaku">ClaudeやMistralのモデルとは、扱いがどう違いますか？</h2>
+<p class="answer">ClaudeはGrokと同じ再委託先ですが、商用のクラウドの多くの組織で既定でオンです。ただし「Anthropic models with Data Retention」と書かれたモデルは別の契約で、既定でオフです。Mistral Large 4は独立した処理者で、オンにするとMistralの規約が適用されます。</p>
+<figure class="fig-inline"><a href="figs/copilot-grok-kitei-yuko-hikaku.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-grok-kitei-yuko-hikaku-m.png" width="960" height="1632"><img src="figs/copilot-grok-kitei-yuko-hikaku.png" alt="Copilotで選べる3社のモデルの扱いの比較。Claudeは再委託先（一部のモデルを除く）で、多くの商用の組織でオン、国内処理の約束の対象外。Grokは除外のある再委託先で、今は無効、1月21日にオン、EUデータ境界と国内処理の対象外。Mistral Large 4は独立した処理者で、オンにした組織だけが使い、EU・EFTAの顧客はその中で処理される。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft LearnとMicrosoft Copilot Blogの記述から、3社の扱いを並べました。画像を押すと拡大できます。</figcaption></figure>
+<p>LearnはClaudeのモデルを商用のクラウドの多くの顧客で既定でオンにしていると書いています。例外は「Anthropic models with Data Retention」と書かれたモデル（Claude Fable 5など）です。これらはAnthropicが独立した処理者として扱い、Anthropicの商用の規約への同意が要り、MicrosoftのDPAは適用されません。ほかのClaudeのモデルがオンでも、別にオンにする必要があります。</p>
+<p>Claudeも国内処理の約束の対象外です。EUデータ境界の対象の顧客は12月9日から、「Models hosted within the EU」を選ぶとClaude Opus 5.5とSonnet 5.5をEUの中で処理できます。フレックスルーティングを有効にしていると、混雑時にEUの外で処理されることがあります。</p>
+<p>Mistral Large 4は12月15日に、FrontierプログラムのCoworkで順に提供され始めました。ブログは、EU・EFTAの顧客のデータはEU・EFTAの中で処理されると書いています。ブログは、どのモデルを使えるようにし、誰が使えるかは管理者が決めると書いています。Copilotで選べるOpenAIのモデルの設定は、<a href="gpt-6-2-copilot.html">GPT-6.2をCopilotで使うには</a>にまとめています。</p>
+
+<h2 id="junban">1月21日までに、何をどの順で決めればよいですか？</h2>
+<p class="answer">使う人を決め、前の設定を確かめ、1月21日より前に保存します。課金の上限を確かめてから、社内に知らせます。</p>
+<figure class="fig-inline"><a href="figs/copilot-grok-kitei-yuko-junban.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-grok-kitei-yuko-junban-m.png" width="960" height="1664"><img src="figs/copilot-grok-kitei-yuko-junban.png" alt="1月21日までに決める5つ。1 使う人を決める（全員・一部・誰も）。2 独立した処理者のSpaceXSIの前の設定を確かめる。3 管理センターで1月21日より前に設定を保存する。4 クレジットと月の上限の課金を確かめる。5 使ってよい業務と手引きを社内に知らせる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の設定と期限から、TechWorkerが組んだ順番です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>Grokを使わせる人を決めます。</strong>全員、試す部署だけ、誰もの3つから選びます。</li>
+<li><strong>独立した処理者の設定で、SpaceXSIを許可していないか確かめます。</strong>許可していれば、新しい設定に割り当て直すかを決めます。</li>
+<li><strong>管理センターで選んで保存します。</strong>使わせない会社も「ユーザーなし」を保存します。</li>
+<li><strong>Coworkなどの課金の設定と、月の上限を確かめます。</strong></li>
+<li><strong>社内の手引きに、Grokを使ってよい業務と使わない業務を書き、知らせます。</strong></li>
+</ol>
+<p>順番はTechWorkerの提案です。</p>
+<p data-next-links>Copilot で作るエージェントの例として、<a href="/media/agents/ringi-draft-company-format-copilot">案件メモから稟議書の下書きを社内の書式で作るエージェント</a>と<a href="/media/agents/company-policy-answer-copilot">社内規程に条文つきで答えるエージェント</a>の作り方を公開しています。Microsoft 365 Copilot を社内で使い続けるための研修のカリキュラムと進め方は、<a href="https://kenshu.techworker.co.jp/copilot/">Copilot研修（法人向け）</a>のページに載せています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">何もしないと、1月21日にどうなりますか？</div><p class="a">対象の組織では、再委託先としてのSpaceXSIが「すべてのユーザー」で有効になります。Coworkなどの画面で使うには、別に使った量の課金の設定が要ります。</p></div>
+<div class="faq"><div class="q">日本の会社も対象ですか？</div><p class="a">Learnは「対象の顧客」と書くだけで、国の一覧を出していません。GCCの連邦政府の顧客、GCC High、DoD、そのほかのソブリンクラウドは対象外と書かれています。ブログは、提供は地域と組織によって違うことがあると書いています。管理センターの「Microsoft のサブプロセッサとして稼働している AI プロバイダー」を開き、SpaceXSIが出ているかを見ます。</p></div>
+<div class="faq"><div class="q">前に独立した処理者の設定でGrokを使っていました。そのままでよいですか？</div><p class="a">前の設定は、新しい再委託先の設定に引き継がれません。再委託先として使うなら、新しい設定で人やグループを割り当て直します。2つの設定は適用される契約が違います。</p></div>
+<div class="faq"><div class="q">一部の部署だけで試せますか？</div><p class="a">試せます。「ユーザーとグループ」で人かMicrosoft Entra IDのセキュリティグループを選びます。割り当てのない人はGrokに頼る機能やエージェントを使えません。</p></div>
+<div class="faq"><div class="q">一度止めた後に、また使えるようにできますか？</div><p class="a">できます。「ユーザーなし」を保存した後でも、管理者がいつでも有効にできます。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">Grokを使わせる人を決め、1月21日より前に管理センターで設定を保存することから始めます。</p>
+<p>新しいモデルの追加に合わせて、Copilotの費用を稟議に載せるなら、TechWorkerの稟議の追加分シートをお送りしています。人数とクレジットの月の上限を入れると、Copilot・Agent 365・クレジットの月額と年額が出ます。モデルの選び方と、答えを元の資料で確かめる手順を教える研修のご相談も受けています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-grok-kitei-yuko" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月16日。対象の画面、日付、管理者の手順、除外の節は、Microsoft Learnの英語版（12月15日更新）で確かめました。画面の名前は日本語版のLearn（12月10日更新、Frontierの組織だけの版）から取りました。TechWorkerの環境では、Microsoft 365 管理センターの画面を開いていません。「対象の顧客」に日本のテナントが入るか、Grokが1回に使うクレジットの数、メッセージ センターの告知の番号は、公式のページで見つかりませんでした。「ユーザーなし」の保存で自動の有効化の対象から外れるという読みと、決める順番はTechWorkerの考えです。</p>
+<ol class="source-list"><li><a href="https://learn.microsoft.com/en-us/copilot/implement/spacexsi-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn：SpaceXSI as a subprocessor in Microsoft Online Services（2026年12月15日更新）</a></li><li><a href="https://learn.microsoft.com/ja-jp/copilot/implement/spacexsi-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn：Microsoft Online Services のサブプロセッサとしての SpaceXSI（日本語版、2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/implement/connect-to-ai-models" target="_blank" rel="noopener noreferrer">Microsoft Learn：Connect to SpaceXSI models (as an independent processor)（2026年12月15日更新）</a></li><li><a href="https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in-microsoft-copilot/4582112" target="_blank" rel="noopener noreferrer">Microsoft Copilot Blog：Available today: Mistral Large 4 and more Grok availability in Microsoft Copilot（2026年12月15日）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/microsoft-365/connect-to-ai-subprocessor" target="_blank" rel="noopener noreferrer">Microsoft Learn：Claude models from Anthropic in Microsoft Online Services（2026年12月12日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/plan/copilot-subprocessor-overview" target="_blank" rel="noopener noreferrer">Microsoft Learn：Overview of AI subprocessors in Microsoft Copilot</a></li><li><a href="https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn：Usage-based billing and cost management for Copilot Credits（2026年12月10日更新）</a></li><li><a href="https://learn.microsoft.com/en-us/microsoft-365/enterprise/m365-dr-workload-copilot" target="_blank" rel="noopener noreferrer">Microsoft Learn：Data Residency for Microsoft 365 Copilot (including Cowork)（2026年12月15日更新）</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>選べるモデルが増えても、社員が答えを確かめて使える研修を作ります。</h3>
+    <p>受講者の実際の業務1本を題材に、Copilotでのモデルの選び方と、答えを元の資料で確かめる手順を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-grok-kitei-yuko&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-cowork-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilot Coworkの料金とライセンス｜Copilot（月4,497円）＋使った分・Chatとの違い【2026年11月】</div></a>
+    <a href="gpt-6-2-copilot.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">GPT-6.2をCopilotで使うには｜Sol・Astraの提供先と管理者の設定【2026年11月】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Microsoft、SpaceXSI、Anthropic、Mistral AIとの提携・後援・承認を受けたものではありません。ドキュメントからの引用と画面の画像は、公開されているページから出典を示して引いています。Microsoft、Microsoft 365、Microsoft Copilot、Excel、PowerPoint、WordはMicrosoft Corporationの商標です。ClaudeはAnthropic PBCの商標です。そのほかの製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
