@@ -44,7 +44,7 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
@@ -57,10 +57,12 @@ const EVENT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'position'];
 //   Excel テンプレートはメールなしで配り、早見表だけを会社のメールで渡す。種類の名前は YouTube の朝の数字で数えるので変えない
 // - automation_ep02_hayamihyo（2026-12-14）：長尺第2回「Copilot Studio 入門」→ kenshu.techworker.co.jp/automation/template/ep02/ の下の欄（PDF 1枚）。
 //   指示のひな形と規程の見本2本はメールなしで配り、早見表だけを会社のメールで渡す（第1回と同じ分け方）
+// - automation_ep03_hayamihyo（2026-12-15）：長尺第3回「Copilot Studio のワークフロー入門」→ kenshu.techworker.co.jp/automation/template/ep03/ の下の欄（PDF 1枚）。
+//   メッセージのひな形・確認の項目の見本・メールの本文の式はメールなしで配り、早見表だけを会社のメールで渡す（第2回と同じ分け方）
 // 会社のメールで受け取ってもらい、どの会社の人かを分かるようにする受け口なので、個人のメール（FREE_MAIL_DOMAINS）は受け付けない。
 // プロバイダのメール（nifty・biglobe・ocn など）は小さな会社が仕事に使うので通す。
 // 画面の側（kenshu-site src/components/HayamihyoForm.astro の FREE_MAIL）も同じ一覧で断る。直すときは両方を直す
-const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo']);
+const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo']);
 const COMPANY_MAIL_REQUIRED_FIELDS = ['name', 'company', 'email'];
 const FREE_MAIL_DOMAINS = new Set([
   'gmail.com', 'googlemail.com',
@@ -104,6 +106,13 @@ const HAYAMIHYO = {
     subject: 'Copilot Studio 入門の早見表（PDF）',
     what: 'Copilot Studio 入門の早見表（PDF 1枚）',
     who: '社内で Copilot Studio のエージェントを広めたい方・研修を頼みたい方',
+  },
+  automation_ep03_hayamihyo: {
+    pdf: 'https://kenshu.techworker.co.jp/dl/automation-ep03-hayamihyo-2026-12.pdf',
+    consult: 'https://kenshu.techworker.co.jp/contact/?utm_source=automation-ep03-hayamihyo&utm_medium=email&utm_campaign=shanai-ai-ep03#apply',
+    subject: 'Copilot Studio のワークフロー入門の早見表（PDF）',
+    what: 'Copilot Studio のワークフロー入門の早見表（PDF 1枚）',
+    who: '社内で Copilot Studio のワークフローを広めたい方・研修を頼みたい方',
   },
 };
 const MAIL_FROM = '株式会社TechWorker <media@news.techworker.co.jp>';
@@ -307,6 +316,7 @@ const INQUIRY_MAP = {
   copilot_hayamihyo: 'Copilot 早見表の受け取り',
   automation_ep01_hayamihyo: 'Power Automate 入門の早見表の受け取り',
   automation_ep02_hayamihyo: 'Copilot Studio 入門の早見表の受け取り',
+  automation_ep03_hayamihyo: 'Copilot Studio のワークフロー入門の早見表の受け取り',
 };
 
 // フォームの任意の問い「当社を知ったきっかけ」の選択肢（Notion の「知ったきっかけ」の select と同じ名前）。
