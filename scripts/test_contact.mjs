@@ -598,3 +598,80 @@ test('UTM の欄が無い事前デモでも、今回の訪問の記録から UTM
     intent_first_referrer: 'https://www.google.com/', intent_first_landing: '/', intent_first_utm: 'google|cpc|brand', intent_first_at: '2026-11-01' });
   assert.equal(notionProps(calls2)['UTM'].rich_text[0].text.content, 'utm_source=faxdm / utm_medium=offline / utm_campaign=202612｜初回の訪問 google|cpc|brand');
 });
+
+// FAX DM の資料請求（2026-12-15 から）：QR の着地を資料請求の欄（#contact）に替えた。hinban_deck でも今回の UTM が faxdm なら、会社名とメールだけを必須にする
+const FAX_DECK = {
+  company: '試験商事株式会社', email: 'jimu@shiken-shoji.co.jp', inquiry_type: 'hinban_deck', source: 'ヒンバンAI（資料の受け取り）', website: '',
+  department: '', position: '', name: '', phone: '',
+  page_url: 'https://hinban.techworker.co.jp/?utm_source=faxdm&utm_medium=offline&utm_campaign=202612&utm_content=fax_a1_kairan#contact',
+  ...FAX_UTM,
+};
+
+test('FAX DM の資料請求（hinban_deck・utm_source=faxdm）は、会社名とメールだけで受け付け、資料のメールを送り、FAX DM と分かる形で Notion と Slack に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_f1' } } });
+  const res = await postForm(FAX_DECK, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  const mail = calls[0].body;
+  assert.deepEqual(mail.to, ['jimu@shiken-shoji.co.jp']);
+  assert.equal(mail.subject, '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け');
+  assert.ok(mail.text.startsWith('試験商事株式会社\nご担当者様\n'));
+  assert.ok(mail.html.includes('試験商事株式会社<br>ご担当者様'));
+  assert.ok(mail.text.includes(DECK_PDF) && mail.html.includes(DECK_PDF));
+  const p = notionProps(calls);
+  assert.equal(p['問い合わせ種別'].select.name, 'ヒンバンAI サービス概要資料');
+  assert.equal(p['UTM'].rich_text[0].text.content, FAX_UTM_LINE);
+  assert.equal(p['お名前'].title[0].text.content, '');
+  assert.equal(p['電話番号'], undefined);
+  assert.equal(p['Slack通知'].select.name, '届いた');
+  const msg = notionMessage(calls);
+  for (const s of ['FAX DM の資料請求（会社名・メールのみ必須）から', '資料のメール：送った（em_f1）']) assert.ok(msg.includes(s), s);
+  const slack = slackBody(calls);
+  assert.match(slack.blocks[0].text.text, /^【ヒンバンAI サービス概要資料｜FAX DM 資料請求】問い合わせ: 試験商事株式会社（名前なし）$/);
+  assert.ok(slack.blocks.find((b) => b.fields).fields.some((f) => f.text === `*UTM（今回）*\n${FAX_UTM_LINE}`));
+});
+
+test('FAX DM の資料請求は、UTM の欄が無くても page_url か今回の訪問の記録（intent_utm）が faxdm なら会社名とメールだけで通る', async () => {
+  const { utm_source, utm_medium, utm_campaign, utm_content, ...noFields } = FAX_DECK;
+  for (const form of [noFields, { ...noFields, page_url: '', intent_utm: 'faxdm|offline|202612', intent_landing: '/' }]) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+    const res = await postForm(form, { RESEND_API_KEY: 'r' });
+    assert.equal(res.status, 200);
+    assert.match(notionProps(calls)['UTM'].rich_text[0].text.content, /^utm_source=faxdm \/ utm_medium=offline \/ utm_campaign=202612/);
+  }
+});
+
+test('FAX DM の資料請求でも、会社名かメールが無い・メールの形が違う・電話の桁が違うと 400 にし、どこにも送らない。個人のメールは通す', async () => {
+  for (const [patch, fields] of [[{ company: '' }, ['company']], [{ email: '' }, ['email']], [{ email: 'not-an-email' }, ['email']], [{ phone: '123' }, ['phone']]]) {
+    const calls = fakeFetch({});
+    const res = await postForm({ ...FAX_DECK, ...patch }, { RESEND_API_KEY: 'r' });
+    assert.equal(res.status, 400, JSON.stringify(patch));
+    assert.deepEqual((await res.json()).fields, fields, JSON.stringify(patch));
+    assert.equal(calls.length, 0);
+  }
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+  const ok = await postForm({ ...FAX_DECK, email: 'jimu@gmail.com', name: '試験 花子', phone: '03-1234-5678' }, { RESEND_API_KEY: 'r' });
+  assert.equal(ok.status, 200);
+  assert.ok(calls.find((c) => c.url === 'https://api.resend.com/emails').body.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
+});
+
+test('FAX DM 以外の hinban_deck は、今まで通り6項目必須で、会社名とメールだけなら 400', async () => {
+  const { utm_source, utm_medium, utm_campaign, utm_content, page_url, ...light } = FAX_DECK;
+  for (const form of [light, { ...light, utm_source: 'google', utm_medium: 'cpc' }, { ...light, page_url: 'https://hinban.techworker.co.jp/?utm_source=newsletter#contact' }]) {
+    const calls = fakeFetch({});
+    const res = await postForm(form, { RESEND_API_KEY: 'r' });
+    assert.equal(res.status, 400);
+    assert.deepEqual((await res.json()).fields.sort(), ['department', 'name', 'phone', 'position'].sort());
+    assert.equal(calls.length, 0);
+  }
+  // faxdm の UTM でも hinban_deck 以外（事前デモ）は今まで通り
+  fakeFetch({});
+  const demo = await postForm({ ...FAX_DECK, inquiry_type: 'sokumitsu_demo' });
+  assert.equal(demo.status, 400);
+  // 通常の hinban_deck の Slack の件名に FAX DM は付かない
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+  await postForm(DECK, { RESEND_API_KEY: 'r' });
+  assert.match(slackBody(calls).blocks[0].text.text, /^【ヒンバンAI サービス概要資料】問い合わせ: /);
+});
