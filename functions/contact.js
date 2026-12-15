@@ -74,6 +74,12 @@ const FREE_MAIL_DOMAINS = new Set([
 // 部署・役職・お名前・電話・本文は任意。電話を書いたときだけ桁数を確かめる。個人のメールも断らない（小さな卸はフリーメールで仕事をしていることがある）
 const LIGHT_FORM_TYPES = new Set(['hinban_try_deck']);
 const LIGHT_FORM_REQUIRED_FIELDS = ['company', 'email'];
+// FAX DM の QR の着地を資料請求の欄（hinban.techworker.co.jp/?utm_source=faxdm…#contact）に替えた（2026-12-15）。
+// スマホで入れる事務の方が部署・役職・お名前・電話で止まらないよう、hinban_deck でも今回の UTM が faxdm なら会社名とメールだけを必須にする（扱いは hinban_try_deck と同じ）。
+// 今回の UTM は欄・page_url・今回の訪問の記録（intent_utm）の順に見る。ほかの hinban_deck は今まで通り6項目必須
+const isFaxDmDeck = (data) => data.inquiry_type === 'hinban_deck'
+  && [currentUtm(data).utm_source, String(data.intent_utm ?? '').split('|')[0]].some((v) => String(v ?? '').trim().toLowerCase() === 'faxdm');
+const isLightForm = (data) => LIGHT_FORM_TYPES.has(data.inquiry_type) || isFaxDmDeck(data);
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
@@ -154,9 +160,11 @@ const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
 const HINBAN_TEL = '090-9258-5636';
 
 function hinbanDeckMail(data) {
+  // FAX DM の資料請求はお名前が任意なので、無ければ「ご担当者様」にする
+  const who = data.name ? `${data.name} 様` : 'ご担当者様';
   const lines = [
     data.company,
-    `${data.name} 様`,
+    who,
     '',
     'ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。',
     '資料（PDF）は次のリンクからダウンロードできます。',
@@ -175,7 +183,7 @@ function hinbanDeckMail(data) {
   ];
   const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
   const html = [
-    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(who)}</p>`,
     `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
     `<p>御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
     `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
@@ -269,7 +277,7 @@ async function sendMail(message, apiKey) {
 }
 
 function invalidFields(data) {
-  const required = LIGHT_FORM_TYPES.has(data.inquiry_type) ? LIGHT_FORM_REQUIRED_FIELDS
+  const required = isLightForm(data) ? LIGHT_FORM_REQUIRED_FIELDS
     : COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
     : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
     : SHORT_FORM_TYPES.has(data.inquiry_type) ? SHORT_FORM_REQUIRED_FIELDS : REQUIRED_FIELDS;
@@ -586,7 +594,8 @@ async function sendSlackNotification(data, webhookUrl) {
     ...(utmLine(data) ? [`UTM: ${utmLine(data)}`] : []),
     ...(data.intent_landing ? [`今回: ${visitSummary(data)}`] : []),
   ].join('\n');
-  const typeTag = SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}】` : '';
+  // FAX DM（utm_source=faxdm）の資料請求は、件名の【】で一目で分かるようにする（Notion の種別は hinban_deck のまま。FAX DM かは UTM の列で見る）
+  const typeTag = SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}${isFaxDmDeck(data) ? '｜FAX DM 資料請求' : ''}】` : '';
   const who = data.name || (data.company ? `${data.company}（名前なし）` : '(名前なし)');
   const headerText = `${intent.emoji ? intent.emoji + ' ' + intent.label + '｜' : ''}${typeTag}問い合わせ: ${who}`;
   const payload = {
@@ -706,6 +715,7 @@ export async function onRequestPost({ request, env }) {
     data.message = [
       String(data.message ?? '').trim(),
       LIGHT_FORM_TYPES.has(data.inquiry_type) ? 'お試し直後のフォーム（会社名・メールのみ）から' : '',
+      isFaxDmDeck(data) ? 'FAX DM の資料請求（会社名・メールのみ必須）から' : '',
       industry ? `試した見本：${industry}` : '',
       summary ? `お試しの結果：${summary}` : '',
       pageUrl ? `送ったページ：${pageUrl}` : '',
