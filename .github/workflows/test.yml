@@ -1,0 +1,21 @@
+name: Test
+
+# 受け口（functions/）のテストを、PR と master への push で毎回走らせる。
+# scripts/test_contact.mjs の【ガード】（2026-10-28・12-15 古野さん決定：hinban_deck・hinban_try_deck の必須6項目は絶対に減らさない）を含む。
+# 本番反映（deploy.yml）も同じテストが通らなければ出さない。
+on:
+  pull_request:
+  push:
+    branches:
+      - master
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Function tests
+        run: node --test scripts/test_*.mjs

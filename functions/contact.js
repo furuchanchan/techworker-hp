@@ -69,17 +69,13 @@ const FREE_MAIL_DOMAINS = new Set([
   'icloud.com', 'me.com', 'mac.com',
   'docomo.ne.jp', 'ezweb.ne.jp', 'au.com', 'softbank.ne.jp', 'i.softbank.jp',
 ]);
-// ヒンバンAI のお試しの直後の受け口（hinban_try_deck、2026-12-15 から）：お試しの窓で結果を見た人が、会社名とメールだけで、結果と資料（PDF）を受け取る。
-// FAX DM（2026-12-21 配信、QR の着地 hinban.techworker.co.jp/?utm_source=faxdm…#try-window）で来る事務の方が、役職・電話の欄で離れないようにするため。
-// 部署・役職・お名前・電話・本文は任意。電話を書いたときだけ桁数を確かめる。個人のメールも断らない（小さな卸はフリーメールで仕事をしていることがある）
-const LIGHT_FORM_TYPES = new Set(['hinban_try_deck']);
-const LIGHT_FORM_REQUIRED_FIELDS = ['company', 'email'];
-// FAX DM の QR の着地を資料請求の欄（hinban.techworker.co.jp/?utm_source=faxdm…#contact）に替えた（2026-12-15）。
-// スマホで入れる事務の方が部署・役職・お名前・電話で止まらないよう、hinban_deck でも今回の UTM が faxdm なら会社名とメールだけを必須にする（扱いは hinban_try_deck と同じ）。
-// 今回の UTM は欄・page_url・今回の訪問の記録（intent_utm）の順に見る。ほかの hinban_deck は今まで通り6項目必須
+// ヒンバンAI の資料の受け口（hinban_deck・hinban_try_deck）は、どの経由（FAX DM の utm_source=faxdm・お試しの直後を含む）でも
+// 6項目（REQUIRED_FIELDS：会社名・部署・役職・お名前・メール・電話）を必須にする。
+// 2026-10-28・12-15 古野さん決定：営業に要る6項目は、CVR のためでも経由ごとに減らしたり任意にしたりしない。
+// （12-15 の朝に hinban_try_deck を会社名・メールだけ（#367）、faxdm の hinban_deck を同じ扱い（#370）にしたのを戻した。scripts/test_contact.mjs が止める）
+// FAX DM 経由の資料請求は、必須はそのままで、Slack の件名の【】と相談内容の1行で一目で分かるようにだけする。今回の UTM は欄・page_url・今回の訪問の記録（intent_utm）の順に見る
 const isFaxDmDeck = (data) => data.inquiry_type === 'hinban_deck'
   && [currentUtm(data).utm_source, String(data.intent_utm ?? '').split('|')[0]].some((v) => String(v ?? '').trim().toLowerCase() === 'faxdm');
-const isLightForm = (data) => LIGHT_FORM_TYPES.has(data.inquiry_type) || isFaxDmDeck(data);
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
@@ -277,8 +273,7 @@ async function sendMail(message, apiKey) {
 }
 
 function invalidFields(data) {
-  const required = isLightForm(data) ? LIGHT_FORM_REQUIRED_FIELDS
-    : COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
+  const required = COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
     : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
     : SHORT_FORM_TYPES.has(data.inquiry_type) ? SHORT_FORM_REQUIRED_FIELDS : REQUIRED_FIELDS;
   const bad = required.filter((k) => !data[k]);
@@ -302,8 +297,8 @@ const INQUIRY_MAP = {
   sokumitsu_report: '卸・商社のAI活用レポート',
   // ヒンバンAI のトップの資料の申込（12/2 版のサービス概要資料）。12/3 まではレポートの種別で送っていて、Notion・Slack に「卸・商社のAI活用レポート」と出ていた
   hinban_deck: 'ヒンバンAI サービス概要資料',
-  // お試しの窓の直後の、会社名とメールだけの受け口。Notion の種別と Slack の件名の【】で、どのフォームから来たかが分かるようにする
-  hinban_try_deck: 'ヒンバンAI お試し直後の資料（会社名・メールのみ）',
+  // お試しの窓の直後の受け口（必須は6項目）。Notion の種別と Slack の件名の【】で、どのフォームから来たかが分かるようにする
+  hinban_try_deck: 'ヒンバンAI お試し直後の資料',
   sokumitsu_partner: 'パートナーの個別説明会',
   sokumitsu_webinar: '卸・商社の見積AIのウェビナー',
   kenshu_consult: '研修の相談',
@@ -371,8 +366,9 @@ const SLACK_SENT = '届いた';
 const SLACK_FAILED = '届かず';
 const SLACK_SKIPPED = '流さず（営業）';
 
-// 各サイトのフォームが本文の頭に入れる定型の1行（site.js の message_prefix。例「資料の請求：…」「ご用件：研修内容・費用を相談したい」「関心のある型：販売パートナー」）
-const PREFIX_LINE = /^(資料の請求|ご用件|関心のある型|ウェビナーの申込)：/;
+// 各サイトのフォームが本文の頭に入れる定型の1行（site.js の message_prefix。例「資料の請求：…」「ご用件：研修内容・費用を相談したい」「関心のある型：販売パートナー」
+// 「お試し窓の結果：…」はヒンバンAI のお試し直後の欄（hinban_try_deck）が頭に入れる結果の要約。その下に書いた任意の自由記述だけを営業の判定にかける）
+const PREFIX_LINE = /^(資料の請求|ご用件|関心のある型|ウェビナーの申込|お試し窓の結果)：/;
 
 // 人が書いた本文。定型の1行を除いて空なら、判定にかけない
 function writtenMessage(message) {
@@ -714,8 +710,8 @@ export async function onRequestPost({ request, env }) {
     const pageUrl = String(data.page_url ?? '').trim().slice(0, 500);
     data.message = [
       String(data.message ?? '').trim(),
-      LIGHT_FORM_TYPES.has(data.inquiry_type) ? 'お試し直後のフォーム（会社名・メールのみ）から' : '',
-      isFaxDmDeck(data) ? 'FAX DM の資料請求（会社名・メールのみ必須）から' : '',
+      data.inquiry_type === 'hinban_try_deck' ? 'お試し直後のフォームから' : '',
+      isFaxDmDeck(data) ? 'FAX DM の資料請求から' : '',
       industry ? `試した見本：${industry}` : '',
       summary ? `お試しの結果：${summary}` : '',
       pageUrl ? `送ったページ：${pageUrl}` : '',

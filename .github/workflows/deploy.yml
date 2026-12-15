@@ -31,6 +31,14 @@ jobs:
       # 公開するのはサイトの中身だけ。リポジトリの直下をそのまま出すと、
       # ワークフロー・スクリプト・変更履歴、wrangler-action が置く package.json まで誰でも読めてしまう。
       # functions/ は出力に入れなくても、作業フォルダ直下から Pages Functions として組み込まれる。
+      # 受け口（functions/）のテスト。scripts/test_contact.mjs の【ガード】（hinban_deck・hinban_try_deck の必須6項目、
+      # 2026-10-28・12-15 古野さん決定）が落ちたら本番に出さない
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Function tests
+        run: node --test scripts/test_*.mjs
+
       - name: Check _redirects
         run: python3 scripts/check_redirects.py _redirects
 
