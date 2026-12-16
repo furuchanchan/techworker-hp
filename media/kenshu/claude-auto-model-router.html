@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】 — TechWorker</title>
+<meta name="description" content="Claude Enterpriseで、新しいチャットごとにHaiku・Sonnet・Opusを選ぶAuto（モデルルーター）がベータで使えるようになりました。オンにするとこの3つの制限が上書きされます。対象、手順、費用の試算、28日残る依頼と答えを公式情報（12月17日確認）で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-auto-model-router">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】">
+<meta property="og:description" content="Claude Enterpriseで、新しいチャットごとにHaiku・Sonnet・Opusを選ぶAuto（モデルルーター）がベータで使えるようになりました。オンにするとこの3つの制限が上書きされます。対象、手順、費用の試算、28日残る依頼と答えを公式情報（12月17日確認）で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-auto-model-router.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-auto-model-router">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-auto-model-router.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】", "description": "Claude Enterpriseで、新しいチャットごとにHaiku・Sonnet・Opusを選ぶAuto（モデルルーター）がベータで使えるようになりました。オンにするとこの3つの制限が上書きされます。対象、手順、費用の試算、28日残る依頼と答えを公式情報（12月17日確認）で整理します。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "image": "https://techworker.co.jp/media/kenshu/covers/claude-auto-model-router.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-auto-model-router", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/changelog/auto-model-router-beta", "https://claude.com/resources/articles/auto-model-router", "https://support.claude.com/en/articles/18415222", "https://support.claude.com/ja/articles/18415222", "https://support.claude.com/en/articles/15694740", "https://support.claude.com/en/articles/17444462", "https://claude.com/pricing", "https://platform.claude.com/docs/en/about-claude/pricing"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Claude EnterpriseのAuto（モデルルーター）", "item": "https://techworker.co.jp/media/kenshu/claude-auto-model-router"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ClaudeのTeamプランでAutoは使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "2026年12月17日時点で、変更履歴、ヘルプ、発表記事の3つは、対象をEnterpriseの組織とだけ書いています。Teamで使えるという記載はありません。"}}, {"@type": "Question", "name": "Claude CodeでもAutoは効きますか？", "acceptedAnswer": {"@type": "Answer", "text": "効きません。ヘルプは、Autoが使えるのは統合Claudeだけで、別々のチャットとCowork、Claude Codeでは使えないと書いています。Claude Codeのモデルの制限も変わりません。"}}, {"@type": "Question", "name": "AutoはFable 5.2を選びますか？", "acceptedAnswer": {"@type": "Answer", "text": "今は選びません。選ぶ先はHaiku 5.5・Sonnet 5.5・Opus 5.5の3つで、組織で変えることはできません。ヘルプは、この組み合わせが時間とともに変わることがあると書いています。Fableを含むほかのモデルの制限も、Autoをオンにしても変わりません。"}}, {"@type": "Question", "name": "Autoを使うと追加の料金がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "かかりません。ルーター自体の料金は無く、Autoが選んだモデルの通常の単価で数えます。Opus 5.5が多く選ばれると、その分の費用は増えます。"}}, {"@type": "Question", "name": "効率モードとAutoは一緒に使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "組織全体では同時にオンにできません。効率モードがオンのロールの人にはAutoが付かないので、Autoを使うなら効率モードをオフにして保存してからオンにします。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Claude EnterpriseのAuto（モデルルーター）</nav>
+  <img class="art-hero-cover" src="covers/claude-auto-model-router.png" alt="Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>Claude EnterpriseのAuto（モデルルーター）｜オンにする前に管理者が決める5つと費用の見方【2026年12月】</h1>
+  <p class="dek">Claude EnterpriseのAutoは、新しいチャットの最初のメッセージを読んで、使うモデルと処理レベルを選ぶ機能です。12月17日に確かめた公式情報で、対象、手順、制限の上書き、費用の見方をまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.17</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Autoは、どうやってモデルを選びますか？</a>
+      <a href="#taisho">どの組織で使えますか？</a>
+      <a href="#seigen">オンにすると、今のモデルの制限はどうなりますか？</a>
+      <a href="#settei">オンにする手順は？</a>
+      <a href="#hiyou">費用は増えますか？</a>
+      <a href="#data">ルーターに渡るデータは、どれだけ残りますか？</a>
+      <a href="#bunseki">効果は、どこで確かめますか？</a>
+      <a href="#kimeru">オンにする前に、何を決めればよいですか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Claude EnterpriseのAutoは、新しいチャットの最初のメッセージを読んで、Haiku 5.5・Sonnet 5.5・Opus 5.5のどれで答えるかを選ぶ機能です。2026年12月14日にベータで公開され、管理者がオンにすると、対象の人の既定のモデルになります。</p>
+<ul>
+<li><strong>使えるのはEnterpriseの統合Claudeだけです。</strong>ゼロデータ保持、HIPAA対応構成、顧客管理の暗号鍵を使う組織を含む一部の組織は、まだ使えません。</li>
+<li><strong>オンにすると、3つのモデルの制限が上書きされます。</strong>Opus 5.5を外していた人も、Autoを持つと3つのモデルをすべて使えるようになります。</li>
+<li><strong>ルーターの料金はかかりません。</strong>選ばれたモデルの通常の単価で数えるので、仕事の中身によって費用は上にも下にも動きます。</li>
+</ul>
+<p>2026年12月17日に、Claudeの変更履歴、発表記事、ヘルプ（英語版と日本語版）、料金ページを読んでまとめました。TechWorkerの環境ではAutoを試していません。管理画面の実物は見ていないため、画面の名前は日本語のヘルプから取りました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Turning on Auto makes it the default for the whole organization or chosen custom roles, and overrides any model and effort limits on Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Autoをオンにすると、組織全体か選んだカスタムロールの既定になり、統合Claudeでの Haiku 5.5、Sonnet 5.5、Opus 5.5 のモデルと処理レベルの制限を上書きします。</p><footer>出典：<a href="https://claude.com/changelog/auto-model-router-beta" target="_blank" rel="noopener noreferrer">Claude 変更履歴「Model router now available in beta」</a>（2026年12月14日、12月17日確認）</footer></blockquote>
+<figure class="fig-inline"><a href="figs/claude-auto-model-router-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-auto-model-router-yoten-m.png" width="960" height="1791"><img src="figs/claude-auto-model-router-yoten.png" alt="Claude EnterpriseのAutoの要点3つ。1つ目、使えるのはEnterpriseの統合Claudeだけで、ゼロデータ保持・HIPAA対応構成・顧客管理の暗号鍵の組織などはまだ使えない。2つ目、オンにするとHaiku 5.5・Sonnet 5.5・Opus 5.5のモデルと処理レベルの制限が上書きされ、Opusを外していた人も3つのモデルを使えるようになる。3つ目、ルーターの料金は無く、選ばれたモデルの通常の単価で数える。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claudeの変更履歴とヘルプから、要点を3つに絞りました。画像を押すと拡大できます。</figcaption></figure>
+
+<h2 id="toha">Autoは、どうやってモデルを選びますか？</h2>
+<p class="answer">新しいチャットの最初のメッセージを読み、仕事の種類に合わせてHaiku 5.5・Sonnet 5.5・Opus 5.5と処理レベルを選びます。一度選んだら、そのチャットは基本的に同じモデルのまま進みます。</p>
+<p>処理レベルは1回の答えにどれだけ計算を使うかの段階で、英語の画面ではeffortと呼ばれます。Autoはモデルと一緒にこの段階も選びます。</p>
+<figure class="fig-inline fig-real"><a href="figs/claude-auto-model-router-official.png" target="_blank" rel="noopener"><img src="figs/claude-auto-model-router-official.png" alt="Anthropicの発表記事の図。Autoが仕事に合わせてモデルを選ぶ例を3列で示している。Haiku 5.5は短く単純な仕事で、文書からのデータの抜き出し、短い要約、ラベル付け、誤字と文法の修正、簡単なクイズと学習ガイド。Sonnet 5.5は毎日の仕事で、文書や契約書の下書き、経理と財務、数学と統計、つないだアプリの更新、画像・動画・PDFの編集。Opus 5.5は複雑で手順の多い仕事で、デザインとスライド、コーディング、データ分析、戦略と計画、野心的な仕事や失敗できない仕事。" width="1600" height="900" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：Anthropic「Introducing a model router for Claude Enterprise」に載っている図（2026年12月17日に撮影）。図の下の注記は、例は2026年12月時点のもので、ベータの間にモデルの選び方が変わることがあると書いています。</p>
+<p>図の3列は、Anthropicが挙げた振り分けの例です。主な項目を抜き出して日本語にすると、次のようになります。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>モデル</th><th>向く仕事（公式の例）</th></tr>
+    <tr><td>Haiku 5.5</td><td>文書からのデータの抜き出し、短い要約、ラベル付け、誤字と文法の修正</td></tr>
+    <tr><td>Sonnet 5.5</td><td>文書や契約書の下書き、経理と財務、つないだアプリの記録の更新</td></tr>
+    <tr><td>Opus 5.5</td><td>データ分析、戦略と計画、コーディング、デザインとスライド、野心的な仕事や失敗できない仕事</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Anthropic「Introducing a model router for Claude Enterprise」（2026年12月14日、12月17日確認）</p>
+<p>ヘルプには選び方の細かい決まりも書かれています。</p>
+<ul>
+<li>最初のメッセージがあいさつだけなど、仕事がまだ無いときは、たいていSonnet 5.5で始まります。</li>
+<li>Autoが仕事に合うモデルを決められないときは、その人の既定のモデルを使います。</li>
+<li>選んだ後は、プロンプトのキャッシュを生かすため、同じモデルのまま進みます。利用者が自分でモデルを替えることはいつでもできます。</li>
+<li>選ぶ先は今はHaiku 5.5・Sonnet 5.5・Opus 5.5の3つで、組織で変えることはできません。Fable 5.2は選ばれません。ヘルプは、この組み合わせが時間とともに変わることがあるとも書いています。</li>
+</ul>
+<p>発表記事は、キャッシュを使うと前の会話の読み直しがたいてい通常の入力の約5〜10%の費用で済むと書いています。モデルごとにキャッシュが分かれるので、長い会話の途中でモデルを替えると、それまでの会話をより高い費用で読み直すことになります。</p>
+
+<h2 id="taisho">どの組織で使えますか？</h2>
+<p class="answer">対象はEnterpriseの組織で、新しい統合Claude（チャットとCoworkを1つにした画面）で使います。別々のチャットとCowork、Claude Codeでは使えず、Enterpriseでも一部の組織は対象外です。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>条件</th><th>Autoを使えるか</th></tr>
+    <tr><td>Enterpriseの統合Claude</td><td>使える（ベータ）</td></tr>
+    <tr><td>別々のチャット・Cowork、Claude Code</td><td>使えない</td></tr>
+    <tr><td>ゼロデータ保持、HIPAA対応構成、顧客管理の暗号鍵の組織（ヘルプが挙げる例）</td><td>まだ使えない</td></tr>
+    <tr><td>上の例のほかの対象外の条件</td><td>公式の文書に書かれていない。自社が対象かは設定の画面で確かめる</td></tr>
+    <tr><td>効率モードがオンのロールの人</td><td>Autoが付かない</td></tr>
+    <tr><td>Team</td><td>公式の3つの文書は、対象をEnterpriseとだけ書いている</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeヘルプ「Model router in unified Claude (beta)」、変更履歴、発表記事（2026年12月17日確認）</p>
+<p>効率モードは統合ClaudeでSonnetとHaikuだけを使わせ、新しい会話をSonnet 5.5の低い処理レベルで始める設定です。Autoと効率モードは組織全体で同時にオンにできません。費用を抑えるために効率モードを使っている組織は、どちらを残すかを先に決めます。</p>
+<p>統合Claudeを使う条件は、<a href="claude-chat-cowork-tougou.html">ClaudeのチャットとCoworkの統合</a>にまとめています。</p>
+
+<h2 id="seigen">オンにすると、今のモデルの制限はどうなりますか？</h2>
+<p class="answer">Autoをオンにした組織やロールでは、統合ClaudeでのHaiku 5.5・Sonnet 5.5・Opus 5.5のモデルと処理レベルの制限が上書きされ、3つのモデルをすべて使えるようになります。Fableなどほかのモデルと、Claude Codeの制限は変わりません。</p>
+<figure class="fig-inline"><a href="figs/claude-auto-model-router-seigen.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-auto-model-router-seigen-m.png" width="960" height="1679"><img src="figs/claude-auto-model-router-seigen.png" alt="Autoをオンにしたときの制限の扱い。上書きされるのは、統合ClaudeでのHaiku 5.5・Sonnet 5.5・Opus 5.5のモデルと処理レベルの制限で、Opus 5.5を外していた人も使えるようになる。変わらないのは、Fableなどほかのモデルの制限、Claude Codeの制限、組織・グループ・メンバーの支出の上限。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Autoのヘルプ・発表記事と統合Claudeのヘルプから、上書きされる物と変わらない物を分けました。画像を押すと拡大できます。</figcaption></figure>
+<p>Enterpriseでは使えるモデルと処理レベルの上限を、組織とカスタムロールの2段で決められます。発表記事は、費用を抑えるために既定を1つのモデルにしたり、上位のモデルを使える人を絞ったりする組織があると書いています。Opus 5.5を外したロールでAutoをオンにすると、そのロールの人もOpus 5.5を使えるようになります。ヘルプは組織の単位で外していた場合も上書きの対象と書いています。モデルの選択欄から手でOpus 5.5を選べるかは、ヘルプに明記がありません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Turning on Auto overrides any model and effort limits you’ve set for Haiku 5.5, Sonnet 5.5, and Opus 5.5 in the unified Claude experience, so members with Auto can use all three models. Your limits for other models, including Fable, won’t change.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Autoをオンにすると、統合Claudeで Haiku 5.5、Sonnet 5.5、Opus 5.5 に設定したモデルと処理レベルの制限が上書きされ、Autoを持つメンバーは3つのモデルをすべて使えます。Fableを含むほかのモデルの制限は変わりません。</p><footer>出典：<a href="https://claude.com/resources/articles/auto-model-router" target="_blank" rel="noopener noreferrer">Anthropic「Introducing a model router for Claude Enterprise」</a>（2026年12月14日、12月17日確認）</footer></blockquote>
+<p>Autoのヘルプは支出の上限に触れていませんが、統合Claudeのヘルプは、今の支出の管理がそのまま効き、上限を組織、グループ、メンバーの3段で置けると書いています。AutoがOpus 5.5を多く選ぶと、上限に早く届きます。上限の種類と効く順番は<a href="claude-enterprise-yosan-kanri.html">Claude Enterpriseの予算管理</a>にまとめています。</p>
+
+<h2 id="settei">オンにする手順は？</h2>
+<p class="answer">組織設定のモデルの画面で、統合チャットとCoworkの自動モデルを開き、組織全体か特定のロールの既定にして保存します。まずオーナーと管理者のロールだけで試せます。</p>
+<ol>
+<li>組織設定 &gt; モデル（Organization settings &gt; Models）を開きます。</li>
+<li>統合チャットとCoworkの自動モデル（Auto model for unified Chat and Cowork）を探します。</li>
+<li>組織全体のデフォルト（Default for whole organization）か、特定のロールのデフォルト（Default for specific roles）を選びます。後者はロールも選びます。</li>
+<li>変更を保存します。利用者はClaudeを読み込み直します。</li>
+</ol>
+<p>Autoのヘルプはオンにできる役割を書いていません。モデルの制限のヘルプは、同じ組織設定 &gt; モデルの画面を操作できるのを、プライマリーオーナー、オーナー、Identity &amp; Accessの権限を持つカスタムロールの人としています。オンにすると、対象の人のモデルの選択欄にautoが出て、既定になります。</p>
+<p>試し方の書き方は、12月15日（協定世界時。日本時間では12月16日の朝6時台）にヘルプが更新されて変わりました。12月16日朝に読んだ版には、オーナーと管理者のみ（Owners and Admins only）という選択肢がありました。12月17日に読み直すと、特定のロールのデフォルトでオーナー、管理者、またはその両方を選ぶ、という書き方になっていました。</p>
+<p>少ない人数から広げるなら、カスタムロールを作って試す人を入れ、そのロールでオンにします。autoが出ない人がいたら、次の3つを確かめます。</p>
+<ul>
+<li>その人のロールで効率モードがオンになっていないか</li>
+<li>組織設定 &gt; メンバーで、その人が選んだロールに入っているか</li>
+<li>オンにした後、Claudeを読み込み直したか</li>
+</ul>
+
+<h2 id="hiyou">費用は増えますか？</h2>
+<p class="answer">ルーターの料金はかからず、Autoが選んだモデルの通常の単価で数えます。Anthropicのテストでは全体でほぼ同じでしたが、小さいモデルを既定にしていた組織は少し高くなる傾向でした。</p>
+<p>Enterpriseの料金は席の料金に使った分のAPIの単価を足す形です。料金ページの額は税抜で、席は年払いで月20ドル、20席からです。使った分はモデルごとに次の単価で数えます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>モデル</th><th>入力（100万トークン）</th><th>出力（100万トークン）</th></tr>
+    <tr><td>Haiku 5.5</td><td>0.10ドル</td><td>0.50ドル</td></tr>
+    <tr><td>Sonnet 5.5</td><td>2ドル</td><td>10ドル</td></tr>
+    <tr><td>Opus 5.5</td><td>4ドル</td><td>20ドル</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeの料金ページ、Claude API の料金（2026年12月17日確認）。定価。Haiku 5.5は1回の入力が10万トークン以下の場合で、超えると入力0.50ドル・出力2.50ドルです</p>
+<p>費用がどう動くかを、仮の数字で計算しました。1回のやり取りを入力2万トークン、出力2,000トークンとすると、1回あたりはHaiku 5.5が0.003ドル、Sonnet 5.5が0.06ドル、Opus 5.5が0.12ドルです。比は1対20対40になります。</p>
+<figure class="fig-inline"><a href="figs/claude-auto-model-router-hiyou.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-auto-model-router-hiyou-m.png" width="960" height="1730"><img src="figs/claude-auto-model-router-hiyou.png" alt="100人が1日10回、月20日使う場合の月の費用の試算。1回は入力2万トークン・出力2,000トークン、振り分けの割合も仮の値。Sonnet 5.5だけなら1,200ドル。AutoでHaiku2割・Sonnet6割・Opus2割なら1,212ドル。Haiku1割・Sonnet5割・Opus4割なら1,566ドル。Haiku4割・Sonnet5割・Opus1割なら864ドル。Opus 5.5だけなら2,400ドル。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>料金ページの単価と仮の利用量から、TechWorkerが計算しました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>振り分け（Haiku・Sonnet・Opus）</th><th>1回あたり</th><th>月の費用（100人）</th><th>Sonnetだけとの差</th></tr>
+    <tr><td>Sonnet 5.5だけ</td><td>0.0600ドル</td><td>1,200ドル（約18.6万円）</td><td>基準</td></tr>
+    <tr><td>Auto：2割・6割・2割</td><td>0.0606ドル</td><td>1,212ドル（約18.8万円）</td><td>1%増</td></tr>
+    <tr><td>Auto：1割・5割・4割</td><td>0.0783ドル</td><td>1,566ドル（約24.3万円）</td><td>約3割増（30.5%）</td></tr>
+    <tr><td>Auto：4割・5割・1割</td><td>0.0432ドル</td><td>864ドル（約13.4万円）</td><td>28%減</td></tr>
+    <tr><td>Opus 5.5だけ</td><td>0.1200ドル</td><td>2,400ドル（約37.2万円）</td><td>2倍</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの試算。100人が1日10回、月20日使う（月2万回）と仮定。振り分けの割合も仮の値。為替は仮に1ドル155円。キャッシュと席の料金は含めていません</p>
+<p>今の既定がSonnet 5.5の組織では、Opus 5.5の割合がHaiku 5.5の割合の約0.95倍を超えると、Autoのほうが高くなります。今の既定がOpus 5.5の組織では、Autoがほかのモデルを選ぶ分だけ下がります。ヘルプは、処理レベルが高いほど1回の答えで使う量が増えると書いています。Autoは処理レベルも選ぶので、実際の費用は表の計算より高くなることも低くなることもあります。</p>
+<p>発表記事は、Autoが既定のモデルを小さくする設定や上位のモデルを使える人を絞る設定より安くなるようには作られていない、とも書いています。Autoで得られるのは、高いモデルの費用を、効果の大きい仕事に回すことです。モデルごとの単価と人数別の年額は、<a href="claude-enterprise-juryo-kakin.html">Claude Enterpriseの従量課金</a>で計算しています。請求書払いや日本円の目安は<a href="claude-code-cost.html">Claudeの法人契約と料金</a>にまとめています。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-auto-model-router" data-pos="mid"></div>
+
+<h2 id="data">ルーターに渡るデータは、どれだけ残りますか？</h2>
+<p class="answer">Autoは最初のメッセージの最大2,000字と、添付ファイルの種類を読みます。Anthropicはこの依頼（アカウントとツールの詳細を含む）と答えを28日間残し、チャットを消しても、組織の保持期間がもっと短くても残ります。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>項目</th><th>扱い</th></tr>
+    <tr><td>ルーターが読む物</td><td>最初のメッセージの最大2,000字と、添付ファイルの種類</td></tr>
+    <tr><td>あいさつだけのとき</td><td>次のメッセージを読む（3通目まで）</td></tr>
+    <tr><td>Anthropicが残す期間</td><td>依頼（アカウントとツールの詳細を含む）と答えを28日間。チャットを消しても、保持期間が短くても残る</td></tr>
+    <tr><td>28日より長く残る場合</td><td>安全のために印が付いたとき、法的な保全のとき、契約でもっと長い期間を決めたとき</td></tr>
+    <tr><td>データの書き出し</td><td>今は対象外</td></tr>
+    <tr><td>ルーターの分類の結果</td><td>チャットと利用の記録に残り、チャットを消しても利用の記録には残る</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeヘルプ「Model router in unified Claude (beta)」のData handling（2026年12月17日確認）</p>
+<p>ヘルプは、この依頼にもチャットと同じ条件が当てはまると書いています。Enterpriseで組織独自の保持期間を決めている会社は、社内の規程とこの28日の扱いを見比べてからオンにします。</p>
+
+<h2 id="bunseki">効果は、どこで確かめますか？</h2>
+<p class="answer">分析の画面のAutoモデルで、使った人の割合、モデルの割合、1人あたりの費用の変化を見ます。数字が出るまで2日ほどかかることがあります。</p>
+<ul>
+<li><strong>採用：</strong>Autoを使う人の割合と、チャットの割合を週ごとに見ます。</li>
+<li><strong>モデルミックス：</strong>Opus・Sonnet・Haikuのチャットの割合を、オンにする前の30日と比べます。Autoが選んだ分と、本人が選んだ分も分けて見られます。</li>
+<li><strong>コスト：</strong>オンにしてからの、1人あたりの利用量と支出の変化を見ます。</li>
+<li><strong>メンバーフィードバック：</strong>管理者が利用者に送れるアンケートの結果をまとめて見ます。</li>
+</ul>
+<p>利用者は設定 &gt; 使用状況で、直近30日にAutoを使ったチャットの数と選ばれたモデルを見られます。メンバー分析がオンである必要があります。一部の組織では、Autoの分析が使えません。</p>
+
+<h2 id="kimeru">オンにする前に、何を決めればよいですか？</h2>
+<p class="answer">試す範囲、制限の上書きを認めるか、支出の上限、社員への伝え方、データの規程の5つを決めます。順番はTechWorkerの提案です。</p>
+<figure class="fig-inline"><a href="figs/claude-auto-model-router-junban.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-auto-model-router-junban-m.png" width="960" height="1665"><img src="figs/claude-auto-model-router-junban.png" alt="Autoをオンにする前に決める5つ。1 試す範囲を決める（管理者のロールから、次にカスタムロール）。2 制限の上書きを認めるか決める（Opusを外したロールに付けるか）。3 支出の上限を見直す（組織・グループ・メンバー）。4 社員に伝える（既定がautoになる、選び直せる）。5 データの規程と見比べる（依頼と答えが28日残る）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の設定から、TechWorkerが組んだ順番です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>試す範囲を決めます。</strong>まずオーナーと管理者のロールで試し、次に試す部署のカスタムロール、最後に組織全体へ広げます。</li>
+<li><strong>制限の上書きを認めるかを決めます。</strong>Opus 5.5を外したロールや組織でAutoをオンにすると、その人たちもOpus 5.5を使えるようになります。費用のためにOpus 5.5を外したロールには、付ける前に決裁を取ります。</li>
+<li><strong>支出の上限を見直します。</strong>組織、グループ、メンバーの上限はそのまま効きます。Opus 5.5が増えると早く届くので、試す部署の上限を先に確かめます。</li>
+<li><strong>社員に伝えます。</strong>既定がautoになること、モデルは自分で選び直せること、長い会話の途中で替えると費用が増えることを伝えます。</li>
+<li><strong>データの規程と見比べます。</strong>最初のメッセージの最大2,000字（あいさつだけなら3通目まで）と添付ファイルの種類が読まれ、アカウントとツールの詳細を含む依頼と答えが28日間残ります。組織独自の保持期間より長くなる場合は、規程の担当と確かめます。</li>
+</ol>
+<p>社員への案内は次の文をもとに直して使えます。</p>
+<blockquote><p>○月○日から、Claudeの新しいチャットの既定がautoになります。autoは最初のメッセージを読んで、Haiku 5.5・Sonnet 5.5・Opus 5.5から答えるモデルを選びます。モデルは今までどおり自分で選び直せます。長い会話の途中でモデルを替えると、それまでの会話を読み直す費用がかかります。モデルを選ぶために、最初のメッセージの最大2,000字（あいさつだけのときは3通目まで）と添付ファイルの種類が読まれます。この依頼（アカウントとツールの詳細を含む）と答えは、チャットを消してもAnthropicに28日間残ります。</p></blockquote>
+<p>2週間ほどたったら、分析の画面で、オンにする前の30日と比べたモデルの割合と、1人あたりの費用の変化を見ます。費用が大きく増えたロールは、Autoを外すか上限を見直します。部署ごとの内訳が出るかは、ヘルプに書かれていません。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">ClaudeのTeamプランでAutoは使えますか？</div><p class="a">2026年12月17日時点で、変更履歴、ヘルプ、発表記事の3つは、対象をEnterpriseの組織とだけ書いています。Teamで使えるという記載はありません。</p></div>
+<div class="faq"><div class="q">Claude CodeでもAutoは効きますか？</div><p class="a">効きません。ヘルプは、Autoが使えるのは統合Claudeだけで、別々のチャットとCowork、Claude Codeでは使えないと書いています。Claude Codeのモデルの制限も変わりません。</p></div>
+<div class="faq"><div class="q">AutoはFable 5.2を選びますか？</div><p class="a">今は選びません。選ぶ先はHaiku 5.5・Sonnet 5.5・Opus 5.5の3つで、組織で変えることはできません。ヘルプは、この組み合わせが時間とともに変わることがあると書いています。Fableを含むほかのモデルの制限も、Autoをオンにしても変わりません。</p></div>
+<div class="faq"><div class="q">Autoを使うと追加の料金がかかりますか？</div><p class="a">かかりません。ルーター自体の料金は無く、Autoが選んだモデルの通常の単価で数えます。Opus 5.5が多く選ばれると、その分の費用は増えます。</p></div>
+<div class="faq"><div class="q">効率モードとAutoは一緒に使えますか？</div><p class="a">組織全体では同時にオンにできません。効率モードがオンのロールの人にはAutoが付かないので、Autoを使うなら効率モードをオフにして保存してからオンにします。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">オーナーと管理者のロールでAutoをオンにし、1週間ほど自分たちの仕事でどのモデルが選ばれるかを見ることから始めます。</p>
+<p>試す部署の人数と使い方から、Autoで費用がどう動くかを稟議に書くなら、TechWorkerのClaudeの費用試算シートをお送りしています。人数と1人あたりの利用量を入れると、Team・Enterprise・API従量の月額と年額が出ます。Claudeを業務で使い続けるための研修のご相談も受けています。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-auto-model-router" data-pos="end"></div>
+<p data-rel-links>モデルごとの使い分けを社内の決まりにする考え方は、<a href="../token-model-routing.html">生成AIのモデルの振り分け</a>で各社の自動の振り分けと並べています。</p>
+<p data-next-links>Claude で作るエージェントの例として、<a href="/media/agents/meeting-decisions-action-items-claude-tag">会議の文字起こしから決定事項と宿題をまとめるエージェント</a>と<a href="/media/agents/nda-review-claude-projects">秘密保持契約を自社の基準で読むエージェント</a>の作り方を公開しています。Claude Code の研修の対象者・内容・日数・費用の決め方は、<a href="/media/kenshu/claude-code-kenshu-houjin">Claude Codeの法人研修</a>にまとめています。</p>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月17日。対象、手順、制限の上書き、費用、データの扱いは、Claudeの変更履歴、発表記事、ヘルプの英語版で確かめました。画面の名前は日本語のヘルプから取りました。ヘルプの更新日は、ページに記録された協定世界時の日付です。費用の試算の利用量と為替は仮の値です。TechWorkerではAutoを試しておらず、管理画面とAutoの実際の振り分けの割合は見ていません。ヘルプが挙げる3つの例のほかに、どんな組織が対象外になるかは書かれていません。Teamで使えるか、Claudeのモバイルアプリで効くか、Compliance APIや監査ログに残るかは、12月17日に読んだ公式の文書（Team向けの統合Claudeのヘルプを含む）で見つかりませんでした。順番はTechWorkerの提案です。</p>
+<ol class="source-list"><li><a href="https://claude.com/changelog/auto-model-router-beta" target="_blank" rel="noopener noreferrer">Claude 変更履歴：Model router now available in beta（2026年12月14日）</a></li><li><a href="https://claude.com/resources/articles/auto-model-router" target="_blank" rel="noopener noreferrer">Anthropic：Introducing a model router for Claude Enterprise（2026年12月14日）</a></li><li><a href="https://support.claude.com/en/articles/18415222" target="_blank" rel="noopener noreferrer">Claude Help Center：Model router in unified Claude (beta)（2026年12月15日更新）</a></li><li><a href="https://support.claude.com/ja/articles/18415222" target="_blank" rel="noopener noreferrer">Claudeヘルプセンター：統合 Claude のモデルルーター（ベータ版）（日本語版、2026年12月15日更新）</a></li><li><a href="https://support.claude.com/en/articles/15694740" target="_blank" rel="noopener noreferrer">Claude Help Center：Manage model access for your organization（2026年12月12日更新）</a></li><li><a href="https://support.claude.com/en/articles/17444462" target="_blank" rel="noopener noreferrer">Claude Help Center：Set up and manage the new unified Claude experience for your Enterprise organization（2026年12月16日更新）</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude：料金ページ</a></li><li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Claude API Docs：Pricing</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>モデルを選ばなくても、社員が答えを確かめて使える研修を作ります。</h3>
+    <p>受講者の実際の業務1本を題材に、Claudeへの頼み方と、答えを元の資料で確かめる手順を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-auto-model-router&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-enterprise-yosan-kanri.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Claude Enterpriseの予算管理｜部署ごとの共有予算・コストコード・利用レポートの設定【2026年11月】</div></a>
+    <a href="claude-enterprise-juryo-kakin.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Claude Enterpriseの従量課金はいくらかかるか｜席20ドル＋API標準料金の試算と支出上限【2026年12月】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropicとの提携・後援・承認を受けたものではありません。ヘルプからの引用と図の画像は、公開されているページから出典を示して引いています。Claude、Claude Code、Claude CoworkはAnthropic PBCの商標です。そのほかの製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
