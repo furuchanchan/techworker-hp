@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順 — TechWorker</title>
+<meta name="description" content="電話回線のEDI（JCA手順など）を支えるINSネットは、補完策も含めて2028年12月31日に提供を終えます（NTT東日本）。2024年1〜4月に補完策で発信した回線は4.8万回線でした（NTT東西）。インターネットEDI・取引先のWeb-EDI・FAXとメールの3つから取引先ごとに移す先を選び、一覧と切り替えの日程を決める手順を解説します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/ins-net-edi-ikou">
+<meta property="og:type" content="article">
+<meta property="og:title" content="INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順">
+<meta property="og:description" content="電話回線のEDI（JCA手順など）を支えるINSネットは、補完策も含めて2028年12月31日に提供を終えます（NTT東日本）。2024年1〜4月に補完策で発信した回線は4.8万回線でした（NTT東西）。インターネットEDI・取引先のWeb-EDI・FAXとメールの3つから取引先ごとに移す先を選び、一覧と切り替えの日程を決める手順を解説します。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/ins-net-edi-ikou.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/ins-net-edi-ikou">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順">
+<meta name="twitter:description" content="電話回線のEDI（JCA手順など）を支えるINSネットは、補完策も含めて2028年12月31日に提供を終えます（NTT東日本）。2024年1〜4月に補完策で発信した回線は4.8万回線でした（NTT東西）。インターネットEDI・取引先のWeb-EDI・FAXとメールの3つから取引先ごとに移す先を選び、一覧と切り替えの日程を決める手順を解説します。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/ins-net-edi-ikou.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順", "description": "電話回線のEDI（JCA手順など）を支えるINSネットは、補完策も含めて2028年12月31日に提供を終えます（NTT東日本）。2024年1〜4月に補完策で発信した回線は4.8万回線でした（NTT東西）。インターネットEDI・取引先のWeb-EDI・FAXとメールの3つから取引先ごとに移す先を選び、一覧と切り替えの日程を決める手順を解説します。", "datePublished": "2026-12-17", "dateModified": "2026-12-17", "inLanguage": "ja", "image": "https://techworker.co.jp/media/juchu/covers/ins-net-edi-ikou.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/ins-net-edi-ikou"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "光回線に替えれば、今のEDIの機器はそのまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "機器によります。NTT東西が示した代替案は、ISDN用の機器を寿命に合わせてIP対応の機器に替え、光回線などのIPのサービスへ移すことです（2017年の総務省の会合の資料）。流通業界のEDIの例としてはIP対応のソフトを使い、インターネット経由（ASP事業者の利用を含む）でつなぐ形を挙げています。今の通信ソフトが何に対応しているかは、EDIベンダーに確かめてください。"}}, {"@type": "Question", "name": "自社のEDIが補完策を使っているかは、どう確かめますか？", "acceptedAnswer": {"@type": "Answer", "text": "NTT東西は補完策で発信した回線を料金の請求から把握しています。社内ではINSネットの回線の請求と、EDIの通信ソフトの接続先（電話番号でつなぐか、インターネットでつなぐか）を、経理・情報システムの担当・EDIベンダーで照らし合わせます。取引先からかかってくる通信を受けるだけの場合は、取引先にも確かめます。"}}, {"@type": "Question", "name": "銀行とのやり取り（EB・FB）も、同じように替える必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "NTT東西の2024年6月の資料によると、全国銀行協会は2017年にIPの新しい標準の手順を公表し、各金融機関の電子バンキングはIP系のサービスなどへ移りました。銀行とのやり取りがINSネットのまま残っていないかは、取引先の銀行に確かめてください。"}}, {"@type": "Question", "name": "流通BMSに対応している卸・メーカーは、どのくらいありますか？", "acceptedAnswer": {"@type": "Answer", "text": "GS1 Japanの推計では2025年6月1日時点で21,600社以上です。半年で700社以上増えました。社名を公開している卸・メーカーは同じ時点で227社で、推計よりはるかに少ないため、公開の一覧だけで普及の度合いを判断しないよう注意を促しています。"}}, {"@type": "Question", "name": "取引先がEDIの更改をしないと決めたら、どうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "2016年の流通の9団体の文書は、流通BMSへの移行を勧める際は、当事者の間で十分に協議し、取引先が適切かつ円滑に選べるよう留意するとしています。注文がFAXやメールで届くようになるなら、切り替える日までに受ける窓口と入力の手順を決め、販売管理に入るまでの時間を試しておきます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順", "item": "https://techworker.co.jp/media/juchu/ins-net-edi-ikou"}]}</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="subnav" style="margin-top:0">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=ins-net-edi-ikou&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>INSネットのEDI受注を移す手順</nav>
+  <img class="art-hero-cover" src="covers/ins-net-edi-ikou.png" alt="INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">EDIの移行</div>
+  <h1>INSネットのEDI受注は2028年12月末で終わる｜卸・メーカーが取引先ごとに移す先を決める手順</h1>
+  <p class="dek">INSネットのディジタル通信モードは2024年1月に終わり、それ以降は移行期間のための補完策でつながっています。補完策も2028年12月末に終わるため、取引先ごとに今の手順と移す先を一覧にし、FAX・メールに残る注文の入力まで決める手順を、NTT東西が総務省の委員会に出した資料とGS1 Japanの調査をもとにまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.17</span><span class="dot">·</span><span>読了 10分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#when">INSネットのEDIはいつ使えなくなりますか？</a>
+      <a href="#now">今も補完策でつないでいる会社はどのくらいありますか？</a>
+      <a href="#wait">補完策のまま2028年まで使い続けてよいですか？</a>
+      <a href="#choose">移す先は取引先ごとにどう選びますか？</a>
+      <a href="#list">受注の現場では何から手を付けますか？</a>
+      <a href="#fax">FAX・メールで受ける取引先が残ったら、入力はどうしますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>電話回線でつなぐEDI（JCA手順など）で注文を受けている卸・メーカーは、2028年12月31日までに、取引先ごとに移す先を決めて切り替えを終える必要があります。INSネットのディジタル通信モードは2024年1月に終わり、それ以降は移行期間のために用意された補完策（切替後のINSネット上のデータ通信）でつながっています。その補完策もINSネットと一緒に2028年12月31日に終わります。移す先は、インターネットEDI、取引先が用意するWeb-EDI、FAX・メールの注文書の3つから、取引先ごとに選びます。</p>
+<figure class="fig-inline"><a href="figs/ins-net-edi-ikou-answer.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ins-net-edi-ikou-answer-m.png" width="960" height="1350"><img src="figs/ins-net-edi-ikou-answer.png" alt="2028年12月31日までに受注の現場で決める3つ。1 取引先ごとの一覧（今の手順・注文の件数・相手の予定）、2 移す先（インターネットEDI・Web-EDI・FAXとメールから選ぶ。強調）、3 切り替えの日程（試験の日と切り替える日を相手と決める）。" width="1920" height="1080" loading="eager" decoding="async"></picture></a><figcaption>この記事の答えを3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>補完策も2028年12月31日に終わる：</strong>NTT東日本はINSネットの関連サービスを2028年12月31日にすべて終えるとしています。対象には2024年1月から提供している補完策も含まれます。INSネットの新規の申込は2024年8月31日で締め切られました。</li>
+<li><strong>補完策で発信した回線は4.8万回線：</strong>NTT東西が2024年6月に総務省の委員会へ出した資料では、INSネットの契約は約120万回線（2023年12月末）で、2024年1〜4月に補完策で発信した回線は4.8万回線でした。用途にはEDIのほか警備やエレベーター監視なども含まれ、EDIだけの数は出ていません。</li>
+<li><strong>補完策は元と同じ品質ではない：</strong>NTT東西は2017年の資料で、補完策はディジタル通信モードと全く同じ品質にはならず、データを送るたびに受信確認の応答が行われるような使い方では、処理時間が増える場合があると説明しています。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>「ディジタル通信モード補完策はINSネットと合わせて2028年12月末に終了する旨を公表。」</p><footer>出典：<a href="https://www.soumu.go.jp/main_content/000950750.pdf" target="_blank" rel="noopener noreferrer">NTT東日本・NTT西日本「固定電話のIP網移行に係る状況について」</a>（2024年6月6日、総務省 情報通信審議会 電話網移行円滑化委員会 第42回 資料42-2、p.8。2026年12月17日確認）</footer></blockquote>
+<p>FAXで届く注文を販売管理に入れる流れは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で、取引先ごとに書き方の違う品番を自社の品番に当てる方法は<a href="hinban-hyoki-yure-shogo.html">注文書の品番の表記ゆれを照合する方法</a>で扱っています。この記事はNTT東西と流通業界の公開資料をもとにした整理です。自社の回線と機器の扱いは、NTT東西とEDIベンダーに確かめてください。</p>
+
+<h2 id="when">INSネットのEDIはいつ使えなくなりますか？</h2>
+<p class="answer">2028年12月31日です。ディジタル通信モードそのものは2024年1月に地域ごとに終わり、補完策に自動で移っています。その補完策がINSネットと一緒に2028年12月31日に終わります。</p>
+<figure class="fig-inline"><a href="figs/ins-net-edi-ikou-when.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ins-net-edi-ikou-when-m.png" width="960" height="1782"><img src="figs/ins-net-edi-ikou-when.png" alt="INSネットのディジタル通信モードの終わりの時期の移り変わり。2016年9月に2020年度後半に終えると公表、2017年5月に2024年初頭へ後ろ倒し、2022年12月に2024年1月に地域ごとに終えて補完策は2027年頃までを目途と発表、2024年1月に終了して補完策へ移行、2024年6月の資料で補完策もINSネットと合わせて2028年12月末に終えると報告、2028年12月31日にINSネットと補完策が終わる（強調）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>NTT東西の発表と総務省の委員会の資料、流通の9団体の文書をもとに図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>終わりの時期はこれまでに2回後ろにずれています。2016年11月に流通の9団体が出した文書によると、NTT東西は2016年9月に、ディジタル通信モードを2020年度後半に終える予定と公表しました。NTT東西は2017年5月の総務省の会合で、これを2024年初頭に後ろ倒しすると説明しています。</p>
+<p>2022年12月の発表では、2024年1月2日から31日にかけて地域ごとにディジタル通信モードを終え、補完策を2027年頃までを目途に提供するとしていました。補完策の終わりは2024年6月の資料で、INSネットと合わせて2028年12月末とされています。NTT東日本の案内も補完策を含めて2028年12月31日に提供を終えるとしています。</p>
+<p>受注AIラボでは、さらに延びることを当てにせず、2028年12月31日を期限として計画することを勧めます。INSネットの新規の申込はすでに締め切られているため、EDIのための回線を新しく足すこともできません。</p>
+
+<h2 id="now">今も補完策でつないでいる会社はどのくらいありますか？</h2>
+<p class="answer">2024年1〜4月に補完策で発信した回線は4.8万回線です。用途ごとの内訳は公表されておらず、EDIで使っている会社の数は分かりません。</p>
+<figure class="fig-inline"><a href="figs/ins-net-edi-ikou-now.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ins-net-edi-ikou-now-m.png" width="960" height="1718"><img src="figs/ins-net-edi-ikou-now.png" alt="INSネットとEDIの数字。INSネットの契約は約120万回線（2023年12月末）、2024年1〜4月に補完策で発信した回線は4.8万回線（強調）、流通BMSを入れた卸・メーカーは21,600社以上（2025年6月1日時点の推計）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>NTT東西（2024年6月）とGS1 Japan（2025年7月）の資料をもとに図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>NTT東西の2024年6月の資料は、ディジタル通信モードの主な用途として、クレジットカード端末、POS、レセプトオンライン、電子バンキング、ATM、EDI、警備、エレベーター監視、ラジオを挙げています。EDIについては、業界団体のJiEDIAが2018年にインターネットEDIへの移行方針を出し、EDIベンダーなどがインターネットEDIへの更改を提案して移してきたと書いています。</p>
+<p>4.8万回線は、NTT東西が料金の請求から把握した、補完策で発信した回線の数です。取引先からかかってくる通信を受けるだけの回線は、この数に入りません。</p>
+<p>流通業界では2016年の時点で、数万社ともいわれる事業者がJCA手順で受発注データを交換していたと、9団体の文書は書いています。今どれだけ残っているかを示す公的な数はありません。一方で、流通業界の標準のインターネットEDIである流通BMSを入れた卸・メーカーは、2025年6月1日時点で21,600社以上と推計されています。GS1 Japanはこの数を、システムを提供するIT企業のソフトウェアの出荷本数とASP/SaaSの接続先数から推計した、下限の数だとしています。</p>
+
+<h2 id="wait">補完策のまま2028年まで使い続けてよいですか？</h2>
+<p class="answer">期限までは使えますが、最後の年に回すのは危険です。補完策は元と同じ品質ではなく、移す作業は取引先ごとに相手の都合と合わせる必要があるからです。</p>
+<p>NTT東西は2017年の資料で、補完策の検証から、端末の間でデータを送受信できることは確かめたものの、ディジタル通信モードと全く同じ品質にはならないとしています。データを送るたびに受信確認の応答が行われるような使い方では、処理時間が増える場合があるとも書いています。2016年の流通の9団体の文書も、JCA手順について、著しい伝送の遅延や通信障害で伝送が途切れるといった可能性を完全には排除しきれないと書きました。</p>
+<p>9団体は同じ文書で、移行が進まなければ、小売業では発注ができず、卸売業・メーカーでは受注ができない状況が起きうると警告しています。受注の側から見ると、EDIで届く注文が止まった日に、どの取引先の注文をどう受けるかが決まっていないことが、いちばん大きな危険です。</p>
+<p>移す作業は自社だけでは終わりません。相手のシステムを更改する時期、試験の日程、切り替える日を、取引先ごとに決める必要があります。取引先が多いほど、作業が2028年の後半に集まったときに日程を組みにくくなります。</p>
+
+<h2 id="choose">移す先は取引先ごとにどう選びますか？</h2>
+<p class="answer">相手がインターネットEDIに対応していればインターネットEDI、相手が用意したWeb画面での受発注を求めるならWeb-EDI、相手がEDIをやめるならFAX・メールの注文書を選びます。どれにするかは相手の対応と注文の件数で決まり、自社だけでは決められません。</p>
+<figure class="fig-inline"><a href="figs/ins-net-edi-ikou-choose.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ins-net-edi-ikou-choose-m.png" width="960" height="2252"><img src="figs/ins-net-edi-ikou-choose.png" alt="INSネットのEDIから移す3つの先。インターネットEDI（流通BMSなど。注文データがそのまま入る。強調）、取引先のWeb-EDI（相手の画面で注文を見る。取り込めるかで手間が変わる）、FAX・メールの注文書（データで届かない。入力の手間が受注の側に移る）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>受注AIラボの整理です。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>インターネットEDI（流通BMSなど）：</strong>注文データが販売管理にそのまま入る形を保てます。GS1 Japanの2025年7月の発表は、小売チェーンの導入が進んで取引先の中小企業にも対応が求められたこと、FAXやWeb-EDIからの移行が進んでいることを、導入が増えた理由に挙げています。</li>
+<li><strong>取引先のWeb-EDI：</strong>相手が用意した画面に入って注文を見る形です。GS1 Japanは2024年の発表で、費用をかけにくい中小零細企業でWeb-EDIが増えていることを課題とし、Web-EDIが増えると取引先の負担が増えると書いています。受ける側は、取引先ごとに画面と操作が違い、注文データをCSVなどで落として販売管理に取り込めるかどうかで、手間が大きく変わります。</li>
+<li><strong>FAX・メールの注文書：</strong>注文の少ない取引先や、相手がEDIをやめると決めたときに、注文を受ける方法です。注文がデータで届かないので、販売管理に入れる手間が受注の側に移ります。</li>
+</ul>
+<p>受注AIラボでは、注文の件数が多い取引先から順に相手へ移行の予定を聞き、インターネットEDIで合意できる先を先に決めることを勧めます。決まらない先はWeb-EDIかFAX・メールで受ける前提で、入力の手順まで決めておきます。</p>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="ins-net-edi-ikou" data-pos="mid"></div>
+
+<h2 id="list">受注の現場では何から手を付けますか？</h2>
+<p class="answer">EDIでつないでいる取引先をすべて書き出し、取引先ごとに今の手順、注文の件数、相手の予定、移す先、切り替えの日を1枚の一覧にします。Excelの表で足ります。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:24%">列</th><th style="width:44%">書く中身</th><th style="width:32%">調べ方</th></tr></thead>
+    <tbody>
+      <tr><td>取引先</td><td>EDIでつないでいる取引先</td><td>EDIの通信ソフトの接続先の一覧</td></tr>
+      <tr><td>今の手順と回線</td><td>JCA手順などの手順と、INSネット（補完策）かインターネットか</td><td>EDIベンダーと情報システムの担当に聞く</td></tr>
+      <tr><td>注文の件数</td><td>先月の注文の件数と明細の行数</td><td>販売管理から取引先別に出す</td></tr>
+      <tr><td>相手の予定</td><td>相手が移す時期と移す先</td><td>取引先の担当に聞く</td></tr>
+      <tr><td>移す先</td><td>インターネットEDI、Web-EDI、FAX・メールのどれか</td><td>相手と合意して決める</td></tr>
+      <tr><td>試験の日と切り替える日</td><td>切り替えた後の注文データを試す日と、切り替える日</td><td>相手と決める</td></tr>
+      <tr><td>担当</td><td>自社で進める人</td><td>受注と情報システムで決める</td></tr>
+    </tbody>
+  </table>
+</div>
+<ol>
+<li><strong>EDIでつないでいる取引先を書き出す：</strong>情報システムの担当とEDIベンダーに、通信ソフトの接続先の一覧を出してもらいます。電話番号でつないでいる先が、INSネットを使っている候補です。</li>
+<li><strong>取引先ごとに注文の件数を数える：</strong>先月の注文の件数と明細の行数を、販売管理から取引先別に出します。件数の多い先から相手と話します。</li>
+<li><strong>相手の予定を聞く：</strong>移す時期と、移す先（インターネットEDIの方式、Web-EDIの画面、FAX・メール）を聞きます。</li>
+<li><strong>試験の日と切り替える日を決める：</strong>切り替えた後の注文データが販売管理に取り込めるかを、試験の日に確かめます。</li>
+<li><strong>FAX・メールで受ける先の入力を決める：</strong>誰がどの窓口（FAX番号・メールアドレス）で受け、いつまでに販売管理へ入れるかを決めます。</li>
+</ol>
+
+<h2 id="fax">FAX・メールで受ける取引先が残ったら、入力はどうしますか？</h2>
+<p class="answer">注文書を1か所で受け、読み取った明細を自社の品番に直した下書きにして、迷う行だけ人が確かめる形にします。EDIで自動で入っていた注文が手入力に変わると、入力の量と打ち間違いの起きる所が増えるためです。</p>
+<p>EDIの注文には、取引先と自社で決めた品番や数量の形でデータが入っています。FAXやメールの注文書では、取引先ごとに品名の書き方、品番の表記、ケース・箱・バラの単位が違い、それを受注の担当が読み替えて販売管理に入れることになります。</p>
+<p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=ins-net-edi-ikou&amp;utm_content=body">ヒンバンAI</a>は、FAX・PDF・メールで届く見積や注文を、今の販売管理を変えずに自社の品番に直して下書きにし、迷う行だけを原本の該当行と並べて人が確かめる形にします。承認した明細はCSVやAPIで販売管理に渡します。EDIから外れてFAXやメールで届くようになった注文も、この流れで受けられます。</p>
+<p data-rel-links>ケース・箱・バラと入数を販売管理の単位に直す手順は<a href="tani-irisu-kansan.html">受注の単位換算ミスを防ぐ方法</a>で、データで届いた注文書の保存は<a href="chumonsho-denshi-hozon.html">FAX・メールで受けた注文書の保存方法</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">光回線に替えれば、今のEDIの機器はそのまま使えますか？</div><p class="a">機器によります。NTT東西が示した代替案は、ISDN用の機器を寿命に合わせてIP対応の機器に替え、光回線などのIPのサービスへ移すことです（2017年の総務省の会合の資料）。流通業界のEDIの例としてはIP対応のソフトを使い、インターネット経由（ASP事業者の利用を含む）でつなぐ形を挙げています。今の通信ソフトが何に対応しているかは、EDIベンダーに確かめてください。</p></div>
+<div class="faq"><div class="q">自社のEDIが補完策を使っているかは、どう確かめますか？</div><p class="a">NTT東西は補完策で発信した回線を料金の請求から把握しています。社内ではINSネットの回線の請求と、EDIの通信ソフトの接続先（電話番号でつなぐか、インターネットでつなぐか）を、経理・情報システムの担当・EDIベンダーで照らし合わせます。取引先からかかってくる通信を受けるだけの場合は、取引先にも確かめます。</p></div>
+<div class="faq"><div class="q">銀行とのやり取り（EB・FB）も、同じように替える必要がありますか？</div><p class="a">NTT東西の2024年6月の資料によると、全国銀行協会は2017年にIPの新しい標準の手順を公表し、各金融機関の電子バンキングはIP系のサービスなどへ移りました。銀行とのやり取りがINSネットのまま残っていないかは、取引先の銀行に確かめてください。</p></div>
+<div class="faq"><div class="q">流通BMSに対応している卸・メーカーは、どのくらいありますか？</div><p class="a">GS1 Japanの推計では2025年6月1日時点で21,600社以上です。半年で700社以上増えました。社名を公開している卸・メーカーは同じ時点で227社で、推計よりはるかに少ないため、公開の一覧だけで普及の度合いを判断しないよう注意を促しています。</p></div>
+<div class="faq"><div class="q">取引先がEDIの更改をしないと決めたら、どうしますか？</div><p class="a">2016年の流通の9団体の文書は、流通BMSへの移行を勧める際は、当事者の間で十分に協議し、取引先が適切かつ円滑に選べるよう留意するとしています。注文がFAXやメールで届くようになるなら、切り替える日までに受ける窓口と入力の手順を決め、販売管理に入るまでの時間を試しておきます。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">EDIベンダーに、INSネットでつないでいる取引先の一覧を出してもらうところから始めます。</p>
+<ol>
+<li>EDIベンダーと情報システムの担当に、通信ソフトの接続先と、それぞれの手順・回線を一覧にしてもらいます。</li>
+<li>販売管理から、取引先別の先月の注文の件数と明細の行数を出し、一覧に足します。</li>
+<li>件数の多い取引先から順に、移す時期と移す先を相手に聞く予定を入れます。</li>
+</ol>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="ins-net-edi-ikou" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月17日。INSネットの関連サービスが補完策を含めて2028年12月31日に終わること、新規の申込が2024年8月31日に締め切られたこと、ディジタル通信モードが2024年1月から段階的に終わったことは、NTT東日本の案内（2026年3月26日更新）によります。INSネットの契約が約120万回線（2023年12月末）、2024年1〜4月に補完策で発信した回線が4.8万回線（料金の請求による把握）、補完策がINSネットと合わせて2028年12月末に終わること、ディジタル通信モードの主な用途、EDIについてJiEDIAが2018年にインターネットEDIへの移行方針を出したこと、全国銀行協会が2017年にIPの新しい標準の手順を公表したことは、NTT東西の2024年6月6日の資料（p.8〜9）によります。2024年1月2日から31日にかけて地域ごとに終えることと、補完策を2027年頃までを目途に提供する予定だったことは、NTT東西の2022年12月8日の資料（p.4ほか）によります。2024年初頭への後ろ倒し、補完策が全く同じ品質にはならず処理時間が増える場合があること、代替案とEDIの移行の例は、NTT東西の2017年5月17日の資料によります。2016年9月の2020年度後半の終了予定の公表、数万社ともいわれる事業者のJCA手順の利用、伝送の遅延などの可能性と受注不可のおそれ、当事者の間での協議は、流通の9団体の2016年11月15日の文書によります。流通BMSの導入企業数の推計（2025年6月1日時点で21,600社以上、社名公開227社、推計の方法）と導入が増えた理由は2025年7月1日の、Web-EDIの増加の課題は2024年の、GS1 Japan（流通BMS協議会）の発表によります。決める3つ、移す先の3つと選ぶ順、一覧の列はTechWorkerの整理です。</p>
+<ol class="source-list"><li><a href="https://business.ntt-east.co.jp/content/denwa/tel_column/isdn/" target="_blank" rel="noopener noreferrer">NTT東日本「ISDN(INSネット)とは？2028年12月終了の影響と企業が取るべき対応」</a>（2026年3月26日更新）</li><li><a href="https://www.soumu.go.jp/main_content/000950750.pdf" target="_blank" rel="noopener noreferrer">NTT東日本・NTT西日本「固定電話のIP網移行に係る状況について」</a>（2024年6月6日、総務省 電話網移行円滑化委員会 第42回 資料42-2、p.8〜9）</li><li><a href="https://www.ntt-west.co.jp/news/2212/pdf/221208a_1.pdf" target="_blank" rel="noopener noreferrer">NTT西日本・NTT東日本「固定電話のIP網への移行後のサービスについて」</a>（2022年12月8日）</li><li><a href="https://www.soumu.go.jp/main_content/000489337.pdf" target="_blank" rel="noopener noreferrer">NTT・NTT東日本・NTT西日本「メタルIP電話（INSネット相当）への移行について」</a>（2017年5月17日、総務省 利用者保護WG 第5回 資料利5-1）</li><li><a href="https://www.super.or.jp/wp/wp-content/uploads/2016/11/281115_JCABMS.pdf" target="_blank" rel="noopener noreferrer">流通9団体「NTT東日本／西日本の『INSネット』提供終了（予定）に伴う今後のJCA手順の取扱いと流通BMSの普及推進について」</a>（2016年11月15日）</li><li><a href="https://www.gs1jp.org/ryutsu-bms/pdf/release20250701.pdf" target="_blank" rel="noopener noreferrer">GS1 Japan・流通BMS協議会「第28回 卸・メーカーの流通BMS導入企業数推計調査結果」</a>（2025年7月1日）</li><li><a href="https://www.gs1jp.org/ryutsu-bms/pdf/release20241227.pdf" target="_blank" rel="noopener noreferrer">GS1 Japan・流通BMS協議会「第27回 卸・メーカーの流通BMS導入企業数推計調査結果」</a>（2024年12月27日）</li><li><a href="https://hinban.techworker.co.jp/" target="_blank" rel="noopener noreferrer">TechWorker「ヒンバンAI」</a>（2026年12月17日確認）</li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="fax-juchu-jidouka.html" class="related-card"><span class="rc-cat">FAX・受注の自動化</span><div class="rc-title">FAX受注をやめずに自動化する手順｜卸・メーカーが取引先を変えずにAIを入れる方法</div></a>
+    <a href="hinban-hyoki-yure-shogo.html" class="related-card"><span class="rc-cat">品番の照合</span><div class="rc-title">注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script src="../lead.js?v=20261202b" defer></script>
+</body>
+</html>
