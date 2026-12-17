@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】 — TechWorker</title>
+<meta name="description" content="Salesforce in Claudeが12月15日に一般提供になりました。ClaudeはTeam・Enterprise、SalesforceはEnterprise Edition以上とFlex Creditsが要ります。操作の枠と単価、設定の順番、配る前に決める書き込みの制限を、12月18日の公式情報で整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-salesforce-houjin">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】">
+<meta property="og:description" content="Salesforce in Claudeが12月15日に一般提供になりました。ClaudeはTeam・Enterprise、SalesforceはEnterprise Edition以上とFlex Creditsが要ります。操作の枠と単価、設定の順番、配る前に決める書き込みの制限を、12月18日の公式情報で整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-salesforce-houjin.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-salesforce-houjin">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-salesforce-houjin.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】", "description": "Salesforce in Claudeが12月15日に一般提供になりました。ClaudeはTeam・Enterprise、SalesforceはEnterprise Edition以上とFlex Creditsが要ります。操作の枠と単価、設定の順番、配る前に決める書き込みの制限を、12月18日の公式情報で整理します。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://techworker.co.jp/media/kenshu/covers/claude-salesforce-houjin.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-salesforce-houjin", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/changelog/salesforce-in-claude-is-generally-available", "https://claude.com/resources/articles/salesforce-in-claude", "https://support.claude.com/en/articles/16952184", "https://support.claude.com/ja/articles/16952184", "https://support.claude.com/ja/articles/16952186", "https://help.salesforce.com/s/articleView?id=platform.set_up_salesforce_in_claude.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.set_tool_restrictions.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_meter_third_party_agents.htm&type=5", "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/", "https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf", "https://www.salesforce.com/jp/agentforce/pricing/", "https://claude.com/pricing", "https://claude.com/changelog/salesforce-in-claude-beta", "https://claude.com/docs/third-party/claude-desktop/connectors-salesforce", "https://help.salesforce.com/s/articleView?id=platform.turn_on_salesforce_in_claude.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.roll_out_the_plugin.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_org_prep.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.aif_billing.htm&type=5", "https://help.salesforce.com/s/articleView?id=platform.security_permissions_and_data_handling.htm&type=5", "https://www.salesforce.com/jp/products/foundations/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Salesforce in Claudeを会社で使う", "item": "https://techworker.co.jp/media/kenshu/claude-salesforce-houjin"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ClaudeのTeamプランで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Claudeの変更履歴とヘルプは、TeamとEnterpriseで使えると書いています。一方でSalesforceのヘルプは、設定の各ページにClaude Enterpriseが必要と書いています（12月18日確認）。Teamで始めるなら、Salesforceの担当営業に確かめてから決めます。"}}, {"@type": "Question", "name": "Salesforceの料金は追加でかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "操作の課金は今はかかりません。Salesforceは他社のAIエージェントからの操作の課金を始める30日前までに書面で知らせると発表しています。始まった後は、Enterprise・Unlimitedならライセンス1人あたり月500回の枠を組織で分け合い、超えた分をFlex Creditsで払います。ただし本番の組織で有効にするにはFlex Creditsが要り、操作がAgentforceやData 360を使うと、そのクレジットも減ることがあります。"}}, {"@type": "Question", "name": "Claudeは、社員が見られないSalesforceのデータも読みますか？", "acceptedAnswer": {"@type": "Answer", "text": "読みません。Claudeは社員それぞれのSalesforceのアカウントで入り、その人の今の権限で見られる範囲だけを使います。Salesforce側のスコープで、触れてよいオブジェクトと項目をさらに絞れます。"}}, {"@type": "Question", "name": "Amazon BedrockやGoogle CloudのVertex AIで使っているClaudeでも使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Salesforceのヘルプは、Bedrock・Vertex AIのような他社のクラウドだけでClaudeを使う会社は、今は使えないと書いています。一方でClaudeのドキュメントには、BedrockやVertex AIなどで動かすClaude Desktopにプラグインを入れる手順があります。2つの関係は資料から読み取れないので、両社に確かめます。"}}, {"@type": "Question", "name": "ベータの接続はいつまで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Claudeのドキュメントは2027年3月8日に止まると書き、Salesforceの発表は3月初めまで動くと書いています。ベータの設定は新しい接続に引き継がれないので、それまでに設定し直し、社員に新しいプラグインへ移ってもらいます。新しいベータの設定はもう受け付けていません。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Salesforce in Claudeを会社で使う</nav>
+  <img class="art-hero-cover" src="covers/claude-salesforce-houjin.png" alt="Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>Salesforce in Claudeを会社で使う｜契約の条件、Salesforce側の費用、配る前のツールの制限【2026年12月】</h1>
+  <p class="dek">Salesforce in Claudeは、Salesforceの商談や取引先をClaudeから読み、本人が認めた変更を書き戻せるプラグインです。12月18日に確かめた両社の公式情報で、契約の条件、費用、設定の順番、配る前に決める制限をまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.18</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Salesforce in Claudeで、何ができますか？</a>
+      <a href="#taisho">どの契約で使えますか？</a>
+      <a href="#hiyou">費用は、何にいくらかかりますか？</a>
+      <a href="#settei">設定は、だれがどの順で進めますか？</a>
+      <a href="#seigen">配る前に、何を制限しますか？</a>
+      <a href="#beta">ベータを使っていた会社は、何をしますか？</a>
+      <a href="#kimeru">使い始める前に、何を決めればよいですか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Salesforce in Claudeは、Salesforceの商談・取引先・パイプラインをClaudeから読み、更新できるようにするプラグインです。Salesforceが作り、2026年12月15日に一般提供になりました。社員は自分のSalesforceのアカウントで入るので、Claudeが見られるのはその人の権限の範囲だけです。</p>
+<ul>
+<li><strong>Claudeの側はTeamかEnterpriseのプランで使えます。</strong>ただしSalesforceのヘルプは、設定の各ページにClaude Enterpriseが必要と書いています。Teamで始めるなら、両社に確かめてから決めます。</li>
+<li><strong>Salesforceの側は、Claudeのヘルプの書き方ではEnterprise Edition以上で、Flex Creditsも要ります。</strong>操作の枠はEnterprise・Unlimitedならライセンス1人あたり月500回で、超えた分をFlex Creditsで払います。課金はまだ始まっていません。</li>
+<li><strong>書き込みの扱いは、配る前に管理者が決めます。</strong>Anthropicは既定で変更の前に本人へ承認を求めると書き、Salesforceのヘルプは管理者のツールの制限が既定で未設定なので、書き込みを承認制にしてから配るよう勧めています。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“It's available on Team and Enterprise plans. Your admin connects Salesforce for your organization, and then you add the plugin from Customize &gt; Plugins and sign in with your own Salesforce account. The plugin works within your existing Salesforce permissions.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>TeamプランとEnterpriseプランで使えます。管理者が組織のSalesforceを接続し、利用者はカスタマイズ ＞ プラグインからプラグインを追加して、自分のSalesforceのアカウントでサインインします。プラグインは今のSalesforceの権限の範囲で動きます。</p><footer>出典：<a href="https://claude.com/changelog/salesforce-in-claude-is-generally-available" target="_blank" rel="noopener noreferrer">Claude 変更履歴「Salesforce in Claude is now generally available」</a>（2026年12月15日、12月18日確認）</footer></blockquote>
+<figure class="fig-inline"><a href="figs/claude-salesforce-houjin-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-salesforce-houjin-yoten-m.png" width="960" height="1943"><img src="figs/claude-salesforce-houjin-yoten.png" alt="Salesforce in Claudeの要点3つ。1つ目、Claudeの契約はTeamかEnterpriseで、SalesforceのヘルプはEnterpriseが要ると書いている。2つ目、Salesforceの契約はEnterprise Edition以上で、Flex CreditsとData 360も要る。3つ目、Salesforceのヘルプの書き方では管理者が設定するツールの制限は既定で未設定なので、書き込みを承認制にしてから配る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>ClaudeとSalesforceのヘルプから、要点を3つに絞りました。画像を押すと拡大できます。</figcaption></figure>
+<p>2026年12月18日に、Claudeの変更履歴とヘルプ（英語版と日本語版）、Salesforceのヘルプ、Salesforceの料金の発表と料金表を読んでまとめました。TechWorkerはSalesforceを使っておらず、このプラグインを試していません。画面の名前は、Claude側は日本語のヘルプ、Salesforce側は英語のヘルプから取りました。</p>
+
+<h2 id="toha">Salesforce in Claudeで、何ができますか？</h2>
+<p class="answer">Claudeの画面から、Salesforceのデータを読んで答えを作り、本人が認めた変更をSalesforceに書き戻せます。商談の準備、パイプラインの確認、見積もり、キャンペーンの計画などに使えます。</p>
+<p>中身は、Salesforceが作ったスキル（決まった仕事の手順）と、Salesforceにつなぐコネクタの組み合わせです。Anthropicの発表記事は、営業向けのスキルが37あると書いています。チャットと、WebとデスクトップのClaude Coworkで動きます。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>スキルの組</th><th>できること（ヘルプの例）</th><th>要るSalesforceのライセンス</th></tr>
+    <tr><td>営業</td><td>毎日の要約、商談の準備、フォローアップの下書き、パイプラインと更新の確認</td><td rowspan="4">組ごとに、それに合うライセンスが要る</td></tr>
+    <tr><td>収益（Revenue Cloud）</td><td>見積もり、注文、承認、資産の管理</td></tr>
+    <tr><td>マーケティング</td><td>キャンペーンの計画、セグメントとフローの作成、文面の下書き</td></tr>
+    <tr><td>B2Bコマース</td><td>ストアの成績の確認、購入者の見積もりとカートの管理、購入者に確かめた注文を発注番号つきで出す</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeヘルプ「Claude で Salesforce を使用する」「組織向けに Claude で Salesforce をセットアップする」（12月18日確認）</p>
+<p>一般提供で増えたのは、マーケティング、Revenue Cloud、B2Bコマースのスキルです。9月15日のベータは営業のスキルだけでした。メール、カレンダー、文書の置き場は、利用者が別に接続します。</p>
+<p>発表記事は、GitLab、Siemens、Legoraが社内に入れ、Salesforce社の営業1万4,000人が仕事で使っていると書いています。</p>
+
+<h2 id="taisho">どの契約で使えますか？</h2>
+<p class="answer">Claudeの側はTeamかEnterpriseです。SalesforceのヘルプはAnthropicとの直接の契約も要ると書いています。Salesforceの側は、Claudeのヘルプの書き方ではEnterprise Edition以上で、Flex CreditsとData 360も要ります。</p>
+<figure class="fig-inline"><a href="figs/claude-salesforce-houjin-hitsuyou.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-salesforce-houjin-hitsuyou-m.png" width="960" height="1860"><img src="figs/claude-salesforce-houjin-hitsuyou.png" alt="Salesforce in Claudeを始めるのに要る物を2つの箱で比べた図。Claude側はオーナーが用意し、TeamかEnterpriseのプラン、Salesforceのヘルプは直接の契約も挙げる、BedrockやVertex AIだけで使う会社はSalesforceのヘルプでは使えない、プラグイン・コード実行・ファイル作成をオンにする。Salesforce側は管理者が用意し、Enterprise・Unlimitedなどのエディション、Flex CreditsとData 360、使う人に権限セットを付ける。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>ClaudeとSalesforceのヘルプにある条件を、2社の管理者ごとに分けました。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>項目</th><th>Claudeのヘルプ</th><th>Salesforceのヘルプ・発表</th></tr>
+    <tr><td>Claudeのプラン</td><td>TeamとEnterprise</td><td>各ページに「Requires Claude Enterprise」</td></tr>
+    <tr><td>Claudeの契約の形</td><td>記載なし</td><td>Anthropicと直接の契約。Amazon BedrockやGoogle Cloud Vertex AIだけで使う会社は、今は使えない</td></tr>
+    <tr><td>Claudeの設定</td><td>プラグイン、コード実行、ファイル作成をオン</td><td>記載なし</td></tr>
+    <tr><td>Salesforceのエディション</td><td>Enterprise Edition以上</td><td>設定のページはEnterprise・Performance・Unlimited・Developer。準備のページと発表はStarter Suite・Pro Suite・Enterprise・Unlimited・Core・Advanced・Maxを挙げ、ProfessionalとPerformanceには上のエディションへの移行を案内</td></tr>
+    <tr><td>Salesforceのほかの条件</td><td>Flex Credits（Salesforce Foundationsで得られる）</td><td>Flex CreditsとDigital Wallet、Data 360をオン、Claudeを登録する管理者に権限セット</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeヘルプ（英語版・日本語版）、Salesforceヘルプ「Set Up Salesforce in Claude」「Prepare Your Org」、Salesforceの発表（12月2日）。いずれも12月18日確認</p>
+<p>プランの書き方が2社で違います。Claudeの変更履歴とヘルプはTeamとEnterpriseと書き、Salesforceのヘルプは設定の各ページにClaude Enterpriseが必要と書いています。Teamで始める会社は、Salesforceの担当営業にTeamで使えるかを確かめてから契約を決めます。対象のエディションも、Salesforceのページごとに書き方が違います。自社のエディションで使えるかは、担当営業に確かめます。</p>
+<p>BedrockやVertex AIだけでClaudeを使う会社について、Salesforceのヘルプは今は使えないと書いています。一方でClaudeのドキュメントには、BedrockやVertex AIなどで動かすClaude Desktop（サードパーティ向けの配り方）にSalesforceのプラグインを入れる手順があります。Salesforceのヘルプの「使えない」がこの形も含むかは、資料からは読み取れません。当てはまる会社は両社に確かめます。</p>
+<p>Flex Creditsが無いと、Salesforce側の設定画面（Salesforce Go）で有効にできません。持っていない会社はSalesforceの担当営業から買うか、Flex Creditsの権利を含むSalesforce Foundationsを有効にします。Foundationsは、自社のエディションが対象かを先に確かめます。日本のFoundationsのページは、付くクレジットを20万と10万の2か所で違う数で書き、10万のほうは試すためのクレジットとしています。なお、試験用のsandboxにはこの条件がかからないと書くページ（Salesforceの準備のページ、Claudeのドキュメント）と、Developer Editionも同じと書くページ（Salesforceの準備のページ）があります。</p>
+
+<h2 id="hiyou">費用は、何にいくらかかりますか？</h2>
+<p class="answer">主な費用はClaudeの席の料金と、Salesforceの操作の枠を超えた分のFlex Creditsの2つです。Salesforceの課金はまだ始まっておらず、始める30日前までに書面で知らせると発表されています。</p>
+<p>Claudeの席は今の料金のままで、このプラグインに追加の料金は書かれていません。Salesforceは12月2日に、他社のAIエージェントからの操作の値段を発表しました。社員が自分の仕事に使うClaudeは個人のエージェントとして扱われ、エディションごとの月の枠から先に数えます。人に結びつかない会社のエージェント（Enterprise agents）は枠が無く、最初の操作から課金されます。この記事は社員が自分の仕事に使う形だけを扱います。</p>
+<div class="tbl-wrap">
+  <table style="min-width:640px">
+    <tr><th>払う先</th><th>何に</th><th>値段（12月18日確認）</th></tr>
+    <tr><td>Anthropic</td><td>Team Standardの席（2〜150人）</td><td>年払いで1人月20ドル（日本からの表示は消費税10%込みで22ドル）。月払いは25ドル（表示27.50ドル）</td></tr>
+    <tr><td>Anthropic</td><td>Enterpriseの席</td><td>1人月20ドルと税、使った分をAPIの単価で。年払い、20席から</td></tr>
+    <tr><td>Salesforce</td><td>枠の中の操作</td><td>追加の料金なし。Enterprise・Unlimitedはライセンス1人あたり月500回を、組織で分け合う</td></tr>
+    <tr><td>Salesforce</td><td>枠を超えた標準の操作</td><td>1回2クレジット。日本の定価で1.2円（米国は0.01ドル）</td></tr>
+    <tr><td>Salesforce</td><td>枠を超えた高度な操作</td><td>1回20クレジット。日本の定価で12円（米国は0.10ドル）</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Claudeの料金ページ、Salesforceの発表「How Agents Will Work with Salesforce, and What It Will Cost」（12月2日）、Flex Creditsの料金表（12月2日更新）、Agentforceの料金ページ（日本：10万クレジット6万円）。円と、Teamの20ドル・25ドル（表示価格を1.1で割った額）はTechWorkerの計算</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-salesforce-houjin" data-pos="mid"></div>
+<p>標準の操作は、メタデータを含め、1つのオブジェクトの読み取り、作成、更新、削除です。高度な操作はそれ以外のすべてで、複数のオブジェクトにまたがる仕事、フローやApexを呼ぶ仕事、業務のAPIが当たります。Salesforceのヘルプはレポートを使う操作も高度の例に挙げています。枠で数えるのは依頼の回数でなく操作（エージェントアクション）の回数で、「パイプラインを更新して」のような1つの依頼でも数回の操作になることがあります。</p>
+<p>このほか、操作がAgentforceやData 360を使うと、そのクレジットも別に減ることがあります。エージェントの記録（Agent Tracing）を見るのにもFlex Creditsを使います。スキルの組ごとに、対応するSalesforceのライセンスも要ります。</p>
+<p>Salesforceの発表は、単純な更新でもレコードトリガーのフローやApexが動けば高度として数えると書いています。商談の更新でフローが動く組織では、Claudeからの更新の多くが高度な操作になり得ます。費用を見積もる前に、よく更新するオブジェクトにどんな自動処理が付いているかを確かめます。</p>
+<figure class="fig-inline"><a href="figs/claude-salesforce-houjin-waku.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-salesforce-houjin-waku-m.png" width="960" height="1779"><img src="figs/claude-salesforce-houjin-waku.png" alt="Salesforceのエディションごとに、ライセンス1人あたり1か月に含まれるエージェントアクションの数を比べた横棒の図。Max・Agentforce 1は12,500回、Core・Advancedは5,000回、Enterprise・Unlimitedは500回、Starter・Pro Suiteは200回。枠は組織で分け合い、超えた分はFlex Creditsで払う。課金は30日前の通知の後に始まる。Salesforce in Claudeの対象のエディションは別に確かめる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Salesforceの発表（12月2日）の表を横棒にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>Salesforceのライセンスが30人の会社で、その30人全員がEnterprise EditionでClaudeを使う場合を、料金ページの定価で計算すると次のとおりです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>1人の月の操作</th><th>30人の合計</th><th>枠（15,000回）を超えた分</th><th>超えた分の月額</th></tr>
+    <tr><td>200回</td><td>6,000回</td><td>0回</td><td>0円</td></tr>
+    <tr><td>500回</td><td>15,000回</td><td>0回</td><td>0円</td></tr>
+    <tr><td>800回</td><td>24,000回</td><td>9,000回</td><td>標準だけなら10,800円、高度だけなら108,000円</td></tr>
+  </table>
+</div>
+<p class="fig-cap">TechWorkerの計算。枠は500回×Salesforceのライセンス数（ここでは30人）。単価は日本の定価（1クレジット0.6円）。実際の単価は契約で決まります</p>
+<p>枠の大きさはClaudeを使う人数でなく、Salesforceのライセンスを持つ人の数で決まります。たとえばライセンスが100人で、そのうち30人がClaudeを使う会社なら、枠は5万回です。30人が1人月800回使っても合計2万4,000回で、枠を超えません。使わなかった枠は月末で消え、翌月には繰り越せません。</p>
+<p>Salesforceの発表は、SalesforceのMCPのベータで最もよく使った1,000社でも、典型的な利用者は月200回未満と書いています。この数で収まるなら、30人の合計は枠の4割ほどです。Claudeの席はTeam Standardの年払いなら30人で月600ドル（税抜）です。</p>
+<p>Salesforceの料金ページには、日本円の値段が税込みか税抜きかの記載は見つかりませんでした。為替や契約の割引で変わるので、稟議には定価と仮の利用量を分けて書きます。</p>
+
+<h2 id="settei">設定は、だれがどの順で進めますか？</h2>
+<p class="answer">Salesforceの管理者が先に有効にして鍵を作り、Claudeのオーナーがプラグインとコネクタを入れて配ります。最後に、社員がそれぞれ自分のSalesforceのアカウントでサインインします。</p>
+<ol>
+<li><strong>Salesforceの管理者が有効にします。</strong>設定のSalesforce Goで、Salesforce in Claudeのページを開き、オンにして利用規約に同意します。このときSalesforceのMCPサーバーが有効になり、権限セット（Claude Headless 360 App User）が作られます。有効にする人には、Customize ApplicationとView Setupの権限が要ります。</li>
+<li><strong>使う人に権限セットを付けます。</strong>使う人にはそれぞれ、Anthropicから買ったClaudeの席も要ります。</li>
+<li><strong>ClaudeをSalesforceにエージェントとして登録します。</strong>Headless Toolkit Appで登録し、出てきたコンシューマーキーとコンシューマーシークレットを、Claudeのオーナーへ安全な方法で渡します。Claudeのヘルプはパスワードと同じように扱うよう書いています。</li>
+<li><strong>Claudeのオーナーがプラグインとコネクタを入れます。</strong>プラグインのページで追加します。メンバーに出すのは、次のツールの制限が済んでからにします。サーバーのURL（本番の標準は https://api.salesforce.com/platform/mcp/v1/platform/headless）と、キーとシークレットを入れて接続します。Sandboxやマイドメインを使う会社は、URLをSalesforceの管理者に確かめます。</li>
+<li><strong>ツールの制限を決めてから、配り方を選びます。</strong>組織設定 ＞ プラグインで、デフォルトでインストール、インストール可能、必須の3つから選びます。Salesforceのヘルプは、営業の部署にだけ入れるようにグループで分ける方法も挙げています。</li>
+</ol>
+<p>Claude側の作業には、プライマリオーナーかオーナーの権限が要ります。Salesforceのコネクタはコネクタの一覧を検索しても出てきません。プラグインのページから入れるか、ヘルプにある直接のリンクを使います。</p>
+<p>手順1〜4はClaudeのヘルプの順、5のツールの制限はSalesforceのヘルプの順で書きました。Salesforceのヘルプはコネクタを先に入れる順で書いています。Anthropicの発表記事は、管理者がAgentExchangeで利用を申し込むと書いていますが、Claudeのヘルプの手順には出てきません。Salesforce Goの画面の日本語の表示は確かめていません。</p>
+
+<h2 id="seigen">配る前に、何を制限しますか？</h2>
+<p class="answer">Salesforceのコネクタの書き込みのツール（Dispatch）を、承認が必要（Needs Approval）の設定にします。読み取りだけにするなら拒否にします。組織設定の項目なので、そのコネクタを使う全員に効くと読めます。部署ごとに変える方法はヘルプに書かれていません。どのオブジェクトと項目に触れてよいかは、Salesforce側のスコープで絞ります。</p>
+<figure class="fig-inline"><a href="figs/claude-salesforce-houjin-dispatch.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-salesforce-houjin-dispatch-m.png" width="960" height="1805"><img src="figs/claude-salesforce-houjin-dispatch.png" alt="Salesforceのコネクタの書き込みのツールDispatchの3つの設定。Needs Approval（承認が必要）は、作成・更新の前に本人に確かめる推奨の設定。Always Allowed（常に許可）は、確認なしで作成・更新する。Deny（拒否）は、作成・更新ができず読み取りだけになる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Salesforceのヘルプにある3つの設定を並べました。画像を押すと拡大できます。</figcaption></figure>
+<p>Salesforceのヘルプは、ツールは既定では制限が無いので、一つずつ見直すよう書いています。どこまで任せるかを決めるときは、読み取りだけ（Dispatchを拒否）から考えるよう勧めています。Anthropicの発表記事は、既定ではClaudeが変更の前に本人へ承認を求めると書いていて、書き方が違います。配る前に、自社の組織設定の画面でそれぞれの設定を確かめます。設定する場所はClaudeの組織設定 ＞ コネクタにあるSalesforceのコネクタです。</p>
+<div class="tbl-wrap">
+  <table style="min-width:600px">
+    <tr><th>ツール</th><th>役目</th><th>ヘルプが勧める設定</th></tr>
+    <tr><td>Dispatch</td><td>レコードの作成と更新</td><td>承認が必要（推奨）。読み取りだけなら拒否</td></tr>
+    <tr><td>Dispatch（Read-Only）</td><td>データの読み取り</td><td>承認が必要か常に許可</td></tr>
+    <tr><td>Discover・Describe</td><td>使えるスキルや手順を探して読む</td><td>承認が必要か常に許可</td></tr>
+    <tr><td>Display Widget</td><td>ヘルプに役目の記載なし</td><td>承認が必要か常に許可（拒否にするとAgentforce Gridへ結果を送れない）</td></tr>
+  </table>
+</div>
+<p class="fig-cap">出典：Salesforceヘルプ「Set Tool Restrictions for Salesforce in Claude」（12月18日確認）</p>
+<p>ツールの制限のほかに、管理者が気をつける点が4つあります。</p>
+<ul>
+<li><strong>社員の「常に許可」：</strong>社員がツールに「常に許可」を選ぶと、その後はどのスキルや依頼でも、Claudeは確かめずに変更します。管理者の設定で社員の「常に許可」を止められるかは、ヘルプに書かれていません。社内の決まりで、書き込みのツールには選ばないよう伝えます。</li>
+<li><strong>削除：</strong>Claudeに削除させないなら、Salesforce側のスコープでDeleteを止めます。ただしToDo、行動、設定のオブジェクトはスコープの対象外で、本人の権限があれば消せます。</li>
+<li><strong>メールの自動送信：</strong>ケイデンスを有効にすると、その中の自動送信のメールの手順は、登録された全員に確認なしで送られます。</li>
+<li><strong>つなげる人：</strong>Claudeを登録するときに権限セットを選ぶと、それを持つ人だけがつなげます。選ばないと、組織のだれでもつなげます。</li>
+</ul>
+<p>データの扱いも確かめます。Salesforceのヘルプは、データがMCPの接続を通ってAnthropicに届いた後の扱いは、Salesforceの契約ではなく、自社とAnthropicの契約で決まると書いています。Anthropicの発表記事はTeamとEnterpriseについて、既定で会社のデータをモデルの学習に使わないと書いています。Salesforceのヘルプは、MCPでアクセスしたSalesforceのデータや業務の仕組みを、Anthropicが許可なく使うことは認められていないとも書いています。利用はSalesforceの「Order Form Supplement for AIforce Software」の条件に従うとヘルプにあるので、法務の確認に回します。</p>
+<p>止めるときは、特定の人なら権限セットを外し、全員ならHeadless Toolkit AppでClaudeのエージェントを無効にします。</p>
+<p>Claudeのコネクタの書き込みを承認制にする考え方は、<a href="claude-microsoft-365-write-tools.html">ClaudeのMicrosoft 365コネクタの書き込み</a>でも同じ形で整理しています。</p>
+
+<h2 id="beta">ベータを使っていた会社は、何をしますか？</h2>
+<p class="answer">新しい接続を一から設定し直します。ベータの設定は引き継がれず、ベータの接続は2027年3月8日に止まります（Claudeのドキュメント）。Salesforceの発表も、今の接続は3月初めまで動くと書いています。</p>
+<ul>
+<li>上の手順の1〜5をもう一度行います。ツールの制限も引き継がれないので、社員がサインインする前に設定し直します。</li>
+<li>社員に、新しいプラグインを入れてサインインし、ベータのコネクタを切るよう伝えます。</li>
+<li>ベータのプラグインを使う定期実行のタスク、Slack、プロジェクト、エージェントの設定は、新しいプラグインを足す必要があることがあります。</li>
+<li>Salesforceのデータを読む保存済みのアーティファクトは、ベータのコネクタを外すと読み込めなくなることがあります。</li>
+<li>全員が移ったら、Sales Cloudのベータのプラグインと、Salesforce - Betaのコネクタを消します。</li>
+</ul>
+<p>Salesforceのヘルプは、利用者が作ったスキルは移った後も使えると書いています。新しいベータの設定はもう受け付けていません。</p>
+
+<h2 id="kimeru">使い始める前に、何を決めればよいですか？</h2>
+<p class="answer">契約の確認、費用の見積もり、書き込みの範囲、配る部署、社員への案内の5つです。順番はTechWorkerの提案です。</p>
+<ol>
+<li><strong>契約を確かめます。</strong>ClaudeがTeamならSalesforceの担当営業に使えるかを確かめます。BedrockやVertex AIだけでClaudeを使っている会社は、Salesforceのヘルプでは今は使えないとされているので、Claude Desktopのサードパーティ向けの手順が当てはまるかを両社に確かめます。</li>
+<li><strong>費用を見積もります。</strong>Claudeを使う人数×月の操作の回数を仮に置き、Salesforceのライセンス数×エディションの枠と比べます。よく更新するオブジェクトにフローやApexが付いていれば、高度な操作として計算します。</li>
+<li><strong>書き込みの範囲を決めます。</strong>Dispatchを承認が必要にし、削除をスコープで止めます。書き込みの範囲はツールの制限では部署ごとに分けられません。プラグインを配るグループや登録時の権限セットで分けられるのは、使える人だけです。部署で書き込みの範囲を変えるなら、Salesforce側の各ユーザーの権限で分けます（Claudeはその人の権限しか使えません）。</li>
+<li><strong>配る部署を決めます。</strong>営業の1チームに入れて2〜4週間ほど（目安）試し、操作の回数と困った点を見てから広げます。</li>
+<li><strong>社員に伝えます。</strong>次の文は、3でDispatchを承認が必要にした場合の例です。もとに直して使えます。</li>
+</ol>
+<blockquote><p>○月○日から、ClaudeでSalesforceのプラグインが使えます。ClaudeのプラグインからSalesforceを追加し、自分のSalesforceのアカウントでサインインしてください。Claudeが見られるのは、あなたがSalesforceで見られる範囲だけです。Claudeが商談や取引先を更新する前に確認が出るので、中身を読んでから許可してください。書き込みのツールには「常に許可」を選ばないでください。ケイデンスを有効にすると、自動送信のメールは登録した全員に確認なしで送られます。</p></blockquote>
+<p>Salesforce側のイベントログファイルブラウザで、操作の一部を見られます。ただしヘルプは、ログに標準と高度の区別が無く、料金の計算には使えないと書いています。課金が始まるまでは、Agent Tracing（ベータ）でも登録したエージェントの動きを見られます（見るのにFlex Creditsを使います）。Digital Walletでの表示は、あとで使えるようになるとヘルプは書いています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">ClaudeのTeamプランで使えますか？</div><p class="a">Claudeの変更履歴とヘルプは、TeamとEnterpriseで使えると書いています。一方でSalesforceのヘルプは、設定の各ページにClaude Enterpriseが必要と書いています（12月18日確認）。Teamで始めるなら、Salesforceの担当営業に確かめてから決めます。</p></div>
+<div class="faq"><div class="q">Salesforceの料金は追加でかかりますか？</div><p class="a">操作の課金は今はかかりません。Salesforceは他社のAIエージェントからの操作の課金を始める30日前までに書面で知らせると発表しています。始まった後は、Enterprise・Unlimitedならライセンス1人あたり月500回の枠を組織で分け合い、超えた分をFlex Creditsで払います。ただし本番の組織で有効にするにはFlex Creditsが要り、操作がAgentforceやData 360を使うと、そのクレジットも減ることがあります。</p></div>
+<div class="faq"><div class="q">Claudeは、社員が見られないSalesforceのデータも読みますか？</div><p class="a">読みません。Claudeは社員それぞれのSalesforceのアカウントで入り、その人の今の権限で見られる範囲だけを使います。Salesforce側のスコープで、触れてよいオブジェクトと項目をさらに絞れます。</p></div>
+<div class="faq"><div class="q">Amazon BedrockやGoogle CloudのVertex AIで使っているClaudeでも使えますか？</div><p class="a">Salesforceのヘルプは、Bedrock・Vertex AIのような他社のクラウドだけでClaudeを使う会社は、今は使えないと書いています。一方でClaudeのドキュメントには、BedrockやVertex AIなどで動かすClaude Desktopにプラグインを入れる手順があります。2つの関係は資料から読み取れないので、両社に確かめます。</p></div>
+<div class="faq"><div class="q">ベータの接続はいつまで使えますか？</div><p class="a">Claudeのドキュメントは2027年3月8日に止まると書き、Salesforceの発表は3月初めまで動くと書いています。ベータの設定は新しい接続に引き継がれないので、それまでに設定し直し、社員に新しいプラグインへ移ってもらいます。新しいベータの設定はもう受け付けていません。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">Salesforceの管理者とClaudeのオーナーで30分ほど集まり、契約の条件、Flex Creditsの有無、書き込みの範囲を確かめることから始めます。</p>
+<p>営業の人数と使い方から、Claudeの席の費用を稟議に書くなら、TechWorkerのClaudeの費用試算シートをお送りしています。人数と1人あたりの利用量を入れると、Team・Enterprise・API従量の月額と年額が出ます。Salesforceの操作の費用は、上の表の計算を足して使えます。Claudeを営業の仕事で使い続けるための研修のご相談も受けています。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-salesforce-houjin" data-pos="end"></div>
+<p data-rel-links>ChatGPTの側の営業向けの仕組みは、<a href="chatgpt-for-sales-toha.html">ChatGPT for Salesとは</a>で料金と管理者の設定をまとめています。Enterpriseの席と使った分の費用の計算は、<a href="claude-enterprise-juryo-kakin.html">Claude Enterpriseの従量課金</a>で試算しています。</p>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月18日。対象、手順、ツールの制限、ベータからの移行は、Claudeの変更履歴とヘルプ（英語版・日本語版）、Salesforceのヘルプ（英語版）、Claudeのドキュメント（Claude Desktopのサードパーティ向けの配り方）で確かめました。費用はSalesforceの発表（12月2日）、Flex Creditsの料金表（12月2日更新）、Agentforceの料金ページ（米国・日本）、Claudeの料金ページの定価です。円の単価と30人の計算はTechWorkerの計算で、操作の回数は仮の値です。発表は探す（Discover）と調べる（Describe）の呼び出しを、通常の公正利用の範囲なら数えないと書き、ヘルプはエージェントの要求をすべて数えると書いていて、書き方が違います。発表は、失敗した要求は数えないとも書いています。TechWorkerはSalesforceを使っておらず、プラグイン、Salesforce Go、Headless Toolkit Appの画面は見ていません。ClaudeのTeamで使えるか、Salesforceの日本の契約で課金がいつ始まるかは、両社の担当に確かめる必要があります。</p>
+<ol class="source-list"><li><a href="https://claude.com/changelog/salesforce-in-claude-is-generally-available" target="_blank" rel="noopener noreferrer">Claude 変更履歴：Salesforce in Claude is now generally available（2026年12月15日）</a></li><li><a href="https://claude.com/resources/articles/salesforce-in-claude" target="_blank" rel="noopener noreferrer">Anthropic：Bringing Salesforce into Claude（2026年12月15日更新）</a></li><li><a href="https://claude.com/changelog/salesforce-in-claude-beta" target="_blank" rel="noopener noreferrer">Claude 変更履歴：Salesforce in Claude（ベータ、2026年9月15日）</a></li><li><a href="https://claude.com/docs/third-party/claude-desktop/connectors-salesforce" target="_blank" rel="noopener noreferrer">Claude Docs：Connect to Salesforce（Claude Desktop のサードパーティ向けの配り方）</a></li><li><a href="https://support.claude.com/en/articles/16952184" target="_blank" rel="noopener noreferrer">Claude Help Center：Set up Salesforce in Claude for your organization</a></li><li><a href="https://support.claude.com/ja/articles/16952184" target="_blank" rel="noopener noreferrer">Claudeヘルプセンター：組織向けに Claude で Salesforce をセットアップする（日本語版）</a></li><li><a href="https://support.claude.com/ja/articles/16952186" target="_blank" rel="noopener noreferrer">Claudeヘルプセンター：Claude で Salesforce を使用する（日本語版）</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.set_up_salesforce_in_claude.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Set Up Salesforce in Claude</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.set_tool_restrictions.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Set Tool Restrictions for Salesforce in Claude</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.security_permissions_and_data_handling.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Security, Permissions, and Data Handling for Salesforce in Claude</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_meter_third_party_agents.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：How Third-Party Agents Are Metered</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.turn_on_salesforce_in_claude.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Turn On Salesforce in Claude</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.roll_out_the_plugin.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Connect Claude and Roll Out the Plugin</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.headless_toolkit_app_org_prep.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Prepare Your Org</a></li><li><a href="https://help.salesforce.com/s/articleView?id=platform.aif_billing.htm&amp;type=5" target="_blank" rel="noopener noreferrer">Salesforce Help：Billing Considerations</a></li><li><a href="https://www.salesforce.com/news/stories/agents-pricing-packaging-update/" target="_blank" rel="noopener noreferrer">Salesforce：How Agents Will Work with Salesforce, and What It Will Cost（2026年12月2日）</a></li><li><a href="https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf" target="_blank" rel="noopener noreferrer">Salesforce：Flex Credits Rate Card（2026年12月2日更新）</a></li><li><a href="https://www.salesforce.com/jp/agentforce/pricing/" target="_blank" rel="noopener noreferrer">Salesforce：Agentforceの料金（日本）</a></li><li><a href="https://www.salesforce.com/jp/products/foundations/" target="_blank" rel="noopener noreferrer">Salesforce：Salesforce Foundations（日本）</a></li><li><a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Claude：料金ページ</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>営業がClaudeとSalesforceを確かめながら使える研修を作ります。</h3>
+    <p>受講者の実際の営業の仕事1本を題材に、商談の準備や更新をClaudeに頼む手順と、書き込む前に中身を確かめる手順を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-salesforce-houjin&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-microsoft-365-write-tools.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">ClaudeのMicrosoft 365コネクタの書き込み｜12月9日の既定の変更と、管理者が先に決める設定【2026年12月】</div></a>
+    <a href="chatgpt-for-sales-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">ChatGPT for Salesとは｜営業のCRM連携と常時稼働のdots、料金と管理者の設定</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、AnthropicおよびSalesforceとの提携・後援・承認を受けたものではありません。Claude、Claude CoworkはAnthropic PBCの商標です。Salesforce、Agentforce、Flex Creditsは Salesforce, Inc. の商標です。そのほかの製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>

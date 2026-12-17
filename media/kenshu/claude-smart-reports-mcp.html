@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】 — TechWorker</title>
+<meta name="description" content="Claude EnterpriseのSmart Reports MCPが12月17日にベータで出ました。管理者がチャットで自社の使われ方と定価の支出を聞けます。既定はオフ、データ感度の既定は中で、除外グループは過去分を戻せません。オンにする前に決める5つを公式ヘルプで整理します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-smart-reports-mcp">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】">
+<meta property="og:description" content="Claude EnterpriseのSmart Reports MCPが12月17日にベータで出ました。管理者がチャットで自社の使われ方と定価の支出を聞けます。既定はオフ、データ感度の既定は中で、除外グループは過去分を戻せません。オンにする前に決める5つを公式ヘルプで整理します。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-smart-reports-mcp.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-smart-reports-mcp">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-smart-reports-mcp.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】", "description": "Claude EnterpriseのSmart Reports MCPが12月17日にベータで出ました。管理者がチャットで自社の使われ方と定価の支出を聞けます。既定はオフ、データ感度の既定は中で、除外グループは過去分を戻せません。オンにする前に決める5つを公式ヘルプで整理します。", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "image": "https://techworker.co.jp/media/kenshu/covers/claude-smart-reports-mcp.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-smart-reports-mcp", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/changelog/smart-reports-mcp", "https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp", "https://support.claude.com/ja/articles/19100238", "https://support.claude.com/en/articles/16893491-get-started-with-smart-reports"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Smart Reports MCPとは", "item": "https://techworker.co.jp/media/kenshu/claude-smart-reports-mcp"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Smart Reports MCPに追加の料金はかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "かかりません。使用データについての質問は追加の料金なしで使え、そのチャットはほかのチャットと同じく利用量に数えます。答えの支出は定価で、組織の割引は入りません。"}}, {"@type": "Question", "name": "ClaudeのTeamプランで使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。ヘルプと変更履歴は、対象をClaude Enterpriseのうちの対象の組織と書いています（12月18日の時点、ベータ）。HIPAAの設定をした（過去を含む）組織、CMEKの組織、K-12・FERPAの条件の組織、ハイブリッドの構成の組織も使えません。"}}, {"@type": "Question", "name": "社員の会話の全文を読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "全文は返りません。答えに会話の全文は入りません。データ感度を高にして帰属を許すと、1つずつのセッションについての質問にClaudeが答えますが、そのときも全文は返りません。ヘルプは個人の成果の評価や雇用の判断に使うべきではないと書いています。"}}, {"@type": "Question", "name": "Claude Coworkやプロジェクトの中で使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。使用データについて聞けるのは通常のチャットだけで、プロジェクト、共有チャット、音声の会話、スケジュール済みタスク、Claude Cowork、Claude Codeでは使えません。"}}, {"@type": "Question", "name": "答えの数が、分析（Analytics）の数と合わないのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "除外グループ、制限されたトピックのセッション、直近の数日が答えから外れるからです。そのため少なくなることがよくあります。3日間動きのなかったセッションに戻ると新しいセッションとして数えるので、セッションの数は多くなることもあります。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Smart Reports MCPとは</nav>
+  <img class="art-hero-cover" src="covers/claude-smart-reports-mcp.png" alt="Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>Smart Reports MCPとは｜Claude Enterpriseの使われ方をチャットで聞く設定と除外グループ【2026年12月】</h1>
+  <p class="dek">Smart Reports MCPは、Claude Enterpriseの管理者が、自社のClaudeの使われ方をふだんのチャットで聞ける機能です。12月18日に確かめたClaudeの変更履歴とヘルプで、聞けること、使えない組織、スマートレポートとの違い、オンにする前に決めることをまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.18</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">Smart Reports MCPでは、何を聞けますか？</a>
+      <a href="#taisho">どの会社で使えますか？</a>
+      <a href="#chigai">スマートレポートとは、何が違いますか？</a>
+      <a href="#kando">データ感度は、どれを選べばよいですか？</a>
+      <a href="#jogai">除外グループは、どう決めますか？</a>
+      <a href="#seigen">答えから外れるのは、どんなセッションですか？</a>
+      <a href="#settei">設定は、だれがどの順で進めますか？</a>
+      <a href="#kimeru">使い始める前に、何を決めればよいですか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Smart Reports MCPは、Claude Enterpriseの管理者が、ふだんのチャットで自社のClaudeの使われ方を聞ける機能です。2026年12月17日にベータで出ました。CRMのようなコネクタのデータと答えを見比べることもできます。</p>
+<ul>
+<li><strong>既定はオフで、2段階でオンにします。</strong>オーナーが組織でオンにし、使う人がそれぞれ自分の設定でオンにします。質問に追加の料金はかからず、ほかのチャットと同じく利用量に数えます。</li>
+<li><strong>答えの細かさはデータ感度の3段で決まります。</strong>既定は中で、会話から作ったラベルまでを答えに使います。高にして、オーナーが個人への帰属も許すと、1つずつのセッションについての質問にも答えます。</li>
+<li><strong>除外は過去のセッションについて取り消せません。</strong>あとでグループを除外から外しても、過去のセッションは答えに戻りません。使う人、除外するグループ、データ感度は、オンにする前に決めます。</li>
+</ul>
+<p>2026年12月18日に、Claudeの変更履歴、ヘルプ「Get started with Smart Reports MCP」（英語版と日本語版）、ヘルプ「Get started with smart reports」を読んでまとめました。TechWorkerはこの機能を試していません。画面の項目名は日本語のヘルプから取り、役割の名前は英語の表記に日本語のヘルプの名前を添えました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Admins on Claude Enterprise can now ask Claude in a regular chat how their organization uses it, and compare the answers with data from their own connectors, like a CRM.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Claude Enterpriseの管理者は、組織でのClaudeの使われ方をふだんのチャットでClaudeに聞き、その答えをCRMのような自社のコネクタのデータと見比べられるようになりました。</p><footer>出典：<a href="https://claude.com/changelog/smart-reports-mcp" target="_blank" rel="noopener noreferrer">Claude 変更履歴「Smart Reports MCP is now available in beta」</a>（2026年12月17日、12月18日確認）</footer></blockquote>
+<figure class="fig-inline"><a href="figs/claude-smart-reports-mcp-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-smart-reports-mcp-yoten-m.png" width="960" height="1830"><img src="figs/claude-smart-reports-mcp-yoten.png" alt="Smart Reports MCPの要点3つ。1つ目、チャットで利用状況を聞け、CRMなどのデータと見比べられる。2つ目、既定はオフで、オーナーがオンにし、使う人も自分でオンにする。3つ目、除外グループは過去のセッションを元に戻せない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claudeの変更履歴とヘルプから、要点を3つに絞りました。</figcaption></figure>
+
+<h2 id="toha">Smart Reports MCPでは、何を聞けますか？</h2>
+<p class="answer">自社のClaudeの使われ方を、ふだんのチャットで聞けます。Claudeは組織の各セッションにラベルを付け、そのラベルと使用記録から答えます。</p>
+<p>セッションは1つのチャット、1つのCoworkのタスク、1つのClaude Codeのセッションのことです。ラベルはどんな種類の仕事だったか、本人が必要な物を得られたか、などを表します。ヘルプの例では、営業の人がClaudeで顧客への提案書を書くと、Claudeはそのセッションに営業の仕事というラベルを付けることがあり、提案書ができていれば「完了」のラベルも付けることがあります。あとで「営業チームはClaudeを何に使っていますか？」と聞くと、このセッションも答えに入ります。</p>
+<p>Smart Reports MCPはClaudeに読み取り専用のツールを4つ渡します。質問を自分の言葉で書けば、どのツールを使うかはClaudeが選びます。</p>
+<table>
+<thead><tr><th>ツール（日本語のヘルプの名前）</th><th>すること</th><th>要るデータ感度</th></tr></thead>
+<tbody>
+<tr><td>スコープを取得（Get scope）</td><td>質問できる製品、期間、グループを確かめる</td><td>低</td></tr>
+<tr><td>ファセットをリスト表示（List facets）</td><td>使えるラベルとセッションの情報を確かめる</td><td>低</td></tr>
+<tr><td>ファセットを集計（Aggregate facets）</td><td>セッション、人、支出を数える。数のもとになったセッションのIDも出せる</td><td>低：数、支出、セッションの情報ごとの内訳。IDはオーナーが帰属を許したときだけ<br>中：会話から作ったラベルごとの内訳</td></tr>
+<tr><td>セッションに質問（Ask sessions）</td><td>1つずつのセッションを読み、それぞれについて質問に答える。全文は返さない</td><td>高</td></tr>
+</tbody>
+</table>
+<p>使用データが出るまでには数日かかることがあり、オンにする前の期間のデータは、そろわないことがあります。支出は定価で表示されます。組織の割引は入らないので、請求額とは違うことがあります。会話の全文と、制限されたトピックだとClaudeが判断したセッションは、答えに入りません。</p>
+
+<h2 id="taisho">どの会社で使えますか？</h2>
+<p class="answer">Claude Enterpriseのうち、対象になる組織がベータで使えます。既定はオフです。</p>
+<p>次の組織は使えません。</p>
+<ul>
+<li>今か過去にHIPAAの設定をした組織</li>
+<li>顧客管理の暗号鍵（CMEK）を使う組織</li>
+<li>K-12またはFERPAの条件の組織</li>
+<li>ハイブリッドの構成で使っている組織</li>
+</ul>
+<p>Claude Codeでゼロデータ保持（ZDR）を使っている組織は使えますが、答えにClaude Codeは入りません。</p>
+<p>使える場所は通常のチャットだけです。プロジェクト、共有チャット、音声の会話、スケジュール済みタスク、Claude Cowork、Claude Codeでは使えません。iPhoneとAndroidのアプリでは、バージョン1.261102以降が要ります。使用データについての質問に追加の料金はかからず、そのチャットはほかのチャットと同じく利用量に数えます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Usage data is available only in regular chats. It isn't available in projects, shared chats, voice conversations, scheduled tasks, Claude Cowork, or Claude Code.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>使用データは通常のチャットでだけ使えます。プロジェクト、共有チャット、音声の会話、スケジュール済みタスク、Claude Cowork、Claude Codeでは使えません。</p><footer>出典：<a href="https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp" target="_blank" rel="noopener noreferrer">Claude Help Center「Get started with Smart Reports MCP」</a>（2026年12月18日確認）</footer></blockquote>
+
+<h2 id="chigai">スマートレポートとは、何が違いますか？</h2>
+<p class="answer">スマートレポートは範囲を決めて作る報告書で、Smart Reports MCPはチャットでその都度聞く仕組みです。使える人と、使えない組織の条件も違います。</p>
+<table>
+<thead><tr><th>項目</th><th>スマートレポート</th><th>Smart Reports MCP</th></tr></thead>
+<tbody>
+<tr><td>使い方</td><td>範囲を選んで報告書を作る</td><td>チャットで質問する</td></tr>
+<tr><td>範囲の決め方</td><td>チーム、直近28日までの期間、製品、分析の焦点、独自の質問を選ぶ</td><td>Claudeが、質問できる製品・期間・グループをツールで確かめる。期間の上限はヘルプに記載なし。直近の数日は答えに入らない</td></tr>
+<tr><td>費用</td><td>組織で月10件まで無料（順番待ちと実行中も数え、失敗は数えない）。上限に達すると新しい報告書は作れず、翌月1日に戻る</td><td>追加の料金なし。チャットの利用量に数える</td></tr>
+<tr><td>答えのもと</td><td>範囲の中の会話のサンプルを読む</td><td>各セッションのラベルと使用記録</td></tr>
+<tr><td>使える人</td><td>Primary Owner、Owner、Admin、分析の閲覧の権限を持つカスタムの役割。部門長などに委任もできる</td><td>Owner、Admin、分析の権限を持つカスタムの役割。スマートレポートの委任を受けた人は使えない</td></tr>
+<tr><td>使えない組織</td><td>CMEK、HIPAAの設定、自社のクラウドで推論するハイブリッドの構成</td><td>今か過去のHIPAAの設定、CMEK、K-12・FERPAの条件、ハイブリッドの構成</td></tr>
+<tr><td>ほかのデータとの見比べ</td><td>ヘルプに記載なし</td><td>CRMなどのコネクタのデータと見比べられる</td></tr>
+</tbody>
+</table>
+<p>使えない組織の書き方を比べると、Smart Reports MCPのヘルプには、過去のHIPAAの設定とK-12・FERPAの条件が載っています。スマートレポートのヘルプには、この2つの記載がありません。当てはまる会社はスマートレポートを使えていても、Smart Reports MCPを使えるかをAnthropicの営業担当に確かめます。</p>
+<p>制限されたトピックのセッションの扱いも違います。スマートレポートはこうしたセッションを全体の集計にだけ使い、要約は付けません。Smart Reports MCPはすべての数から外します。もう一つ、除外グループの設定は両方に効きます。除外したグループのセッションは、新しいスマートレポートからも外れます。</p>
+<figure class="fig-inline"><a href="figs/claude-smart-reports-mcp-chigai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-smart-reports-mcp-chigai-m.png" width="960" height="1637"><img src="figs/claude-smart-reports-mcp-chigai.png" alt="スマートレポートとSmart Reports MCPの比較。スマートレポートは決めた範囲のレポートで、チーム・最大28日・製品を選び、組織で月10件まで無料、会話のサンプルを読んで書く。Smart Reports MCPはチャットで質問し、通常のチャットでだけ使え、質問への追加料金は無く、ラベルと使用記録から答える。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claudeのヘルプ2本から、違いを並べました。</figcaption></figure>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-smart-reports-mcp" data-pos="mid"></div>
+
+<h2 id="kando">データ感度は、どれを選べばよいですか？</h2>
+<p class="answer">TechWorkerは既定の中で始め、1つずつのセッションを読む理由ができたときだけ高に上げることをおすすめします。データ感度は質問するすべての人に同じように効きます。</p>
+<table>
+<thead><tr><th>データ感度</th><th>Claudeが答えに使える物</th><th>質問の例</th></tr></thead>
+<tbody>
+<tr><td>低</td><td>費用、モデル、ツール、コネクタなどのセッションの情報</td><td>オンにしてから今までに、どのコネクタがいくつのセッションで使われましたか？</td></tr>
+<tr><td>中（既定）</td><td>低に加えて、会話から作ったラベル</td><td>必要な物を得られなかったセッションが多いのは、どの種類の仕事ですか？</td></tr>
+<tr><td>高</td><td>中に加えて、1つずつのセッションについての自由な質問への答え</td><td>最近のClaude Codeのセッション10個を一覧にして、それぞれ何で作業が止まったかを聞いて（ヘルプの例）</td></tr>
+</tbody>
+</table>
+<p>質問の例は、高の行だけがヘルプの例で、ほかはTechWorkerが作りました。</p>
+<p>高で1つずつのセッションに質問するには、オーナーがデータ感度を高にし、組織設定 ＞ 機能で「個別の組織メンバーへの帰属を許可」もオンにします。そのうえで、答えに出たセッションをIDで一覧にし、1回の質問で50個までのセッションについて、それぞれの答えを受け取れます。データ感度を変えても、Claudeがラベルを付けるセッションと、スマートレポートの中身は変わりません。</p>
+<p>中から始めるのをすすめる理由は、ヘルプがこの機能を個人の成果の評価や雇用の判断に使うべきではないと書いているからです。高と帰属の許可をそろえると、セッションをIDで指して質問できます。切り替えの名前からは人とのひも付けも許す設定と読めるので、何のために使うかを決めてから上げます。この切り替えは既定でオフです。スマートレポートでは、オフなら名前は常に「User」と表示され、セッションのIDも隠れます。オンにしても表示は「User」のままで、見る人が名前を表示する操作をすると、その操作が記録されます。</p>
+<figure class="fig-inline"><a href="figs/claude-smart-reports-mcp-kando.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-smart-reports-mcp-kando-m.png" width="960" height="1889"><img src="figs/claude-smart-reports-mcp-kando.png" alt="データ感度の3段。低は費用・モデル・ツール・コネクタなどの使い方の記録。中は既定で、仕事の種類や必要な物を得られたかなど会話から作ったラベルが加わる。高は1つずつのセッションへの答えが加わり、個人への帰属の許可も要るが、全文は返さない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claudeのヘルプのデータ感度の表を図にしました。</figcaption></figure>
+
+<h2 id="jogai">除外グループは、どう決めますか？</h2>
+<p class="answer">ラベルを付けたくない人のいるグループだけを選びます。除外したグループの過去のセッションは、あとで除外を解いても元に戻りません。</p>
+<p>除外したグループの人のセッションには、Claudeがラベルを付けなくなり、新しい答えからも外れます。数分で新しい答えに反映されます。どの期間の過去のセッションが戻らないかまでは、ヘルプに書かれていません。ただし支出や席の数のような組織全体の合計には、除外したグループの人も入ります。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Claude stops labeling their members' sessions and leaves them out of new answers. You can't undo this for past sessions, even if you remove the group later.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>Claudeはそのグループの人のセッションにラベルを付けなくなり、新しい答えから外します。あとでグループを外しても、過去のセッションについては元に戻せません。</p><footer>出典：<a href="https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp" target="_blank" rel="noopener noreferrer">Claude Help Center「Get started with Smart Reports MCP」</a>（2026年12月18日確認）</footer></blockquote>
+<p>どのグループを除外するかを考えるとき、ヘルプの次の一文が手がかりになります。制限されたトピック（次の節）でも、仕事としてその題材を扱う作業は制限されません。ヘルプの例は顧客のための法律の調べ物です。人事がハラスメントの申し立てに対応する作業が、制限される題材と制限されない作業のどちらに入るかは、ヘルプに書かれていません。判定はClaudeがセッションごとに行い、間違えることもあります。そこでTechWorkerは、ラベルを付けられたくない仕事のグループがあるときは、判定に任せずに除外を検討することをすすめます。元に戻せないので、外す理由を言えるグループだけにします。</p>
+
+<h2 id="seigen">答えから外れるのは、どんなセッションですか？</h2>
+<p class="answer">制限されたトピックだとClaudeが判断したセッションは、すべての数から外れ、一覧にも出ず、質問もできません。この確認はオフにできません。</p>
+<p>Claudeはラベルを付ける前に、セッションが次の題材かどうかを確かめます。</p>
+<ul>
+<li>守られるべき属性：人種、民族、出身国、宗教、性自認、年齢、障害、移民としての立場</li>
+<li>健康と医療：心身の健康、妊娠、病気の休み、薬、治療、薬物などの使用</li>
+<li>労働組合の活動：組合づくり、団体交渉、給与や働く条件についての同僚どうしの話</li>
+<li>ハラスメント、内部通報、法律：ハラスメントや差別の申し立て、内部通報、職場についての法的に秘匿される内容</li>
+<li>政治と宗教の考え：その人の政治や宗教の考えや活動</li>
+<li>私生活：家族、人間関係、個人のお金、個人の法的な問題、そのほか仕事の外の生活</li>
+<li>人についての気持ち：特定の人への気持ち、その人の士気</li>
+</ul>
+<p>ヘルプは、Claudeは間違えることがあり、まだラベルの付いていないセッションは合計に入ると書いています。顧客のための法律の調べ物のように、仕事としてこれらの題材を扱うものは制限されません。</p>
+<p>答えの数はClaudeの管理画面の分析（Analytics）の数と合わないことがあります。除外グループ、制限されたトピックのセッション、直近の数日は答えから外れるので、分析の数より少なくなることがよくあります。反対にセッションの数は多くなることがあり、3日間動きのなかったセッションに戻ると、新しいセッションとして数えます。</p>
+
+<h2 id="settei">設定は、だれがどの順で進めますか？</h2>
+<p class="answer">オーナーが組織でオンにし、そのあとで使う人がそれぞれ自分の設定でオンにします。オンにしてから使用データが出るまで、数日かかることがあります。オンにする前の期間のデータは、そろわないことがあります。オーナーが設定をオフにすると、Claudeは使用データについての質問に答えられなくなります。</p>
+<p>次の順は、ヘルプの節をTechWorkerがつなげた順です。オンにした時点でラベル付けが始まるか、除外グループをオンにする前に設定できるかは、ヘルプに書かれていません。</p>
+<ol>
+<li>オーナーが組織設定 ＞ 機能の分析のセクションで「Smart Reports MCP」をオンにします（変更履歴は、組織設定 ＞ 組織 ＞ 機能 ＞ 分析と書いています）。反映まで最大2分かかります。</li>
+<li>同じ場所でデータ感度を低、中、高から選びます。既定は中です。</li>
+<li>除外するグループがあれば、分析のセクションの除外グループで「管理」を押し、グループを選んで「保存」を押します。</li>
+<li>1つずつのセッションに質問させるなら、データ感度を高にし、「個別の組織メンバーへの帰属を許可」をオンにします。</li>
+<li>使う人が設定 ＞ 機能の「詳細」で「Smart Reports MCP」をオンにします。反映まで最大5分かかります。</li>
+<li>新しいチャットで質問します。Claudeが組織の使用データを使う許可を求めたら、中身を見て「今回のみ許可」を押します。</li>
+</ol>
+<table>
+<thead><tr><th>役割</th><th>質問</th><th>グループ・部門・コストセンター・役割ごとの内訳</th><th>組織でオン・オフ</th></tr></thead>
+<tbody>
+<tr><td>Primary Owner（プライマリ所有者）、Owner（所有者）、オーナーの権限を持つカスタムの役割</td><td>できる</td><td>できる</td><td>できる</td></tr>
+<tr><td>Admin（管理者）</td><td>できる</td><td>表では空欄</td><td>できない</td></tr>
+<tr><td>分析の権限を持つカスタムの役割</td><td>できる</td><td>IDとアクセスの閲覧の権限があるときだけ</td><td>できない</td></tr>
+<tr><td>そのほかの人（スマートレポートの委任を受けた人を含む）</td><td>できない</td><td>－</td><td>－</td></tr>
+</tbody>
+</table>
+<p>Adminの内訳の「表では空欄」は、ヘルプの表でチェックの印が付いていない所で、できないと明記されているわけではありません。組織でオンにできるのは、Owner、Primary Owner、オーナーの権限を持つカスタムの役割です。グループごとの内訳が出せないと言われたら、IDとアクセスの閲覧の権限をオーナーに頼みます。</p>
+
+<h2 id="kimeru">使い始める前に、何を決めればよいですか？</h2>
+<p class="answer">使う人、除外するグループ、データ感度、個人への帰属、社員への知らせ方の5つを、オンにする前に決めます。順番はTechWorkerの提案です。</p>
+<ol>
+<li>使う人を決めます。質問できるのはOwner、Admin、分析の権限を持つカスタムの役割です。部署ごとの内訳はOwnerなら出せ、分析の権限だけのカスタムの役割には、IDとアクセスの閲覧の権限も要ります。</li>
+<li>除外するグループを決めます。除外は過去のセッションについて元に戻せないので、外す理由を言えるグループだけにします。</li>
+<li>データ感度を決めます。既定の中で始め、高に上げる条件を先に書いておきます。</li>
+<li>個人への帰属を許すかを決めます。同じ名前の切り替えはスマートレポートで名前を表示できるかも決めます。</li>
+<li>社員に知らせます。ヘルプはこの機能を個人の成果の評価や雇用の判断に使うべきではないと書いています。社内の利用ルールにも同じことを書き、使われ方を集計していることと一緒に伝えます。</li>
+</ol>
+<figure class="fig-inline"><a href="figs/claude-smart-reports-mcp-junban.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-smart-reports-mcp-junban-m.png" width="960" height="1934"><img src="figs/claude-smart-reports-mcp-junban.png" alt="Smart Reports MCPをオンにする前に決める5つ。1、使う人を決める。2、除外するグループを決める。過去分は戻せない。3、データ感度を決める。既定は中。4、個人への帰属を許すか決める。5、社員に、評価に使わないと書いて知らせる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>順番はTechWorkerの提案です。設定の中身はClaudeのヘルプによります。</figcaption></figure>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Smart Reports MCPに追加の料金はかかりますか？</div><p class="a">かかりません。使用データについての質問は追加の料金なしで使え、そのチャットはほかのチャットと同じく利用量に数えます。答えの支出は定価で、組織の割引は入りません。</p></div>
+<div class="faq"><div class="q">ClaudeのTeamプランで使えますか？</div><p class="a">使えません。ヘルプと変更履歴は、対象をClaude Enterpriseのうちの対象の組織と書いています（12月18日の時点、ベータ）。HIPAAの設定をした（過去を含む）組織、CMEKの組織、K-12・FERPAの条件の組織、ハイブリッドの構成の組織も使えません。</p></div>
+<div class="faq"><div class="q">社員の会話の全文を読めますか？</div><p class="a">全文は返りません。答えに会話の全文は入りません。データ感度を高にして帰属を許すと、1つずつのセッションについての質問にClaudeが答えますが、そのときも全文は返りません。ヘルプは個人の成果の評価や雇用の判断に使うべきではないと書いています。</p></div>
+<div class="faq"><div class="q">Claude Coworkやプロジェクトの中で使えますか？</div><p class="a">使えません。使用データについて聞けるのは通常のチャットだけで、プロジェクト、共有チャット、音声の会話、スケジュール済みタスク、Claude Cowork、Claude Codeでは使えません。</p></div>
+<div class="faq"><div class="q">答えの数が、分析（Analytics）の数と合わないのはなぜですか？</div><p class="a">除外グループ、制限されたトピックのセッション、直近の数日が答えから外れるからです。そのため少なくなることがよくあります。3日間動きのなかったセッションに戻ると新しいセッションとして数えるので、セッションの数は多くなることもあります。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p>オーナーが使う人と除外するグループを決めて書き出し、データ感度は既定の中のままオンにします。数日たってから、オンにした後の期間について、低と中で答えられる質問を3つほど試し、スマートレポートや分析の数と並べます。CRMのコネクタをつないでいれば、答えをCRMのデータと見比べられます。たとえば営業チームの使われ方と商談の数を並べる使い方が考えられます（TechWorkerの例）。</p>
+<p>Claudeの席を増やすか、Enterpriseに移るかを決めるときは、人数と1人あたりの利用量から月額と年額を出すと、使われ方の答えと並べて判断できます。</p>
+<div class="tw-lead" data-offer="claude-cost-sheet" data-campaign="claude-smart-reports-mcp" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p>2026年12月18日に、次の公式ページを読んで確かめました。Smart Reports MCPはベータで、内容は変わることがあります。TechWorkerはこの機能を試していません。</p>
+<ol class="source-list"><li><a href="https://claude.com/changelog/smart-reports-mcp" target="_blank" rel="noopener noreferrer">Claude 変更履歴：Smart Reports MCP is now available in beta（2026年12月17日）</a></li><li><a href="https://support.claude.com/en/articles/19100238-get-started-with-smart-reports-mcp" target="_blank" rel="noopener noreferrer">Claude Help Center：Get started with Smart Reports MCP</a></li><li><a href="https://support.claude.com/ja/articles/19100238" target="_blank" rel="noopener noreferrer">Claudeヘルプセンター：Smart Reports MCP を始める（日本語版）</a></li><li><a href="https://support.claude.com/en/articles/16893491-get-started-with-smart-reports" target="_blank" rel="noopener noreferrer">Claude Help Center：Get started with smart reports</a></li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Claudeを社内に広げる研修と、使われ方の測り方を一緒に作ります。</h3>
+    <p>受講者の実際の仕事1本を題材に、Claudeに頼む手順を研修当日に組み、30日後に使った人の割合と1件の時間で測って報告します。教材は公式の変更に合わせて毎週見直します。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-smart-reports-mcp&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-enterprise-yosan-kanri.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Claude Enterpriseの予算管理｜部署ごとの共有予算・コストコード・利用レポートの設定【2026年11月】</div></a>
+    <a href="claude-enterprise-security-center.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Claude Enterpriseのセキュリティセンター｜推奨の設定と見比べる手順【2026】</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropicとの提携・後援・承認を受けたものではありません。Claude、Claude Code、Claude CoworkはAnthropic PBCの商標です。そのほかの製品名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
