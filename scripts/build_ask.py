@@ -7,7 +7,7 @@
 - 主なページ（CORE）は、h2 の節ごとに本文を入れる。
 - 記事・事例・お知らせ・資料は、1ページを1節にして、題と要約（meta description）だけを入れる。
   本文は /ask/p/<id>.txt に分けて書き出し、そのページで聞かれたときだけ関数が読む。
-- 別のサイトにある製品（デンミツAI など）は、llms.txt の「売っている製品とサービス」から入れる。
+- 別のサイトにある製品（デンミツAI など）は、llms.txt の「製品」から入れる。
 - 英語のページ・転送だけのページ・検索に出さないページは入れない。
 """
 import html
@@ -158,12 +158,12 @@ def list_items(root, folder, name, taken, pages):
 
 
 def product_items(root):
-    """別のサイトにある製品。llms.txt の「売っている製品とサービス」の行から"""
+    """別のサイトにある製品。llms.txt の「製品」の行から"""
     p = os.path.join(root, "llms.txt")
     if not os.path.exists(p):
         return []
     s = open(p, encoding="utf-8").read()
-    sec = re.search(r"## 売っている製品とサービス\n([\s\S]*?)\n## ", s)
+    sec = re.search(r"## 製品\n([\s\S]*?)\n## ", s)
     items = []
     for m in re.finditer(r"^- \[([^\]]+)\]\((https://[^)]+)\)：(.+)$", sec.group(1) if sec else "", re.M):
         name, url, text = m.groups()
