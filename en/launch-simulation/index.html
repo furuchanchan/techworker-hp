@@ -128,12 +128,13 @@
     --line-2: rgba(15,24,35,0.16);
     --text: #0f1823;        /* near-black, navy-tinted */
     --text-dim: #4a5666;
-    --text-faint: #8490a0;
+    --text-faint: #626f80;
     --accent: #2a5fd9;      /* enterprise indigo-blue */
     --accent-deep: #1a3f99;
     --accent-soft: #e8eefb;
     --accent-2: #7aa2ff;
     --warn: #b8742a;
+    --warn-text: #9a6123;
     --danger: #c0392b;
     --success: #1f7a55;
     --on-dark-text: #e7ecef;
@@ -502,7 +503,7 @@
   }
   .gap-arrow {
     display: flex; align-items: center; justify-content: center;
-    padding: 0 24px; color: var(--warn); font-family: var(--mono);
+    padding: 0 24px; color: var(--warn-text); font-family: var(--mono);
     font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase;
     flex-direction: column; gap: 6px;
     background: var(--bg-2);
@@ -1748,7 +1749,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
         <div class="title-mono">REVEALED BEHAVIOR · at the shelf</div>
         <div class="gap-people" id="gap-actual"></div>
         <div class="gap-number warn"><span id="gap-actual-n">100</span><span class="unit">actually carry it to the register</span></div>
-        <div class="cap" style="color:var(--warn)">Up to 25% drop off. That is the Say/Do Gap — the root cause of 85% of launch failures.</div>
+        <div class="cap" style="color:var(--warn-text)">Up to 25% drop off. That is the Say/Do Gap — the root cause of 85% of launch failures.</div>
       </div>
     </div>
 
@@ -1895,11 +1896,11 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
         </div>
         <div class="grid">
           <div class="field">
-            <label>Product Name</label>
+            <label for="pdd-name">Product Name</label>
             <input type="text" id="pdd-name" placeholder="e.g. Botanical Water" value="Botanical Water" />
           </div>
           <div class="field">
-            <label>Category</label>
+            <label for="pdd-cat">Category</label>
             <select id="pdd-cat">
               <option>Beverages (water, tea, coffee)</option>
               <option>Confectionery / snacks</option>
@@ -1912,15 +1913,15 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
             </select>
           </div>
           <div class="field">
-            <label>Price (JPY)</label>
+            <label for="pdd-price">Price (JPY)</label>
             <input type="number" id="pdd-price" value="198" min="0" />
           </div>
           <div class="field">
-            <label>Target</label>
+            <label for="pdd-target">Target</label>
             <input type="text" id="pdd-target" value="Health-conscious women, ages 30–40" />
           </div>
           <div class="field full">
-            <label>Positioning &amp; Features</label>
+            <label for="pdd-pitch">Positioning &amp; Features</label>
             <textarea id="pdd-pitch">Mineral water infused with a rare Okinawan plant (gettou / shell ginger). Caffeine-free, zero calorie, with expected stress-relief benefits. 500 ml PET bottle.</textarea>
           </div>
         </div>
