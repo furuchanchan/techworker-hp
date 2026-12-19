@@ -114,12 +114,14 @@ var LOCAL_BASE = '/genai-data-sample/';
           '<label>業務<select id="f-area">' + options(counts(D.cases, 'areaMain'), st.area, 'すべての業務') + '</select></label>' +
           '<label>使い方<select id="f-use">' + options(counts(D.cases, 'useMain'), st.use, 'すべての使い方') + '</select></label>' +
         '</div>' +
-        '<div class="tabs" role="tablist">' +
-          '<button type="button" role="tab" id="t-case" aria-selected="' + (st.tab === 'case') + '">事例<span class="num" id="n-case"></span></button>' +
-          '<button type="button" role="tab" id="t-co" aria-selected="' + (st.tab === 'co') + '">公表している会社<span class="num" id="n-co"></span></button>' +
+        '<div class="tabs">' +
+          '<div class="tablist" role="tablist" aria-label="一覧の切り替え">' +
+            '<button type="button" role="tab" id="t-case" aria-controls="list">事例<span class="num" id="n-case"></span></button>' +
+            '<button type="button" role="tab" id="t-co" aria-controls="list">公表している会社<span class="num" id="n-co"></span></button>' +
+          '</div>' +
           '<button type="button" class="clear" id="f-clear">絞り込みを外す</button>' +
         '</div>' +
-        '<div id="list"></div>' +
+        '<div id="list" role="tabpanel"></div>' +
       '</section>';
 
     app.querySelectorAll('.ind-r').forEach(function (b) {
@@ -136,6 +138,13 @@ var LOCAL_BASE = '/genai-data-sample/';
     document.getElementById('f-q').addEventListener('input', function (e) { clearTimeout(tm); tm = setTimeout(function () { st.q = e.target.value.trim(); update(); }, 200); });
     document.getElementById('t-case').addEventListener('click', function () { st.tab = 'case'; update(); });
     document.getElementById('t-co').addEventListener('click', function () { st.tab = 'co'; update(); });
+    document.querySelector('.tablist').addEventListener('keydown', function (e) {
+      if (['ArrowLeft', 'ArrowRight', 'Home', 'End'].indexOf(e.key) < 0) return;
+      e.preventDefault();
+      st.tab = (e.key === 'Home') ? 'case' : (e.key === 'End') ? 'co' : (st.tab === 'case' ? 'co' : 'case');
+      update();
+      document.getElementById(st.tab === 'co' ? 't-co' : 't-case').focus();
+    });
     document.getElementById('f-clear').addEventListener('click', function () {
       st.ind = st.q = st.area = st.use = '';
       ['f-ind', 'f-q', 'f-area', 'f-use'].forEach(function (id) { document.getElementById(id).value = ''; });
@@ -150,8 +159,12 @@ var LOCAL_BASE = '/genai-data-sample/';
     var qs = u.toString();
     history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
     app.querySelectorAll('.ind-r').forEach(function (b) { b.classList.toggle('on', b.dataset.ind === st.ind); });
-    document.getElementById('t-case').setAttribute('aria-selected', st.tab === 'case');
-    document.getElementById('t-co').setAttribute('aria-selected', st.tab === 'co');
+    [['t-case', 'case'], ['t-co', 'co']].forEach(function (t) {
+      var b = document.getElementById(t[0]), on = st.tab === t[1];
+      b.setAttribute('aria-selected', on);
+      b.tabIndex = on ? 0 : -1;
+      if (on) document.getElementById('list').setAttribute('aria-labelledby', t[0]);
+    });
     renderList();
   }
 
@@ -190,7 +203,7 @@ var LOCAL_BASE = '/genai-data-sample/';
         '<p class="t">' + esc(c.title) + '</p>' +
         '<p class="co">' + esc(c.name) + '（' + esc(c.code) + '）・' + esc(c.industry33) + '・' + esc(c.market) + '</p>' +
         '<p class="tags">' + tags + '</p>' +
-        (main ? '<p class="src">出典：' + srcLink(main) + (main.publisher ? '（' + esc(main.publisher) + '）' : '') + '</p>' : '') +
+        (main ? '<p class="src">出典：' + esc(main.title || host(main.url)) + (main.publisher ? '（' + esc(main.publisher) + '）' : '') + '</p>' : '') +
       '</div><div class="side"><span class="num">' + esc(c.publishedAt || '') + '</span><br><span class="open"></span></div></summary>' +
       '<dl class="body">' +
         row('概要', c.summary, true) + row('課題', c.problem) + row('始め方', c.approach) + row('結果（出典の記載）', c.outcome) + row('注意点', c.limitations) +
