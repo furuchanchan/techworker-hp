@@ -768,49 +768,46 @@ for (const [label, form] of Object.entries(GUARD_CASES)) {
   });
 }
 
-// 研修サイトの助成金のペイ試算の「稟議用 PDF」（kenshu_subsidy_pdf、2026-12-19 から）：早見表と同じく会社のメール・お名前・会社名の3つで受け、
-// 画面の条件（sim）を確かめ直して、研修サイトの Worker が作る PDF のリンクを送る
-const SUBSIDY = {
+// 研修サイトの助成金のペイ試算の下の「研修のサンプル資料を受け取る」（kenshu_sample、2026-12-19 から）：会社のメール・お名前・会社名の3つで受け、
+// メールは送らない（画面が /download/thanks/ でその場で資料を渡す）。/download/ の研修の資料（kenshu_document）は6項目のまま
+const SAMPLE = {
   email: 'taro@shiken.co.jp', name: '試験 太郎', company: '試験株式会社',
-  inquiry_type: 'kenshu_subsidy_pdf', source: '研修サイト', website: '', heard_from: 'YouTube',
-  message: '資料の請求：助成金を使った研修の試算（稟議用 PDF）',
-  sim: 'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03',
+  inquiry_type: 'kenshu_sample', source: '研修サイト', website: '',
+  message: '資料の請求：研修のサンプル資料（助成金のペイ試算から）\n試算：中小企業・20名・時給3,000円・1日30分の時短（自己負担500,000円・ペイ約17営業日）',
 };
-const SUBSIDY_PDF_URL = 'https://kenshu.techworker.co.jp/dl/subsidy-estimate.pdf?sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03';
 
-test('助成金の試算の PDF は、条件どおりの PDF のリンクをメールで送り、条件と「YouTube」を Notion に残す', async () => {
-  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_9' } } });
-  const res = await postKenshu({ ...SUBSIDY, sim: 'st=2027-03&d=20&h=12&u=100000&m=30&w=3000&n=20&sz=s' }, { RESEND_API_KEY: 'r' });
+test('研修のサンプル資料は3項目で受け、メールは送らず、種別と試算の行を Notion に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const res = await postKenshu(SAMPLE, { RESEND_API_KEY: 'r' });
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
-  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
-  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
-  assert.deepEqual(mail.to, ['taro@shiken.co.jp']);
-  assert.equal(mail.subject, '助成金を使った研修の試算（稟議用 PDF）');
-  assert.ok(mail.text.includes(SUBSIDY_PDF_URL));
-  assert.ok(mail.html.includes(SUBSIDY_PDF_URL.replace(/&/g, '&amp;')));
+  assert.deepEqual(await res.json(), { success: true, lead: true });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
   const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
-  assert.equal(p['問い合わせ種別'].select.name, '研修の助成金の試算（稟議用PDF）');
-  assert.equal(p['知ったきっかけ'].select.name, 'YouTube');
-  assert.match(p['相談内容'].rich_text[0].text.content, /試算の条件：中小企業・20名・時給3,000円・1日30分の時短・研修費1名100,000円・1人12時間・月20営業日・2027年3月開始\n試算の PDF のメール：送った（em_9）$/);
+  assert.equal(p['問い合わせ種別'].select.name, '研修のサンプル資料（助成金の試算から）');
+  assert.match(p['相談内容'].rich_text[0].text.content, /試算：中小企業・20名/);
 });
 
-test('助成金の試算の PDF は、メールを送れなければ画面で PDF のリンクを渡す', async () => {
-  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { name: 'daily_quota_exceeded' } } });
-  const res = await postKenshu(SUBSIDY, { RESEND_API_KEY: 'r' });
-  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: SUBSIDY_PDF_URL });
-});
-
-test('助成金の試算の PDF は、個人のメール・おかしな条件・よその URL を断り、どこにも送らない', async () => {
+test('研修のサンプル資料も、お名前・会社名・メールのどれかが無ければ受け付けない', async () => {
   const calls = fakeFetch({});
-  let res = await postKenshu({ ...SUBSIDY, email: 'a@gmail.com' });
-  assert.equal(res.status, 400);
-  for (const sim of ['', 'sz=s&n=20', 'sz=x&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03', 'sz=s&n=0&w=3000&m=30&u=100000&h=12&d=20&st=2027-03',
-    'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03&x=https://evil.example', 'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-13', 'sz=s&n=2.5&w=3000&m=30&u=100000&h=12&d=20&st=2027-03']) {
-    res = await postKenshu({ ...SUBSIDY, sim });
-    assert.equal(res.status, 400, sim);
-    assert.deepEqual((await res.json()).fields, ['sim'], sim);
+  for (const k of ['email', 'name', 'company']) {
+    const res = await postKenshu({ ...SAMPLE, [k]: '' });
+    assert.equal(res.status, 400, k);
+    assert.deepEqual((await res.json()).fields, [k], k);
   }
+  assert.equal(calls.length, 0);
+});
+
+test('研修の資料（/download/ の kenshu_document）は、今まで通り6項目が無ければ受け付けない', async () => {
+  fakeFetch({});
+  const res = await postKenshu({ ...SAMPLE, inquiry_type: 'kenshu_document' });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields.sort(), ['department', 'phone', 'position'].sort());
+});
+
+test('外した稟議用 PDF の種別（kenshu_subsidy_pdf）は、3項目では受け付けずメールも送らない', async () => {
+  const calls = fakeFetch({});
+  const res = await postKenshu({ ...SAMPLE, inquiry_type: 'kenshu_subsidy_pdf', sim: 'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03' });
+  assert.equal(res.status, 400);
   assert.equal(calls.length, 0);
 });
 

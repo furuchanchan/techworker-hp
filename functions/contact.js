@@ -44,7 +44,7 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo', 'kenshu_subsidy_pdf', 'kenshu_recruit']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo', 'kenshu_sample', 'kenshu_recruit']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
@@ -62,10 +62,12 @@ const EVENT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'position'];
 // 会社のメールで受け取ってもらい、どの会社の人かを分かるようにする受け口なので、個人のメール（FREE_MAIL_DOMAINS）は受け付けない。
 // プロバイダのメール（nifty・biglobe・ocn など）は小さな会社が仕事に使うので通す。
 // 画面の側（kenshu-site src/components/HayamihyoForm.astro の FREE_MAIL）も同じ一覧で断る。直すときは両方を直す
-// - kenshu_subsidy_pdf（2026-12-19）：研修サイトの助成金のペイ試算（kenshu.techworker.co.jp/contact/?q=subsidy）の「稟議用 PDF をメールで受け取る」。
-//   画面で選んだ条件（sim）を受け口で確かめ直し、研修サイトの Worker が条件から作る PDF（/dl/subsidy-estimate.pdf?…）のリンクを送る。
-const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo', 'kenshu_subsidy_pdf']);
+const COMPANY_MAIL_TYPES = new Set(['copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo']);
 const COMPANY_MAIL_REQUIRED_FIELDS = ['name', 'company', 'email'];
+// 研修のサンプル資料（kenshu_sample、2026-12-19）：助成金のペイ試算の下（kenshu.techworker.co.jp/contact/?q=subsidy の「研修のサンプル資料を受け取る」）。
+// 会社のメール・お名前・会社名の3項目で受け、画面は /download/ と同じお礼のページ（/download/thanks/）でその場で資料を渡す。個人のメールは断らない（/download/ と同じ）。
+// /download/ の研修の資料（kenshu_document）は6項目のまま。稟議用 PDF の受け取り（kenshu_subsidy_pdf、12/19 に作って試しの2件だけ）は、古野さんの判断でこれに替えて外した
+const THREE_FIELD_TYPES = new Set(['kenshu_sample']);
 
 // 研修サイトの募集（kenshu.techworker.co.jp/recruit/、2026-12-19）：研修講師・Microsoft の定着支援（FDE）の業務委託の応募。
 // 人事の扱いなので、相談と混ざらないように種別を分け、営業の自動判定にもインテントの点数にもかけず、Slack の件名は【採用の応募】、
@@ -124,67 +126,6 @@ const HAYAMIHYO = {
     who: '社内で Copilot Studio のワークフローを広めたい方・研修を頼みたい方',
   },
 };
-// 助成金のペイ試算の条件。画面が送る sim（例 sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03）を、決まった値・範囲だけ通して並べ直す。
-// 範囲の外・知らない名前があれば null（400 で断る）。計算は研修サイトの src/lib/subsidy.mjs だけが持ち、ここは条件を運ぶだけ
-const SUBSIDY_PDF = 'https://kenshu.techworker.co.jp/dl/subsidy-estimate.pdf';
-const SUBSIDY_CONSULT = 'https://kenshu.techworker.co.jp/contact/?q=subsidy&utm_source=subsidy-pdf&utm_medium=email#apply';
-const SUBSIDY_INT = { n: [1, 1000], w: [500, 50000], m: [5, 240], u: [10000, 3000000], h: [10, 1200], d: [10, 23] };
-function subsidySim(raw) {
-  let q;
-  try { q = new URLSearchParams(String(raw ?? '').slice(0, 300)); } catch { return null; }
-  const out = {};
-  for (const k of q.keys()) if (!['sz', 'st', ...Object.keys(SUBSIDY_INT)].includes(k)) return null;
-  const sz = q.get('sz');
-  if (sz !== 's' && sz !== 'l') return null;
-  out.sz = sz;
-  for (const [k, [lo, hi]] of Object.entries(SUBSIDY_INT)) {
-    const v = q.get(k);
-    if (!/^\d{1,7}$/.test(v ?? '') || +v < lo || +v > hi) return null;
-    out[k] = +v;
-  }
-  const st = q.get('st');
-  if (!/^20\d\d-(0[1-9]|1[0-2])$/.test(st ?? '')) return null;
-  out.st = st;
-  return out;
-}
-const subsidyQuery = (sim) => ['sz', 'n', 'w', 'm', 'u', 'h', 'd', 'st'].map((k) => `${k}=${sim[k]}`).join('&');
-const subsidyLine = (sim) => `試算の条件：${sim.sz === 's' ? '中小企業' : '大企業'}・${sim.n}名・時給${sim.w.toLocaleString('ja-JP')}円・1日${sim.m}分の時短・研修費1名${sim.u.toLocaleString('ja-JP')}円・1人${sim.h}時間・月${sim.d}営業日・${sim.st.replace('-', '年').replace(/^(\d+年)0?/, '$1')}月開始`;
-
-function subsidyMail(data) {
-  const pdf = `${SUBSIDY_PDF}?${data.sim}`;
-  const lines = [
-    data.company,
-    `${data.name} 様`,
-    '',
-    '助成金を使った研修の試算（稟議用 PDF・A4 1枚）のリンクをお送りします。画面で選んだ条件のまま作っています。',
-    pdf,
-    '',
-    '対象になるかの確認と、御社の業務に合わせたお見積りは、30分の無料相談（オンライン）で承ります。',
-    SUBSIDY_CONSULT,
-    '',
-    '株式会社TechWorker',
-    'https://kenshu.techworker.co.jp/',
-    '',
-    'お心当たりが無い場合は、このメールを破棄してください。',
-  ];
-  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
-  const html = [
-    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
-    `<p>助成金を使った研修の試算（稟議用 PDF・A4 1枚）のリンクをお送りします。画面で選んだ条件のまま作っています。<br>${a(pdf, '試算の PDF を開く')}</p>`,
-    `<p>対象になるかの確認と、御社の業務に合わせたお見積りは、30分の無料相談（オンライン）で承ります。<br>${a(SUBSIDY_CONSULT, '30分の無料相談を申し込む')}</p>`,
-    `<p>株式会社TechWorker<br>${a('https://kenshu.techworker.co.jp/', 'https://kenshu.techworker.co.jp/')}</p>`,
-    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
-  ].join('\n');
-  return {
-    from: MAIL_FROM,
-    to: [data.email],
-    reply_to: MAIL_REPLY_TO,
-    subject: '助成金を使った研修の試算（稟議用 PDF）',
-    text: lines.join('\n'),
-    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
-  };
-}
-
 const MAIL_FROM = '株式会社TechWorker <media@news.techworker.co.jp>';
 const MAIL_REPLY_TO = 'info@techworker.co.jp';
 
@@ -353,7 +294,7 @@ async function sendMail(message, apiKey) {
 
 function invalidFields(data) {
   const required = data.inquiry_type === RECRUIT_TYPE ? RECRUIT_REQUIRED_FIELDS
-    : COMPANY_MAIL_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
+    : COMPANY_MAIL_TYPES.has(data.inquiry_type) || THREE_FIELD_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
     : EVENT_FORM_TYPES.has(data.inquiry_type) ? EVENT_FORM_REQUIRED_FIELDS
     : SHORT_FORM_TYPES.has(data.inquiry_type) ? SHORT_FORM_REQUIRED_FIELDS : REQUIRED_FIELDS;
   const bad = required.filter((k) => !data[k]);
@@ -383,12 +324,12 @@ const INQUIRY_MAP = {
   sokumitsu_webinar: '卸・商社の見積AIのウェビナー',
   kenshu_consult: '研修の相談',
   kenshu_document: '研修の資料ダウンロード',
+  kenshu_sample: '研修のサンプル資料（助成金の試算から）',
   kenshu_check: '研修の点検30分の申込',
   copilot_hayamihyo: 'Copilot 早見表の受け取り',
   automation_ep01_hayamihyo: 'Power Automate 入門の早見表の受け取り',
   automation_ep02_hayamihyo: 'Copilot Studio 入門の早見表の受け取り',
   automation_ep03_hayamihyo: 'Copilot Studio のワークフロー入門の早見表の受け取り',
-  kenshu_subsidy_pdf: '研修の助成金の試算（稟議用PDF）',
   kenshu_recruit: '採用の応募（研修講師・定着支援）',
 };
 
@@ -812,18 +753,6 @@ export async function onRequestPost({ request, env }) {
     data.slot = RECRUIT_SLOTS[String(data.slot ?? '').trim()] ? String(data.slot).trim() : '';
     data.message = recruitMemo;
   }
-  // 助成金の試算の PDF：条件（sim）を確かめ直し、決まった並びに直す。おかしな条件は断る（よその URL や文をメールに載せない）
-  let subsidy = null;
-  if (data.inquiry_type === 'kenshu_subsidy_pdf') {
-    subsidy = subsidySim(data.sim);
-    if (!subsidy) {
-      return new Response(JSON.stringify({ error: 'Missing required fields', fields: ['sim'] }), {
-        status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
-      });
-    }
-    data.sim = subsidyQuery(subsidy);
-    data.message = [String(data.message ?? '').trim(), subsidyLine(subsidy)].filter(Boolean).join('\n');
-  }
   const invalid = invalidFields(data);
   if (invalid.length) {
     return new Response(JSON.stringify({ error: 'Missing required fields', fields: invalid }), {
@@ -850,11 +779,6 @@ export async function onRequestPost({ request, env }) {
 
   // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
-  if (subsidy) {
-    mail = await sendMail(subsidyMail(data), env.RESEND_API_KEY);
-    const line = mail.ok ? `試算の PDF のメール：送った（${mail.id}）` : `試算の PDF のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
-    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
-  }
   if (HAYAMIHYO[data.inquiry_type]) {
     mail = await sendMail(hayamihyoMail(data), env.RESEND_API_KEY);
     const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
@@ -904,8 +828,7 @@ export async function onRequestPost({ request, env }) {
   // mailed: 早見表・ヒンバンAI の資料をメールで送れたか。早見表は送れなかったときだけ pdf を付け、画面で PDF を開けるようにする。
   // ヒンバンAI の資料は送れなくても画面で PDF を渡さない（画面はお礼のページへ移り、人が送る）
   const mailResult = !mail ? {} : mail.ok ? { mailed: true }
-    : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf }
-    : subsidy ? { mailed: false, pdf: `${SUBSIDY_PDF}?${data.sim}` } : { mailed: false };
+    : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf } : { mailed: false };
   // 募集の応募は申込み（リード）に数えない
   return new Response(JSON.stringify({ success: true, lead: !salesReason && data.inquiry_type !== RECRUIT_TYPE, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },
