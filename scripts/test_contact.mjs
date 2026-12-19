@@ -767,3 +767,87 @@ for (const [label, form] of Object.entries(GUARD_CASES)) {
     assert.equal(calls.length, 0, label);
   });
 }
+
+// 研修サイトの助成金のペイ試算の「稟議用 PDF」（kenshu_subsidy_pdf、2026-12-19 から）：早見表と同じく会社のメール・お名前・会社名の3つで受け、
+// 画面の条件（sim）を確かめ直して、研修サイトの Worker が作る PDF のリンクを送る
+const SUBSIDY = {
+  email: 'taro@shiken.co.jp', name: '試験 太郎', company: '試験株式会社',
+  inquiry_type: 'kenshu_subsidy_pdf', source: '研修サイト', website: '', heard_from: 'YouTube',
+  message: '資料の請求：助成金を使った研修の試算（稟議用 PDF）',
+  sim: 'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03',
+};
+const SUBSIDY_PDF_URL = 'https://kenshu.techworker.co.jp/dl/subsidy-estimate.pdf?sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03';
+
+test('助成金の試算の PDF は、条件どおりの PDF のリンクをメールで送り、条件と「YouTube」を Notion に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_9' } } });
+  const res = await postKenshu({ ...SUBSIDY, sim: 'st=2027-03&d=20&h=12&u=100000&m=30&w=3000&n=20&sz=s' }, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.deepEqual(mail.to, ['taro@shiken.co.jp']);
+  assert.equal(mail.subject, '助成金を使った研修の試算（稟議用 PDF）');
+  assert.ok(mail.text.includes(SUBSIDY_PDF_URL));
+  assert.ok(mail.html.includes(SUBSIDY_PDF_URL.replace(/&/g, '&amp;')));
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, '研修の助成金の試算（稟議用PDF）');
+  assert.equal(p['知ったきっかけ'].select.name, 'YouTube');
+  assert.match(p['相談内容'].rich_text[0].text.content, /試算の条件：中小企業・20名・時給3,000円・1日30分の時短・研修費1名100,000円・1人12時間・月20営業日・2027年3月開始\n試算の PDF のメール：送った（em_9）$/);
+});
+
+test('助成金の試算の PDF は、メールを送れなければ画面で PDF のリンクを渡す', async () => {
+  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { name: 'daily_quota_exceeded' } } });
+  const res = await postKenshu(SUBSIDY, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, pdf: SUBSIDY_PDF_URL });
+});
+
+test('助成金の試算の PDF は、個人のメール・おかしな条件・よその URL を断り、どこにも送らない', async () => {
+  const calls = fakeFetch({});
+  let res = await postKenshu({ ...SUBSIDY, email: 'a@gmail.com' });
+  assert.equal(res.status, 400);
+  for (const sim of ['', 'sz=s&n=20', 'sz=x&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03', 'sz=s&n=0&w=3000&m=30&u=100000&h=12&d=20&st=2027-03',
+    'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-03&x=https://evil.example', 'sz=s&n=20&w=3000&m=30&u=100000&h=12&d=20&st=2027-13', 'sz=s&n=2.5&w=3000&m=30&u=100000&h=12&d=20&st=2027-03']) {
+    res = await postKenshu({ ...SUBSIDY, sim });
+    assert.equal(res.status, 400, sim);
+    assert.deepEqual((await res.json()).fields, ['sim'], sim);
+  }
+  assert.equal(calls.length, 0);
+});
+
+// 研修サイトの募集（kenshu_recruit、2026-12-19 から）：人事の扱い。相談と混ざらない種別・Slack の件名・lead: false、営業の判定にかけない
+const RECRUIT = {
+  name: '応募 花子', email: 'hanako@gmail.com', slot: 'fde', message: 'https://www.linkedin.com/in/example',
+  inquiry_type: 'kenshu_recruit', source: '研修サイト', website: '', heard_from: 'YouTube',
+};
+
+test('募集の応募は4項目で受け、相談と分かれた種別で Notion・Slack に残し、申込みに数えない', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT });
+  const res = await postKenshu(RECRUIT, { ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: false });
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  const p = calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties;
+  assert.equal(p['問い合わせ種別'].select.name, '採用の応募（研修講師・定着支援）');
+  assert.equal(p['相談内容'].rich_text[0].text.content, '希望の枠：定着支援・FDE（業務委託・週1日〜）\nhttps://www.linkedin.com/in/example');
+  assert.equal(p['ステータス'].select.name, '未対応');
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks[0].text.text, /^【採用の応募】問い合わせ: 応募 花子$/);
+});
+
+test('募集の応募は、希望の枠かメモが無ければ受け付けない', async () => {
+  fakeFetch({});
+  let res = await postKenshu({ ...RECRUIT, slot: 'sales' });
+  assert.equal(res.status, 400);
+  assert.deepEqual((await res.json()).fields, ['slot']);
+  res = await postKenshu({ ...RECRUIT, message: '  ' });
+  assert.deepEqual((await res.json()).fields, ['message']);
+});
+
+test('知ったきっかけの「YouTube」は Notion に残り、知らない値は捨てる', async () => {
+  let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  await postKenshu({ ...FORM, inquiry_type: 'kenshu_consult', source: '研修サイト', heard_from: 'YouTube' });
+  assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['知ったきっかけ'].select.name, 'YouTube');
+  calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  await postKenshu({ ...FORM, inquiry_type: 'kenshu_consult', source: '研修サイト', heard_from: 'TikTok' });
+  assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['知ったきっかけ'], undefined);
+});
