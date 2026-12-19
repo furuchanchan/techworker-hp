@@ -80,3 +80,36 @@ window.twIntent = function () {
     });
   } catch (e) {}
 })();
+
+// 横にスクロールする表の枠を、キーボードでも動かせるようにする（WCAG 2.1.1）。記事を1本ずつ直さず、ここで全ページに効かせる。
+// 枠（div）は role=region と名前を付ける。table そのものが枠のとき（gyoumuzuai/docs のスマホ幅）は表の意味を残すため role は付けない。
+(function () {
+  function label(el) {
+    var t = el.tagName === 'TABLE' ? el : el.querySelector('table');
+    var cap = t && t.querySelector('caption');
+    var name = cap ? cap.textContent.trim() : '';
+    if (!name) {
+      for (var p = el; p && !name; p = p.parentElement) {
+        for (var s = p.previousElementSibling; s; s = s.previousElementSibling) {
+          if (/^H[2-4]$/.test(s.tagName)) { name = s.textContent.trim(); break; }
+        }
+        if (p.tagName === 'MAIN' || p.tagName === 'ARTICLE') break;
+      }
+    }
+    return (name ? name.slice(0, 40) + 'の' : '') + '表（横にスクロールできます）';
+  }
+  function run() {
+    document.querySelectorAll('.tbl-wrap, .blank-wrap, div.tbl, table').forEach(function (el) {
+      if (el.hasAttribute('tabindex')) return;
+      if (el.tagName === 'TABLE') {
+        var ox = getComputedStyle(el).overflowX;
+        if (ox !== 'auto' && ox !== 'scroll') return;
+      } else {
+        el.setAttribute('role', 'region');
+      }
+      el.setAttribute('tabindex', '0');
+      if (!el.hasAttribute('aria-label')) el.setAttribute('aria-label', label(el));
+    });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+})();
