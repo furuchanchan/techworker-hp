@@ -292,6 +292,93 @@ async function sendMail(message, apiKey) {
   }
 }
 
+// HP 本体の /contact.html の資料請求（inquiry_type document・doc に資料の札）：申込のあとすぐ、入れたアドレスに資料のリンクをメールで送る（2026-12-20 から。
+// 古野さん 2026-12-20 決定：資料請求へのお礼の定型文と製品ごとの最新の営業資料は、確認なしで送ってよい）。営業と判定した送信には送らない。
+// 資料はどれも各製品のサイトが最新版を同じ URL に置く物を指す（ヒンバンAI は sokumitsu-site の docs_follow.sh が正本 numbers-dash/sales.json の差し替えに追従。
+// ギョウムズAI はこのリポジトリの PDF、研修は kenshu-site、ウケツギAI は shokei-site の public/resources/）。URL を替えるときはここも替える。
+// 送れなかったとき（歯止めで止めたときを含む）は、返事に url を付けて画面で資料を渡す。/library/ の資料請求（doc を送らない）は今まで通り画面で渡すだけ
+const DOCS = {
+  cases:    { title: '生成AI活用事例集（2026年版）', url: 'https://techworker.co.jp/library/cases-2026.html' },
+  kenshu:   { title: '生成AI研修のご案内（PDF）', url: 'https://kenshu.techworker.co.jp/resources/guide.pdf' },
+  hinban:   { title: 'ヒンバンAI サービス概要資料（PDF）', url: HINBAN_DECK_PDF },
+  gyomuzu:  { title: 'ギョウムズAI サービス概要資料（PDF）', url: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf' },
+  uketsugi: { title: 'ウケツギAI サービス紹介資料（PDF）', url: 'https://uketsugi.techworker.co.jp/resources/deck.pdf' },
+};
+const CONSULT_BOOKING = 'https://calendar.app.google/ETTj3WQZZ8qJCSfu6';
+
+function documentMail(data) {
+  const d = DOCS[data.doc];
+  const lines = [
+    data.company,
+    `${data.name} 様`,
+    '',
+    '資料をお申し込みいただき、ありがとうございます。',
+    `${d.title}は、次のリンクから開けます。`,
+    d.url,
+    '',
+    'ご質問は、このメールにそのままご返信ください。30分の無料相談（オンライン）は、次のページで日時を選べます。',
+    CONSULT_BOOKING,
+    '',
+    '株式会社TechWorker',
+    'https://techworker.co.jp/',
+    '',
+    'お心当たりが無い場合は、このメールを破棄してください。',
+  ];
+  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const html = [
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
+    `<p>資料をお申し込みいただき、ありがとうございます。<br>${escapeHtml(d.title)}は、次のリンクから開けます。<br>${a(d.url, d.url)}</p>`,
+    `<p>ご質問は、このメールにそのままご返信ください。30分の無料相談（オンライン）は、次のページで日時を選べます。<br>${a(CONSULT_BOOKING, '30分の無料相談の日時を選ぶ')}</p>`,
+    `<p>株式会社TechWorker<br>${a('https://techworker.co.jp/', 'https://techworker.co.jp/')}</p>`,
+    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
+  ].join('\n');
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: `【株式会社TechWorker】${d.title.replace(/（PDF）$/, '')}のお届け`,
+    text: lines.join('\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
+  };
+}
+
+// 送信の歯止め（2026-12-20）：他人のアドレスを入れて、こちらの名前でメールを飛ばさせる使い方を防ぐ。
+// 同じあて先へは24時間で1通、同じ IP からは1時間に3通まで（相手へのメールの数。受付と社内の通知は止めない）。
+// 数えるのは KV の ASSESS_LIMIT（診断・ソクトウの回数の上限と同じ入れ物。鍵の頭 mail: で分ける）。あて先は SHA-256 にして残す。
+// KV は厳密な排他をしない（ほぼ同時の2通は両方通ることがある）。数えられないとき（KV が無い・読めない）は送らない
+const MAIL_PER_ADDRESS_TTL = 86400;
+const MAIL_PER_IP_HOUR = 3;
+const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
+async function sendMailGuarded(message, env, ip) {
+  if (!env.RESEND_API_KEY) return { ok: false, detail: 'RESEND_API_KEY が無い' };
+  const kv = env.ASSESS_LIMIT;
+  if (!kv) return { ok: false, detail: '送った数を数えられない（ASSESS_LIMIT が無い）' };
+  const toKey = `mail:to:${await sha256(String(message.to[0]).trim().toLowerCase())}`;
+  const ipKey = `mail:ip:${new Date().toISOString().slice(0, 13)}:${ip || 'unknown'}`;
+  let sentTo, ipCount;
+  try {
+    [sentTo, ipCount] = await Promise.all([kv.get(toKey), kv.get(ipKey)]);
+  } catch (err) {
+    console.error('Mail limit read failed:', err?.message || err);
+    return { ok: false, detail: '送った数を数えられない（KV を読めない）' };
+  }
+  ipCount = parseInt(ipCount, 10) || 0;
+  if (sentTo) return { ok: false, limited: true, detail: '同じあて先へ24時間以内に送り済み' };
+  if (ipCount >= MAIL_PER_IP_HOUR) return { ok: false, limited: true, detail: `同じ IP から1時間に${MAIL_PER_IP_HOUR}通を超えた` };
+  // 送る前に数える（送れなかった試みも数に入れ、Resend を叩き続けさせない）
+  try {
+    await Promise.all([
+      kv.put(toKey, '1', { expirationTtl: MAIL_PER_ADDRESS_TTL }),
+      kv.put(ipKey, String(ipCount + 1), { expirationTtl: 7200 }),
+    ]);
+  } catch (err) {
+    console.error('Mail limit write failed:', err?.message || err);
+    return { ok: false, detail: '送った数を数えられない（KV に書けない）' };
+  }
+  return sendMail(message, env.RESEND_API_KEY);
+}
+
 function invalidFields(data) {
   const required = data.inquiry_type === RECRUIT_TYPE ? RECRUIT_REQUIRED_FIELDS
     : COMPANY_MAIL_TYPES.has(data.inquiry_type) || THREE_FIELD_TYPES.has(data.inquiry_type) ? COMPANY_MAIL_REQUIRED_FIELDS
@@ -674,12 +761,15 @@ async function sendSlackNotification(data, webhookUrl) {
   if (!res.ok) throw new Error(`Slack ${res.status}: ${await res.text()}`);
 }
 
+const isHpDocument = (data) => data.inquiry_type === 'document' && !!data.doc;
+
 export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
 
 export async function onRequestPost({ request, env }) {
   const CORS = corsHeaders(request);
+  const ip = request.headers.get('CF-Connecting-IP') || '';
 
   // 他サイト・不明な送信元からのPOSTを拒否
   if (!isAllowedSource(request)) {
@@ -744,6 +834,10 @@ export async function onRequestPost({ request, env }) {
     ].filter(Boolean).join('\n');
     if (data.inquiry_type === 'hinban_try_deck' && !String(data.source ?? '').trim()) data.source = 'ヒンバンAI（お試し直後）';
   }
+  // HP 本体の資料請求：どの資料かを相談内容の頭に書く（決まった札だけ。札が無い・知らない札は資料請求でもメールを送らない）
+  data.doc = String(data.doc ?? '').trim();
+  if (!Object.hasOwn(DOCS, data.doc)) data.doc = '';
+  if (isHpDocument(data)) data.message = [`請求した資料：${DOCS[data.doc].title}`, String(data.message ?? '').trim()].filter(Boolean).join('\n');
   data.heard_from = String(data.heard_from ?? '').trim();
   if (!HEARD_FROM.has(data.heard_from)) data.heard_from = '';
   // 募集の応募：希望の枠を決まった3つに限り、相談内容の1行目に書く。メモ（LinkedIn の URL か3行の実務メモ）は2行目から
@@ -780,8 +874,8 @@ export async function onRequestPost({ request, env }) {
   // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
   if (HAYAMIHYO[data.inquiry_type]) {
-    mail = await sendMail(hayamihyoMail(data), env.RESEND_API_KEY);
-    const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：送れず（${mail.detail}）。画面で PDF を渡した`;
+    mail = await sendMailGuarded(hayamihyoMail(data), env, ip);
+    const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で PDF を渡した`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
 
@@ -795,8 +889,15 @@ export async function onRequestPost({ request, env }) {
 
   // ヒンバンAI のサービス概要資料は、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
   if ((data.inquiry_type === 'hinban_deck' || data.inquiry_type === 'hinban_try_deck') && !salesReason) {
-    mail = await sendMail(data.inquiry_type === 'hinban_try_deck' ? hinbanTryDeckMail(data) : hinbanDeckMail(data), env.RESEND_API_KEY);
-    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
+    mail = await sendMailGuarded(data.inquiry_type === 'hinban_try_deck' ? hinbanTryDeckMail(data) : hinbanDeckMail(data), env, ip);
+    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : mail.limited ? `資料のメール：送らず（${mail.detail}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
+    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
+  }
+
+  // HP 本体の資料請求も、営業でない申込にだけ、Slack・Notion より先にメールで送る。どの資料かと送れたかを相談内容に足す
+  if (isHpDocument(data) && !salesReason) {
+    mail = await sendMailGuarded(documentMail(data), env, ip);
+    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で資料を渡した`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
 
@@ -827,8 +928,10 @@ export async function onRequestPost({ request, env }) {
   // （2026-10-20〜26 は generate_lead 11件がすべて営業の送信で、本物の申込みは0件だった）
   // mailed: 早見表・ヒンバンAI の資料をメールで送れたか。早見表は送れなかったときだけ pdf を付け、画面で PDF を開けるようにする。
   // ヒンバンAI の資料は送れなくても画面で PDF を渡さない（画面はお礼のページへ移り、人が送る）
+  // HP 本体の資料請求は、送れなかったとき url を付け、画面で資料を渡す
   const mailResult = !mail ? {} : mail.ok ? { mailed: true }
-    : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf } : { mailed: false };
+    : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf }
+    : isHpDocument(data) ? { mailed: false, url: DOCS[data.doc].url } : { mailed: false };
   // 募集の応募は申込み（リード）に数えない
   return new Response(JSON.stringify({ success: true, lead: !salesReason && data.inquiry_type !== RECRUIT_TYPE, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },

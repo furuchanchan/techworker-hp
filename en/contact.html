@@ -243,7 +243,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
       </div>
       <a href="https://calendar.app.google/ETTj3WQZZ8qJCSfu6" target="_blank" rel="noopener" class="btn" style="white-space:nowrap;" onclick="try{if(typeof fbq==='function')fbq('track','Lead',{content_name:'booking'});if(typeof gtag==='function')gtag('event','generate_lead',{inquiry_type:'booking',source:'HP_EN'});}catch(e){}">Book a time <i>&rarr;</i></a>
     </div>
-    <h2 class="book-or">Or use the form below (document requests, press, and other inquiries)</h2>
+    <h2 class="book-or">Or use the form below (press, partnerships, and other inquiries)</h2>
 
     <div class="contact-layout">
       <div>
@@ -286,7 +286,6 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
             <div class="select-wrapper">
               <select id="inquiryTypeSelect" onchange="updateInquiryType(this)">
                 <option value="consultation" selected>Free meeting (30 minutes)</option>
-                <option value="document">Request materials (Generative AI use case book)</option>
                 <option value="other">Other (press, partnerships, etc.)</option>
               </select>
             </div>
@@ -327,28 +326,12 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17L4 12"/></svg>
           </div>
           <h2>Thank you for your inquiry</h2>
-          <p id="thankYouMsg">A member of our team will reply within one business day.</p>
-          <a href="#" class="dl-btn" id="dlBtn" style="display:none;">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            Download the White Paper
-          </a>
+          <p id="thankYouMsg">Kotaro Furuno, our CEO, will reply by email within one business day.</p>
           <a href="index.html" class="back-link">&larr; Back to Home</a>
         </div>
       </div>
 
       <aside class="side">
-        <div class="sidebar-card">
-          <span class="rb-kind">Free Download</span>
-          <h3>Generative AI Use Case Book</h3>
-          <p>A white paper compiling insights from our work with 45 companies, including publicly listed enterprises. Available free to anyone who requests materials or books a meeting.</p>
-          <div class="wp-contents">
-            <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Generative AI adoption: success &amp; failure patterns</div>
-            <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Real examples of context engineering by industry</div>
-            <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>ROI simulation</div>
-            <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>Step-by-step deployment guide</div>
-          </div>
-        </div>
-
         <div class="sidebar-card">
           <h3>What we cover in a free meeting</h3>
           <ul>
@@ -399,16 +382,12 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 })();
 
-/* inquiry type handling (consultation / document / other) */
+/* inquiry type handling (consultation / other). English materials are not available, so there is no materials request (2026-12-20) */
 function applyInquiryType(type){
   document.getElementById('inquiryType').value=type;
   var label=document.getElementById('messageLabel');
   var textarea=document.getElementById('messageInput');
-  if(type==='document'){
-    label.innerHTML='Questions or additional notes<span class="optional">Optional</span>';
-    textarea.placeholder='Let us know if there are specific areas of interest (optional).';
-    textarea.required=false;
-  }else if(type==='other'){
+  if(type==='other'){
     label.innerHTML='Your Message<span class="required">Required</span>';
     textarea.placeholder='Please describe your inquiry.';
     textarea.required=true;
@@ -424,7 +403,7 @@ function updateInquiryType(sel){applyInquiryType(sel.value);}
 var params=new URLSearchParams(window.location.search);
 if(params.get('type')){
   var sel=document.getElementById('inquiryTypeSelect');
-  var allowed=['consultation','document','other'];
+  var allowed=['consultation','other'];
   if(allowed.indexOf(params.get('type'))>-1){
     sel.value=params.get('type');
     applyInquiryType(params.get('type'));
@@ -437,7 +416,6 @@ async function handleSubmit(e){
   var type=document.getElementById('inquiryType').value;
   var form=document.getElementById('contactForm');
   var thanks=document.getElementById('thankYou');
-  var dlBtn=document.getElementById('dlBtn');
   var msg=document.getElementById('thankYouMsg');
   var btn=form.querySelector('.btn-submit');
 
@@ -468,16 +446,10 @@ async function handleSubmit(e){
     form.style.display='none';
     thanks.classList.add('show');
 
-    if(type==='document'||type==='consultation'){
-      dlBtn.style.display='inline-flex';
-      dlBtn.href='#';
-      msg.textContent=type==='document'
-        ? 'We will also send the materials to the email address you provided.'
-        : 'A member of our team will reply within one business day. You can also download our materials below.';
-    }else{
-      dlBtn.style.display='none';
-      msg.textContent='A member of our team will reply within one business day.';
-    }
+    // 営業と自動判定した送信には返信しないので、返信の約束を出さない
+    msg.textContent=lead
+      ? 'Kotaro Furuno, our CEO, will reply by email within one business day.'
+      : 'We have received your message.';
 
     window.scrollTo({top:0,behavior:'smooth'});
 

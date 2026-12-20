@@ -23,6 +23,12 @@ function fakeFetch(routes) {
   return calls;
 }
 
+// 送信の歯止めが数える KV（ASSESS_LIMIT）の偽物。呼ぶたびに空の物を作る（試験どうしで数が混ざらない）
+function memKV(init = {}) {
+  const m = new Map(Object.entries(init));
+  return { get: async (k) => (m.has(k) ? m.get(k) : null), put: async (k, v) => { m.set(k, v); }, map: m };
+}
+
 const SALES_VERDICT = { body: { content: [{ type: 'tool_use', input: { sales: true, reason: '広告の売り込み' } }] } };
 
 function post(env) {
@@ -31,7 +37,7 @@ function post(env) {
     headers: { Origin: 'https://techworker.co.jp', 'Content-Type': 'application/json' },
     body: JSON.stringify(FORM),
   });
-  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env } });
 }
 
 const notionSlack = (calls) => calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['Slack通知'].select.name;
@@ -148,7 +154,7 @@ function postForm(form, env = {}) {
     headers: { Origin: 'https://hinban.techworker.co.jp', 'Content-Type': 'application/json' },
     body: JSON.stringify(form),
   });
-  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env } });
 }
 
 test('セミナーの申込は電話と部署が無くても受け付け、業種は Notion の相談内容に残る', async () => {
@@ -202,7 +208,7 @@ function postKenshu(form, env = {}) {
     headers: { Origin: 'https://kenshu.techworker.co.jp', 'Content-Type': 'application/json' },
     body: JSON.stringify(form),
   });
-  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env } });
 }
 
 test('Copilot 早見表は電話・部署・役職が無くても受け付け、種別と UTM が Notion に残る', async () => {
@@ -847,4 +853,118 @@ test('知ったきっかけの「YouTube」は Notion に残り、知らない�
   calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
   await postKenshu({ ...FORM, inquiry_type: 'kenshu_consult', source: '研修サイト', heard_from: 'TikTok' });
   assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['知ったきっかけ'], undefined);
+});
+
+// HP 本体の /contact.html の資料請求（2026-12-20 から）：選んだ資料のリンクを、入れたアドレスにメールで送る。営業と判定した送信には送らない
+const HP_DOC = { ...FORM, inquiry_type: 'document', source: 'HP本体', doc: 'gyomuzu', message: '', website: '' };
+function postHp(form, env = {}, ip = '203.0.113.7') {
+  const request = new Request('https://techworker.co.jp/contact', {
+    method: 'POST',
+    headers: { Origin: 'https://techworker.co.jp', 'Content-Type': 'application/json', 'CF-Connecting-IP': ip },
+    body: JSON.stringify(form),
+  });
+  return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ...env } });
+}
+
+test('HP 本体の資料請求は、選んだ資料のリンクをメールで送り、どの資料かと送れたことを Notion と Slack に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_d1' } } });
+  const res = await postHp(HP_DOC, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a', ASSESS_LIMIT: memKV() });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['test@example.com']);
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.equal(mail.subject, '【株式会社TechWorker】ギョウムズAI サービス概要資料のお届け');
+  for (const s of ['https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf', 'https://calendar.app.google/ETTj3WQZZ8qJCSfu6']) {
+    assert.ok(mail.text.includes(s), s);
+    assert.ok(mail.html.includes(s), s);
+  }
+  assert.ok(mail.text.startsWith('試験株式会社\n試験 太郎 様\n'));
+  // 本文が空なので営業の判定にかけない
+  assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
+  assert.equal(notionMessage(calls), '請求した資料：ギョウムズAI サービス概要資料（PDF）\n資料のメール：送った（em_d1）');
+  const slack = calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body;
+  assert.match(slack.blocks.find((b) => b.text?.text?.startsWith('*相談内容*')).text.text, /資料のメール：送った（em_d1）/);
+});
+
+test('HP 本体の資料請求の資料は5つ。どれも決まった URL へのリンクを送る', async () => {
+  const want = {
+    cases: 'https://techworker.co.jp/library/cases-2026.html',
+    kenshu: 'https://kenshu.techworker.co.jp/resources/guide.pdf',
+    hinban: 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf',
+    gyomuzu: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf',
+    uketsugi: 'https://uketsugi.techworker.co.jp/resources/deck.pdf',
+  };
+  for (const [doc, url] of Object.entries(want)) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em' } } });
+    await postHp({ ...HP_DOC, doc }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
+    assert.ok(calls.find((c) => c.url === 'https://api.resend.com/emails').body.text.includes(url), doc);
+  }
+});
+
+test('HP 本体の資料請求でも、営業と判定したらメールを送らない', async () => {
+  const calls = fakeFetch({ 'https://api.anthropic.com': SALES_VERDICT, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+  const res = await postHp({ ...HP_DOC, message: '貴社のお役に立てると思い、広告枠のご提案です' }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a', ASSESS_LIMIT: memKV() });
+  assert.deepEqual(await res.json(), { success: true, lead: false });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+});
+
+test('資料の札が無い・知らない資料請求（/library/ など）はメールを送らない', async () => {
+  for (const doc of [undefined, '', 'toString', 'evil']) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+    const res = await postHp({ ...HP_DOC, doc, source: 'library' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
+    assert.deepEqual(await res.json(), { success: true, lead: true }, String(doc));
+    assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')), String(doc));
+  }
+});
+
+test('HP 本体の資料請求で Resend が断ったら、画面で渡す url を返し、送れなかったことを残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { name: 'daily_quota_exceeded' } } });
+  const res = await postHp({ ...HP_DOC, doc: 'kenshu' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, url: 'https://kenshu.techworker.co.jp/resources/guide.pdf' });
+  assert.match(notionMessage(calls), /資料のメール：送れず（Resend 429 daily_quota_exceeded）。画面で資料を渡した$/);
+});
+
+test('歯止め：同じあて先へは24時間で1通。2通目は送らず、受付と社内の通知は今まで通り出す', async () => {
+  const kv = memKV();
+  let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_1' } } });
+  await postHp(HP_DOC, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv }, '198.51.100.1');
+  // あて先は SHA-256 で残し、アドレスそのものは KV に書かない
+  assert.ok([...kv.map.keys()].every((k) => !k.includes('test@example.com')));
+  // 大文字・前後の空白を変えても同じあて先、IP を変えても止まる
+  calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_2' } } });
+  const res = await postHp({ ...HP_DOC, email: 'TEST@example.com' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv }, '198.51.100.2');
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, url: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf' });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+  assert.ok(calls.some((c) => c.url.startsWith('https://hooks.slack.test')));
+  assert.match(notionMessage(calls), /資料のメール：送らず（同じあて先へ24時間以内に送り済み）。画面で資料を渡した$/);
+  // ヒンバンAI の資料・早見表も同じ歯止めにかかる（あて先は種類をまたいで1通）
+  calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_3' } } });
+  const deck = await postForm({ ...DECK, email: 'test@example.com' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+  assert.deepEqual(await deck.json(), { success: true, lead: true, mailed: false });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+  assert.match(notionMessage(calls), /資料のメール：送らず（同じあて先へ24時間以内に送り済み）$/);
+});
+
+test('歯止め：同じ IP からは1時間に3通まで。4通目は送らない', async () => {
+  const kv = memKV();
+  for (let i = 1; i <= 4; i++) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: `em_${i}` } } });
+    const res = await postHp({ ...HP_DOC, email: `u${i}@example.com` }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv }, '192.0.2.9');
+    const body = await res.json();
+    assert.equal(body.mailed, i <= 3, `通目 ${i}`);
+    assert.equal(calls.some((c) => c.url.startsWith('https://api.resend.com')), i <= 3, `通目 ${i}`);
+    if (i === 4) assert.match(notionMessage(calls), /送らず（同じ IP から1時間に3通を超えた）/);
+  }
+});
+
+test('歯止め：数を数える KV が無ければ送らず、そう残す（受付は成功）', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
+  const res = await postHp(HP_DOC, { RESEND_API_KEY: 'r', ASSESS_LIMIT: undefined });
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).mailed, false);
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+  assert.match(notionMessage(calls), /送れず（送った数を数えられない（ASSESS_LIMIT が無い））/);
 });
