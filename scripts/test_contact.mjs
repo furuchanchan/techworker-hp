@@ -891,7 +891,7 @@ test('HP 本体の資料請求は、選んだ資料のリンクをメールで�
 test('HP 本体の資料請求の資料は5つ。どれも決まった URL へのリンクを送る', async () => {
   const want = {
     cases: 'https://techworker.co.jp/library/cases-2026.html',
-    kenshu: 'https://kenshu.techworker.co.jp/resources/guide.pdf',
+    kenshu: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf',
     hinban: 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf',
     gyomuzu: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf',
     uketsugi: 'https://uketsugi.techworker.co.jp/resources/deck.pdf',
@@ -922,7 +922,7 @@ test('資料の札が無い・知らない資料請求（/library/ など）は�
 test('HP 本体の資料請求で Resend が断ったら、画面で渡す url を返し、送れなかったことを残す', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { status: 429, body: { name: 'daily_quota_exceeded' } } });
   const res = await postHp({ ...HP_DOC, doc: 'kenshu' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
-  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, url: 'https://kenshu.techworker.co.jp/resources/guide.pdf' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false, url: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf' });
   assert.match(notionMessage(calls), /資料のメール：送れず（Resend 429 daily_quota_exceeded）。画面で資料を渡した$/);
 });
 
