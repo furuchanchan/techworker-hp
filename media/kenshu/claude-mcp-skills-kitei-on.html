@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】 — TechWorker</title>
+<meta name="description" content="ClaudeのTeam・Enterpriseで、MCPサーバーのスキルが2027年1月21日に既定でオンになり、認証コードの自動入力はEnterpriseで1月19日に既定でオンになります。オフのままにする設定の場所、Anthropicが点検するスキルの範囲、1月までの段取りを公式資料でまとめました。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-mcp-skills-kitei-on">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】">
+<meta property="og:description" content="ClaudeのTeam・Enterpriseで、MCPサーバーのスキルが2027年1月21日に既定でオンになり、認証コードの自動入力はEnterpriseで1月19日に既定でオンになります。オフのままにする設定の場所、Anthropicが点検するスキルの範囲、1月までの段取りを公式資料でまとめました。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-mcp-skills-kitei-on.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-mcp-skills-kitei-on">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-mcp-skills-kitei-on.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】", "description": "ClaudeのTeam・Enterpriseで、MCPサーバーのスキルが2027年1月21日に既定でオンになり、認証コードの自動入力はEnterpriseで1月19日に既定でオンになります。オフのままにする設定の場所、Anthropicが点検するスキルの範囲、1月までの段取りを公式資料でまとめました。", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "image": "https://techworker.co.jp/media/kenshu/covers/claude-mcp-skills-kitei-on.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-mcp-skills-kitei-on", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://claude.com/changelog/skills-from-mcp-servers-are-generally-available", "https://code.claude.com/docs/en/mcp", "https://claude.com/changelog/claude-finds-verification-codes", "https://claude.com/docs/cowork/browser-setup"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "ClaudeのMCPスキルと認証コードの既定オン", "item": "https://techworker.co.jp/media/kenshu/claude-mcp-skills-kitei-on"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "ClaudeのMCPサーバーのスキルは、いつから既定でオンになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "TeamとEnterpriseで、2027年1月21日から対象の社員に既定でオンになります。Pro、Max、Ultraでは、すでにオンです（2026年12月21日確認）。"}}, {"@type": "Question", "name": "MCPサーバーのスキルをオフのままにするには、どうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "1月21日より前に2か所を変えます。オーナーが組織設定のConnectorsで「Skills over MCP」を「Keep disabled」にし、Claude Codeの管理設定でdisableDirectMcpSkillsをtrueにします。"}}, {"@type": "Question", "name": "Anthropicは、MCPサーバーのスキルの中身を点検していますか？", "acceptedAnswer": {"@type": "Answer", "text": "一部だけです。claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検をオンにしたカスタムコネクタは点検します。それ以外のコネクタとサーバーのスキルは点検しません。ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、オーナーがオンにすると、コネクタのスキルも点検なしで読み込まれます。"}}, {"@type": "Question", "name": "認証コードの自動入力は、Enterpriseでいつからオンになりますか？", "acceptedAnswer": {"@type": "Answer", "text": "2027年1月19日に、使える組織で既定でオンになります。オフのままにするには、1月18日より前に、組織設定のCapabilitiesで「One-time sign-in codes」の「Keep disabled」を押します。Teamは2026年12月18日の発表の時点で既定でオンです。"}}, {"@type": "Question", "name": "Claudeが見つけた認証コードは、どこに残りますか？", "acceptedAnswer": {"@type": "Answer", "text": "会話の中と、コンプライアンスのログに残ります。社員が自分で打つ場合は、Claudeが、打ったコードを会話に残さないように作られた入力欄を出すことがあります。macOSかWindowsのClaude Desktopが要り、サイトや組織によっては出ません。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>ClaudeのMCPスキルと認証コードの既定オン</nav>
+  <img class="art-hero-cover" src="covers/claude-mcp-skills-kitei-on.png" alt="ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>ClaudeのMCPスキルと認証コードの自動入力が既定でオンに｜Team・Enterpriseの止め方と期限【2026年12月】</h1>
+  <p class="dek">Anthropicは2026年12月18日、MCPサーバーのスキルを一般提供にし、TeamとEnterpriseで2027年1月21日に既定でオンにすると発表しました。認証コードの自動入力はTeamではすでに既定でオンで、Enterpriseでは1月19日に既定でオンになります。オフのままにする設定の場所と期限、オンにする前に確かめることを、公式の変更履歴とドキュメントで整理しました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.21</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#mcp-skills">MCPサーバーのスキルとは何ですか？何が変わりますか？</a>
+      <a href="#tomeru">1月21日より前に、どこを変えればオフのままにできますか？</a>
+      <a href="#tenken">オンにするなら、何を確かめてから広げますか？</a>
+      <a href="#code">認証コードの自動入力は、何が変わりますか？</a>
+      <a href="#erabikata">TechWorkerなら、どう決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>ClaudeのTeamとEnterpriseで、2027年1月に2つの機能が既定でオンになります。認証コードの自動入力が変わるのはEnterpriseだけで、Teamではすでにオンです。Anthropicが2026年12月18日に発表しました。</p>
+<ul>
+<li><strong>1月21日、MCPサーバーのスキルが既定でオンになります。</strong>コネクタやMCPサーバーが、仕事の手順（スキル）をClaudeに渡せるようになります。オフのままにするには、1月21日より前に2か所を変えます。コネクタは組織設定の「Skills over MCP」で「Keep disabled」を選び、Claude Codeで使うコネクタ以外のサーバーは、管理設定の<code>disableDirectMcpSkills</code>を<code>true</code>にします。</li>
+<li><strong>1月19日、Enterpriseで認証コードの自動入力が既定でオンになります。</strong>Claudeが、つないだメールなどから2段階認証のコードを探し、本人の了承を得て入力します。オフのままにするには、1月18日より前に、組織設定の「One-time sign-in codes」で「Keep disabled」を押します。Teamでは12月18日の発表の時点で既定でオンです。</li>
+<li><strong>どちらも、決めずに日付を迎えると社員の画面で使えるようになります。</strong>Anthropicが中身を点検するスキルは、一部のコネクタの物だけです。公式は信頼できるサーバーだけを足すよう書いています。TechWorkerは、オンにする場合も、先に使っているコネクタとサーバーの一覧を作ってから絞ることを勧めます。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Skills can direct Claude to run code. Servers can change skills at any time. Add only servers you trust.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>スキルは、Claudeにコードを実行させることがあります。サーバーはスキルをいつでも変えられます。信頼できるサーバーだけを追加してください。</p><footer>出典：<a href="https://code.claude.com/docs/en/mcp#safety-of-mcp-skills" target="_blank" rel="noopener noreferrer">Claude Code Docs「Connect Claude Code to tools via MCP」</a>（2026年12月21日確認）</footer></blockquote>
+<p>2026年12月21日に、Anthropicの変更履歴、Claude Codeのドキュメント、Claudeのブラウザの管理者向けのドキュメントで確かめました。設定の名前は公式の英語の表記のままです。日付は公式の記載を日本の日付に直しました。</p>
+<figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-yoten-m.png" width="960" height="1611"><img src="figs/claude-mcp-skills-kitei-on-yoten.png" alt="2027年1月にClaudeのTeam・Enterpriseで既定でオンになる2つの設定。1月19日はEnterpriseの認証コードの自動入力で、1月18日より前に組織設定のCapabilitiesでKeep disabledを押す。1月21日はMCPサーバーのスキルで、1月21日より前にConnectorsのKeep disabledと管理設定のdisableDirectMcpSkillsの2か所を変える。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Anthropicの変更履歴とドキュメント（2026年12月21日確認）から、日付と止める場所を1枚にしました。</figcaption></figure>
+
+<h2 id="mcp-skills">MCPサーバーのスキルとは何ですか？何が変わりますか？</h2>
+<p class="answer">MCPサーバーやコネクタが、ツールと一緒に、仕事の手順を書いたスキルをClaudeに渡す仕組みです。TeamとEnterpriseでは今は既定でオフで、2027年1月21日に既定でオンになります。</p>
+<p>スキルは、ある仕事をうまくこなすための手順や参考の資料をまとめた物です。仕組みは<a href="agent-skills-toha.html">Agent Skillsとは</a>で説明しています。スキルはこれまでも、Anthropicが用意する物、パートナーがコネクタ向けに作った物、組織のオーナーが配る物、社員が自分で作る物がありました。Skills over MCPでは、つないだMCPサーバーやコネクタが、ツールと一緒にスキルを配れます。</p>
+<p>2026年11月24日に試験提供として始まり、12月18日に一般提供になりました。Pro、Max、Ultraの個人向けのプランでは、すでにオンで、切り替える設定はありません。</p>
+<table>
+<thead><tr><th>プラン</th><th>今（2026年12月21日）</th><th>2027年1月21日から</th></tr></thead>
+<tbody>
+<tr><td>Pro・Max・Ultra</td><td>オン（設定なし）</td><td>オン</td></tr>
+<tr><td>Team・Enterprise（/loginで入る社員）</td><td>オフ。組織がオンにできる</td><td>対象の社員に既定でオン</td></tr>
+<tr><td>HIPAA・ゼロデータ保持・顧客管理の暗号鍵などを使う組織</td><td>既定でオフ</td><td>既定でオフのまま</td></tr>
+</tbody>
+</table>
+<p class="fig-cap">2026年12月21日に、Claude「Skills from MCP servers are now generally available」（2026年12月18日）とClaude Code Docs「Connect Claude Code to tools via MCP」で確認。</p>
+<p>スキルが読み込まれる場所は、Claude Codeと、Claudeのチャットです。Claude Codeでは、ターミナル、VS Codeの拡張機能、デスクトップアプリのローカルのセッション、claude.ai/codeのクラウドのセッションが対象です。チャットでは、チャットとCoworkを1つにした新しい画面で、対応するモデルを選んだ会話に、コネクタから読み込まれます。モデルの選択がAutoの会話の多くでは読み込まれません。<code>claude -p</code>やGitHub Actions、Agent SDKでは使えません。</p>
+
+<h2 id="tomeru">1月21日より前に、どこを変えればオフのままにできますか？</h2>
+<p class="answer">2か所です。コネクタのスキルは、オーナーが組織設定の「Connectors」で「Skills over MCP」を「Keep disabled」にします。コネクタ以外のMCPサーバー（社員がClaude Codeで足したサーバー、リポジトリの<code>.mcp.json</code>のサーバー、プラグインのサーバー、会社で配ったサーバー）は、管理設定で<code>disableDirectMcpSkills</code>を<code>true</code>にします。</p>
+<figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-tomeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-tomeru-m.png" width="960" height="1559"><img src="figs/claude-mcp-skills-kitei-on-tomeru.png" alt="MCPサーバーのスキルをオフのままにする2か所。コネクタのスキルは、オーナーが組織設定のConnectorsでSkills over MCPのKeep disabledを選ぶ。コネクタ以外のサーバーは、プラグインや.mcp.jsonのサーバーも含めて、管理設定でdisableDirectMcpSkillsをtrueにする。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claude Code Docs「Connect Claude Code to tools via MCP」（2026年12月21日確認）の手順を図にしました。</figcaption></figure>
+<table>
+<thead><tr><th>対象</th><th>変える場所</th><th>操作</th><th>気をつける点</th></tr></thead>
+<tbody>
+<tr><td>claude.aiのコネクタのスキル</td><td>組織設定 &gt; Connectors（オーナー）</td><td>「Skills over MCP」で「Keep disabled」を選ぶ</td><td>「Keep disabled」のボタンが出ない組織では、1月21日にコネクタのスキルは変わらない</td></tr>
+<tr><td>コネクタ以外のMCPサーバー（社員が足した物、<code>.mcp.json</code>、プラグイン、会社で配った物）</td><td>すでに使っている管理設定（サーバーから配る設定、MDM、端末のファイル）</td><td><code>disableDirectMcpSkills</code>を<code>true</code>にする</td><td>設定しないままだと、Claude Code v2.1.347以降のターミナル、VS Code、デスクトップアプリのローカルのセッションでオンになる</td></tr>
+</tbody>
+</table>
+<p class="fig-cap">2026年12月21日に、Claude Code Docs「Connect Claude Code to tools via MCP」の「Keep MCP skills off when the Team and Enterprise default changes」で確認。</p>
+<p>claude.ai/codeのクラウドのセッションは、端末のMDMやファイルの設定を読みません。クラウドのセッションも止めるなら、<code>disableDirectMcpSkills</code>をサーバーから配る管理設定にも入れます。</p>
+<p>1月21日を過ぎてから、組織設定の「Plugins and skills」をオンにすると、「Skills over MCP」も一緒にオンになることがあります。公式のドキュメントは、そのときにオフのままかを確かめるよう書いています。</p>
+<p>管理している端末では、社員が個人のプラン、APIキー、長期トークン（Team・Enterpriseで発行した物を含む）でClaude Codeにログインすることもできます。この場合、組織の既定は効かず、コネクタ以外のサーバーのスキルは今もオンです。ただし、APIキー・Consoleのログイン・長期トークンでは、ゼロデータ保持か顧客管理の暗号鍵を使う組織と、製品へのフィードバックをオフにしている組織ではオフです。管理設定のファイルかMDMで<code>disableDirectMcpSkills</code>と<code>disableClaudeAiConnectors</code>を<code>true</code>にすると、そうしたログインでもスキルを止められます。後者は、Claude Codeが読み込むコネクタのツールも止めます。管理設定の配り方は<a href="claude-code-shanai-tenkai.html">Claude Codeの社内展開</a>で扱っています。</p>
+
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-mcp-skills-kitei-on" data-pos="mid"></div>
+
+<h2 id="tenken">オンにするなら、何を確かめてから広げますか？</h2>
+<p class="answer">TechWorkerは、使っているコネクタとMCPサーバーのうち、どれのスキルをAnthropicが点検しているかを先に確かめることを勧めます。点検されない物は、信頼できるかを自社で決め、コネクタごとのスイッチや許可のルールで絞ります。</p>
+<figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-scan.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-scan-m.png" width="960" height="1475"><img src="figs/claude-mcp-skills-kitei-on-scan.png" alt="Anthropicがスキルを点検するコネクタと、しないサーバー。点検するのは、claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検をオンにしているカスタムコネクタ。点検しないのは、それ以外のコネクタとサーバーで、claude mcp addで足したディレクトリのサーバーも含む。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claude Code Docs「Connect Claude Code to tools via MCP」（2026年12月21日確認）の点検の範囲を図にしました。ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、コネクタのスキルも点検なしで読み込まれます。</figcaption></figure>
+<p>Anthropicがスキルを点検するのは、claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検の設定をオンにしているカスタムコネクタです。点検が終わるまで、そのスキルは読み込まれず、点検に落ちた版は止められます。ただし、画像・PDF・音声・動画などのファイルは、点検で飛ばされることがあります。ただし、ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、オーナーがオンにすると、コネクタのスキルは点検なしで読み込まれます。それ以外のコネクタとサーバーのスキルは点検されません。<code>claude mcp add</code>で足したディレクトリのサーバーも、点検の対象外です。</p>
+<p>絞る方法は、次の4つです。</p>
+<table>
+<thead><tr><th>方法</th><th>場所</th><th>できること</th></tr></thead>
+<tbody>
+<tr><td>コネクタごとのスイッチ</td><td>組織設定 &gt; Connectors で各コネクタを開く</td><td>「Skills from this connector」をオフにすると、ツールは使えたまま、そのコネクタのスキルだけ止まる</td></tr>
+<tr><td>設定していないツールの既定</td><td>同じ画面の「Default restriction for unconfigured tools」</td><td>「Restrict to Always ask」で毎回の了承、「Restrict to Blocked」で読み込みを止める。設定していないツールにも同じく効く</td></tr>
+<tr><td>許可のルール</td><td>Claude Codeの<code>/permissions</code>か管理設定</td><td>サーバーごとに、スキルを禁止（deny）、毎回確認（ask）、許可（allow）に分ける。例：<code>Skill(mcp__docs__*)</code>。allowのルールは、コネクタ、<code>.mcp.json</code>のサーバー、プラグインのサーバーには効かない</td></tr>
+<tr><td>役割ごとの権限（Enterprise）</td><td>組織設定 &gt; Roles</td><td>カスタムの役割を使う組織は、コネクタのスキルが要る役割だけに「Skills over MCP」の権限を付ける</td></tr>
+</tbody>
+</table>
+<p class="fig-cap">2026年12月21日に、Claude Code Docs「Connect Claude Code to tools via MCP」で確認。ツールごとの細かい設定は、スキルには効きません。</p>
+<p>Claude Codeの自動モード（auto mode）では、スキルを読み込むかを分類の仕組みが判断し、スキルの中身は読みません。毎回の確認（askのルールか「Restrict to Always ask」）を置くと、自動モードや確認を省くモードでも、読み込むたびに本人の了承が要ります。ただし、社員がスキルのコマンドを自分で打った場合と、Remote Controlから送った場合は、了承なしで読み込まれることがあります。TechWorkerは、点検されないスキルを自動で読み込ませないよう、オンにした最初の期間はaskのルールを置くことを勧めます。</p>
+
+<h2 id="code">認証コードの自動入力は、何が変わりますか？</h2>
+<p class="answer">Claudeがブラウザで作業している途中でサイトが2段階認証のコードを求めたら、Claudeが、社員がつないだメールなどからコードを探し、本人の了承を得て入力します。Teamは12月18日の発表の時点で既定でオン、Enterpriseは2027年1月19日に既定でオンになります。</p>
+<p>対象は、Claude Coworkの内蔵のブラウザ、Claude in Chrome、クラウドのブラウザです。TeamとEnterpriseには、クラウドのブラウザは入っていません。Claudeが見つけたコードは、画面の「Fill in」で入力するか、「Type it instead」で自分で打つかを選べます。</p>
+<table>
+<thead><tr><th>プラン</th><th>今（2026年12月21日）</th><th>2027年1月19日から</th></tr></thead>
+<tbody>
+<tr><td>Pro・Max・Ultra</td><td>使える</td><td>使える</td></tr>
+<tr><td>Team</td><td>既定でオン（12月18日の発表の時点）</td><td>1月19日の変更の対象外（既定でオンのまま。オーナーがオフにできる）</td></tr>
+<tr><td>Enterprise</td><td>既定でオフ</td><td>使える組織では既定でオン</td></tr>
+<tr><td>HIPAA・ゼロデータ保持・顧客管理の暗号鍵などを使う組織</td><td>使えない</td><td>使えない</td></tr>
+</tbody>
+</table>
+<p class="fig-cap">2026年12月21日に、Claude「Have Claude find verification codes on Team plans」（2026年12月18日）とClaude Docs「Set up browser use for Team and Enterprise plans」で確認。</p>
+<p>設定の場所は、組織設定 &gt; Capabilities の「One-time sign-in codes」です。組織の全員に効き、イベントの合言葉のようなパスコードも同じ設定で決まります。オフにしても、社員が自分でコードを打つことはできます。設定を変えてから、起動中のデスクトップアプリに届くまで最大1時間かかります。</p>
+<p>Enterpriseで1月19日を過ぎてもオフのままにするには、1月18日より前に「One-time sign-in codes」で「Keep disabled」を押します。今オフと表示されていても、押す必要があります。</p>
+<p>Claudeが見つけたコードは、会話の中と、コンプライアンスのログに残ります。Claudeのブラウザの操作の設定は<a href="claude-computer-use-houjin.html">Claudeのコンピューター操作の法人利用</a>で、チャットとCoworkの統合は<a href="claude-chat-cowork-tougou.html">ClaudeのチャットとCoworkの統合</a>で扱っています。</p>
+
+<h2 id="erabikata">TechWorkerなら、どう決めますか？</h2>
+<p class="answer">MCPサーバーのスキルは、一覧と点検の範囲を確かめるまで「Keep disabled」にし、確かめたコネクタから順にオンにします。認証コードの自動入力は、設定が組織の全員に効くため、使う業務と使う人を社内の決まりで決めた会社だけがオンにします。</p>
+<p>ここからは、TechWorkerの提案です。MCPサーバーのスキルは、一度オンになると、サーバー側がいつでも中身を変えられます。オンにするかを決めるのは、どのコネクタとサーバーを社員が使っているかを把握してからでも遅くありません。オンにする公式の手順は、オーナーが組織設定 &gt; Connectors の「Skills over MCP」をオンにし、「Plugins and skills」もオンにしておくことです。Claude Codeのサーバーは、<code>true</code>を入れたすべての管理設定から外し、使っている中で最も優先される管理設定で<code>false</code>にします。「Keep disabled」を押した後もこの手順でオンにできるかは、公式に書かれていません。</p>
+<p>認証コードの自動入力は、2段階認証の2つ目の確認を、AIが、社員がつないだメールなどから読んで済ませる機能です。本人の了承は毎回挟みますが、見つけたコードは会話とログに残ります。どのサイトでの作業にClaudeのブラウザを使うかを決めていない会社では、Enterpriseは「Keep disabled」を押し、Teamはオフに切り替えておくのが安全です。ブラウザでの作業を決めて使っている会社は、対象のサイトと担当者を社内の決まりに書いてから使います。</p>
+<p>1月までの段取りは、次の5つです。</p>
+<figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-junbi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-junbi-m.png" width="960" height="2118"><img src="figs/claude-mcp-skills-kitei-on-junbi.png" alt="1月までの段取り5つ。1、使っているコネクタとMCPサーバーの一覧を作る。2、オンにするかをオーナーが決める。3、Enterpriseは1月17日まで（1月18日より前）に認証コードのKeep disabledを押す。4、1月20日までにConnectorsのKeep disabledと管理設定を変える。5、1月21日の後に設定がオフのままか確かめる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>順番はTechWorkerの提案です。日付と設定の名前は公式のドキュメントに合わせました。</figcaption></figure>
+<ol>
+<li><strong>一覧を作る（12月中）。</strong>組織設定のConnectorsにあるコネクタと、社員がClaude Codeで使っているMCPサーバー、プラグインを書き出します。</li>
+<li><strong>オンにするかを決める。</strong>オーナーが、MCPサーバーのスキルと認証コードの自動入力について、それぞれ決めます。</li>
+<li><strong>認証コード（Enterpriseは1月17日まで）。</strong>オフにするなら、Capabilitiesの「One-time sign-in codes」で、Enterpriseは「Keep disabled」を押し、Teamはスイッチをオフにします。</li>
+<li><strong>MCPサーバーのスキル（1月20日まで）。</strong>オフにするなら、Connectorsの「Keep disabled」と、管理設定の<code>disableDirectMcpSkills</code>の2か所を変えます。</li>
+<li><strong>確かめる（1月21日の後）。</strong>2つの設定がオフのままかを見ます。「Plugins and skills」を後からオンにした場合も確かめます。</li>
+</ol>
+
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-mcp-skills-kitei-on" data-pos="end"></div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">ClaudeのMCPサーバーのスキルは、いつから既定でオンになりますか？</div><p class="a">TeamとEnterpriseで、2027年1月21日から対象の社員に既定でオンになります。Pro、Max、Ultraでは、すでにオンです（2026年12月21日確認）。</p></div>
+<div class="faq"><div class="q">MCPサーバーのスキルをオフのままにするには、どうしますか？</div><p class="a">1月21日より前に2か所を変えます。オーナーが組織設定のConnectorsで「Skills over MCP」を「Keep disabled」にし、Claude Codeの管理設定で<code>disableDirectMcpSkills</code>を<code>true</code>にします。</p></div>
+<div class="faq"><div class="q">Anthropicは、MCPサーバーのスキルの中身を点検していますか？</div><p class="a">一部だけです。claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検をオンにしたカスタムコネクタは点検します。それ以外のコネクタとサーバーのスキルは点検しません。ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、オーナーがオンにすると、コネクタのスキルも点検なしで読み込まれます。</p></div>
+<div class="faq"><div class="q">認証コードの自動入力は、Enterpriseでいつからオンになりますか？</div><p class="a">2027年1月19日に、使える組織で既定でオンになります。オフのままにするには、1月18日より前に、組織設定のCapabilitiesで「One-time sign-in codes」の「Keep disabled」を押します。Teamは2026年12月18日の発表の時点で既定でオンです。</p></div>
+<div class="faq"><div class="q">Claudeが見つけた認証コードは、どこに残りますか？</div><p class="a">会話の中と、コンプライアンスのログに残ります。社員が自分で打つ場合は、Claudeが、打ったコードを会話に残さないように作られた入力欄を出すことがあります。macOSかWindowsのClaude Desktopが要り、サイトや組織によっては出ません。</p></div>
+
+<p data-next-links>スキルの作り方の例も公開しています。<a href="/media/agents/expense-check-claude-skills">経費精算の申請を規程どおりに点検するエージェント</a>と、<a href="/media/agents/design-doc-runbook-draft-claude-code-skill">設計書から運用手順書の下書きを社内のひな形で作るエージェント</a>です。社内でAIを使い続けるための研修の内容は、<a href="https://kenshu.techworker.co.jp/">生成AI研修（法人向け）</a>のページに載せています。</p>
+
+<h2 id="sources">出典</h2>
+<ul class="sources">
+<li><a href="https://claude.com/changelog/skills-from-mcp-servers-are-generally-available" target="_blank" rel="noopener noreferrer">Claude「Skills from MCP servers are now generally available」</a>（2026年12月18日）</li>
+<li><a href="https://claude.com/changelog/mcp-servers-now-deliver-skills" target="_blank" rel="noopener noreferrer">Claude「MCP servers now deliver skills」</a>（2026年11月24日）</li>
+<li><a href="https://code.claude.com/docs/en/mcp#use-skills-from-mcp-servers" target="_blank" rel="noopener noreferrer">Claude Code Docs「Connect Claude Code to tools via MCP」</a></li>
+<li><a href="https://claude.com/docs/skills/overview" target="_blank" rel="noopener noreferrer">Claude Docs「Skills overview」</a></li>
+<li><a href="https://claude.com/docs/connectors/building/skills" target="_blank" rel="noopener noreferrer">Claude Docs「Serve skills from your MCP server」</a></li>
+<li><a href="https://claude.com/changelog/claude-finds-verification-codes" target="_blank" rel="noopener noreferrer">Claude「Have Claude find verification codes on Team plans」</a>（2026年12月18日）</li>
+<li><a href="https://claude.com/docs/cowork/browser-setup#allow-or-block-finding-sign-in-codes" target="_blank" rel="noopener noreferrer">Claude Docs「Set up browser use for Team and Enterprise plans」</a></li>
+<li><a href="https://claude.com/docs/cowork/built-in-browser#sign-in-codes" target="_blank" rel="noopener noreferrer">Claude Docs「Use the built-in browser」</a></li>
+</ul>
+<p class="source-note">確認日：2026年12月21日。設定の名前と画面の場所は公式の英語の表記です。TechWorkerの環境で、1月の切り替わりの後の画面は確かめていません。日付と設定は変わることがあるため、切り替えの前に公式の情報を確かめてください。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Claudeの管理者の設定と社内の決まりを、1月の切り替えの前に一緒に整えます。</h3>
+    <p>使っているコネクタとMCPサーバーの一覧づくりから、オンにする範囲の決め方、社員向けの研修まで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-mcp-skills-kitei-on&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="agent-skills-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Agent Skillsとは｜SKILL.mdの書き方と、Claude・Copilot・Geminiで使える条件【2026年12月】</div></a>
+    <a href="claude-computer-use-houjin.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">Claudeのコンピューター操作（computer use）を会社で使う｜Team・Enterpriseの設定とTeamの12月1日の変更</div></a>
+    <a href="claude-code-shanai-tenkai.html" class="related-card"><span class="rc-cat">Claude Codeの活用</span><div class="rc-title">Claude Codeの社内展開｜社内データの扱い・設定配布・ルール雛形</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropicとの提携・後援・承認を受けたものではありません。Claude、Claude CodeはAnthropic PBCの商標です。そのほかの製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
