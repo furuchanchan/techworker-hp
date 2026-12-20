@@ -206,8 +206,21 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
             <div class="select-wrapper">
               <select id="inquiryTypeSelect" onchange="updateInquiryType(this)" aria-label="ご用件">
                 <option value="consultation" selected>無料相談（30分のヒアリング）</option>
-                <option value="document">資料請求（生成AI活用事例集）</option>
+                <option value="document">資料請求（メールでお送りします）</option>
                 <option value="other">その他（取材・提携等）</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group" id="docField" hidden>
+            <label for="docSelect">欲しい資料<span class="required">必須</span></label>
+            <div class="select-wrapper">
+              <select name="doc" id="docSelect" aria-label="欲しい資料">
+                <option value="cases" selected>生成AI活用事例集（2026年版）</option>
+                <option value="kenshu">生成AI研修のご案内</option>
+                <option value="hinban">ヒンバンAI（卸・商社の見積のAI）サービス概要資料</option>
+                <option value="gyomuzu">ギョウムズAI（業務図とAIの仕組み）サービス概要資料</option>
+                <option value="uketsugi">ウケツギAI（承継の引き継ぎ）サービス紹介資料</option>
               </select>
             </div>
           </div>
@@ -226,7 +239,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
 
           <ul class="reassure">
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span><strong>売り込みは一切いたしません。</strong>検討段階のご相談だけでも歓迎です。</span></li>
-            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span>担当者より<strong>1営業日以内にご返信</strong>します。</span></li>
+            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span>代表の古野から<strong>1営業日以内にご返信</strong>します。</span></li>
             <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg><span>ご相談は<strong>30分・オンライン・準備不要</strong>です。</span></li>
           </ul>
 
@@ -246,11 +259,11 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
           <div class="check-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17L4 12"/></svg>
           </div>
-          <h2>お問い合わせありがとうございます</h2>
-          <p id="thankYouMsg">担当者より1営業日以内にご返信いたします。</p>
+          <h2 id="thankYouTitle">お問い合わせありがとうございます</h2>
+          <p id="thankYouMsg">代表の古野から、1営業日以内にメールでご返信します。</p>
           <a href="#" class="dl-btn" id="dlBtn" style="display:none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-            ホワイトペーパーをダウンロード
+            <span id="dlLabel">資料を開く</span>
           </a>
           <a href="index.html" class="back-link">&larr; トップページに戻る</a>
         </div>
@@ -260,7 +273,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
         <div class="sidebar-card">
           <span class="rb-kind">無料配布中</span>
           <h3>生成AI活用事例集</h3>
-          <p>上場企業を含む45社の支援から得た知見をまとめたホワイトペーパー。資料請求・無料相談いただいた方に無料でお渡ししています。</p>
+          <p>上場企業を含む45社の支援から得た知見をまとめたホワイトペーパー。資料請求で選ぶと、メールでお送りします。</p>
           <div class="wp-contents">
             <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>生成AI導入 成功/失敗パターン</div>
             <div class="wp-item"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>業種別コンテキスト整理の実例</div>
@@ -320,6 +333,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
 /* inquiry type handling (consultation / document / other) */
 function applyInquiryType(type){
   document.getElementById('inquiryType').value=type;
+  document.getElementById('docField').hidden=type!=='document';
   var label=document.getElementById('messageLabel');
   var textarea=document.getElementById('messageInput');
   if(type==='document'){
@@ -340,6 +354,8 @@ function updateInquiryType(sel){applyInquiryType(sel.value);}
 
 /* URL param auto-select */
 var params=new URLSearchParams(window.location.search);
+// ?type=document&doc=hinban のように、欲しい資料も選んでおける
+if(params.get('doc')&&document.querySelector('#docSelect option[value="'+params.get('doc').replace(/[^a-z]/g,'')+'"]'))document.getElementById('docSelect').value=params.get('doc');
 if(params.get('type')){
   var sel=document.getElementById('inquiryTypeSelect');
   var allowed=['consultation','document','other'];
@@ -397,6 +413,7 @@ async function handleSubmit(e){
     var data=Object.fromEntries(formData.entries());
     data.inquiry_type=type;
     data.source='HP本体';
+    if(type!=='document')delete data.doc;
     if(window.twIntent)Object.assign(data,twIntent());
 
     var res=await fetch('/contact',{
@@ -406,8 +423,10 @@ async function handleSubmit(e){
     });
 
     if(!res.ok)throw new Error('server error');
-    // 営業と自動判定した送信は申込みに数えない（サーバーが lead:false を返す）
-    var lead=(await res.json().catch(function(){return {};})).lead!==false;
+    // 営業と自動判定した送信は申込みに数えない（サーバーが lead:false を返す）。
+    // 資料請求は、メールで送れたら mailed:true、送れなかったら url（画面で渡す資料）が返る
+    var out=await res.json().catch(function(){return {};});
+    var lead=out.lead!==false;
 
     if(lead&&typeof fbq==='function'){fbq('track','Lead');}
     if(lead&&typeof gtag==='function'){gtag('event','generate_lead',{inquiry_type:type,source:'HP本体'});}
@@ -415,15 +434,28 @@ async function handleSubmit(e){
     form.style.display='none';
     thanks.classList.add('show');
 
-    if(type==='document'||type==='consultation'){
+    // 完了画面の文は、実際に起きたことに合わせる（2026-12-20）
+    var title=document.getElementById('thankYouTitle');
+    var dlLabel=document.getElementById('dlLabel');
+    dlBtn.style.display='none';
+    if(!lead){
+      msg.textContent='お問い合わせを受け付けました。';
+    }else if(type==='document'&&out.mailed){
+      title.textContent='資料をメールでお送りしました';
+      msg.textContent=(data.email||'ご入力のアドレス')+' あてに、資料のリンクをお送りしました。届かないときは、迷惑メールのフォルダもご覧ください。';
+    }else if(type==='document'&&out.url){
+      title.textContent='資料をお受け取りください';
+      msg.textContent='資料は下のボタンから開けます。';
+      dlBtn.href=out.url;dlBtn.target='_blank';dlBtn.rel='noopener';
+      dlLabel.textContent='資料を開く';
       dlBtn.style.display='inline-flex';
-      dlBtn.href='library/';
-      msg.textContent=type==='document'
-        ? '資料は下のボタンからダウンロードいただけます。'
-        : '担当者より1営業日以内にご返信いたします。以下より資料もダウンロードいただけます。';
+    }else if(type==='consultation'){
+      msg.textContent='代表の古野から、1営業日以内にメールでご返信します。お待ちの間に、資料の一覧もご覧いただけます。';
+      dlBtn.href='library/';dlBtn.removeAttribute('target');
+      dlLabel.textContent='資料の一覧を見る';
+      dlBtn.style.display='inline-flex';
     }else{
-      dlBtn.style.display='none';
-      msg.textContent='担当者より1営業日以内にご返信いたします。';
+      msg.textContent='代表の古野から、1営業日以内にメールでご返信します。';
     }
 
     window.scrollTo({top:0,behavior:'smooth'});
