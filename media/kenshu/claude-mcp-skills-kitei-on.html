@@ -105,27 +105,27 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p class="answer">MCPサーバーやコネクタが、ツールと一緒に、仕事の手順を書いたスキルをClaudeに渡す仕組みです。TeamとEnterpriseでは今は既定でオフで、2027年1月21日に既定でオンになります。</p>
 <p>スキルは、ある仕事をうまくこなすための手順や参考の資料をまとめた物です。仕組みは<a href="agent-skills-toha.html">Agent Skillsとは</a>で説明しています。スキルはこれまでも、Anthropicが用意する物、パートナーがコネクタ向けに作った物、組織のオーナーが配る物、社員が自分で作る物がありました。Skills over MCPでは、つないだMCPサーバーやコネクタが、ツールと一緒にスキルを配れます。</p>
 <p>2026年11月24日に試験提供として始まり、12月18日に一般提供になりました。Pro、Max、Ultraの個人向けのプランでは、すでにオンで、切り替える設定はありません。</p>
-<table>
+<div class="tbl-wrap"><table>
 <thead><tr><th>プラン</th><th>今（2026年12月21日）</th><th>2027年1月21日から</th></tr></thead>
 <tbody>
 <tr><td>Pro・Max・Ultra</td><td>オン（設定なし）</td><td>オン</td></tr>
 <tr><td>Team・Enterprise（/loginで入る社員）</td><td>オフ。組織がオンにできる</td><td>対象の社員に既定でオン</td></tr>
 <tr><td>HIPAA・ゼロデータ保持・顧客管理の暗号鍵などを使う組織</td><td>既定でオフ</td><td>既定でオフのまま</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="fig-cap">2026年12月21日に、Claude「Skills from MCP servers are now generally available」（2026年12月18日）とClaude Code Docs「Connect Claude Code to tools via MCP」で確認。</p>
 <p>スキルが読み込まれる場所は、Claude Codeと、Claudeのチャットです。Claude Codeでは、ターミナル、VS Codeの拡張機能、デスクトップアプリのローカルのセッション、claude.ai/codeのクラウドのセッションが対象です。チャットでは、チャットとCoworkを1つにした新しい画面で、対応するモデルを選んだ会話に、コネクタから読み込まれます。モデルの選択がAutoの会話の多くでは読み込まれません。<code>claude -p</code>やGitHub Actions、Agent SDKでは使えません。</p>
 
 <h2 id="tomeru">1月21日より前に、どこを変えればオフのままにできますか？</h2>
 <p class="answer">2か所です。コネクタのスキルは、オーナーが組織設定の「Connectors」で「Skills over MCP」を「Keep disabled」にします。コネクタ以外のMCPサーバー（社員がClaude Codeで足したサーバー、リポジトリの<code>.mcp.json</code>のサーバー、プラグインのサーバー、会社で配ったサーバー）は、管理設定で<code>disableDirectMcpSkills</code>を<code>true</code>にします。</p>
 <figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-tomeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-tomeru-m.png" width="960" height="1559"><img src="figs/claude-mcp-skills-kitei-on-tomeru.png" alt="MCPサーバーのスキルをオフのままにする2か所。コネクタのスキルは、オーナーが組織設定のConnectorsでSkills over MCPのKeep disabledを選ぶ。コネクタ以外のサーバーは、プラグインや.mcp.jsonのサーバーも含めて、管理設定でdisableDirectMcpSkillsをtrueにする。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claude Code Docs「Connect Claude Code to tools via MCP」（2026年12月21日確認）の手順を図にしました。</figcaption></figure>
-<table>
+<div class="tbl-wrap"><table>
 <thead><tr><th>対象</th><th>変える場所</th><th>操作</th><th>気をつける点</th></tr></thead>
 <tbody>
 <tr><td>claude.aiのコネクタのスキル</td><td>組織設定 &gt; Connectors（オーナー）</td><td>「Skills over MCP」で「Keep disabled」を選ぶ</td><td>「Keep disabled」のボタンが出ない組織では、1月21日にコネクタのスキルは変わらない</td></tr>
 <tr><td>コネクタ以外のMCPサーバー（社員が足した物、<code>.mcp.json</code>、プラグイン、会社で配った物）</td><td>すでに使っている管理設定（サーバーから配る設定、MDM、端末のファイル）</td><td><code>disableDirectMcpSkills</code>を<code>true</code>にする</td><td>設定しないままだと、Claude Code v2.1.347以降のターミナル、VS Code、デスクトップアプリのローカルのセッションでオンになる</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="fig-cap">2026年12月21日に、Claude Code Docs「Connect Claude Code to tools via MCP」の「Keep MCP skills off when the Team and Enterprise default changes」で確認。</p>
 <p>claude.ai/codeのクラウドのセッションは、端末のMDMやファイルの設定を読みません。クラウドのセッションも止めるなら、<code>disableDirectMcpSkills</code>をサーバーから配る管理設定にも入れます。</p>
 <p>1月21日を過ぎてから、組織設定の「Plugins and skills」をオンにすると、「Skills over MCP」も一緒にオンになることがあります。公式のドキュメントは、そのときにオフのままかを確かめるよう書いています。</p>
@@ -138,7 +138,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <figure class="fig-inline"><a href="figs/claude-mcp-skills-kitei-on-scan.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-mcp-skills-kitei-on-scan-m.png" width="960" height="1475"><img src="figs/claude-mcp-skills-kitei-on-scan.png" alt="Anthropicがスキルを点検するコネクタと、しないサーバー。点検するのは、claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検をオンにしているカスタムコネクタ。点検しないのは、それ以外のコネクタとサーバーで、claude mcp addで足したディレクトリのサーバーも含む。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Claude Code Docs「Connect Claude Code to tools via MCP」（2026年12月21日確認）の点検の範囲を図にしました。ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、コネクタのスキルも点検なしで読み込まれます。</figcaption></figure>
 <p>Anthropicがスキルを点検するのは、claude.aiで追加した他社のディレクトリのコネクタと、Enterpriseで点検の設定をオンにしているカスタムコネクタです。点検が終わるまで、そのスキルは読み込まれず、点検に落ちた版は止められます。ただし、画像・PDF・音声・動画などのファイルは、点検で飛ばされることがあります。ただし、ゼロデータ保持や顧客管理の暗号鍵を使う組織などでは、オーナーがオンにすると、コネクタのスキルは点検なしで読み込まれます。それ以外のコネクタとサーバーのスキルは点検されません。<code>claude mcp add</code>で足したディレクトリのサーバーも、点検の対象外です。</p>
 <p>絞る方法は、次の4つです。</p>
-<table>
+<div class="tbl-wrap"><table>
 <thead><tr><th>方法</th><th>場所</th><th>できること</th></tr></thead>
 <tbody>
 <tr><td>コネクタごとのスイッチ</td><td>組織設定 &gt; Connectors で各コネクタを開く</td><td>「Skills from this connector」をオフにすると、ツールは使えたまま、そのコネクタのスキルだけ止まる</td></tr>
@@ -146,14 +146,14 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <tr><td>許可のルール</td><td>Claude Codeの<code>/permissions</code>か管理設定</td><td>サーバーごとに、スキルを禁止（deny）、毎回確認（ask）、許可（allow）に分ける。例：<code>Skill(mcp__docs__*)</code>。allowのルールは、コネクタ、<code>.mcp.json</code>のサーバー、プラグインのサーバーには効かない</td></tr>
 <tr><td>役割ごとの権限（Enterprise）</td><td>組織設定 &gt; Roles</td><td>カスタムの役割を使う組織は、コネクタのスキルが要る役割だけに「Skills over MCP」の権限を付ける</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="fig-cap">2026年12月21日に、Claude Code Docs「Connect Claude Code to tools via MCP」で確認。ツールごとの細かい設定は、スキルには効きません。</p>
 <p>Claude Codeの自動モード（auto mode）では、スキルを読み込むかを分類の仕組みが判断し、スキルの中身は読みません。毎回の確認（askのルールか「Restrict to Always ask」）を置くと、自動モードや確認を省くモードでも、読み込むたびに本人の了承が要ります。ただし、社員がスキルのコマンドを自分で打った場合と、Remote Controlから送った場合は、了承なしで読み込まれることがあります。TechWorkerは、点検されないスキルを自動で読み込ませないよう、オンにした最初の期間はaskのルールを置くことを勧めます。</p>
 
 <h2 id="code">認証コードの自動入力は、何が変わりますか？</h2>
 <p class="answer">Claudeがブラウザで作業している途中でサイトが2段階認証のコードを求めたら、Claudeが、社員がつないだメールなどからコードを探し、本人の了承を得て入力します。Teamは12月18日の発表の時点で既定でオン、Enterpriseは2027年1月19日に既定でオンになります。</p>
 <p>対象は、Claude Coworkの内蔵のブラウザ、Claude in Chrome、クラウドのブラウザです。TeamとEnterpriseには、クラウドのブラウザは入っていません。Claudeが見つけたコードは、画面の「Fill in」で入力するか、「Type it instead」で自分で打つかを選べます。</p>
-<table>
+<div class="tbl-wrap"><table>
 <thead><tr><th>プラン</th><th>今（2026年12月21日）</th><th>2027年1月19日から</th></tr></thead>
 <tbody>
 <tr><td>Pro・Max・Ultra</td><td>使える</td><td>使える</td></tr>
@@ -161,7 +161,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <tr><td>Enterprise</td><td>既定でオフ</td><td>使える組織では既定でオン</td></tr>
 <tr><td>HIPAA・ゼロデータ保持・顧客管理の暗号鍵などを使う組織</td><td>使えない</td><td>使えない</td></tr>
 </tbody>
-</table>
+</table></div>
 <p class="fig-cap">2026年12月21日に、Claude「Have Claude find verification codes on Team plans」（2026年12月18日）とClaude Docs「Set up browser use for Team and Enterprise plans」で確認。</p>
 <p>設定の場所は、組織設定 &gt; Capabilities の「One-time sign-in codes」です。組織の全員に効き、イベントの合言葉のようなパスコードも同じ設定で決まります。オフにしても、社員が自分でコードを打つことはできます。設定を変えてから、起動中のデスクトップアプリに届くまで最大1時間かかります。</p>
 <p>Enterpriseで1月19日を過ぎてもオフのままにするには、1月18日より前に「One-time sign-in codes」で「Keep disabled」を押します。今オフと表示されていても、押す必要があります。</p>

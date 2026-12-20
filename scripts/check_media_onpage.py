@@ -85,6 +85,8 @@ def check(f):
             bad.append(f"冒頭カバー画像が存在しない（{hero_m.group(1)}）")
     # 2026-11-20 本人「赤文字で引くだけのところはいらない」「視認性が下がっている」：原文の切り抜き画像は使わず、引用（blockquote.source-quote）で見せる
     if re.search(r'figs/[a-z0-9-]+-quote-\d\.(jpg|png)', body) or "下線は弊社" in body: bad.append("原文の切り抜き画像がある（引用の形だけにする）")
+    # 2026-12-21 html が overflow-x:clip なので、.tbl-wrap に包まない表はスマホで右の列が切れて見えない（4本で起きていた）
+    if len(re.findall(r"<table\b", body)) > len(re.findall(r'<div class="tbl-wrap">\s*<table\b', body)): bad.append("tbl-wrap に包まれていない表がある（スマホで右の列が切れる）")
     real = re.findall(r'<figure class="[^"]*\bfig-real\b[^"]*">.*?</figure>\s*(<p class="fig-cap">.*?</p>)?', body, re.S)
     if any(not (c and "出典：" in c and "撮影" in c) for c in real): bad.append("公式の画面の直後に、出典と撮影日の .fig-cap が無い")
     links = inbound(path)
