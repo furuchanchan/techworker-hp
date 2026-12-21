@@ -888,10 +888,11 @@ test('HP 本体の資料請求は、選んだ資料のリンクをメールで�
   assert.match(slack.blocks.find((b) => b.text?.text?.startsWith('*相談内容*')).text.text, /資料のメール：送った（em_d1）/);
 });
 
-test('HP 本体の資料請求の資料は5つ。どれも決まった URL へのリンクを送る', async () => {
+test('HP 本体の資料請求の資料は6つ。どれも決まった URL へのリンクを送る', async () => {
   const want = {
     cases: 'https://techworker.co.jp/library/cases-2026.html',
     kenshu: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf',
+    copilot: 'https://techworker.co.jp/dl/copilot/TechWorker_Copilot_Guide.pdf',
     hinban: 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf',
     gyomuzu: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf',
     uketsugi: 'https://uketsugi.techworker.co.jp/resources/deck.pdf',
@@ -900,6 +901,30 @@ test('HP 本体の資料請求の資料は5つ。どれも決まった URL へ�
     const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em' } } });
     await postHp({ ...HP_DOC, doc }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
     assert.ok(calls.find((c) => c.url === 'https://api.resend.com/emails').body.text.includes(url), doc);
+  }
+});
+
+test('HP 本体の資料請求の Copilot 定着支援（doc=copilot、2026-12-21 から）は、正本の PDF のリンクを件名つきで送る', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_c1' } } });
+  const res = await postHp({ ...HP_DOC, doc: 'copilot' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.equal(mail.subject, '【株式会社TechWorker】Copilot 定着支援のご案内のお届け');
+  assert.ok(mail.text.includes('https://techworker.co.jp/dl/copilot/TechWorker_Copilot_Guide.pdf'));
+  assert.ok(mail.html.includes('https://techworker.co.jp/dl/copilot/TechWorker_Copilot_Guide.pdf'));
+  assert.equal(notionMessage(calls), '請求した資料：Copilot 定着支援のご案内（PDF）\n資料のメール：送った（em_c1）');
+});
+
+test('/contact.html の「欲しい資料」の選択肢と、送る資料の札は同じ6つ', async () => {
+  const { readFileSync } = await import('node:fs');
+  const html = readFileSync(new URL('../contact.html', import.meta.url), 'utf8');
+  const select = html.match(/<select name="doc" id="docSelect"[\s\S]*?<\/select>/)[0];
+  const values = [...select.matchAll(/<option value="([a-z]+)"/g)].map((m) => m[1]).sort();
+  assert.deepEqual(values, ['cases', 'copilot', 'gyomuzu', 'hinban', 'kenshu', 'uketsugi']);
+  for (const doc of values) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em' } } });
+    await postHp({ ...HP_DOC, doc }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: memKV() });
+    assert.ok(calls.some((c) => c.url === 'https://api.resend.com/emails'), doc);
   }
 });
 

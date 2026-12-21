@@ -25,6 +25,7 @@ MANIFEST = pathlib.Path(os.environ.get("SALES_MANIFEST", "~/Projects/numbers-das
 TARGETS = {
     "gyomuzu": "assets/companymap/resources/gyomuzu-ai-proposal.pdf",
     "kenshu": "dl/kenshu/TechWorker_Kenshu_Guide.pdf",
+    "copilot": "dl/copilot/TechWorker_Copilot_Guide.pdf",
 }
 
 

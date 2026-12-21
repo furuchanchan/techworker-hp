@@ -295,12 +295,13 @@ async function sendMail(message, apiKey) {
 // HP 本体の /contact.html の資料請求（inquiry_type document・doc に資料の札）：申込のあとすぐ、入れたアドレスに資料のリンクをメールで送る（2026-12-20 から。
 // 古野さん 2026-12-20 決定：資料請求へのお礼の定型文と製品ごとの最新の営業資料は、確認なしで送ってよい）。営業と判定した送信には送らない。
 // 資料はどれも各製品のサイトが最新版を同じ URL に置く物を指す（ヒンバンAI は sokumitsu-site の docs_follow.sh が正本 numbers-dash/sales.json の差し替えに追従。
-// ギョウムズAI と研修はこのリポジトリの PDF で、scripts/sales_dl_follow.sh が正本の差し替えに同じ URL のまま追従（2026-12-20 から）。
+// ギョウムズAI・研修・Copilot 定着支援（2026-12-21 から）はこのリポジトリの PDF で、scripts/sales_dl_follow.sh が正本の差し替えに同じ URL のまま追従（2026-12-20 から）。
 // ウケツギAI は shokei-site の public/resources/、事例集は /library/ のページ）。URL を替えるときはここと scripts/sales_dl_follow.py の TARGETS も替える。
 // 送れなかったとき（歯止めで止めたときを含む）は、返事に url を付けて画面で資料を渡す。/library/ の資料請求（doc を送らない）は今まで通り画面で渡すだけ
 const DOCS = {
   cases:    { title: '生成AI活用事例集（2026年版）', url: 'https://techworker.co.jp/library/cases-2026.html' },
   kenshu:   { title: 'セキュリティ×生成AI研修のご案内（PDF）', url: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf' },
+  copilot:  { title: 'Copilot 定着支援のご案内（PDF）', url: 'https://techworker.co.jp/dl/copilot/TechWorker_Copilot_Guide.pdf' },
   hinban:   { title: 'ヒンバンAI サービス概要資料（PDF）', url: HINBAN_DECK_PDF },
   gyomuzu:  { title: 'ギョウムズAI サービス概要資料（PDF）', url: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf' },
   uketsugi: { title: 'ウケツギAI サービス紹介資料（PDF）', url: 'https://uketsugi.techworker.co.jp/resources/deck.pdf' },
