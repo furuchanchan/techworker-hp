@@ -1,5 +1,5 @@
 #!/bin/zsh
-# HP の資料請求で送る PDF（ギョウムズAI・研修）を、最新の営業資料の正本（numbers-dash/sales.json）に追従させる（2026-12-20）。
+# HP の資料請求で送る PDF（ギョウムズAI・研修・Copilot 定着支援）を、最新の営業資料の正本（numbers-dash/sales.json）に追従させる（2026-12-20）。
 #   mini の Orca の定期実行「HP の資料請求：営業資料の差し替えを取り込む」（15分おき）の前さばき（precheck）が動かす。前さばきは必ず 1 で終わるので AI は動かない。
 #   launchd にしないのは、launchd から動く python は macOS の決まりで ~/Downloads を読めないため（sokumitsu-site の src/docs_follow.sh と同じ理由）。
 #   正本と違う PDF があれば、作業用の写しで差し替えて master に push する。push で GitHub Actions が本番に出す。同じなら何もしない。
@@ -36,10 +36,10 @@ fi
 # 書き出しの途中で起きた時のため、正本の大きさが落ち着くまで待つ
 sleep 30
 out=$(python3 scripts/sales_dl_follow.py 2>&1) || fail "差し替えで止まった：${out: -400}"
-stray=$(git status --porcelain | grep -v -e ' assets/companymap/resources/gyomuzu-ai-proposal.pdf$' -e ' dl/kenshu/' || true)
+stray=$(git status --porcelain | grep -v -e ' assets/companymap/resources/gyomuzu-ai-proposal.pdf$' -e ' dl/kenshu/' -e ' dl/copilot/' || true)
 [[ -z "$stray" ]] || fail "資料の PDF 以外の物まで替わった：${stray:0:400}"
 summary=$(print -r -- "$out" | grep -e '^違う' | sed 's/^違う //' | paste -sd '、' -)
-git add -A assets/companymap/resources/gyomuzu-ai-proposal.pdf dl/kenshu
+git add -A assets/companymap/resources/gyomuzu-ai-proposal.pdf dl/kenshu dl/copilot
 git commit -qm "資料請求で送る PDF を営業資料の正本に追従させる（$summary）
 
 scripts/sales_dl_follow.sh が numbers-dash/sales.json の正本の差し替えを見つけて取り込んだ。" || fail "commit できない"
