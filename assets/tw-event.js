@@ -12,7 +12,7 @@
     img: 'https://techworker.co.jp/assets/event/kenshu-slide-input-2026-10-30.jpg',
     when: '',
     whenShort: '',
-    title: 'セキュリティ×生成AI研修',
+    title: 'TechWorker 生成AI研修',
     titleShort: '生成AI研修',
     lead: '教材を毎週更新・30日後に測って報告',
     kicker: '3分の安全度チェック・無料',
