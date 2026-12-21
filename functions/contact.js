@@ -300,7 +300,7 @@ async function sendMail(message, apiKey) {
 // 送れなかったとき（歯止めで止めたときを含む）は、返事に url を付けて画面で資料を渡す。/library/ の資料請求（doc を送らない）は今まで通り画面で渡すだけ
 const DOCS = {
   cases:    { title: '生成AI活用事例集（2026年版）', url: 'https://techworker.co.jp/library/cases-2026.html' },
-  kenshu:   { title: 'セキュリティ×生成AI研修のご案内（PDF）', url: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf' },
+  kenshu:   { title: '生成AI研修のご案内（PDF）', url: 'https://techworker.co.jp/dl/kenshu/TechWorker_Kenshu_Guide.pdf' },
   copilot:  { title: 'Copilot 定着支援のご案内（PDF）', url: 'https://techworker.co.jp/dl/copilot/TechWorker_Copilot_Guide.pdf' },
   hinban:   { title: 'ヒンバンAI サービス概要資料（PDF）', url: HINBAN_DECK_PDF },
   gyomuzu:  { title: 'ギョウムズAI サービス概要資料（PDF）', url: 'https://techworker.co.jp/assets/companymap/resources/gyomuzu-ai-proposal.pdf' },
