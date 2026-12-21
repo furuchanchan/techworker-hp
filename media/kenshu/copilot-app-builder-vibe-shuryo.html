@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】 — TechWorker</title>
+<meta name="description" content="App Builderとvibe.powerapps.comは2026年12月31日に廃止され、移していないアプリは開けなくなります。Copilot Cowork・Copilot Studioへの移し方、引き継がれない共有とリンク、作った人がいないアプリを管理者が取り出す手順を公式資料で整理しました。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-app-builder-vibe-shuryo">
+<meta property="og:type" content="article">
+<meta property="og:title" content="App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】">
+<meta property="og:description" content="App Builderとvibe.powerapps.comは2026年12月31日に廃止され、移していないアプリは開けなくなります。Copilot Cowork・Copilot Studioへの移し方、引き継がれない共有とリンク、作った人がいないアプリを管理者が取り出す手順を公式資料で整理しました。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-app-builder-vibe-shuryo.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-app-builder-vibe-shuryo">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-app-builder-vibe-shuryo.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】", "description": "App Builderとvibe.powerapps.comは2026年12月31日に廃止され、移していないアプリは開けなくなります。Copilot Cowork・Copilot Studioへの移し方、引き継がれない共有とリンク、作った人がいないアプリを管理者が取り出す手順を公式資料で整理しました。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-app-builder-vibe-shuryo.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-app-builder-vibe-shuryo", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://learn.microsoft.com/en-us/copilot/manage/app-builder-migration", "https://learn.microsoft.com/en-us/power-apps/vibe/migrate-apps", "https://learn.microsoft.com/en-us/power-apps/vibe/docs-download-app-source-powershell", "https://learn.microsoft.com/en-us/microsoft-365/copilot/app-builder-privacy-data-subject-request-faq"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "App Builderとvibe.powerapps.comの廃止", "item": "https://techworker.co.jp/media/kenshu/copilot-app-builder-vibe-shuryo"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "App Builderのアプリは、12月31日の後に自動でCopilot Coworkへ移りますか？", "acceptedAnswer": {"@type": "Answer", "text": "自動では移りません。作った人などアプリを編集できる人が、App BuilderでMigrate app（アプリの移行）を押すか、ソースコードを落として作り直す必要があります。移していないアプリは、12月31日の後はアクセスできなくなります。"}}, {"@type": "Question", "name": "移行すると、今までのアプリのURLはそのまま使えますか？", "acceptedAnswer": {"@type": "Answer", "text": "使えません。移行は新しいアプリを作るため、元のアプリのリンクと共有の設定は引き継がれません。新しいアプリを公開して共有し直し、ポータルや手順書に貼ったリンクも直します。"}}, {"@type": "Question", "name": "作った人が退職したApp Builderのアプリは、どう移しますか？", "acceptedAnswer": {"@type": "Answer", "text": "公式の管理者向けの手順では、管理者がPowerShellで、他の人が作ったアプリのソースコードを.zipで落とせます。アプリは再生用のURLで指定し、WindowsのWindows PowerShell 5.1で動かします。その.zipを移行のプロンプトに付けて、Copilot CoworkかCopilot Studioで作り直します。作った人のアカウントを消した後もアプリが残るかは公式に書かれていないため、アカウントを消す前に落とします。"}}, {"@type": "Question", "name": "App Builderのアプリのデータは、廃止で消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "SharePointのリストを使うアプリのデータは、アプリと別のリストにあり、移行の間もそのまま残ります。新しいアプリは同じリストにつなぎます。App Builderのアプリを消してもサイトは消えませんが、廃止の後のリストの扱いは公式に書かれていません。アプリの中にデータを持つアプリは、ソースコードを落としておきます。"}}, {"@type": "Question", "name": "移行先のCopilot Coworkには、追加の費用がかかりますか？", "acceptedAnswer": {"@type": "Answer", "text": "かかります。Microsoft 365 Copilotのライセンス（大企業向けの日本の表示は1ユーザー月4,497円相当、年払い・年間契約、税別）が前提で、新しくかかるのは、アプリを作る作業のクレジットと、アプリを使う人の実行のクレジット（またはPower Apps Premiumのライセンス）です。1本の移行で何クレジット使うかは公式に書かれていないため、1本を移して使った量を見てから予算を決めます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>App Builderとvibe.powerapps.comの廃止</nav>
+  <img class="art-hero-cover" src="covers/copilot-app-builder-vibe-shuryo.png" alt="App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>App Builderとvibe.powerapps.comの廃止は12月31日｜移行の手順と管理者がやること【2026年12月】</h1>
+  <p class="dek">MicrosoftはApp Builderとvibe.powerapps.comを2026年12月31日に廃止します。編集は11月30日に終わり、12月にできるのは移行とソースコードのダウンロードだけです。Copilot CoworkとCopilot Studioへの移し方、移しても引き継がれない物、管理者が年内に済ませる段取りを、Microsoft Learnの移行のページで整理しました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.22</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#nanigaokiru">App Builderとvibe.powerapps.comの廃止で、何が起きますか？</a>
+      <a href="#utsushikata">どちらに、どう移しますか？</a>
+      <a href="#hikitsugi">移すと、何が引き継がれませんか？</a>
+      <a href="#hiyou">移した後の費用は、どうなりますか？</a>
+      <a href="#kanrisha">管理者は、12月31日までに何をしますか？</a>
+      <a href="#ato">12月31日を過ぎたら、もう取り出せませんか？</a>
+      <a href="#techworker">TechWorkerなら、どう進めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Microsoft 365 CopilotのApp Builderと、Power AppsのVibe（vibe.powerapps.com）は、2026年12月31日に廃止されます。移していないアプリは、その後は開けなくなります。12月中にできるのは、移行とソースコードのダウンロードだけです。</p>
+<ul>
+<li><strong>12月31日の後はApp BuilderとVibeのアプリを開けません。</strong>編集は11月30日に終わりました。残したいアプリは、12月31日までにCopilot CoworkかCopilot Studioへ移します。</li>
+<li><strong>移し方は2つです。</strong>作った人がアプリの画面で移行のボタンを押すワンクリック移行と、ソースコードを落としてAIに作り直させる手動の移行です。どちらも新しいアプリになり、共有の相手とリンクは引き継がれません。</li>
+<li><strong>管理者は、作った人を探して知らせ、移行先を使える状態にします。</strong>ワンクリック移行は、アプリを編集できる人しか使えません。作った人がいないアプリは、管理者がPowerShellで、他の人が作ったアプリのソースコードを取り出せます。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“After December 31, 2026: You can no longer access your App Builder apps.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>2026年12月31日の後：App Builderのアプリにはアクセスできなくなります。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/manage/app-builder-migration" target="_blank" rel="noopener noreferrer">Microsoft Learn「Migrate apps from App Builder」</a>（2026年12月22日確認）</footer></blockquote>
+<p>2026年12月22日に、Microsoft LearnのApp BuilderとVibeの移行のページ、PowerShellの手順のページ、App BuilderのプライバシーのFAQ、Microsoftのサポートのページ、Copilotのクレジットと課金のページ、Microsoft 365 CopilotとCopilot Studioの日本の料金ページで確かめました。メッセージセンターの告知（MC1505609）は、公開のミラー（mc.merill.net）で読みました。画面の名前は公式の英語の表記で、2つの用語は日本語版Learnの表記を添えています。</p>
+<figure class="fig-inline"><a href="figs/copilot-app-builder-vibe-shuryo-yoten.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-app-builder-vibe-shuryo-yoten-m.png" width="960" height="1890"><img src="figs/copilot-app-builder-vibe-shuryo-yoten.png" alt="App BuilderとVibeの廃止までの3つの時期。11月30日までは編集・移行・ダウンロードができた。12月1日から31日は移行とダウンロードだけ。12月31日の後はアプリを開けない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの移行のページとMC1505609（2026年12月22日確認）から、日付と12月にできることを1枚にしました。</figcaption></figure>
+
+<h2 id="nanigaokiru">App Builderとvibe.powerapps.comの廃止で、何が起きますか？</h2>
+<p class="answer">2026年12月31日に、App Builderとvibe.powerapps.comが使えなくなり、移していないアプリにはアクセスできなくなります。12月は編集も新しいアプリの作成もできず、移行とダウンロードだけが残っています。</p>
+<p>App Builderは、Microsoft 365 Copilotの中で、話しかけるだけで簡単なアプリを作れるエージェントでした。早期提供のフロンティアプログラム（Frontier）の参加者が使えました。サポートのページは、英語と米国だけで使える機能と書いています。Vibeは、Power Appsで同じように言葉からアプリを作るサービスです。Microsoftは、言葉でアプリを作る場所をCopilot CoworkとCopilot Studioの2つにまとめるため、この2つを廃止します。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>時期</th><th>App Builder・Vibeでできること</th></tr></thead>
+<tbody>
+<tr><td>2026年11月上旬</td><td>新しいアプリの作成が終わり、画面の中の移行が使えるようになった</td></tr>
+<tr><td>11月30日まで</td><td>編集・移行・ダウンロード</td></tr>
+<tr><td>12月1日〜31日</td><td>移行・ダウンロードだけ。編集はできない</td></tr>
+<tr><td>12月31日の後</td><td>アプリにアクセスできない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月22日に、Microsoft Learn「Migrate apps from App Builder」「Migrate apps created from Power Apps Vibe」とMC1505609（2026年12月9日更新）で確認。</p>
+<p>期限は一度延びています。10月12日の最初の告知は、11月30日までに移さないアプリはアクセスできなくなると書いていました。12月9日の更新で、移行とダウンロードの期限が12月31日になりました。10月12日の告知は11月30日と書いていたため、日付は上の公式のページで確かめてください。</p>
+<p>影響を受けるのは、App Builderでアプリを作った人、vibe.powerapps.comでアプリを作った人、そしてその人たちを支える管理者です。メッセージセンターは、App BuilderかVibeで作ったアプリがある組織には対応が必要と書いています。</p>
+
+<h2 id="utsushikata">どちらに、どう移しますか？</h2>
+<p class="answer">App Builderのアプリはワンクリックで、Copilot Coworkに移せます。Vibeのアプリはワンクリックで、Copilot Studioに移せます。どちらも、ソースコードを落として手動で作り直す道もあります。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>元のアプリ</th><th>移し方</th><th>移った先</th><th>始める場所</th></tr></thead>
+<tbody>
+<tr><td>App Builder</td><td>ワンクリック移行（公式の推奨）</td><td>Copilot Cowork</td><td>App Builderでアプリを開き、Migrate app（アプリの移行）</td></tr>
+<tr><td>App Builder</td><td>手動の移行</td><td>Copilot CoworkかCopilot Studio</td><td>ソースコードの.zipを落とし、移行のプロンプトに付ける</td></tr>
+<tr><td>Vibe</td><td>ワンクリック移行</td><td>Copilot Studio（元と同じ環境）</td><td>vibe.preview.powerapps.comでアプリを開き、Editを押す</td></tr>
+<tr><td>Vibe</td><td>手動の移行</td><td>Copilot StudioかCopilot Cowork</td><td>Download sourceで.zipを落とし、プロンプトに付ける</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月22日に、Microsoft Learnの2つの移行のページで確認。</p>
+<p>ワンクリック移行は、ソースコードの取り出しもプロンプトも要りません。数分かかり、終わるまでブラウザのタブを閉じないよう公式は書いています。Vibeのワンクリック移行は、プレビュー版の画面（vibe.preview.powerapps.com）でだけ使えます。どちらのワンクリック移行も2026年11月4日から順に出ているため、まだ出ていない人は手動の移行を使います。</p>
+<p>手動の移行では、ソースコードの.zipを、作り直しの指示（移行のプロンプト）と一緒にAIへ渡します。Copilot Studioに付けられるファイルは10MB以下で、1回に10個までです。公式のページには、そのまま使えるプロンプトのひな形があります。<q>similar to</q>（〜に似た）のような言葉を使うと、AIが新しいデザインで作ってしまうため、自分のアプリを移すと書くよう案内しています。</p>
+<figure class="fig-inline"><a href="figs/copilot-app-builder-vibe-shuryo-michi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-app-builder-vibe-shuryo-michi-m.png" width="960" height="1895"><img src="figs/copilot-app-builder-vibe-shuryo-michi.png" alt="移す先の選び方。App Builderのアプリはワンクリック移行でCopilot Coworkへ。Vibeのアプリはワンクリック移行でCopilot Studioへ。作った人がいない、ワンクリックで失敗したなどの時は、ソースコードを落として手動で作り直す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの移行のページ（2026年12月22日確認）から、移し方を1枚にしました。</figcaption></figure>
+<p>移った先を使うには、次の条件がそろっている必要があります。ここが整っていないと、作った人がボタンを押しても先へ進めません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>条件</th><th>Copilot Cowork</th><th>Copilot Studio</th></tr></thead>
+<tbody>
+<tr><td>ライセンス</td><td>Microsoft 365 Copilotのライセンス。組織でCoworkがオン</td><td>Copilot Studioを使えること。Appのタイルがオン（既定でオン、管理者が止められる）</td></tr>
+<tr><td>費用</td><td>作るとCopilotクレジットを使う。アプリを開く人には、Power Apps PremiumのライセンスかCopilot Managed Runtimeのクレジットが要る</td><td>作る・プレビュー・テストでCopilotクレジットを使う。アプリを開く人の扱いはCoworkと同じ</td></tr>
+<tr><td>作る場所</td><td>個人用開発者環境（PDE）が既定</td><td>手動の移行はPDEが既定。Vibeのワンクリック移行は元と同じ環境</td></tr>
+<tr><td>共有の相手</td><td>Microsoft 365 Copilotを使える社内の人にリンクで渡す</td><td>特定の人かグループを選んで渡す</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月22日に、Microsoft Learnの2つの移行のページで確認。</p>
+<p>共有の相手の違いは、移す先を選ぶときに大事な点です。Coworkで作り直したアプリを渡せるのは、Microsoft 365 Copilotを使える社内の人です。元のアプリを使っていた人の中に、Copilotを使えない人がいないかを先に確かめます。管理者が、リンクやゲストとの共有を止めていたり、共有できる人数を絞っていたりすることもあります。</p>
+<p>CoworkのAppスキルを誰が使えるかは、公式のページで書き方が分かれています。App Builderの移行のページは一般提供と書き、Vibeの移行のページはFrontierの参加者だけと書いています。メッセージセンターの告知とCoworkの始め方のページ（Get started with Copilot Cowork）も、Frontierへの参加が要るという書き方です。CoworkにAppスキルが出ない人がいれば管理者に確かめ、まず1本を移して試します。Copilot StudioのAppsも、告知はパブリックプレビュー、Learnの比較表は一般提供と、書き方が分かれています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-app-builder-vibe-shuryo" data-pos="mid"></div>
+
+<h2 id="hikitsugi">移すと、何が引き継がれませんか？</h2>
+<p class="answer">共有の相手とアプリのリンクは引き継がれません。移した後に、新しいアプリを公開して共有し直します。Vibeを手動で移すときは、公開していない下書きのテーブルも移りません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>アプリの部分</th><th>ワンクリック移行</th><th>手動の移行</th></tr></thead>
+<tbody>
+<tr><td>画面・画面遷移・部品・処理</td><td>ソースコードから移る</td><td>ソースコードから作り直す。同じにならないことがある</td></tr>
+<tr><td>SharePointのリストのデータ</td><td>そのまま残り、同じリストにつなぐ</td><td>そのまま残り、同じリストにつなぐ</td></tr>
+<tr><td>データのつなぎ先</td><td>移行の中で自動でつなぎ直す</td><td>引き継がれない。AIがプロンプトの指示でつなぐ</td></tr>
+<tr><td>共有とアプリのリンク</td><td>引き継がれない</td><td>引き継がれない</td></tr>
+<tr><td>元のアプリ</td><td>変わらない（廃止まで残る）</td><td>変わらない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月22日に、Microsoft Learn「Migrate apps from App Builder」で確認。Vibeも同じ扱いで、Dataverseのテーブルも残る。</p>
+<figure class="fig-inline"><a href="figs/copilot-app-builder-vibe-shuryo-hikitsugi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-app-builder-vibe-shuryo-hikitsugi-m.png" width="960" height="1475"><img src="figs/copilot-app-builder-vibe-shuryo-hikitsugi.png" alt="移行で移る物と引き継がれない物。画面と処理は移り、SharePointのリストのデータはそのまま残る。手動の移行は作り直しで、同じにならないことがある。共有の相手とリンク、Vibeの手動の移行での公開前の下書きのテーブルは引き継がれない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Microsoft Learnの移行のページ（2026年12月22日確認）から、引き継がれない物を1枚にしました。</figcaption></figure>
+<p>リンクが変わるので、元のアプリのリンクを貼った場所も直します。社内のポータル、Teamsのタブ、手順書、ブックマークなどです。新しいアプリが元と同じに動くと確かめるまで、元のアプリは消さないよう公式は書いています。</p>
+<p>見た目は元のアプリと同じにならないことがあります。AIが用意された色の組み合わせから近い物を選ぶためです。移したら、画面・項目・ラベル・ボタン・ルールを1つずつ元のアプリと見比べます。公式は、足りない所を探させるプロンプトの例も載せています。</p>
+<p>データについて、気をつける点が3つあります。</p>
+<ul>
+<li><strong>SharePointのサイトを消さない。</strong>App Builderのアプリのデータは、アプリ用のSharePointのサイトのリストか、アプリの中にあります。リストを使うアプリは、新しいアプリも同じリストを使います。App Builderのアプリを消しても、サイトは消えません。リストを使わないアプリには、ソースコードの中のデータをそのまま使うよう頼むプロンプトの例があります。</li>
+<li><strong>Vibeの下書きのテーブルは、移す前に公開する。</strong>下書きのテーブルはメモリの中にだけあり、公開するまでデータの置き場に書かれません。手動の移行の説明には、公開していない物は移らないと書かれています。</li>
+<li><strong>Vibeの手動の移行では、既定の環境のDataverseにつなげない。</strong>環境のIDがDefault-で始まるときは、組織の既定の環境です。作り直したアプリは、そこのDataverseのテーブルにまだつなげないと公式は書いています。</li>
+</ul>
+<p>移した後に、試しの項目を1つ作り・直し・消して、新しいアプリが元のリストを書き換えられるかを確かめます。サンプルのデータが表示されたら、サイトのURLとリストの名前を書いたプロンプトで、つなぎ直しを頼みます。</p>
+
+<h2 id="hiyou">移した後の費用は、どうなりますか？</h2>
+<p class="answer">移った先では、アプリを作る・直す作業と、できたアプリを開いて使う作業の両方でCopilotクレジットを使います。作る側と使う側は、別の支出ポリシーで課金されます。</p>
+<p>移した先のアプリは、Copilot Managed Runtime（CoworkやCopilot Studioで作ったアプリが動く仕組み）の上で動きます。公式のページは、作ることと使うことは別に課金されると書いています。アプリを開く人には、Power Apps Premiumのライセンスか、Copilot Managed Runtimeを含む支出ポリシーのクレジットが要ります。Microsoft 365 Copilotのライセンスだけでは、使う側の費用はまかなえません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>費用</th><th>日本の公式の表示</th><th>かかる場面</th></tr></thead>
+<tbody>
+<tr><td>Microsoft 365 Copilot（大企業向け）</td><td>1ユーザー月4,497円相当（年払い・年間契約で自動更新、税別）。300ユーザーまでのBusinessは別の価格</td><td>Coworkでアプリを作る人</td></tr>
+<tr><td>Copilot Studioのクレジットのパック</td><td>月29,985円で25,000クレジット</td><td>Copilot Studioでアプリを作る・試す</td></tr>
+<tr><td>アプリを開いて使う側</td><td>Power Apps Premiumのライセンスか、Copilot Managed Runtimeを含む支出ポリシーのクレジット（1回のAPI呼び出しで0.1クレジット）</td><td>移したアプリを開く人すべて</td></tr>
+<tr><td>従量課金</td><td>使った分をAzureのサブスクリプションで払う</td><td>パックを買わない場合。環境をAzureのサブスクリプションに紐づける</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月22日に、Microsoft「Microsoft Copilot のプランと価格 - Enterprise」「Microsoft Copilot Studio プランと価格」（日本語版）とMicrosoft Learn「Standard harness licensing」で確認。「価格には消費税は含まれていません」の表示は4,497円の側にあり、パックの側には税の表示がない。</p>
+<p>パックの値段から計算すると、1クレジットは約1.2円です（29,985円÷25,000）。1本のアプリを移して直すのに何クレジット使うかは、公式のページに書かれていません。環境に割り当てたクレジットを使い切り、テナントの空きの容量も従量課金の設定もないと、言葉での作成やプレビューが止まると公式は書いています（少しの超過は許されます）。Copilot Managed Runtimeで動くアプリのクレジットは、Microsoft 365 管理センターのCopilot &gt; Cost managementで使った量を見て、支出を管理できると公式は書いています。TechWorkerは、まず1本を移して、管理画面で使ったクレジットを見てから、残りのアプリの予算を決めることを勧めます。Coworkのクレジットの上限と支出のポリシーの決め方は、<a href="copilot-cowork-toha.html">Copilot Coworkの料金とライセンス</a>にまとめています。</p>
+
+<h2 id="kanrisha">管理者は、12月31日までに何をしますか？</h2>
+<p class="answer">作った人を探して期限を知らせ、移った先を使える状態にします。作った人がいないアプリは、管理者がソースコードを取り出します。移した後は、共有とリンクを張り直してもらいます。</p>
+<figure class="fig-inline"><a href="figs/copilot-app-builder-vibe-shuryo-junbi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-app-builder-vibe-shuryo-junbi-m.png" width="960" height="2051"><img src="figs/copilot-app-builder-vibe-shuryo-junbi.png" alt="管理者が12月31日までにやる5つの段取り。1 監査ログなどで使われ方を見る。2 期限を知らせる。3 移す先と実行のクレジットを使えるようにする。4 作った人がいないアプリのソースを取り出す。5 共有とリンクを張り直す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>MC1505609とMicrosoft Learnの移行のページ（2026年12月22日確認）をもとに、順番はTechWorkerが組みました。</figcaption></figure>
+<ol>
+<li><strong>作った人を探す。</strong>App Builderの使われ方は、Microsoft 365の監査ログとPower Platformの分析で見られると、App BuilderのプライバシーのFAQは書いています。誰が作ったかまでたどれるかは、このFAQには書かれていません。App Builderのアプリは、組織ごとに決まったPower Platformの環境に置かれます。その環境は、テナントの管理者にしか見えません。</li>
+<li><strong>期限を知らせる。</strong>12月31日の後は開けないこと、編集はもうできないこと、移すには作った人がボタンを押す必要があることを伝えます。</li>
+<li><strong>移る先を使えるようにする。</strong>Coworkがオンか、Copilotクレジットを使えるか、Copilot StudioのAppのタイルが止まっていないかを確かめます。Microsoft 365 管理センターのCopilot &gt; Cost managementで、Copilot Managed Runtimeを含む支出ポリシーを作ります。これが無いと、共有を受けた人がアプリを開けないことがあります。Copilot Studioで作る人の環境（個人用の環境を含む）には、クレジットを割り当てます。個人用開発者環境を作れない設定の会社では、Power Platform管理センターの開発者環境の割り当て（Developer environment assignments）で許可するか、アプリを作れる既存の環境を渡します。</li>
+<li><strong>作った人がいないアプリは、管理者がソースコードを取り出す。</strong>ワンクリック移行は、アプリを編集できる人しか使えず、ふつうは作った本人です。管理者向けの手順では、PowerShellで他の人が作ったアプリのソースコードも落とせます。落とした.zipで、手動の移行をします。</li>
+<li><strong>共有とリンクを張り直す。</strong>新しいアプリを公開して、元のアプリを使っていた人に共有します。Coworkのアプリを、チームや本番用など別の環境に移すなら、共有の前に移します。移した後は共有し直しが要るためです。</li>
+</ol>
+<p>PowerShellの手順には、条件がいくつかあります。WindowsのパソコンのWindows PowerShell 5.1で動かし、PowerShell 7以降では動きません。アプリは、環境のIDとアプリのIDを含む再生用のURL（apps.powerapps.com/play/…）で指定し、Vibeの編集画面やMicrosoft 365 CopilotのURLは使えません。1回に1本ずつで、環境やテナントの全部をまとめて落とすことはできません。落とせるのはソースコードだけで、DataverseやSharePointのデータ、つなぎ先、権限は含みません。落とせるソースコードを持たないアプリもあります。管理者の手順には、対象の環境を管理できるアカウントでのサインインが要り、パソコンのローカルの管理者権限では足りません。</p>
+<p>公式の手順は、他の人が作ったアプリを管理者が落とすための物です。作った人が退職したアプリにも使えるとTechWorkerは見ていますが、作った人のアカウントを消した後もアプリが残るかは、公式に書かれていません。退職者のアカウントを消す前に、ソースコードを落としておきます。</p>
+
+<h2 id="ato">12月31日を過ぎたら、もう取り出せませんか？</h2>
+<p class="answer">公式は、PowerShellのスクリプトは12月31日の後も使えると書いています。ただし、アプリがPower Appsに残っている間だけで、いつまで残るかは書かれていません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“This script can be used after the Vibe and App Builder authoring surfaces are deprecated on December 31, 2026.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>このスクリプトは、VibeとApp Builderの作成画面が2026年12月31日に廃止された後も使えます。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/power-apps/vibe/docs-download-app-source-powershell" target="_blank" rel="noopener noreferrer">Microsoft Learn「Download your app's source code with PowerShell」</a>（2026年12月3日更新、2026年12月22日確認）</footer></blockquote>
+<p>同じページは、アプリがPower Appsでまだ使え、落とせるソースコードを持っていることを条件にしています。廃止の後、アプリがどれだけの間Power Appsに残るかは、確かめた公式のページのどこにもありません。TechWorkerは、廃止の後に取り出せる前提で予定を組まないことを勧めます。残したいアプリは、12月中に移すか、少なくともソースコードを落としておきます。</p>
+<p>SharePointのリストのデータは、アプリと別の場所にあります。App Builderのアプリを消してもサイトは消えないと公式は書いていますが、廃止の後のリストの扱いは書かれていません。リストを使う画面と処理はアプリの側にあるため、作り直すにはソースコードが要ります。アプリの中にデータを持つアプリも、ソースコードを落としておきます。</p>
+
+<h2 id="techworker">TechWorkerなら、どう進めますか？</h2>
+<p class="answer">残す・移す・捨てるをアプリごとに決めて、作った人がいないアプリから先に手を付けます。年末年始の休みに入る前に、移行のボタンを押してもらいます。</p>
+<p>年末年始の休みを12月29日からとる会社では、残りの営業日は12月22日〜25日と28日の5日です（26日は土曜日）。作った人が休みに入ると、ワンクリック移行は押せません。TechWorkerなら、次の順で進めます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>アプリの状態</th><th>決めること</th><th>いつまでに</th></tr></thead>
+<tbody>
+<tr><td>作った人が退職・異動した</td><td>管理者がソースコードを落とし、残すかを部署に聞く</td><td>12月24日まで</td></tr>
+<tr><td>毎日の仕事で使われている</td><td>作った人にワンクリック移行を押してもらい、共有を張り直す</td><td>12月25日まで</td></tr>
+<tr><td>使う人にMicrosoft 365 Copilotを使えない人がいる</td><td>Copilot Studioの共有の条件を確かめ、作り直す先を決める</td><td>12月25日まで</td></tr>
+<tr><td>試しに作っただけ</td><td>ソースコードだけ落として、移さない</td><td>12月28日まで</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。条件はMicrosoft Learnの移行のページ（2026年12月22日確認）に合わせた。12月24日・25日・28日はTechWorkerの目安。</p>
+<p>移した後も、作り直したアプリを社員がAIとの会話で直し続けることになります。どの仕事をアプリにし、どの仕事をPower Automateの流れにするかを決めておくと、次に同じ廃止があっても慌てずに済みます。Coworkを使える人の範囲の決め方は<a href="copilot-cowork-access-yokyu.html">Copilot Coworkの管理者設定</a>に、年明けに終わる機能の作り直しは<a href="copilot-scheduled-prompts-shuryo.html">Copilotの従来のスケジュールされたプロンプトの終了</a>にまとめています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-app-builder-vibe-shuryo" data-pos="end"></div>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">App Builderのアプリは、12月31日の後に自動でCopilot Coworkへ移りますか？</div><p class="a">自動では移りません。作った人などアプリを編集できる人が、App BuilderでMigrate app（アプリの移行）を押すか、ソースコードを落として作り直す必要があります。移していないアプリは、12月31日の後はアクセスできなくなります。</p></div>
+<div class="faq"><div class="q">移行すると、今までのアプリのURLはそのまま使えますか？</div><p class="a">使えません。移行は新しいアプリを作るため、元のアプリのリンクと共有の設定は引き継がれません。新しいアプリを公開して共有し直し、ポータルや手順書に貼ったリンクも直します。</p></div>
+<div class="faq"><div class="q">作った人が退職したApp Builderのアプリは、どう移しますか？</div><p class="a">公式の管理者向けの手順では、管理者がPowerShellで、他の人が作ったアプリのソースコードを.zipで落とせます。アプリは再生用のURLで指定し、WindowsのWindows PowerShell 5.1で動かします。その.zipを移行のプロンプトに付けて、Copilot CoworkかCopilot Studioで作り直します。作った人のアカウントを消した後もアプリが残るかは公式に書かれていないため、アカウントを消す前に落とします。</p></div>
+<div class="faq"><div class="q">App Builderのアプリのデータは、廃止で消えますか？</div><p class="a">SharePointのリストを使うアプリのデータは、アプリと別のリストにあり、移行の間もそのまま残ります。新しいアプリは同じリストにつなぎます。App Builderのアプリを消してもサイトは消えませんが、廃止の後のリストの扱いは公式に書かれていません。アプリの中にデータを持つアプリは、ソースコードを落としておきます。</p></div>
+<div class="faq"><div class="q">移行先のCopilot Coworkには、追加の費用がかかりますか？</div><p class="a">かかります。Microsoft 365 Copilotのライセンス（大企業向けの日本の表示は1ユーザー月4,497円相当、年払い・年間契約、税別）が前提で、新しくかかるのは、アプリを作る作業のクレジットと、アプリを使う人の実行のクレジット（またはPower Apps Premiumのライセンス）です。1本の移行で何クレジット使うかは公式に書かれていないため、1本を移して使った量を見てから予算を決めます。</p></div>
+
+<p data-next-links>Copilotで社内の仕事を任せる例も公開しています。<a href="/media/agents/product-faq-copilot-studio">製品の問い合わせに社内資料で答えるCopilot Studioのエージェント</a>と、<a href="/media/agents/inquiry-email-reply-draft-copilot-agent-builder">問い合わせメールの返信の下書きを作るCopilotのエージェント</a>です。アプリや自動化の流れを社員が自分で作れるようにする研修は、<a href="https://kenshu.techworker.co.jp/automation/">Power Automate研修（法人向け）</a>のページに載せています。</p>
+
+<h2 id="sources">出典</h2>
+<ul class="sources">
+<li><a href="https://learn.microsoft.com/en-us/copilot/manage/app-builder-migration" target="_blank" rel="noopener noreferrer">Microsoft Learn「Migrate apps from App Builder」</a></li>
+<li><a href="https://learn.microsoft.com/ja-jp/copilot/manage/app-builder-migration" target="_blank" rel="noopener noreferrer">Microsoft Learn「アプリ ビルダーからアプリを移行する」（日本語版）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/vibe/migrate-apps" target="_blank" rel="noopener noreferrer">Microsoft Learn「Migrate apps created from Power Apps Vibe」</a></li>
+<li><a href="https://learn.microsoft.com/en-us/power-apps/vibe/docs-download-app-source-powershell" target="_blank" rel="noopener noreferrer">Microsoft Learn「Download your app's source code with PowerShell」</a>（2026年12月3日更新）</li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/app-builder-privacy-data-subject-request-faq" target="_blank" rel="noopener noreferrer">Microsoft Learn「App Builder privacy and data subject request (DSR) FAQ」</a></li>
+<li><a href="https://support.microsoft.com/en-us/topic/a50c7eb7-ed36-45b5-baa4-b24e70f3b550" target="_blank" rel="noopener noreferrer">Microsoft サポート「Build apps with Microsoft Copilot (Frontier)」</a></li>
+<li><a href="https://mc.merill.net/message/MC1505609" target="_blank" rel="noopener noreferrer">MC1505609「Microsoft 365 Copilot and Power Apps: Retirement of App Builder agent and vibe.powerapps.com」</a>（2026年12月9日更新。公開のミラーで確認）</li>
+<li><a href="https://www.microsoft.com/ja-jp/copilot/pricing/copilot-studio" target="_blank" rel="noopener noreferrer">Microsoft「Microsoft Copilot Studio プランと価格」（日本語版）</a></li>
+<li><a href="https://www.microsoft.com/ja-jp/copilot/pricing/enterprise" target="_blank" rel="noopener noreferrer">Microsoft「Microsoft Copilot のプランと価格 - Enterprise」（日本語版）</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/billing-licensing" target="_blank" rel="noopener noreferrer">Microsoft Learn「Standard harness licensing - Microsoft Copilot Studio」</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/managed-runtime/admin/apps/licensing-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn「Manage licensing and Copilot Credits for apps on Copilot Managed Runtime」</a></li>
+<li><a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/enforcement-policy-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn「Enforcement policy for agents consuming Copilot Credits」</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/cowork/get-started" target="_blank" rel="noopener noreferrer">Microsoft Learn「Get started with Copilot Cowork」</a></li>
+<li><a href="https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn「Usage-Based Billing and Cost Management for Copilot Credits」</a></li>
+</ul>
+<p class="source-note">確認日：2026年12月22日。画面の名前は公式の英語の表記で、2つの用語は日本語版Learnの表記を添えました。メッセージセンターの原本は管理センターで、この記事では公開のミラーで読みました。TechWorkerの環境で、App BuilderとVibeの移行の画面は確かめていません。日付と条件は変わることがあるため、作業の前に公式の情報を確かめてください。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>App Builderの移行と、その後のアプリづくりの決まりを、年内に一緒に整えます。</h3>
+    <p>作った人とアプリの洗い出しから、Copilot CoworkとCopilot Studioの使い分け、社員向けの研修まで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-app-builder-vibe-shuryo&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-cowork-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilot Coworkとは｜Copilot Chatとの違い、ライセンスと料金、管理者が先に決める設定</div></a>
+    <a href="copilot-cowork-access-yokyu.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilot Coworkの管理者設定｜2027年1月末に入口が全員に表示、アクセス要求の3つの選び方【2026年12月】</div></a>
+    <a href="copilot-scheduled-prompts-shuryo.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Copilotの従来のスケジュールされたプロンプトは2027年1月25日で終了｜作り直しとTeamsのAI Workflows</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Microsoftとの提携・後援・承認を受けたものではありません。Microsoft、Microsoft 365、Copilot、Power Apps、SharePointは、米国Microsoft Corporationおよびその関連会社の商標です。そのほかの製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
