@@ -5,7 +5,6 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as ask from '../functions/api/ask.js';
 import * as sokutou from '../functions/api/sokutou.js';
-import * as hinbanTry from '../functions/api/hinban-try.js';
 import * as assess from '../functions/assess.js';
 
 const SECRET = '秘密の質問';
@@ -19,7 +18,6 @@ const TARGETS = {
   ask: { mod: ask, path: '/api/ask', field: 'reason', status: 502, body: { messages: [{ role: 'user', text: SECRET }] }, answer: { answer: '答え', sources: ['a'], unknown: false } },
   sokutou: { mod: sokutou, path: '/api/sokutou', field: 'reason', status: 502, body: { messages: [{ role: 'user', text: SECRET }] }, answer: { answer: '答え', products: [], specs: [], fit: [], conditions: '', unknown: false } },
   assess: { mod: assess, path: '/assess', field: 'reason', status: 200, body: { industry: SECRET, levelName: '認知', pct: 20, dims: [{ theme: '戦略', pct: 20 }] }, answer: { summary: '状況', useCases: [{ title: '題', detail: '中身' }] } },
-  'hinban-try': { mod: hinbanTry, path: '/api/hinban-try', field: 'error', status: 502, origin: 'https://hinban.techworker.co.jp', body: { imageBase64: PNG, mediaType: 'image/png', industry: '電材卸' }, answer: { title: '題', autoLines: [], pickLines: [] } },
 };
 
 async function run(t, stop, text) {
@@ -33,7 +31,7 @@ async function run(t, stop, text) {
   console.error = console.log = (...a) => logs.push(a.join(' '));
   try {
     const request = new Request('https://techworker.co.jp' + t.path, {
-      method: 'POST', headers: { Origin: t.origin || 'https://techworker.co.jp', 'Content-Type': 'application/json' }, body: JSON.stringify(t.body),
+      method: 'POST', headers: { Origin: 'https://techworker.co.jp', 'Content-Type': 'application/json' }, body: JSON.stringify(t.body),
     });
     const res = await t.mod.onRequestPost({ request, env: { ANTHROPIC_API_KEY: 'k', ASSESS_LIMIT: kv, ASSETS } });
     return { status: res.status, got: await res.json(), logs: logs.join('\n'), m };
@@ -53,11 +51,10 @@ for (const [name, t] of Object.entries(TARGETS)) {
 
   for (const stop of ['max_tokens', 'schema_enforcement_failed', 'refusal', 'model_context_window_exceeded']) {
     test(`${name}：${stop} で止まった答えは見せず、理由だけを残す`, async () => {
-      const reason = name === 'hinban-try' && stop === 'max_tokens' ? 'too_many_lines' : stop;
       for (const text of [full, full.slice(0, -5), null]) {
         const r = await run(t, stop, text);
         assert.equal(r.status, t.status);
-        assert.deepEqual(r.got, { ok: false, ...(name === 'assess' ? { fallback: true } : {}), [t.field]: reason });
+        assert.deepEqual(r.got, { ok: false, ...(name === 'assess' ? { fallback: true } : {}), [t.field]: stop });
         const key = `stop:${name}:${stop}:${new Date().toISOString().slice(0, 10)}`;
         assert.equal(r.m.get(key), '1');
         assert.ok(r.logs.includes(stop));
