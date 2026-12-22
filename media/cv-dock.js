@@ -272,6 +272,18 @@
     head.appendChild(p);
   }
 
+  // 公開講座の案内（scripts/media_reskilling.py が記事に差し込む [data-reskilling]）が見えたら1回だけ数える
+  function watchReskilling() {
+    var r = document.querySelector("[data-reskilling]");
+    if (!r || !("IntersectionObserver" in window)) return;
+    var ro = new IntersectionObserver(function (es) {
+      if (!es.some(function (e) { return e.isIntersecting; })) return;
+      ro.disconnect();
+      gaEvent("media_reskilling_view", { cta_offer: "reskilling_course" });
+    }, { threshold: 0.4 });
+    ro.observe(r);
+  }
+
   var box, shown = false, blocked = 0;
   var KEY = "tw_dock_min";
   function isMin() { try { return sessionStorage.getItem(KEY) === "1"; } catch (e) { return false; } }
@@ -289,6 +301,7 @@
     var st = el("style"); st.textContent = css; document.head.appendChild(st);
     enrichMidCta();
     addCheckToArtCta();
+    watchReskilling();
     box = build();
     // 本文の右側にカードを置く余白がなければ、最初は小さな案内にする。
     // 読者がボタンを押したときは、従来どおり展開できる。
