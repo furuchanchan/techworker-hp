@@ -26,7 +26,7 @@ CORE = [
     ("company.html", "会社概要"),
     ("cases.html", "実績・導入事例"),
     ("copilot.html", "Microsoft 365 Copilot 活用・定着支援"),
-    ("gyoumuzuai.html", "ギョウムズAI"),
+    ("gyoumuzuai.html", "ギョウムズAI（生成AIの定着支援）"),
     ("sokutou.html", "ソクトウAI"),
     ("agent-cases/index.html", "AIエージェントの事例"),
     ("launch-simulation/index.html", "生活者デジタルツインリサーチ"),
@@ -42,10 +42,11 @@ LISTS = [
     ("agent-cases", "AIエージェントの事例"),
     ("news", "ニュース"),
     ("library", "資料ダウンロード"),
-    ("gyoumuzuai/docs", "ギョウムズAI の資料"),
+    ("gyoumuzuai/docs", "ギョウムズAI（生成AIの定着支援）の資料"),
 ]
-# news/009・010 は CoeSignal のお知らせ。2026-12-22 に凍結したので、窓が今の製品として答えないように入れない（ページは残す）
-SKIP = re.compile(r"^(en/|personas/|assets/|sokutou/|gyoumuzuai/sample/|news/0(09|10)\.html|404\.html)")
+# 窓が今の製品として答えないように入れない物（ページは残す）：news/009・010 は CoeSignal（2026-12-22 に凍結）、
+# news/011・012 はそれとギョウムズAI（同じ日に製品の提供を止め、定着支援のサービスにした）を製品として書いた採択のお知らせ。採択のことはトップと会社概要から答える
+SKIP = re.compile(r"^(en/|personas/|assets/|sokutou/|gyoumuzuai/sample/|news/0(09|1[0-2])\.html|404\.html)")
 MAX_SECTION = 1400  # 1節の本文の上限（字）
 MAX_DESC = 170
 MAX_PAGE = 9000  # 1ページの本文の上限（字）

@@ -33,12 +33,10 @@ PAGES: list[tuple[str, list[tuple[str, str]]]] = [
     ("進め方", [
         ("how-it-works", "進め方と分担"),
         ("first-month", "業務選定・検証の1か月"),
-        ("collecting", "業務の情報の集め方"),
         ("deliverables", "お渡しするもの"),
         ("reading-the-map", "業務図の読み方"),
     ]),
     ("導入の判断", [
-        ("status", "機能と提供状況"),
         ("security", "データの取り扱い"),
         ("procurement", "導入前の確認事項"),
         ("not-fit", "向いていない使い方"),
@@ -204,7 +202,7 @@ def page_html(slug: str, meta: dict[str, str], body_html: str, h2: list[tuple[st
 <p class="upd">最終更新：{meta["updated"]}</p>
 </article>
 <section class="cta" aria-label="相談と資料">
-<div><b>まずは1つの業務を、図にしてみませんか。</b><span>30分の無料相談で、AIがその部署の業務図を1枚作ります。</span></div>
+<div><b>まずは1つの業務を、図にしてみませんか。</b><span>30分の無料相談で、お仕事を1つ伺い、その場で図にします。</span></div>
 <div class="acts"><a class="btn" href="/gyoumuzuai/contact">無料相談を申し込む <i>→</i></a><a class="btn ghost" href="/gyoumuzuai/download">資料をダウンロード</a></div>
 </section>
 {pager}
@@ -221,7 +219,7 @@ def llms_txt(metas: dict[str, dict[str, str]]) -> str:
     lines = [
         "# ギョウムズAI Docs",
         "",
-        "> ギョウムズAI（株式会社TechWorker）は、業務図を起点に、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）でAIエージェントを作り、毎月の検証と改善まで当社が担うサービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。",
+        "> ギョウムズAI（株式会社TechWorker）は、資料と聞き取りから当社が業務図を作り、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）で定着するまで伴走する、生成AIの定着支援サービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。",
         "",
         "各ページは .md でも読めます。",
         "",

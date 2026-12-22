@@ -1,7 +1,7 @@
 ---
 title: 運営会社と実績
-description: ギョウムズAIは、株式会社TechWorkerが開発・提供しています。生成AIの定着支援で続けてきた実務を、切り出したサービスです。
-updated: 2026-12-21
+description: ギョウムズAIは、株式会社TechWorkerが提供する生成AIの定着支援サービスです。
+updated: 2026-12-22
 ---
 ## 会社の概要
 
@@ -12,7 +12,7 @@ updated: 2026-12-21
 | 代表者 | 古野 光太朗（代表取締役 CEO兼CTO） |
 | 取締役 | 山本 敏行（Chatwork創業者／Power Angels CEO） |
 | 所在地 | 東京都新宿区西早稲田一丁目22番3号 |
-| 主な事業 | 生成AIコンサルティング、生成AI研修・人材育成、Microsoft 365 Copilot 活用支援、AI受託開発、ギョウムズAI の開発 |
+| 主な事業 | 生成AIコンサルティング、生成AI研修・人材育成、Microsoft 365 Copilot 活用支援、AI受託開発、業務図を起点にした定着支援（ギョウムズAI） |
 
 会社の詳しい情報は[会社概要](/company)をご覧ください。
 
