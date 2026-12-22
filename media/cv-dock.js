@@ -71,10 +71,10 @@
   function companymap(where, img) {
     return {
       kind: "無料相談・30分", img: img || "/media/cv/companymap.jpg?v=20261123-band", offer: "companymap_consult",
-      title: where + "の1つの業務を、30分の無料相談でAIが業務図にします",
-      points: ["お仕事の流れを伺いながら、その場でAIが業務図を作ります", "詰まっている所、AIに任せられる所まで1枚で分かります", "手順書やExcelがあれば、その場で使います（なくてもお話から作れます）"],
+      title: where + "の1つの業務を、30分の無料相談で業務図にします",
+      points: ["お仕事の流れを伺いながら、その場で業務図を作ります", "詰まっている所、AIに任せられる所まで1枚で分かります", "手順書やExcelがあれば、その場で使います（なくてもお話から作れます）"],
       note: "最初の1枚は無料。申込みの入力は1分です",
-      cta: "無料相談を申し込む", mcta: "申し込む", href: "/gyoumuzuai/contact", short: "業務図の無料相談を申し込む", mt: "AIが最初の業務図を作る無料相談（30分）"
+      cta: "無料相談を申し込む", mcta: "申し込む", href: "/gyoumuzuai/contact", short: "業務図の無料相談を申し込む", mt: "最初の業務図を作る無料相談（30分）"
     };
   }
   // 受注AIラボの右下（2026-12-03）。#317 で記事と一覧の申込みをヒンバンAIにそろえたが、右下の枠だけ業務図テンプレート集のままだった。
@@ -100,7 +100,7 @@
     kenshu: function () { return TRAINING; },
     shigyo: function () { return Object.assign(companymap("事務所", "/media/cv/companymap-shigyo.jpg"), { sub: DIAG }); },
     interview: function () { return Object.assign(companymap("部署"), { sub: { label: "ギョウムズAIを見る", href: "/gyoumuzuai", offer: "companymap_lp" } }); },
-    gyomuzu: function () { return Object.assign({}, TEMPLATES, { sub: { label: "30分の無料相談で、AIが自社の業務図を作ります", href: "/gyoumuzuai/contact", offer: "companymap_consult" } }); },
+    gyomuzu: function () { return Object.assign({}, TEMPLATES, { sub: { label: "30分の無料相談で、自社の業務図を作ります", href: "/gyoumuzuai/contact", offer: "companymap_consult" } }); },
     agents: function () { return TRAINING; },
     security: function () { return TRAINING; },
     infra: function () { return TRAINING; },

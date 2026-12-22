@@ -1,15 +1,15 @@
 ---
 title: ギョウムズAIとは
-description: 業務図を起点に、御社が契約中の生成AI環境でAIエージェントを作り、毎月の検証と改善まで当社が担うサービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。
-updated: 2026-12-09
+description: 資料と聞き取りから当社が業務図を作り、御社が契約中の生成AI環境で定着するまで伴走する、生成AIの定着支援サービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。
+updated: 2026-12-22
 ---
 ## ひとことで
 
-ギョウムズAIは、業務図を起点に、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）でAIエージェントを作り、毎月の検証と改善まで当社が担うサービスです。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。
+ギョウムズAIは、生成AIの定着支援サービスです。資料と聞き取りから当社が業務図を作り、AIに任せる工程を決め、御社が契約中の生成AI環境（Microsoft 365・Google Workspace など）で定着するまで伴走します。1か月の業務選定・検証でAIに任せる業務と効果を決め、1業務ずつ広げます。
 
 業務図は工程・担当・判断の基準・例外を1枚にまとめた、AIへの指示書です。お預かりした手順書やExcelをAIが読んで下書きし、資料に残りにくい判断の理由だけを8つの質問で伺って仕上げます。AIエージェントを毎月検証して直すのは、TechWorkerの運用担当です。
 
-<figure class="figure"><a href="/assets/companymap/home-h3.jpg"><img src="/assets/companymap/home-h3.jpg" width="2400" height="1500" alt="ギョウムズAIの業務図の画面" loading="lazy"></a><figcaption>ギョウムズAIの業務図の画面（説明用の例）</figcaption></figure>
+<figure class="figure"><a href="/assets/companymap/map-mitsumori.jpg"><img src="/assets/companymap/map-mitsumori.jpg" width="2164" height="1056" alt="見積対応の業務図" loading="lazy"></a><figcaption>業務図（見積対応の例。説明用に作ったものです）</figcaption></figure>
 
 ## こんなときにお使いいただけます
 
@@ -37,7 +37,7 @@ updated: 2026-12-09
 
 業務図には、工程ごとに担当・判断の基準・例外・AIの扱いを書き込みます。構築では、この図の判断と例外をAIエージェントの指示に組み込みます。
 
-業務図は製品の画面で管理し、同じ内容を御社の書式のPDFと、Excelの工程一覧でもお渡しします。動き始めたあとも、やり方が変わるたびに図を直し、見直す前と見直した後を版として残します。
+業務図は、御社の書式のPDFと、Excelの工程一覧でお渡しします。動き始めたあとも、やり方が変わるたびに図を直し、見直す前と見直した後を版として残します。
 
 ## 向いているお客さま
 
