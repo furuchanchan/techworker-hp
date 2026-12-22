@@ -181,7 +181,7 @@ def page_html(slug: str, meta: dict[str, str], body_html: str, h2: list[tuple[st
 <meta property="og:title" content="{html.escape(page_title)}">
 <meta property="og:description" content="{html.escape(desc)}">
 <meta property="og:url" content="{canon}">
-<meta property="og:image" content="{SITE}/assets/companymap/ogp.png?v=20261007">
+<meta property="og:image" content="{SITE}/assets/companymap/ogp-gyomuzu-20261222.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
