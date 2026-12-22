@@ -3,6 +3,8 @@
 //   ANTHROPIC_API_KEY (必須・未設定なら課金ゼロで安全にフォールバック)
 //   TURNSTILE_SECRET  (任意・設定するとbot検証を強制し公開エンドポイントの乱用を防止)
 
+import { recordStop } from './_ai_stop.js';
+
 // 自サイトのオリジンのみ許可（API課金を伴うため他サイトからの乱用を防ぐ）
 const ALLOWED_ORIGINS = new Set([
   'https://techworker.co.jp',
@@ -168,9 +170,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, fallback: true, reason: 'bad_response' });
   }
 
-  // 拒否（refusal）は定型表示に落とす。応答の先頭は thinking ブロックになり得るので text ブロックを探す
-  if (out && out.stop_reason === 'refusal') {
-    return json({ ok: false, fallback: true, reason: 'refusal' });
+  // 拒否（refusal）や途中切れ（max_tokens）は定型表示に落とす。応答の先頭は thinking ブロックになり得るので text ブロックを探す
+  if (out && out.stop_reason !== 'end_turn') {
+    await recordStop(env, 'assess', out.stop_reason);
+    return json({ ok: false, fallback: true, reason: out.stop_reason });
   }
   const textBlock = out && Array.isArray(out.content) ? out.content.find((c) => c.type === 'text') : null;
   const text = textBlock && textBlock.text ? textBlock.text : '';

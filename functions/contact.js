@@ -1,3 +1,6 @@
+import { recordStop } from './_ai_stop.js';
+
+
 const DATABASE_ID  = 'e6ed3221-1c4f-460d-a15a-b9d18aa677c7';
 
 // 自サイトのオリジンのみ許可（スパム・他サイトからの不正POST対策）
@@ -513,7 +516,8 @@ const SALES_SYSTEM = `あなたは株式会社TechWorker（法人向け生成AI�
 
 迷うときは sales=false にしてください。本物のお客さんを止めることが一番の失敗です。`;
 
-async function classifySales(data, apiKey) {
+async function classifySales(data, env) {
+  const apiKey = env.ANTHROPIC_API_KEY;
   const message = String(data.message || '').trim();
   if (!message || !apiKey) return null;
   const content = [
@@ -557,6 +561,11 @@ async function classifySales(data, apiKey) {
       return null;
     }
     const body = await res.json();
+    // 途中で止まった判定は、sales だけ読めても使わない（判定なし＝本物のお客さんとして通す）
+    if (['max_tokens', 'refusal', 'schema_enforcement_failed'].includes(body.stop_reason)) {
+      await recordStop(env, 'contact', body.stop_reason);
+      return null;
+    }
     const out = (body.content || []).find((c) => c.type === 'tool_use');
     if (!out || typeof out.input?.sales !== 'boolean') return null;
     return { sales: out.input.sales, reason: String(out.input.reason || '') };
@@ -885,7 +894,7 @@ export async function onRequestPost({ request, env }) {
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは朝の1通に出る件数から Notion を見る）
   // 募集の応募は営業の判定にかけない（応募者が自分の経歴や会社を書くのは売り込みではない）
-  const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env.ANTHROPIC_API_KEY) : null;
+  const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 

@@ -5,6 +5,8 @@
 // 全体で1日 LIMIT_ALL 回まで。数えられない（KV が無い）ときは AI を呼ばない。
 // 画像・PDF は保存しない。KV に残すのは回数だけで、IP もハッシュにして残す。ログにも画像・読んだ中身を出さない。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。ask.js の質問の窓と同じ物）
+import { recordStop } from '../_ai_stop.js';
+
 const ORIGINS = new Set(['https://hinban.techworker.co.jp']);
 const MODEL = 'claude-opus-5-5';
 const MAX_TOKENS = 8000;
@@ -159,8 +161,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, error: 'api_' + resp.status }, 502);
   }
   const msg = await resp.json();
-  if (msg.stop_reason === 'refusal') return json({ ok: false, error: 'refusal' }, 502);
-  if (msg.stop_reason === 'max_tokens') return json({ ok: false, error: 'too_many_lines' }, 502);
+  if (msg.stop_reason !== 'end_turn') {
+    await recordStop(env, 'hinban-try', msg.stop_reason);
+    return json({ ok: false, error: msg.stop_reason === 'max_tokens' ? 'too_many_lines' : msg.stop_reason }, 502);
+  }
   const block = Array.isArray(msg.content) ? msg.content.find((c) => c.type === 'text') : null;
   let out;
   try { out = JSON.parse(block.text); } catch { return json({ ok: false, error: 'parse_failed' }, 502); }

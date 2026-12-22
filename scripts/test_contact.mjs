@@ -157,6 +157,19 @@ function postForm(form, env = {}) {
   return onRequestPost({ request, env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env } });
 }
 
+test('営業の判定が途中で止まったら使わず、本物のお客さんとして Slack に流し、理由の回数だけを残す', async () => {
+  for (const stop of ['max_tokens', 'refusal', 'schema_enforcement_failed']) {
+    const kv = memKV();
+    const calls = fakeFetch({ 'https://api.anthropic.com': { body: { ...SALES_VERDICT.body, stop_reason: stop } }, 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+    assert.equal((await post({ ANTHROPIC_API_KEY: 'a', ASSESS_LIMIT: kv })).status, 200);
+    assert.equal(notionSlack(calls), '届いた', stop);
+    assert.equal(kv.map.get(`stop:contact:${stop}:${new Date().toISOString().slice(0, 10)}`), '1');
+  }
+  const calls = fakeFetch({ 'https://api.anthropic.com': { body: { ...SALES_VERDICT.body, stop_reason: 'tool_use' } }, 'https://api.notion.com': {} });
+  await post({ ANTHROPIC_API_KEY: 'a' });
+  assert.equal(notionSlack(calls), '流さず（営業）');
+});
+
 test('セミナーの申込は電話と部署が無くても受け付け、業種は Notion の相談内容に残る', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.anthropic.com': SALES_VERDICT });
   const res = await postForm(WEBINAR, { ANTHROPIC_API_KEY: 'a' });
