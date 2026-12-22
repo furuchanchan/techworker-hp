@@ -160,7 +160,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p class="answer">手書きの品番の読み取りと、品番が書かれず品名だけの行の候補出しです。文字の正規化と読み替え表の引き当ては決まりで動かし、AIが出した候補は人の確認を通します。</p>
 <p>正規化と読み替え表は同じ入力に同じ答えを返すので、誤りが見つかったときに、どの決まりを直せばよいかがはっきりしています。一方で、品番が書かれていない行や、仕様の一部が抜けた行は、決まりだけでは当てられません。そこは、過去の受注の実績から候補を出す仕事をAIに任せ、候補に根拠を付けて人が選ぶ形にします。</p>
 <p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=hinban-hyoki-yure-shogo&amp;utm_content=body">ヒンバンAI</a>は、FAX・PDF・メールで届く注文や見積を、自社専用の品番辞書で略称の変換・単位の換算・過去の単価の照合にかけます。定番の行は自動で確定し、迷う行だけを原本の該当行と過去の実績つきで人が選ぶ形にします。人が選んだ言い方は、次から自動で確定します。今の販売管理は入れ替えず、取り込み用のCSVで外付けでつなぎます。</p>
-<p data-rel-links>FAXの注文書を、得意先の送り方を変えずに自動化する流れは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で、見積と請求の金額のずれは<a href="tokune-kakaku-kaitei-mitsumori.html">価格改定と特値の期限切れで見積がずれる理由</a>で説明しています。</p>
+<p data-rel-links>FAXの注文書を、得意先の送り方を変えずに自動化する流れは<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で、見積と請求の金額のずれは<a href="tokune-kakaku-kaitei-mitsumori.html">価格改定と特値の期限切れで見積がずれる理由</a>で、照合した明細を販売管理にCSVで取り込む手順は<a href="juchu-csv-torikomi.html">受注伝票をCSVで販売管理に取り込む方法</a>で説明しています。</p>
 
 <h2 id="faq">よくある質問</h2>
 <div class="faq"><div class="q">Excelだけで、品番の照合はできますか？</div><p class="a">できます。注文書の列とマスタの列の両方に、全角を半角にするASC関数、大文字にするUPPER関数、横棒を置き換えるSUBSTITUTE関数を同じ順でかけた照合の列を足し、その列で引きます。候補が見つからない行や2つ以上ある行は、人が確かめる行として分けます。</p></div>
