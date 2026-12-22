@@ -12,7 +12,7 @@ updated: 2026-12-21
 | 代表者 | 古野 光太朗（代表取締役 CEO兼CTO） |
 | 取締役 | 山本 敏行（Chatwork創業者／Power Angels CEO） |
 | 所在地 | 東京都新宿区西早稲田一丁目22番3号 |
-| 主な事業 | 生成AIコンサルティング、生成AI研修・人材育成、Microsoft 365 Copilot 活用支援、AI受託開発、ギョウムズAI・CoeSignal の開発 |
+| 主な事業 | 生成AIコンサルティング、生成AI研修・人材育成、Microsoft 365 Copilot 活用支援、AI受託開発、ギョウムズAI の開発 |
 
 会社の詳しい情報は[会社概要](/company)をご覧ください。
 
