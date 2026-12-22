@@ -6,6 +6,8 @@
 // サイトを足すときは、下の SITES に1行足す（窓の本体は assets/ask/ask.js を各サイトが読み込む）。
 // 記事のページで聞かれたときは、その記事の本文（/ask/p/<id>.txt）も読んで答える。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。回数の上限と質問の記録。無ければ AI を呼ばない）
+import { recordStop } from '../_ai_stop.js';
+
 const SITES = {
   'https://hinban.techworker.co.jp': 'https://hinban.techworker.co.jp/ask/knowledge.json',
   'https://denmitsu.techworker.co.jp': 'https://denmitsu.techworker.co.jp/ask/knowledge.json',
@@ -289,7 +291,10 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return json({ ok: false, reason: 'api_' + resp.status }, 502);
   }
   const msg = await resp.json();
-  if (msg.stop_reason === 'refusal') return json({ ok: false, reason: 'refusal' }, 502);
+  if (msg.stop_reason !== 'end_turn') {
+    await recordStop(env, 'ask', msg.stop_reason);
+    return json({ ok: false, reason: msg.stop_reason }, 502);
+  }
   const block = Array.isArray(msg.content) ? msg.content.find((c) => c.type === 'text') : null;
   let out;
   try { out = JSON.parse(block.text); } catch { return json({ ok: false, reason: 'parse_failed' }, 502); }

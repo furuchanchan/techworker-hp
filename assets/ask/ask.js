@@ -265,6 +265,8 @@
           wait.className = 'aq-b ai';
           wait.textContent = err && err.status === 429
             ? '本日の質問の受付が上限に達しました。お手数ですが、お問い合わせのページからご連絡ください。'
+            : err && err.reason === 'max_tokens'
+            ? '答えが長くなり、途中で止まりました。質問を1つに絞ってもう一度お送りいただくか、お問い合わせのページからご連絡ください。'
             : 'いま答えを出せませんでした。もう一度お試しいただくか、お問い合わせのページからご連絡ください。';
           var inl = document.createElement('div');
           inl.className = 'aq-inl show';

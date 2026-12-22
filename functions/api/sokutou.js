@@ -3,6 +3,8 @@
 // 表の値は、この関数が台帳から写す。答えの文に台帳に無い数字・品番があれば、文を捨てて表だけを返す。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。回数の上限。無ければ AI を呼ばない）
 // 台帳は公開している /sokutou/ledger/<名前>.json を1つの元にする（見本ページの仕様表も同じ物を読む）。
+import { recordStop } from '../_ai_stop.js';
+
 const LEDGER_NAMES = ['demo'];
 const loaded = {};
 
@@ -241,7 +243,10 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, reason: 'api_' + resp.status }, 502);
   }
   const msg = await resp.json();
-  if (msg.stop_reason === 'refusal') return json({ ok: false, reason: 'refusal' }, 502);
+  if (msg.stop_reason !== 'end_turn') {
+    await recordStop(env, 'sokutou', msg.stop_reason);
+    return json({ ok: false, reason: msg.stop_reason }, 502);
+  }
   const block = Array.isArray(msg.content) ? msg.content.find((c) => c.type === 'text') : null;
   let out;
   try { out = JSON.parse(block.text); } catch { return json({ ok: false, reason: 'parse_failed' }, 502); }
