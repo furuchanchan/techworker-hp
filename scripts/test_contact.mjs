@@ -2,7 +2,7 @@
 // 実行: node --test scripts/test_contact.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { onRequestPost } from '../functions/contact.js';
+import { onRequestPost, onRequestOptions } from '../functions/contact.js';
 
 const FORM = {
   name: '試験 太郎', company: '試験株式会社', email: 'test@example.com', phone: '03-1234-5678',
@@ -1005,4 +1005,68 @@ test('歯止め：数を数える KV が無ければ送らず、そう残す（�
   assert.equal((await res.json()).mailed, false);
   assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
   assert.match(notionMessage(calls), /送れず（送った数を数えられない（ASSESS_LIMIT が無い））/);
+});
+
+// セツビAI（setsubi.techworker.co.jp、2026-12-23 から）：資料（setsubi_deck）は導入ガイドのリンクをメールで送り、相談（setsubi_consult）はメールを送らない。どちらも必須は6項目
+const SETSUBI = {
+  company: '試験設備株式会社', department: 'サービス部', position: '部長', name: '試験 花子', email: 'hanako@shiken-setsubi.co.jp', phone: '03-1234-5678',
+  message: '', source: 'セツビAI', website: '',
+};
+const SETSUBI_ORIGIN = 'https://setsubi.techworker.co.jp';
+const postSetsubi = (form, env = {}) => onRequestPost({
+  request: new Request('https://techworker.co.jp/contact', {
+    method: 'POST', headers: { Origin: SETSUBI_ORIGIN, 'Content-Type': 'application/json' }, body: JSON.stringify(form),
+  }),
+  env: { NOTION_API_KEY: 'n', SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env },
+});
+
+test('セツビAI のサイトからの事前確認（OPTIONS）と送信に、許可の印を返す', async () => {
+  const pre = await onRequestOptions({ request: new Request('https://techworker.co.jp/contact', { method: 'OPTIONS', headers: { Origin: SETSUBI_ORIGIN } }) });
+  assert.equal(pre.status, 204);
+  assert.equal(pre.headers.get('Access-Control-Allow-Origin'), SETSUBI_ORIGIN);
+  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const res = await postSetsubi({ ...SETSUBI, inquiry_type: 'setsubi_consult' });
+  assert.equal(res.headers.get('Access-Control-Allow-Origin'), SETSUBI_ORIGIN);
+});
+
+test('セツビAI の資料の申込は、導入ガイドのリンクをメールで送り、Notion と Slack に種別と送れたことを残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_s1' } } });
+  const res = await postSetsubi({ ...SETSUBI, inquiry_type: 'setsubi_deck' }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.deepEqual(mail.to, ['hanako@shiken-setsubi.co.jp']);
+  assert.equal(mail.subject, '【株式会社TechWorker】セツビAI 導入ガイドのお届け');
+  assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+  assert.equal(mail.reply_to, 'info@techworker.co.jp');
+  assert.ok(mail.text.startsWith('試験設備株式会社\n試験 花子 様\n'));
+  for (const s of ['https://setsubi.techworker.co.jp/dl/SetsubiAI_DownloadGuide_TechWorker.pdf', 'https://setsubi.techworker.co.jp/contact/', '090-9258-5636']) {
+    assert.ok(mail.text.includes(s), s);
+    assert.ok(mail.html.includes(s), s);
+  }
+  assert.ok(!/ヒンバン|hinban|\d+枚/.test(mail.text + mail.html));
+  assert.match(notionMessage(calls), /^資料のメール：送った（em_s1）$/);
+  assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['問い合わせ種別'].select.name, 'セツビAI 導入ガイド資料');
+  assert.match(slackBody(calls).blocks[0].text.text, /^【セツビAI 導入ガイド資料】問い合わせ: /);
+});
+
+test('セツビAI の相談は、メールを送らず、種別を Notion と Slack に残す', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });
+  const res = await postSetsubi({ ...SETSUBI, inquiry_type: 'setsubi_consult' }, { RESEND_API_KEY: 'r' });
+  assert.deepEqual(await res.json(), { success: true, lead: true });
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+  assert.equal(calls.find((c) => c.url.startsWith('https://api.notion.com')).body.properties['問い合わせ種別'].select.name, 'セツビAI 個別相談・診断');
+  assert.match(slackBody(calls).blocks[0].text.text, /^【セツビAI 個別相談・診断】問い合わせ: /);
+});
+
+test('セツビAI の資料と相談は、6項目のどれが欠けても 400 で、どこにも送らない', async () => {
+  for (const inquiry_type of ['setsubi_deck', 'setsubi_consult']) {
+    for (const k of SIX_FIELDS) {
+      const calls = fakeFetch({});
+      const res = await postSetsubi({ ...SETSUBI, inquiry_type, [k]: '' }, { RESEND_API_KEY: 'r' });
+      assert.equal(res.status, 400, `${inquiry_type} / ${k}`);
+      assert.ok((await res.json()).fields.includes(k), `${inquiry_type} / ${k}`);
+      assert.equal(calls.length, 0, `${inquiry_type} / ${k}`);
+    }
+  }
 });

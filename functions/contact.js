@@ -47,7 +47,7 @@ const REQUIRED_FIELDS = ['name', 'company', 'email', 'phone', 'department', 'pos
 // ホリダシAIのサイトの資料の受け取り（horidashi_download）も、LP のフォームに部署・役職の欄が無いので求めない（2026-11-12 まで全件 400 で落ちていた）
 const SHORT_FORM_TYPES = new Set(['denzai_demo', 'denzai_document', 'shokei_consult', 'kenshu_check', 'horidashi_consult', 'horidashi_download']);
 // 本体以外のサイト（電材卸・卸・商社・承継HD）からの申込。Slack の件名の頭に【種別】を付ける
-const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo', 'kenshu_sample', 'kenshu_recruit']);
+const SITE_FORM_TYPES = new Set([...SHORT_FORM_TYPES, 'sokumitsu_demo', 'sokumitsu_report', 'hinban_deck', 'hinban_try_deck', 'sokumitsu_partner', 'sokumitsu_webinar', 'kenshu_consult', 'kenshu_document', 'kenshu_check', 'shokei_document', 'copilot_hayamihyo', 'automation_ep01_hayamihyo', 'automation_ep02_hayamihyo', 'automation_ep03_hayamihyo', 'kenshu_sample', 'kenshu_recruit', 'setsubi_deck', 'setsubi_consult']);
 const SHORT_FORM_REQUIRED_FIELDS = ['name', 'company', 'email', 'phone'];
 // ヒンバンAIのセミナーの申込（sokumitsu_webinar）は、電話を聞かず部署を任意にした（2026-12-08。12/8 の回で申込者がどういう人か分からなかったため、
 // どの受け口でも同じ7項目：お名前・会社名・部署（任意）・役職・業種・メール・申込理由（任意）を聞く。業種と申込理由はサイトが相談内容の本文に入れて送る）
@@ -269,6 +269,55 @@ function hinbanTryDeckMail(data) {
   };
 }
 
+// セツビAI の導入ガイド（setsubi_deck、2026-12-23 から）：ヒンバンAI の資料と同じく、申込のあとすぐ、入れたアドレスに PDF のリンクをメールで送る。
+// PDF は setsubi-site の public/dl/ にあり、同じ URL のまま差し替えるので、本文に枚数を書かない。
+// 画面（/thanks/?d=dl）でもその場で PDF を開ける。相談（setsubi_consult）にはメールを送らず、人が日程を連絡する
+const SETSUBI_DECK_PDF = 'https://setsubi.techworker.co.jp/dl/SetsubiAI_DownloadGuide_TechWorker.pdf';
+const SETSUBI_CONSULT = 'https://setsubi.techworker.co.jp/contact/';
+const SETSUBI_TEL = '090-9258-5636';
+
+function setsubiDeckMail(data) {
+  const lines = [
+    data.company,
+    `${data.name} 様`,
+    '',
+    'セツビAI の導入ガイドをお申し込みいただき、ありがとうございます。',
+    '資料（PDF）は次のリンクからダウンロードできます。',
+    SETSUBI_DECK_PDF,
+    '',
+    '御社の修理の依頼がどこで止まっているかは、30分の無料相談で一緒に確かめられます。2週間の業務診断のご相談も、次のページから受け付けています。',
+    SETSUBI_CONSULT,
+    '',
+    `お電話でのご相談も受け付けています。${SETSUBI_TEL}（平日 9:00〜18:00）`,
+    '',
+    '株式会社TechWorker',
+    `電話 ${SETSUBI_TEL}`,
+    'https://setsubi.techworker.co.jp/',
+    '',
+    'お心当たりが無い場合は、このメールを破棄してください。',
+  ];
+  const a = (href, label) => `<a href="${escapeHtml(href)}">${escapeHtml(label)}</a>`;
+  const html = [
+    `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
+    `<p>セツビAI の導入ガイドをお申し込みいただき、ありがとうございます。<br>資料（PDF）は次のリンクからダウンロードできます。<br>${a(SETSUBI_DECK_PDF, SETSUBI_DECK_PDF)}</p>`,
+    `<p>御社の修理の依頼がどこで止まっているかは、30分の無料相談で一緒に確かめられます。2週間の業務診断のご相談も、次のページから受け付けています。<br>${a(SETSUBI_CONSULT, '30分の無料相談を申し込む')}</p>`,
+    `<p>お電話でのご相談も受け付けています。${a(`tel:${SETSUBI_TEL.replace(/-/g, '')}`, SETSUBI_TEL)}（平日 9:00〜18:00）</p>`,
+    `<p>株式会社TechWorker<br>電話 ${SETSUBI_TEL}<br>${a('https://setsubi.techworker.co.jp/', 'https://setsubi.techworker.co.jp/')}</p>`,
+    '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
+  ].join('\n');
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: '【株式会社TechWorker】セツビAI 導入ガイドのお届け',
+    text: lines.join('\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${html}\n</div>`,
+  };
+}
+
+// 申込のあとすぐ資料のリンクをメールで送る種別と、その文面
+const DECK_MAILS = { hinban_deck: hinbanDeckMail, hinban_try_deck: hinbanTryDeckMail, setsubi_deck: setsubiDeckMail };
+
 // 送れたら { ok: true, id }、送れなければ { ok: false, detail }（例 'Resend 429 daily_quota_exceeded'）を返す。投げない
 async function sendMail(message, apiKey) {
   if (!apiKey) return { ok: false, detail: 'RESEND_API_KEY が無い' };
@@ -423,6 +472,9 @@ const INQUIRY_MAP = {
   automation_ep02_hayamihyo: 'Copilot Studio 入門の早見表の受け取り',
   automation_ep03_hayamihyo: 'Copilot Studio のワークフロー入門の早見表の受け取り',
   kenshu_recruit: '採用の応募（研修講師・定着支援）',
+  // セツビAI（setsubi.techworker.co.jp、2026-12-23 から）。どちらも必須は6項目
+  setsubi_deck: 'セツビAI 導入ガイド資料',
+  setsubi_consult: 'セツビAI 個別相談・診断',
 };
 
 // フォームの任意の問い「当社を知ったきっかけ」の選択肢（Notion の「知ったきっかけ」の select と同じ名前）。
@@ -495,7 +547,7 @@ function writtenMessage(message) {
   return lines.join('\n').trim();
 }
 
-const SALES_SYSTEM = `あなたは株式会社TechWorker（法人向け生成AI研修・AI活用支援・業務図サービスのギョウムズAI・見積AIのヒンバンAI（卸・商社と電材卸向け。旧名 デンミツAI・ソクミツAI）を提供）の問い合わせフォームの受付係です。
+const SALES_SYSTEM = `あなたは株式会社TechWorker（法人向け生成AI研修・AI活用支援・業務図サービスのギョウムズAI・見積AIのヒンバンAI（卸・商社と電材卸向け。旧名 デンミツAI・ソクミツAI）・セツビAI（業務用空調・冷凍冷蔵・給排水ポンプの保守会社向け）を提供）の問い合わせフォームの受付係です。
 送られてきた問い合わせが「TechWorkerに対する営業・売り込み」かどうかを判定してください。
 
 営業・売り込み（sales=true）の例:
@@ -506,7 +558,7 @@ const SALES_SYSTEM = `あなたは株式会社TechWorker（法人向け生成AI�
 - 「貴社のお役に立てると思い」「ご提案させていただきたく」など、送信者側が提供する立場で連絡している
 
 営業ではない（sales=false）の例:
-- TechWorkerの研修・AI活用支援・ギョウムズAI・見積AI（ヒンバンAI。旧名 デンミツAI・ソクミツAI）の導入検討、実演・見積・資料・レポートの申込、質問
+- TechWorkerの研修・AI活用支援・ギョウムズAI・見積AI（ヒンバンAI。旧名 デンミツAI・ソクミツAI）・セツビAIの導入検討、2週間の業務診断の相談、実演・見積・資料・レポートの申込、質問
 - 自社のAI活用の悩みの相談
 - 公募・協創プログラム・オープンイノベーションの窓口、自治体・業界団体・大企業の担当者が、TechWorkerのサービスの導入・実証・共同の取り組みを相談しているもの（「協業のご相談」と書かれていても、送信者が自社の商品を売り込んでいなければ営業ではない）
 - 事業承継・M&Aで会社を買った（買う）側が、買収後の引き継ぎ・PMIについて相談しているもの
@@ -898,9 +950,9 @@ export async function onRequestPost({ request, env }) {
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
-  // ヒンバンAI のサービス概要資料は、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
-  if ((data.inquiry_type === 'hinban_deck' || data.inquiry_type === 'hinban_try_deck') && !salesReason) {
-    mail = await sendMailGuarded(data.inquiry_type === 'hinban_try_deck' ? hinbanTryDeckMail(data) : hinbanDeckMail(data), env, ip);
+  // ヒンバンAI のサービス概要資料とセツビAI の導入ガイドは、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
+  if (Object.hasOwn(DECK_MAILS, data.inquiry_type) && !salesReason) {
+    mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip);
     const line = mail.ok ? `資料のメール：送った（${mail.id}）` : mail.limited ? `資料のメール：送らず（${mail.detail}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
