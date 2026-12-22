@@ -44,7 +44,8 @@ LISTS = [
     ("library", "資料ダウンロード"),
     ("gyoumuzuai/docs", "ギョウムズAI の資料"),
 ]
-SKIP = re.compile(r"^(en/|personas/|assets/|sokutou/|gyoumuzuai/sample/|404\.html)")
+# news/009・010 は CoeSignal のお知らせ。2026-12-22 に凍結したので、窓が今の製品として答えないように入れない（ページは残す）
+SKIP = re.compile(r"^(en/|personas/|assets/|sokutou/|gyoumuzuai/sample/|news/0(09|10)\.html|404\.html)")
 MAX_SECTION = 1400  # 1節の本文の上限（字）
 MAX_DESC = 170
 MAX_PAGE = 9000  # 1ページの本文の上限（字）
