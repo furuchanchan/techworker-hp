@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方 — TechWorker</title>
+<meta name="description" content="FAX・メールの注文を販売管理にCSVで取り込むには、注文書の字を読むだけでは足りません。弥生販売の受注伝票は14項目、PCA商魂・商管の受注明細データは5項目に値が要り、得意先と商品は台帳に登録済みのコードで渡します。取り込む前に確かめる項目と、人に回す行の分け方を解説します。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/juchu-csv-torikomi">
+<meta property="og:type" content="article">
+<meta property="og:title" content="受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方">
+<meta property="og:description" content="FAX・メールの注文を販売管理にCSVで取り込むには、注文書の字を読むだけでは足りません。弥生販売の受注伝票は14項目、PCA商魂・商管の受注明細データは5項目に値が要り、得意先と商品は台帳に登録済みのコードで渡します。取り込む前に確かめる項目と、人に回す行の分け方を解説します。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/juchu-csv-torikomi.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/juchu-csv-torikomi">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方">
+<meta name="twitter:description" content="FAX・メールの注文を販売管理にCSVで取り込むには、注文書の字を読むだけでは足りません。弥生販売の受注伝票は14項目、PCA商魂・商管の受注明細データは5項目に値が要り、得意先と商品は台帳に登録済みのコードで渡します。取り込む前に確かめる項目と、人に回す行の分け方を解説します。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/juchu-csv-torikomi.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方", "description": "FAX・メールの注文を販売管理にCSVで取り込むには、注文書の字を読むだけでは足りません。弥生販売の受注伝票は14項目、PCA商魂・商管の受注明細データは5項目に値が要り、得意先と商品は台帳に登録済みのコードで渡します。取り込む前に確かめる項目と、人に回す行の分け方を解説します。", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "inLanguage": "ja", "image": "https://techworker.co.jp/media/juchu/covers/juchu-csv-torikomi.png", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/juchu-csv-torikomi"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Excelで作ったCSVを取り込むと、コードの先頭の0が消えるのはなぜですか？", "acceptedAnswer": {"@type": "Answer", "text": "弥生販売はCSVで保存したり、保存したファイルを編集したりするときに、コードなどに含まれる0が消えることがあると注意しています。0が消えたまま取り込むと、エラーになったり正しく登録されなかったりします。販売管理から書き出したファイルを見本にし、取り込む前にコードの列を台帳のコードと見比べて確かめます。"}}, {"@type": "Question", "name": "間違えて取り込んだら、取り消せますか？", "acceptedAnswer": {"@type": "Answer", "text": "弥生販売は、取り込んだ内容だけを後から取り消すことはできないとしていて、実行前のバックアップを求めています。ほかの製品でも、取り込みを取り消せるかを資料で確かめ、取り消せない前提で点検を取り込みの前に置きます。"}}, {"@type": "Question", "name": "1枚の注文書に明細が100行を超えるときは、どうしますか？", "acceptedAnswer": {"@type": "Answer", "text": "弥生販売の受注伝票の行番号は1〜100で、伝票ごとに1から振り直します。100行を超える分は伝票を分けます。分けた伝票を後から同じ注文として探せるよう、備考に注文書の番号を残しておくと確かめやすくなります。"}}, {"@type": "Question", "name": "取り込みに失敗した行は、どう見つけますか？", "acceptedAnswer": {"@type": "Answer", "text": "弥生販売では、取り込みが終わったあとに、取り込めなかった伝票の一覧をエラー一覧として、取り込んだ伝票の一覧を確認表として印刷できます。取り込む前に同じ条件で点検しておけば、エラー一覧に出る行を減らせます。"}}, {"@type": "Question", "name": "AIで注文書を読むには、販売管理を替える必要がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "替える必要はありません。弥生販売もPCA商魂・商管シリーズも、決まった形のテキストファイルで受注のデータを取り込めます。読み取った明細をその形のCSVに直せば、今の販売管理のまま入れられます。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方", "item": "https://techworker.co.jp/media/juchu/juchu-csv-torikomi"}]}</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<div class="subnav" style="margin-top:0">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=juchu-csv-torikomi&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>受注伝票をCSVで取り込む方法</nav>
+  <img class="art-hero-cover" src="covers/juchu-csv-torikomi.png" alt="受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">販売管理への取り込み</div>
+  <h1>受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方</h1>
+  <p class="dek">卸売業で受発注に関わる人の64.1%が、FAX・メール・電話の内容を見て手で入力する方法が主だと答えています（インフォマート、2026年11月）。注文書の字を販売管理のコードに直し、取り込む前に止まる行を分けて人に回す手順を、弥生販売とPCA商魂・商管シリーズの取り込みの資料をもとにまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.22</span><span class="dot">·</span><span>読了 10分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#now">卸の受発注は、今どのくらい手で入力していますか？</a>
+      <a href="#hissu">販売管理のCSV取り込みでは、どの項目が必須ですか？</a>
+      <a href="#umaranai">FAXの注文書から、そのまま埋まらない項目はどれですか？</a>
+      <a href="#kakunin">取り込む前に、何を確かめれば止まりませんか？</a>
+      <a href="#wake">どの行を人に回し、どの行をそのまま通しますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>FAX・メールで届く注文を販売管理にCSVで取り込むには、注文書の字を読むだけでは足りません。販売管理は得意先と商品を台帳に登録済みのコードで受け取り、伝票番号・納期・税の区分も決まった形で求めるからです。弥生販売の受注伝票は51列のうち14項目が必須で、PCA商魂・商管シリーズの受注明細データは57列のうち5項目に値が要ります。取り込む前に、販売管理が止める条件を自社で先に確かめ、通らない行だけを理由を付けて人に回すと、誤った伝票を入れずに入力の手間を減らせます。</p>
+<figure class="fig-inline"><a href="figs/juchu-csv-torikomi-answer.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/juchu-csv-torikomi-answer-m.png" width="960" height="1236"><img src="figs/juchu-csv-torikomi-answer.png" alt="受注伝票のCSVで取り込む3つ。1 コードに直す（得意先・商品・単位を台帳のコードに）、2 取り込む前に確かめる（台帳にあるか・番号の重複・納期。強調）、3 通らない行は人に回す（止まった理由と注文書の行を付けて）。" width="1920" height="1080" loading="eager" decoding="async"></picture></a><figcaption>この記事の答えを3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>卸の受発注は64.1%が手入力中心：</strong>インフォマートが2026年11月25日に出した調査では、卸売業で受発注に関わる1,093人のうち64.1%が、FAX・メール・電話の内容を目で見たり聞き取ったりしてシステムに入力する方法が主だと答えました。中小（売上高100億円未満）では71.7%です。</li>
+<li><strong>得意先と商品は台帳のコードで渡す：</strong>弥生販売の受注伝票では得意先コードに得意先台帳の、商品コードに商品台帳のコードを入れます。PCA商魂・商管シリーズは台帳（マスター）に登録されていないコードの行を受け入れません。</li>
+<li><strong>取り込んだ後では戻しにくい：</strong>弥生販売は、取り込んだ内容だけを後から取り消すことはできないとして、取り込む前のバックアップを求めています。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>「※(マスター)：マスターに登録されていないと、受け入れができません。」</p><footer>出典：<a href="https://pca.jp/area_support/pdf/datalayout_konkanDX.pdf" target="_blank" rel="noopener noreferrer">ピー・シー・エー「PCA 商魂・商管シリーズ 汎用データレイアウト」</a>（第14版、2026年9月、p.1。2026年12月22日確認）</footer></blockquote>
+<p>注文書の品番を自社の品番に当てる方法は<a href="hinban-hyoki-yure-shogo.html">注文書の品番の表記ゆれを照合する方法</a>で、ケース・箱・バラを販売管理の単位に直す方法は<a href="tani-irisu-kansan.html">受注の単位換算ミスを防ぐ方法</a>で扱っています。この記事では販売管理に入れる最後の一歩として、受注伝票のCSVの形と、取り込みで止まる行の扱いをまとめます。項目の名前と条件は、弥生販売 27（Ver.30.0.1）とPCA商魂・商管シリーズ（汎用データレイアウト第14版）の公開資料によります。お使いの版の資料でも確かめてください。</p>
+
+<h2 id="now">卸の受発注は、今どのくらい手で入力していますか？</h2>
+<p class="answer">インフォマートの2026年10月の調査では、回答した1,093人の64.1%が、FAX・メール・電話の内容を見てシステムに手で入力する方法が主だと答えました。大手（売上高100億円以上）は42.1%、中小は71.7%です。</p>
+<figure class="fig-inline"><a href="figs/juchu-csv-torikomi-now.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/juchu-csv-torikomi-now-m.png" width="960" height="1796"><img src="figs/juchu-csv-torikomi-now.png" alt="卸売業の受発注の入力の数字。FAX・メール・電話を見てシステムに手で入力する方法が主と答えた人が64.1%（回答した1,093人。強調）、中小（売上高100億円未満）では71.7%、事務作業が業務時間の5割程度以上と答えた人が42.9%。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>インフォマートの調査（2026年11月25日）をもとに図にしました。画像を押すと拡大できます。</figcaption></figure>
+<p>同じ調査で、現場の担当の業務時間のうち、受発注・伝票処理・社内調整などの事務作業が5割程度以上を占めると答えた人は42.9%でした。調査は2026年10月9日から13日に、卸売業で受発注の実務・管理・方針決定に関わる20代〜60代へインターネットで聞いたもので、食品卸とその他の卸の大手280人・中小813人が答えています。</p>
+<p>手入力の中身は2つに分かれます。注文書の字を写す作業と、写した字を販売管理の決まりに直す作業です。後の方は得意先の名前を得意先コードに、相手の品名を自社の商品コードに、ケースや箱の数を販売管理の数量に直す作業です。AI-OCRで字を読めるようになっても、直す作業が残ると、担当は結局すべての行を見直すことになります。その理由は<a href="ai-ocr-full-visual-check.html">AI-OCRを入れても全件目視が終わらない構造</a>で説明しています。</p>
+
+<h2 id="hissu">販売管理のCSV取り込みでは、どの項目が必須ですか？</h2>
+<p class="answer">製品ごとに違いますが、伝票の番号と日付、得意先コード、商品コードはどちらの製品でも必須です。弥生販売は納期と税・端数の区分まで必須にし、PCA商魂・商管シリーズは数量を必須にしています。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:16%">項目</th><th style="width:46%">弥生販売<br>受注伝票<br>必須14項目</th><th style="width:38%">PCA商魂・商管<br>受注明細データ<br>値が要る5項目</th></tr></thead>
+    <tbody>
+      <tr><td>伝票</td><td>削除マーク・伝票日付・伝票番号（8桁の数字）・伝票区分（21：受注）・行番号（1〜100）・明細区分</td><td>受注No・受注日</td></tr>
+      <tr><td>得意先</td><td>得意先コード（得意先台帳のコード。半角14桁まで）</td><td>得意先コード（台帳に登録済み。13桁まで）</td></tr>
+      <tr><td>品</td><td>商品コード（商品台帳のコード。半角14桁まで）</td><td>商品コード（台帳に登録済み。20桁まで）</td></tr>
+      <tr><td>数量</td><td>必須の印は無い（整数部と小数部の合計7桁まで）</td><td>数量（一般の商品では0は不可）</td></tr>
+      <tr><td>納期</td><td>納入期日（伝票日付以降の日に限る）</td><td>必須ではない</td></tr>
+      <tr><td>取引と税</td><td>取引区分・税転嫁・金額端数処理・税端数処理・課税区分</td><td>必須ではない</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>弥生販売では取引区分（掛売・現金など）、税転嫁、金額と税の端数処理、課税区分まで、行ごとに値が要ります。どれも注文書には書かれていない項目です。得意先との取り決めで決まる値なので、CSVを作るときは得意先ごとの値を表にしておき、そこから埋めます。</p>
+<p>PCA商魂・商管シリーズでは、値が要る項目は5つと少ない代わりに、受け入れるときの条件が細かく決まっています。得意先コードと商品コードは台帳に登録されていなければ受け入れられず、使用区分が禁止の得意先や商品、有効期間が切れた商品も受け入れられません。仕入れ専用の商品の行や、計算式を使わない一般の商品で箱数が0でないのに入数が0の行も止まります。</p>
+<p>弥生販売は、台帳や伝票から書き出したテキストファイルはそのまま取り込める形式だとしています。販売管理から書き出した受注伝票を、取り込むファイルの見本にできます。</p>
+
+<h2 id="umaranai">FAXの注文書から、そのまま埋まらない項目はどれですか？</h2>
+<p class="answer">得意先コード、商品コード、数量と単位、納期の4つです。注文書には社名、相手の書き方の品名、ケースや箱の数、希望の日が書かれていて、販売管理が求める形と違うからです。</p>
+<figure class="fig-inline"><a href="figs/juchu-csv-torikomi-zure.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/juchu-csv-torikomi-zure-m.png" width="960" height="2136"><img src="figs/juchu-csv-torikomi-zure.png" alt="注文書にある物と販売管理が求める物のずれ。社名・FAX番号は得意先コード（台帳に登録済みのコード）に、相手の品名・古い品番は商品コード（台帳に登録済みで使える品。強調）に、ケース・箱・バラの数は数量・入数・箱数に、至急・希望の日は納入期日（弥生販売は必須、伝票日付以降）に直す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>弥生販売 27とPCA商魂・商管シリーズの公開資料をもとに図にしました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>得意先コード：</strong>注文書にあるのは社名、FAX番号、担当者名です。同じ会社でも支店や納入先ごとにコードを分けている場合は、どのコードに当たるかを決める必要があります。PCA商魂・商管シリーズでは、使用区分が禁止になっている得意先の行も止まります。</li>
+<li><strong>商品コード：</strong>注文書には、取引先の呼び名、カタログの古い品番、JANなどが混ざります。自社の商品コードに当てる手順は<a href="hinban-hyoki-yure-shogo.html">品番の表記ゆれを照合する方法</a>で説明しています。当てた商品が期限切れや禁止になっていないかも、取り込む前に見ます。</li>
+<li><strong>数量と単位：</strong>ケース、箱、バラのどれで頼まれたかで、販売管理に入れる数量が変わります。弥生販売の受注伝票には単位・入数・ケースの列があり、入数は0〜9,999です。PCA商魂・商管シリーズは、一般の商品で箱数があるのに入数が0の行を受け入れません。</li>
+<li><strong>納期：</strong>弥生販売の受注伝票では納入期日が必須で、伝票日付以降の日でなければなりません。注文書に至急とだけ書かれている行や、日付が無い行は、そのままでは埋まりません。</li>
+</ul>
+<p>伝票番号も自社で振ります。弥生販売では、受注伝票の伝票番号が重複していると取り込めません。PCA商魂・商管シリーズは、受注Noが同じ明細を1枚の伝票にまとめます。注文書1枚を1伝票にするのか、納期ごとに分けるのかを、先に決めておきます。</p>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="juchu-csv-torikomi" data-pos="mid"></div>
+
+<h2 id="kakunin">取り込む前に、何を確かめれば止まりませんか？</h2>
+<p class="answer">販売管理が取り込みのときに止める条件を、取り込む前に自社で同じように確かめます。弥生販売のように取り込んだ内容だけを取り消せない製品では、誤った行が入ってから直すと手間が大きくなるからです。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:22%">確かめること</th><th style="width:58%">資料の条件</th><th style="width:20%">資料</th></tr></thead>
+    <tbody>
+      <tr><td>文字コードと区切り</td><td>CSVはShift-JISで保存する。区切りはカンマ・スペース・タブのどれか1つで、同じファイルで混ぜない。値にカンマを含むときはダブルクォートで囲む</td><td>弥生販売</td></tr>
+      <tr><td>コードの先頭の0</td><td>CSVで保存したり編集したりすると、コードに含まれる0が消えることがある。消えたまま取り込むと、エラーや誤った登録の原因になる</td><td>弥生販売</td></tr>
+      <tr><td>台帳にあるコードか</td><td>台帳に登録されていないコードは受け入れない。使用区分が禁止の得意先・商品、有効期間が切れた商品も受け入れない</td><td>PCA商魂・商管</td></tr>
+      <tr><td>伝票番号の重複</td><td>受注伝票の伝票番号が重複していると取り込めない</td><td>弥生販売</td></tr>
+      <tr><td>1伝票の行数</td><td>行番号は1〜100で、伝票ごとに1から振り直す</td><td>弥生販売</td></tr>
+      <tr><td>納期と日付</td><td>納入期日は伝票日付以降。日付は西暦8桁か和暦6桁で、伝票日付と同じ桁数にする</td><td>弥生販売</td></tr>
+      <tr><td>数量と金額</td><td>一般の商品で数量0は不可。数量と受注金額の符号が合わない行は受け入れない</td><td>PCA商魂・商管</td></tr>
+      <tr><td>文字数</td><td>商品名は弥生販売で半角80桁、PCA商魂・商管で全角60字まで。備考は弥生販売で半角28桁まで</td><td>両方</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>弥生販売では、取り込みが終わったあとに、取り込めなかった伝票の一覧をエラー一覧として印刷できます。取り込みを実行する前には、必ずバックアップを取るよう案内しています。</p>
+<p>受注AIラボでは販売管理に入れる前の段に同じ点検を置き、すべて通った行だけをCSVにすることを勧めます。通らなかった行は理由と一緒に人の手元に残るので、取り込んだあとにエラー一覧と元の注文書を見比べる手間がなくなります。</p>
+
+<h2 id="wake">どの行を人に回し、どの行をそのまま通しますか？</h2>
+<p class="answer">得意先と商品のコードが1つに決まり、取り込む前の点検をすべて通った行だけをそのまま通します。それ以外は人に回し、止まった理由を、台帳を直せば済むものと、取引先に確かめるものの2つに分けます。</p>
+<figure class="fig-inline"><a href="figs/juchu-csv-torikomi-wake.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/juchu-csv-torikomi-wake-m.png" width="960" height="2118"><img src="figs/juchu-csv-torikomi-wake.png" alt="止まった行の分け方。そのまま通す（コードが1つに決まり点検をすべて通った行。確かめずにCSVへ）、台帳を直して通す（台帳に無い呼び名・納入先・入数。次の注文から止まらない。強調）、取引先に確かめる（納期が無い・品が2つ以上に当たる。注文ごとに確かめる）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>受注AIラボの整理です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>そのまま通す：</strong>得意先も商品も1つのコードに決まり、数量・単位・納期が販売管理の条件を満たす行です。</li>
+<li><strong>台帳を直して通す：</strong>新しい納入先、台帳に無い呼び名、入数が入っていない商品のように、自社の台帳が足りないために止まった行です。一度台帳に足せば、同じ取引先の次の注文からは止まりません。</li>
+<li><strong>取引先に確かめる：</strong>納期が書かれていない、品名が2つ以上の商品に当たる、数が読めない、といった注文そのものがあいまいな行です。注文ごとに確かめる必要があります。</li>
+</ol>
+<p>人に回す行には止まった理由と、注文書の該当する行を並べて出します。理由が分からないまま行だけを渡すと、担当は注文書を最初から見直すことになり、手入力と手間が変わらないからです。止まった理由を数えておくと、台帳を直す方と取引先に確かめる方のどちらが多いかが分かり、どこから手を付けるかを決められます。得意先ごとの決まりを台帳に移す手順は<a href="juchu-nyuryoku-zokujinka.html">受注入力の属人化をなくす手順</a>で説明しています。</p>
+<p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=juchu-csv-torikomi&amp;utm_content=body">ヒンバンAI</a>は、FAX・PDF・メールで届く見積や注文を、今の販売管理を変えずに自社の品番に直して下書きにし、迷う行だけを原本の該当行と並べて人が確かめる形にします。承認した明細はCSVやAPIで販売管理に渡します。</p>
+<p data-rel-links>FAXの注文を、取引先を変えずに自動化する流れ全体は<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Excelで作ったCSVを取り込むと、コードの先頭の0が消えるのはなぜですか？</div><p class="a">弥生販売はCSVで保存したり、保存したファイルを編集したりするときに、コードなどに含まれる0が消えることがあると注意しています。0が消えたまま取り込むと、エラーになったり正しく登録されなかったりします。販売管理から書き出したファイルを見本にし、取り込む前にコードの列を台帳のコードと見比べて確かめます。</p></div>
+<div class="faq"><div class="q">間違えて取り込んだら、取り消せますか？</div><p class="a">弥生販売は、取り込んだ内容だけを後から取り消すことはできないとしていて、実行前のバックアップを求めています。ほかの製品でも、取り込みを取り消せるかを資料で確かめ、取り消せない前提で点検を取り込みの前に置きます。</p></div>
+<div class="faq"><div class="q">1枚の注文書に明細が100行を超えるときは、どうしますか？</div><p class="a">弥生販売の受注伝票の行番号は1〜100で、伝票ごとに1から振り直します。100行を超える分は伝票を分けます。分けた伝票を後から同じ注文として探せるよう、備考に注文書の番号を残しておくと確かめやすくなります。</p></div>
+<div class="faq"><div class="q">取り込みに失敗した行は、どう見つけますか？</div><p class="a">弥生販売では、取り込みが終わったあとに、取り込めなかった伝票の一覧をエラー一覧として、取り込んだ伝票の一覧を確認表として印刷できます。取り込む前に同じ条件で点検しておけば、エラー一覧に出る行を減らせます。</p></div>
+<div class="faq"><div class="q">AIで注文書を読むには、販売管理を替える必要がありますか？</div><p class="a">替える必要はありません。弥生販売もPCA商魂・商管シリーズも、決まった形のテキストファイルで受注のデータを取り込めます。読み取った明細をその形のCSVに直せば、今の販売管理のまま入れられます。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">販売管理から受注伝票を1件書き出し、取り込みに必須の項目と、注文書から埋まらない項目に印を付けるところから始めます。</p>
+<ol>
+<li>販売管理から受注伝票を1件書き出し、製品の項目一覧と見比べて、必須の項目に印を付けます。</li>
+<li>先週届いたFAX・メールの注文書から1日分を選び、得意先・商品・数量と単位・納期のどこで手が止まるかを数えます。</li>
+<li>止まった理由を、台帳を直せば済むものと取引先に確かめるものに分け、台帳を直す方から片付けます。</li>
+</ol>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="juchu-csv-torikomi" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月22日。卸売業の受発注で手入力が主の回答が64.1%（大手42.1%・中小71.7%）、事務作業が業務時間の5割程度以上の回答が42.9%、調査の期間・対象・人数と大手・中小の分け方は、インフォマートの2026年11月25日の発表によります。弥生販売で受注伝票を取り込めること、取り込むデータの条件（テキスト・区切り・Shift-JIS・項目の順・必須項目）、書き出したファイルがそのまま取り込める形式であること、取り込んだ内容だけを取り消せないこと、受注伝票の伝票番号の重複、エラー一覧と確認表の印刷は弥生販売のサポート情報（ID 20348・23017・23020）に、コードの0が消える注意はサポート情報（ID 27948）によります。受注伝票の51の列、必須の14項目、桁数、行番号の範囲、納入期日の条件は、弥生販売 27 Ver.30.0.1のインポート/エクスポート項目一覧（p.40〜41）によります。PCA商魂・商管シリーズの受注明細データの57の列、値が要る5項目、台帳・禁止・期限切れ・仕入専用・箱数と入数・数量と金額の符号の条件、受注Noが同じ明細を1伝票にすることは、汎用データレイアウト第14版（2026年9月、p.1・p.44）によります。取り込む3つ、埋まらない4つの項目の整理、止まった行の3つの分け方はTechWorkerの整理です。</p>
+<ol class="source-list"><li><a href="https://corp.infomart.co.jp/news/20261125_6224/" target="_blank" rel="noopener noreferrer">インフォマート「【卸売業のDX・AI活用に関する実態調査】卸売業の受発注、6割超がいまだ手入力中心」</a>（2026年11月25日）</li><li><a href="https://dlstore-cdn.yayoi-kk.co.jp/27/dealing/Import_Export.pdf" target="_blank" rel="noopener noreferrer">弥生「弥生販売 インポート/エクスポート項目一覧（弥生販売 27 Ver.30.0.1）」</a>（p.40〜41）</li><li><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=23017" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「インポートできるデータの条件と項目一覧」</a>（ID 23017）</li><li><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=20348" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「台帳や伝票のデータをインポート（取り込み）したい」</a>（ID 20348）</li><li><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=23020" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「取引データのインポート」</a>（ID 23020）</li><li><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=27948" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「弥生販売にデータをインポートするテンプレートを作成したい」</a>（ID 27948）</li><li><a href="https://pca.jp/area_support/pdf/datalayout_konkanDX.pdf" target="_blank" rel="noopener noreferrer">ピー・シー・エー「PCA 商魂・商管シリーズ 汎用データレイアウト」</a>（第14版、2026年9月、p.1・p.44）</li><li><a href="https://hinban.techworker.co.jp/" target="_blank" rel="noopener noreferrer">TechWorker「ヒンバンAI」</a>（2026年12月22日確認）</li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="hinban-hyoki-yure-shogo.html" class="related-card"><span class="rc-cat">品番の照合</span><div class="rc-title">注文書の品番の表記ゆれを照合する方法｜全角・ハイフン・旧品番・JANを自社の品番に当てる4段の手順</div></a>
+    <a href="tani-irisu-kansan.html" class="related-card"><span class="rc-cat">単位換算</span><div class="rc-title">受注の単位換算ミスを防ぐ方法｜ケース・箱・バラと入数を販売管理へ正しく入れる設計</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">製品</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script src="../lead.js?v=20261202b" defer></script>
+</body>
+</html>
