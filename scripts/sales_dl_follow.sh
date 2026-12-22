@@ -3,7 +3,8 @@
 #   mini の Orca の定期実行「HP の資料請求：営業資料の差し替えを取り込む」（15分おき）の前さばき（precheck）が動かす。前さばきは必ず 1 で終わるので AI は動かない。
 #   launchd にしないのは、launchd から動く python は macOS の決まりで ~/Downloads を読めないため（sokumitsu-site の src/docs_follow.sh と同じ理由）。
 #   正本と違う PDF があれば、作業用の写しで差し替えて master に push する。push で GitHub Actions が本番に出す。同じなら何もしない。
-#   止まった時（正本が無い・push できない）と取り込めた時は AI基盤に知らせる。
+#   AI基盤に知らせるのは、止まった時（正本が無い・push できない）・次の回（15分後）に本番の PDF が替わっていない時・
+#   ギョウムズAI の資料の文が変わった時（LP の説明を人が直すかもしれない）だけ。研修・Copilot と、絵だけの差し替えは記録に残すだけ（2026-12-22）。
 # 手で動かす： zsh scripts/sales_dl_follow.sh
 set -euo pipefail
 export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
@@ -11,6 +12,8 @@ MAIN="$HOME/Projects/techworker-hp"
 WT="$HOME/Projects/techworker-hp-wt-sales-follow"
 LOCK="$HOME/Library/Logs/techworker/hp-sales-dl.lock"
 NOTIFY="$HOME/scripts/notify-ai-kiban.sh"
+PENDING="$HOME/Library/Logs/techworker/hp-sales-dl.pending"   # push した PDF の置き場。次の回が本番と照らして消す
+GYOMUZU="assets/companymap/resources/gyomuzu-ai-proposal.pdf"
 
 mkdir -p "${LOCK:h}"
 mkdir "$LOCK" 2>/dev/null || { echo "$(date '+%F %T') 前の回が動いているので終える"; exit 0; }
@@ -30,6 +33,16 @@ git fetch -q origin master || fail "GitHub から master を取れない"
 git checkout -q --detach --force origin/master
 
 if python3 scripts/sales_dl_follow.py --check >/dev/null 2>"$LOCK/check.err"; then
+  if [[ -f "$PENDING" ]]; then
+    late=""
+    for rel in ${(f)"$(<"$PENDING")"}; do
+      live=$(curl -fsS --max-time 60 "https://techworker.co.jp/$rel?v=$(date +%s)" | shasum -a 256 | cut -c1-12) || live="取れない"
+      [[ "$live" == "$(shasum -a 256 "$rel" | cut -c1-12)" ]] || late+=" $rel（本番 $live）"
+    done
+    rm -f "$PENDING"
+    [[ -z "$late" ]] || fail "push したのに本番の PDF が替わっていない（GitHub Actions を見る）：$late"
+    echo "$(date '+%F %T') 本番の PDF が替わったのを確かめた"
+  fi
   echo "$(date '+%F %T') 資料は正本と同じ（変わりなし）"; exit 0
 fi
 [[ -s "$LOCK/check.err" ]] && fail "点検で止まった：$(tail -c 400 "$LOCK/check.err")"
@@ -49,6 +62,14 @@ for i in 1 2 3; do
   git fetch -q origin master && git rebase -q origin/master || fail "master の新しい変更と重なった"
 done
 echo "$(date '+%F %T') 取り込んだ：$summary"
-bash "$NOTIFY" 'HP の資料請求：営業資料の差し替えを取り込んだ' \
-  "数分後（GitHub Actions の反映後）から、HP の資料請求のメールは新しい PDF を送ります：$summary
-ギョウムズAI の LP・受け取りのページの文（中身の説明）は自動では替わりません。資料の中身が変わったなら、gyoumuzuai.html と gyoumuzuai/download.html の説明も確かめてください。" || true
+git diff --name-only HEAD^ HEAD > "$PENDING"
+# LP に中身の説明があるのはギョウムズAI だけ。文が同じ（絵だけの差し替え）なら知らせない
+if git diff --quiet HEAD^ HEAD -- "$GYOMUZU"; then exit 0; fi
+git show "HEAD^:$GYOMUZU" > "$LOCK/old.pdf"
+pdftotext -layout "$LOCK/old.pdf" "$LOCK/old.txt"
+pdftotext -layout "$GYOMUZU" "$LOCK/new.txt"
+if cmp -s "$LOCK/old.txt" "$LOCK/new.txt"; then exit 0; fi
+bash "$NOTIFY" 'HP の資料請求：ギョウムズAI の資料の文が変わった' \
+  "資料請求のメールは新しい PDF を送ります：$summary
+LP・受け取りのページの説明は自動では替わりません。gyoumuzuai.html と gyoumuzuai/download.html が次の差と食い違わないか確かめてください。
+$(diff "$LOCK/old.txt" "$LOCK/new.txt" | grep '^[<>]' | head -40 || true)" || true
