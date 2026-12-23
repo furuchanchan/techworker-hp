@@ -99,7 +99,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <li><strong>管理者が止める設定は、公式に見つかりません。</strong>決めるのは設定でなく、社外に渡すときの社内の決まりです。</li>
 </ul>
 <blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“The presence of this GUID does not indicate that all content in the document was AI-generated, or that AI was necessarily used to generate specific content, but that some content in the file, or the file itself, was created or edited with the assistance of AI.”</span></p><p class="source-translation"><span class="source-label">日本語訳（TechWorker訳）</span>このGUIDがあることは、文書の内容がすべてAIで生成されたことや、特定の内容の生成に必ずAIが使われたことを示すものではありません。ファイルの中の一部の内容、またはファイルそのものが、AIの助けを借りて作られたか編集されたことを示します。</p><footer>出典：<a href="https://learn.microsoft.com/en-us/copilot/manage/content-provenance-ai-generated" target="_blank" rel="noopener noreferrer">Microsoft Learn「Provenance for AI-Generated Text in Microsoft 365 Copilot and Office」</a>（2026年12月1日更新、2026年12月23日確認）</footer></blockquote>
-<p>GUIDは識別用の番号です。後で紹介する検証では、どのファイルにも同じ番号が入っていて、ファイルや人を特定する番号ではありませんでした。2026年12月23日に、Microsoft Learn、メッセージセンターの告知（公開の写し）、EUの公式サイトを読み、当社のファイルでも来歴マーカーの有無を確かめました。</p>
+<p>GUIDは識別用の番号です。後で紹介する検証では、どのファイルにも同じ番号が入っていて、ファイルや人を特定する番号ではありませんでした。2026年12月23日に、Microsoft Learn、メッセージセンターの告知（公開の写し）、EUの公式サイトを読み、当社のファイルでも来歴マーカーの有無を確かめました。同じ日に、検証環境のWeb版のCopilot ChatとWordでも、Wordのファイル1件で試しました。</p>
 
 <h2 id="shikumi">Copilotで作ったファイルには、何が残りますか？</h2>
 <p class="answer">作り方によって、最大3種類の印が残ります。ファイルに付く署名つきの記録（C2PA）、Officeの来歴マーカー、文章に入る透かしです。どれも機械が読むための印で、見えるラベルは付かず、文書の見た目も変わりません。</p>
@@ -134,10 +134,16 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <tr><td>人が書いた文書に、Copilotで文章を足す</td><td>付く</td><td>Redmond氏</td></tr>
 <tr><td>Copilotが書いた文章を、人の文章に全部置き換える</td><td>残る</td><td>Redmond氏</td></tr>
 <tr><td>Copilot Chatの答えをコピーして貼る</td><td>付かない</td><td>Redmond氏</td></tr>
+<tr><td>Web版のCopilot ChatにWordを作らせる</td><td>付いていなかった（1件）</td><td>TechWorker</td></tr>
+<tr><td>そのWordの写しを、Copilotを使わずに編集する</td><td>付いていなかった（1件）</td><td>TechWorker</td></tr>
+<tr><td>Web版のWordのCopilotに、要約を追加させる</td><td>付いた（1件）</td><td>TechWorker</td></tr>
+<tr><td>要約の追加の後に、人が文章を直して保存する</td><td>残った（1件）</td><td>TechWorker</td></tr>
 <tr><td>Claude CodeにWord・Excel・PowerPointを作らせる</td><td>付かない</td><td>TechWorker</td></tr>
 </tbody>
 </table></div>
-<p class="fig-cap">Redmond氏の検証は2026年12月15日公開。Officeのバージョン2612（最新チャネルのプレビュー）とiOS版のWordを使い、macOS版のWordはPaul Robichaux氏が協力した。TechWorkerの確認は2026年12月23日、Claude Code 2.1.355で3つのファイルを作らせて中を見た。</p>
+<p class="fig-cap">Redmond氏の検証は2026年12月15日公開。Officeのバージョン2612（最新チャネルのプレビュー）とiOS版のWordを使い、macOS版のWordはPaul Robichaux氏が協力した。TechWorkerの確認は2026年12月23日。Copilotは検証環境のWeb版（Copilot（Basic））で、Wordのファイル1件だけを試した。Claude Codeは2.1.355で3つのファイルを作らせて中を見た。</p>
+<p>当社の検証環境では、Web版のWordのCopilotに要約を追加させた後のファイルに、来歴マーカーが付いていました。番号はRedmond氏の記事と同じで、人が文章を直して保存した後も残りました。</p>
+<p>一方、Web版のCopilot Chatに作らせた直後のWordには、来歴マーカーがありませんでした。Microsoftは、AIの機能を使って作ったファイルも、直したファイルも対象だと説明しています。当社の結果はWord 1件だけなので、Copilot Chatで作ったファイルには付かないとは言えません。ExcelとPowerPointでは試していません。</p>
 <p>TechWorkerでは、Claude Codeに議事録のWord、経費のExcel、提案のPowerPointを1つずつ作らせました。3つとも中身はすべてAIが書いた物ですが、来歴マーカーはありませんでした。来歴マーカーを付けるのは、OfficeとCopilotの機能だからです。調べたのは来歴マーカーだけで、文章の透かしの有無は確かめていません。</p>
 <p>来歴マーカーで見つかるのは、Copilotが関わったファイルの一部だけです。だれがCopilotを使ったかは分かりません。Copilot Chatの答えを貼り付けただけのファイルや、当社がClaude Codeに作らせたファイルには、付いていませんでした。Redmond氏によると、この機能が入る前に作ったファイルにも、後からCopilotで直さない限り付いていません。</p>
 
@@ -202,7 +208,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <li><a href="https://digital-strategy.ec.europa.eu/en/library/guidelines-transparency-obligations-providers-and-deployers-ai-systems" target="_blank" rel="noopener noreferrer">欧州委員会「Guidelines on the implementation of the transparency obligations applicable to certain AI systems - Article 50 AI Act」</a>（2026年11月5日）</li>
 <li><a href="https://learn.microsoft.com/en-us/microsoft-365/admin/activity-reports/microsoft-365-copilot-usage" target="_blank" rel="noopener noreferrer">Microsoft Learn「Microsoft Copilot usage report」</a>（2026年8月18日更新）</li>
 </ul>
-<p class="source-note">確認日：2026年12月23日。メッセージセンターの告知は、公開の写しで読みました。Microsoft 365 Copilotで作ったファイルの中身は、TechWorkerの環境では確かめていません。無償のCopilot Chatで作ったファイルに来歴マーカーが付くかどうかは、公式の資料に書かれていません。仕様は変わることがあるため、社内の決まりにする前に公式の情報を確かめてください。</p>
+<p class="source-note">確認日：2026年12月23日。メッセージセンターの告知は、公開の写しで読みました。TechWorkerがCopilotで試したのは、検証環境のWeb版でのWordのファイル1件だけで、ExcelとPowerPointは確かめていません。無償のCopilot Chatで作ったファイルに来歴マーカーが付くかどうかは、公式の資料に書かれていません。仕様は変わることがあるため、社内の決まりにする前に公式の情報を確かめてください。</p>
 
 </article>
 </div>
