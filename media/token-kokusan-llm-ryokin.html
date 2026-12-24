@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】 — TechWorker</title>
+<meta name="description" content="国産LLMのAPI料金を円でそろえて比べました。PLaMo 3.1 Primeは100万トークンあたり入力60円・出力250円（税抜）、さくらのAI Engineのllm-jp-3.1は入力15円・出力75円（税込）。同じ文書のトークン数の実測、月1万件の費用、支払い方法までまとめています。">
+<link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/token-kokusan-llm-ryokin">
+<meta property="og:type" content="article">
+<meta property="og:title" content="国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】">
+<meta property="og:description" content="国産LLMのAPI料金を円でそろえて比べました。PLaMo 3.1 Primeは100万トークンあたり入力60円・出力250円（税抜）、さくらのAI Engineのllm-jp-3.1は入力15円・出力75円（税込）。同じ文書のトークン数の実測、月1万件の費用、支払い方法までまとめています。">
+<meta property="og:image" content="https://techworker.co.jp/media/covers/token-kokusan-llm-ryokin.png">
+<meta property="og:url" content="https://techworker.co.jp/media/token-kokusan-llm-ryokin">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/covers/token-kokusan-llm-ryokin.png">
+<link rel="stylesheet" href="article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】", "description": "国産LLMのAPI料金を円でそろえて比べました。PLaMo 3.1 Primeは100万トークンあたり入力60円・出力250円（税抜）、さくらのAI Engineのllm-jp-3.1は入力15円・出力75円（税込）。同じ文書のトークン数の実測、月1万件の費用、支払い方法までまとめています。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://techworker.co.jp/media/covers/token-kokusan-llm-ryokin.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/token-kokusan-llm-ryokin", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://plamo.preferredai.jp/api", "https://docs.plamo.preferredai.jp/ja/pricing", "https://ai.sakura.ad.jp/sakura-ai/ai-engine/", "https://www.softbank.jp/business/service/ai/sarashina-api/", "https://sarashina.ai/", "https://platform.claude.com/docs/en/about-claude/pricing"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Token ラボ", "item": "https://techworker.co.jp/media/token/"}, {"@type": "ListItem", "position": 4, "name": "国産LLMのAPI料金", "item": "https://techworker.co.jp/media/token-kokusan-llm-ryokin"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "国産LLMのAPIのトークン単価は、円でいくらが相場ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公式ページに単価を載せているのは、2026年12月25日に確かめた範囲で2つの窓口です。100万トークンあたり、PLaMo 3.1 Primeが入力60円・出力250円（税抜）、さくらのAI Engineのllm-jp-3.1が入力15円・出力75円（税込）です。Sarashina3とcotomi v3は見積もり、tsuzumi 2はGPUを動かした時間での課金です。"}}, {"@type": "Question", "name": "国産LLMを無料で試せますか？", "acceptedAnswer": {"@type": "Answer", "text": "試せます。PLaMoのFreeプラン、Sarashinaの無償ベータ版、さくらのAI Engineの無償プランがあります。PLaMoのFreeプランは入力と出力を学習に使います。Sarashinaの無償ベータ版も、学習に使えると規約に書かれています。社内の情報は入れずに試します。"}}, {"@type": "Question", "name": "国産LLMはChatGPTやClaudeより安いですか？", "acceptedAnswer": {"@type": "Answer", "text": "モデルによります。6,000字を600字にまとめる仕事を月1万件こなす計算では、PLaMo 3.1 Primeが約2,610円でした。Claude Sonnet 5.6は約2万4,720円、Haiku 5.5は約1,240円です。1ドル160円の仮の計算で、答えの質は比べていません。"}}, {"@type": "Question", "name": "日本語1文字は何トークンですか？", "acceptedAnswer": {"@type": "Answer", "text": "モデルと文書で変わります。当社の実測では、日本語の文章6,000字がPLaMo 3の公開モデルで約2,700〜3,100トークン、Claudeで約5,200〜5,400トークンでした。1文字あたりに直すと、約0.4〜0.5と約0.9です。品番の多い注文書ではどちらも約0.8でした。"}}, {"@type": "Question", "name": "国産LLMなら、入力した情報は国外に出ませんか？", "acceptedAnswer": {"@type": "Answer", "text": "プランと機能によります。PLaMoはStandardプラン以上なら国内で処理されますが、Web検索とDeep Researchでは、検索の言葉とURLが国内リージョンの外にある検索サービスに送られます。契約の前に、機能ごとのデータの扱いを確かめてください。"}}, {"@type": "Question", "name": "さくらのAI Engineに入力したデータは、学習に使われますか？", "acceptedAnswer": {"@type": "Answer", "text": "使われません。入力したデータをAIの学習に使わないと、公式ページと約款の両方に書かれています。約款には、保守や障害への対応のために、入力と応答が一定の期間だけ保存される場合があるとも書かれています。処理は国内のデータセンターで行われます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="token/">Token ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../index.html">ホーム</a><span class="sep">/</span><a href="index.html">メディア</a><span class="sep">/</span><a href="token/">Token ラボ</a><span class="sep">/</span>国産LLMのAPI料金</nav>
+  <img class="art-hero-cover" src="covers/token-kokusan-llm-ryokin.png" alt="国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">料金と計算</div>
+  <h1>国産LLMのAPI料金を円で比較｜PLaMo・さくらのAI Engineの単価と、トークン数の実測【2026年12月】</h1>
+  <p class="dek">情報を国外に出したくないので、国産のAIを使いたい。そう決めた会社が次に困るのが、料金の比べ方です。単位も税の扱いもそろっておらず、見積もりが要るモデルもあります。公開されている単価を円でそろえ、同じ文書のトークン数を当社で数えて、月の費用まで計算しました。</p>
+  <div class="a-meta">
+    <img class="av" src="../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.25</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/token/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#kakaku">国産LLMのAPI料金は、円でいくらですか？</a>
+      <a href="#chigai">「国産」と「国内で処理」は、何が違いますか？</a>
+      <a href="#token">同じ文書でも、トークン数は違いますか？</a>
+      <a href="#keisan">実際の仕事では、月いくらになりますか？</a>
+      <a href="#erabu">どのモデルから試せばよいですか？</a>
+      <a href="#shiharai">支払い方法と契約で、先に確かめることは何ですか？</a>
+      <a href="#tejun">社内で試すときは、どう進めますか？</a>
+      <a href="#ringi">稟議では、何を聞かれますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>国産LLMのAPIのうち、公式ページに円の単価が出ているのは一部だけです。100万トークンあたりでそろえると、PLaMo 3.1 Primeは入力60円・出力250円（税抜）です。さくらのAI Engineで使えるllm-jp-3.1は、入力15円・出力75円（税込）です。</p>
+<ul>
+<li><strong>トークンの単価が出ていないもの：</strong>Sarashina3とcotomi v3は見積もりです。tsuzumi 2はGPUを動かした時間で課金されます。</li>
+<li><strong>単価だけでは比べられません：</strong>同じ法律の条文6,000字を、当社で数えました。PLaMo 3の公開モデルでは2,659トークン、Claude Sonnet 5.6では5,433トークンです。</li>
+<li><strong>先に決めるのは条件です：</strong>モデルが国産であることと、国内で処理されることは、別の条件です。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>「表示価格は税込です。」「従量課金プランで無償利用枠を超過した場合、各基盤モデルの最小単位（10,000トークン／60秒）ごとに料金が発生します。」</p><footer>出典：<a href="https://ai.sakura.ad.jp/sakura-ai/ai-engine/" target="_blank" rel="noopener noreferrer">さくらインターネット「さくらのAI Engine」</a>（2026年12月25日確認）</footer></blockquote>
+<p>料金と条件は、2026年12月25日に各社の公式ページで確かめました。社内のシステムに組み込むAPIの話です。社員が画面で使う契約は、<a href="kenshu/seisei-ai-houjin-hikaku.html">生成AIの法人契約の比較</a>にまとめています。</p>
+
+<h2 id="kakaku">国産LLMのAPI料金は、円でいくらですか？</h2>
+<p class="answer">100万トークンあたり、入力15〜60円、出力75〜250円です。確かめた範囲で公式ページに単価を載せていた、2つの窓口の汎用モデルの値です。ほかは見積もりか、GPUを動かした時間での課金です。</p>
+<figure class="fig-inline"><a href="figs/token-kokusan-llm-ryokin-kakaku.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-kokusan-llm-ryokin-kakaku-m.png" width="960" height="2036"><img src="figs/token-kokusan-llm-ryokin-kakaku.png" alt="100万トークンあたりの公開価格。PLaMo 3.1 Primeは入力60円・出力250円（税抜）。さくらのAI Engineのllm-jp-3.1は入力15円・出力75円（税込）。Sarashina3・cotomi v3は見積もりで、tsuzumi 2はGPUを動かした時間で課金。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>各社の公式ページ（2026年12月25日確認）の単価を、100万トークンあたりにそろえました。</figcaption></figure>
+<p>公開の単位は会社ごとに違います。PLaMoは100万トークンあたりの税抜、さくらのAI Engineは1万トークンあたりの税込です。下の表では100万トークンあたりに直しました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>モデルと窓口</th><th>入力</th><th>出力</th><th>無料で試せる範囲</th></tr></thead>
+<tbody>
+<tr><td>PLaMo 3.1 Prime<br>（Preferred Networks、Standardプラン）</td><td style="white-space:nowrap">税抜60円</td><td style="white-space:nowrap">税抜250円</td><td>Freeプランは0円。入力と出力は学習に使われる</td></tr>
+<tr><td>PLaMo 3.0 Translate<br>（同社の翻訳専用モデル）</td><td style="white-space:nowrap">税抜60円</td><td style="white-space:nowrap">税抜250円</td><td>試用版は2027年1月31日まで0円。学習には使われない</td></tr>
+<tr><td>llm-jp-3.1-8x13b-instruct4<br>（さくらのAI Engine）</td><td style="white-space:nowrap">税込15円</td><td style="white-space:nowrap">税込75円</td><td>チャット用のモデル全体で、月3,000リクエストまで</td></tr>
+<tr><td>PLaMo 3.0 Prime、cotomi v3<br>（さくらのAI Engine、申請制）</td><td style="white-space:nowrap">見積もり</td><td style="white-space:nowrap">見積もり</td><td>なし。法人だけが申請できる</td></tr>
+<tr><td>Sarashina3 mini・nano<br>（ソフトバンク Cloud PF Type A）</td><td style="white-space:nowrap">見積もり</td><td style="white-space:nowrap">見積もり</td><td>別に無償ベータ版がある（使えるモデルは異なる）</td></tr>
+<tr><td>tsuzumi 2<br>（NTTデータ、Microsoft Foundry）</td><td colspan="2">トークンの単価なし。モデルの利用料は1GPU時間0.76ドルで、GPUの料金は別</td><td>記載なし</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月25日に、PLaMo API、さくらのAI Engine、ソフトバンク、Microsoft Marketplaceの公式ページで確認。さくらの単価は表示の「Input0.15円／Output0.75円（1万トークン）」を100倍した。PLaMoの税込の単価は入力66円・出力275円。PLaMo 3.1 Primeの12.8万トークンを超える分は、記念期間のため同じ単価。</p>
+<p>llm-jp-3.1は、国立情報学研究所の研究センターが開発したモデルです。PLaMoは、既存のモデルを元にせずに作ったと開発元が説明しています。</p>
+<p>tsuzumi 2は、専用のGPUを動かしている間ずっと費用がかかります。たまに使うだけの仕事には向きません。NTTデータは、Azureでの提供は評価と検証が主な目的で、商用では同社のプライベート環境を前提とすると書いています。</p>
+<p>この単価には入っていない費用もあります。PLaMoのWeb検索はトークンとは別に検索1回3円です（2027年1月31日までは2円）。1回の回答で1〜3回検索します。調査レポートを作るDeep Researchは1本で15〜25回が目安です。</p>
+<p>さくらのAI Engineには医療向けのWeblab-MedLLM-gpt-oss-120bもあります。海外のgpt-ossを元に、国内で追加の学習をさせたモデルです。単価は入力90円・出力450円（税込）で、パブリックプレビューとして提供されています。</p>
+<p>富士通のTakaneとELYZAのモデルは、公式の料金を確かめられなかったため、表に入れていません。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="token-kokusan-llm-ryokin" data-pos="mid"></div>
+
+<h2 id="chigai">「国産」と「国内で処理」は、何が違いますか？</h2>
+<p class="answer">この記事では、日本の会社や研究機関が開発したモデルを国産と呼びます。国内で処理されるかどうかは、入力した文書がどこのサーバーで計算されるかで決まります。</p>
+<figure class="fig-inline"><a href="figs/token-kokusan-llm-ryokin-chigai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-kokusan-llm-ryokin-chigai-m.png" width="960" height="2148"><img src="figs/token-kokusan-llm-ryokin-chigai.png" alt="国産と国内処理の違い。PLaMo（Standardプラン以上）とllm-jp-3.1は国産モデルで国内処理。さくらのgpt-oss-120bは海外モデルで国内処理。Claude APIの標準の設定は海外モデルで処理の地域は決まっていない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>モデルの開発元と、処理の場所で3つに分けました。</figcaption></figure>
+<p>PLaMoは、Standardプラン以上で国内だけの処理になります。さくらのAI Engineには、OpenAIが公開したgpt-oss-120bもあります。単価はllm-jp-3.1と同じで、計算は国内のデータセンターで行われます。モデルは海外製で、処理は国内です。</p>
+<p>社内の条件が「顧客の情報を国外に出さない」なら、確かめるのは処理の場所です。海外製のモデルも候補に残ります。調達の条件に「国産モデル」とあるなら、確かめるのは開発元です。海外のモデルに国内で追加の学習をさせたものを含めるかも、先に決めます。稟議にはどちらの条件なのかを先に書きます。</p>
+<p>国産でも、機能によっては外に出る情報があります。PLaMoのWeb検索とDeep Researchは、検索の言葉と見に行くURLを、国内リージョンの外にある検索サービスに送ります。公式の表は、この2つに個人情報を入力できないとしています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>「推論、会話の履歴、Deep Researchの結果は国内リージョンで扱います。Web検索（Deep Research経由で実行される場合も含む）のときだけ、検索クエリと閲覧先のURLを国内リージョンの外にある外部の検索サービスに送信します。」</p><footer>出典：<a href="https://docs.plamo.preferredai.jp/ja/pricing" target="_blank" rel="noopener noreferrer">PLaMo リファレンス「料金とデータの取り扱い」</a>（2026年12月25日確認）</footer></blockquote>
+
+<h2 id="token">同じ文書でも、トークン数は違いますか？</h2>
+<p class="answer">違います。当社が6,000字の文書3つで数えました。日本語の文章では、ClaudeがPLaMo 3の公開モデルの1.7〜2.0倍です。</p>
+<figure class="fig-inline"><a href="figs/token-kokusan-llm-ryokin-token.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-kokusan-llm-ryokin-token-m.png" width="960" height="1413"><img src="figs/token-kokusan-llm-ryokin-token.png" alt="個人情報保護法の条文6,000字のトークン数。Sarashina2.2が2,450、PLaMo 3の公開モデルが2,659、llm-jp-3.1が3,235、gpt-oss-120bが4,801、Claude Sonnet 5.6が5,433。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>同じ条文を5つのモデルで数えた当社の実測（2026年12月25日）です。</figcaption></figure>
+<p>トークンは、AIが文章を分けて読むときの単位です。分け方はモデルごとに違います。日本語をまとまりで覚えているモデルほど、同じ文書を少ないトークンで読めます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>数えたモデル</th><th>当社の記事<br>6,000字</th><th>法律の条文<br>6,000字</th><th>注文書の見本<br>6,000字</th></tr></thead>
+<tbody>
+<tr><td>PLaMo 3（公開の翻訳モデル）</td><td>3,068</td><td>2,659</td><td>4,960</td></tr>
+<tr><td>llm-jp-3.1</td><td>3,119</td><td>3,235</td><td>4,105</td></tr>
+<tr><td>Sarashina2.2（公開モデル）</td><td>3,275</td><td>2,450</td><td>5,045</td></tr>
+<tr><td>gpt-oss-120b</td><td>3,911</td><td>4,801</td><td>4,331</td></tr>
+<tr><td>Claude Sonnet 5.6・Haiku 5.5</td><td>5,150</td><td>5,433</td><td>5,050</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの実測（2026年12月25日）。国産3つとgpt-ossは、開発元が公開している分割の道具で数えた。Claudeは、文書を付けた時と付けない時の入力トークン数の差。条文は個人情報保護法の第17条からの6,000字、注文書は架空の品番で作った見本。</p>
+<p>差が出るのは、ふつうの日本語の文章です。品番と数量が並ぶ注文書では、PLaMo 3とClaudeはほぼ同じでした。llm-jp-3.1がいちばん少なく、PLaMo 3より約17%少ない結果です。ただし、この注文書の4,105トークンは、llm-jp-3.1が1回に扱える4,096トークンを超えます。使うなら分けて渡します。</p>
+<p>Sarashinaの公式ページも、同じ文章を少ないトークンで表せることを特長に挙げています。日本語版Wikipediaの約19億文字は、Sarashina3で9.5億、米国のモデルで12億と14億だったと説明しています。</p>
+<p>PLaMo 3.1 PrimeとSarashina3そのものでは数えていません。契約の前に、自社の文書で数え直します。PLaMoには、文字を渡すとトークン数を返すAPIがあります。</p>
+
+<h2 id="keisan">実際の仕事では、月いくらになりますか？</h2>
+<p class="answer">6,000字の文書を600字にまとめる仕事を月1万件こなすと、PLaMo 3.1 Primeで約2,610円です。Claude Haiku 5.5は約1,240円、Sonnet 5.6は約2万4,720円でした。</p>
+<figure class="fig-inline"><a href="figs/token-kokusan-llm-ryokin-keisan.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/token-kokusan-llm-ryokin-keisan-m.png" width="960" height="1386"><img src="figs/token-kokusan-llm-ryokin-keisan.png" alt="6,000字を読み600字にまとめる仕事を月1万件こなす費用。Claude Haiku 5.5が1,236円、PLaMo 3.1 Primeが2,608円、さくらのllm-jp-3.1は課金の数え方で638円か8,182円、Claude Sonnet 5.6が24,720円。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公開の単価と実測のトークン数から計算しました。さくらは、1か月の合計で数える場合と、1件ごとに切り上げる場合の2つの額です。</figcaption></figure>
+<p>当社の記事の6,000字で数えたトークン数に、公開の単価を掛けました。出力は入力の10分の1と置いています。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>モデル</th><th>1件の入力と出力</th><th>月1万件</th></tr></thead>
+<tbody>
+<tr><td>Claude Haiku 5.5</td><td>5,150＋515</td><td style="white-space:nowrap">約1,240円</td></tr>
+<tr><td>PLaMo 3.1 Prime</td><td>3,068＋307</td><td style="white-space:nowrap">約2,610円</td></tr>
+<tr><td>Claude Sonnet 5.6</td><td>5,150＋515</td><td style="white-space:nowrap">約24,720円</td></tr>
+<tr><td>llm-jp-3.1（さくら）</td><td>3,119＋312</td><td>約640円か、約8,180円</td></tr>
+<tr><td>gpt-oss-120b（さくら）</td><td>3,911＋391</td><td>約800円か、約8,180円（考える分を除く）</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの計算。税抜（さくらの単価は1.1で割った）。Claudeは入力0.10ドル・出力0.50ドル（Haiku 5.5）、入力2ドル・出力10ドル（Sonnet 5.6）を、1ドル160円の仮のレートで換算。PLaMo 3.1 Primeのトークン数は、PLaMo 3の公開モデルの値で代えた。無料枠と、考える過程のトークンは入れていない。</p>
+<p>さくらの額が2つあるのは、1回が1万トークンに満たないときの数え方が、公式ページに書かれていないからです。マニュアルには、API呼び出しごとの従量課金が基本で、料金は1万トークンごととあります。1か月の合計で数えるなら、llm-jp-3.1が約640円、gpt-oss-120bが約800円です。1件ごとに切り上げるなら、入力と出力が1単位ずつで1件0.9円（税込）になります。月1万件では9,000円（税込）、税抜で約8,180円です。</p>
+<p>短い仕事を大量に流す会社ほど、この差が大きくなります。契約の前に、数え方をさくらへ聞きます。</p>
+<p>この計算だけで、国産は高いとも安いとも言えません。PLaMoの費用はSonnet 5.6の約10分の1ですが、Haiku 5.5はPLaMoの半額ほどです。</p>
+<p>この表は費用だけの比べ方です。要約の正しさは入っていません。安いモデルで人の手直しが1件1分増えると、月1万件で約167時間になります。料金の差は手直しの時間で簡単に逆転します。</p>
+<p>もう1つ、見積もりから漏れやすい費用があります。考えてから答える設定にすると、途中の考えも出力として数えられます。出力の単価は入力の4〜5倍なので、試すときは出力のトークン数も記録します。さくらのgpt-oss-120bは、考える過程を止められません。表の約800円は、考える分を除いた額です。考える分が1件1,000トークンなら、約1,480円になります。計算の基本は<a href="token-cost.html">トークンコストの計算方法</a>で説明しています。</p>
+
+<h2 id="erabu">どのモデルから試せばよいですか？</h2>
+<p class="answer">社内の条件で2つに絞り、同じ文書50件で比べます。条件が決まっていないうちは、料金の順に並べても選べません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>会社の条件</th><th>最初に試す候補</th><th>確かめること</th></tr></thead>
+<tbody>
+<tr><td>国産モデルが条件で、すぐ試したい</td><td>PLaMo 3.1 Prime</td><td>Standardプランで契約する。Freeプランは学習に使われる</td></tr>
+<tr><td>処理が国内なら、モデルの国は問わない</td><td>さくらのAI Engineのgpt-oss-120bとllm-jp-3.1</td><td>単価は同じ。llm-jp-3.1は、入力と出力を合わせて1回4,096トークンまで。長い文書はgpt-oss-120bにする</td></tr>
+<tr><td>専用の環境で、大量に動かす</td><td>Sarashina3（専有型）、PLaMoのオンプレミス</td><td>月額の固定費と、最低の契約期間</td></tr>
+<tr><td>場所の条件がなく、費用を下げたい</td><td>Claude Haiku 5.5など海外の軽いモデル</td><td>円安で増える分と、入力した情報の扱い</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">分け方はTechWorkerの提案。各モデルの条件は2026年12月25日に公式ページで確認。</p>
+<p>仕事ごとにモデルを分けると、費用はさらに下がります。分け方は<a href="token-model-routing.html">モデルルーティングとは</a>にまとめました。</p>
+
+<h2 id="shiharai">支払い方法と契約で、先に確かめることは何ですか？</h2>
+<p class="answer">支払いの方法、無料版のデータの扱い、使える量の上限の3つです。どれも単価の表には出てきません。</p>
+<ul>
+<li><strong>支払い：</strong>PLaMo APIの支払いは、クレジットカード決済か同社がサイトで案内する方法です。さくらのAI Engineは、個別の承認がないかぎりクレジットカード払いだけと約款に書かれています。利用額が大きいと、同社から別の方法を求められる場合もあります。さくらのクラウドの前払い（プリペイド）は、対象サービスの一覧にAI Engineの名前がありません。</li>
+<li><strong>適格請求書：</strong>さくらインターネットは登録番号を公開していて、会員メニューから取る請求書が対応しています。AI Engineの利用分も同じかは、契約の前に確かめます。PLaMo APIは、請求書払いも適格請求書も公式ページで確かめられませんでした。</li>
+<li><strong>無料版のデータ：</strong>PLaMoのFreeプランは入力と出力を保存し、学習に使います。Sarashinaの無償ベータ版も、入力と出力をモデルの学習に使えると規約に書かれています。どちらも個人情報は入れられません。</li>
+<li><strong>量の上限：</strong>PLaMoは、契約（テナント）ごとに月100万円が上限です。引き上げは申請できます。1分あたりのリクエスト数はStandardプランで100回です。2027年2月1日からは、トークン数などの上限も加わります。</li>
+<li><strong>申請の日数：</strong>さくらのAI EngineでPLaMo 3.0 Primeとcotomi v3を使うには、モデルの提供元の審査があります。結果が出るまで7営業日前後です。</li>
+</ul>
+<p>さくらのAI Engineには、パブリックプレビューと書かれたモデルが並んでいます。予告なく提供が終わる場合があります。業務の仕組みに組み込むときは、この印の無いモデルを選びます。llm-jp-3.1とgpt-oss-120bには、この印がありません。ただし、サービス全体がSLA（品質の保証）の対象外です。止まると困る仕事には、別の手段も用意します。</p>
+<p>PLaMoを候補にする会社は、Preferred Networksの続報も確かめてください。同社は2026年12月14日に、不正アクセスについての第2報を出しています。お客さんの情報を含むソースコードとファイルの一部が、漏えいしたか、その可能性があるという内容です。運営環境への侵入が確かめられたのはPFCPとプリロカの2つで、どちらも止めています。ほかの商用サービスは監視を強めて続けています。漏えいした情報の不正利用と、カード決済ができるサービスへの影響は、確認されていないと書いています。PLaMo APIの名前は出てきません。</p>
+
+<h2 id="tejun">社内で試すときは、どう進めますか？</h2>
+<p class="answer">条件を1行で書き、実際の文書50件で2つのモデルを比べ、手直しの時間まで入れて決めます。</p>
+<ol>
+<li><strong>条件を1行で書きます。</strong>国産モデルが必要なのか、国内で処理されればよいのかを、情報システムと法務で決めます。</li>
+<li><strong>仕事を1つ選びます。</strong>問い合わせの分類や、報告書の要約など、正しい答えを人が知っている仕事にします。</li>
+<li><strong>文書を50件そろえます。</strong>無料版で試すなら、公開している文書か架空の文書だけを使います。</li>
+<li><strong>2つのモデルに同じ指示を出します。</strong>入力と出力のトークン数、答えの正しさ、手直しの分数を記録します。</li>
+<li><strong>月の件数を掛けて、稟議に書きます。</strong>料金と手直しの時間を足した額で比べます。</li>
+</ol>
+<p>50件は始めるための目安です。50件で合っていても、本番の正しさは保証できません。動かし始めてからも、人が抜き取りで確かめます。</p>
+
+<h2 id="ringi">稟議では、何を聞かれますか？</h2>
+<p class="answer">なぜ国産なのか、いくらまで増えるのか、提供が終わったらどうするのかの3つです。</p>
+<ul>
+<li><strong>なぜ国産なのですか。</strong>「国産だから安心」では通りません。国外に出せない情報の種類と、根拠にした社内の決まりや契約を書きます。</li>
+<li><strong>いくらまで増えますか。</strong>月の件数の上限に、1件の費用を掛けた額を書きます。PLaMoとさくらは円の単価なので、為替が動いても額は変わりません。ただし、料金が改定されることはあります。tsuzumi 2やClaudeのようなドル建てのモデルは、1ドル170円の場合も並べます。</li>
+<li><strong>提供が終わったらどうしますか。</strong>PLaMo APIとさくらのAI Engineは、OpenAIと互換のある呼び出し方に対応しています。切り替えの手間は小さくなりますが、指示文の見直しと答えの確かめ直しは必要です。</li>
+</ul>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">国産LLMのAPIのトークン単価は、円でいくらが相場ですか？</div><p class="a">公式ページに単価を載せているのは、2026年12月25日に確かめた範囲で2つの窓口です。100万トークンあたり、PLaMo 3.1 Primeが入力60円・出力250円（税抜）、さくらのAI Engineのllm-jp-3.1が入力15円・出力75円（税込）です。Sarashina3とcotomi v3は見積もり、tsuzumi 2はGPUを動かした時間での課金です。</p></div>
+<div class="faq"><div class="q">国産LLMを無料で試せますか？</div><p class="a">試せます。PLaMoのFreeプラン、Sarashinaの無償ベータ版、さくらのAI Engineの無償プランがあります。PLaMoのFreeプランは入力と出力を学習に使います。Sarashinaの無償ベータ版も、学習に使えると規約に書かれています。社内の情報は入れずに試します。</p></div>
+<div class="faq"><div class="q">国産LLMはChatGPTやClaudeより安いですか？</div><p class="a">モデルによります。6,000字を600字にまとめる仕事を月1万件こなす計算では、PLaMo 3.1 Primeが約2,610円でした。Claude Sonnet 5.6は約2万4,720円、Haiku 5.5は約1,240円です。1ドル160円の仮の計算で、答えの質は比べていません。</p></div>
+<div class="faq"><div class="q">日本語1文字は何トークンですか？</div><p class="a">モデルと文書で変わります。当社の実測では、日本語の文章6,000字がPLaMo 3の公開モデルで約2,700〜3,100トークン、Claudeで約5,200〜5,400トークンでした。1文字あたりに直すと、約0.4〜0.5と約0.9です。品番の多い注文書ではどちらも約0.8でした。</p></div>
+<div class="faq"><div class="q">国産LLMなら、入力した情報は国外に出ませんか？</div><p class="a">プランと機能によります。PLaMoはStandardプラン以上なら国内で処理されますが、Web検索とDeep Researchでは、検索の言葉とURLが国内リージョンの外にある検索サービスに送られます。契約の前に、機能ごとのデータの扱いを確かめてください。</p></div>
+<div class="faq"><div class="q">さくらのAI Engineに入力したデータは、学習に使われますか？</div><p class="a">使われません。入力したデータをAIの学習に使わないと、公式ページと約款の両方に書かれています。約款には、保守や障害への対応のために、入力と応答が一定の期間だけ保存される場合があるとも書かれています。処理は国内のデータセンターで行われます。</p></div>
+
+<p data-next-links>トークンの使い過ぎを抑える進め方は、<a href="token-management.html">トークンマネジメントとは</a>で説明しています。使うモデルを決めた後の社員向けの研修は、<a href="https://kenshu.techworker.co.jp/">生成AI研修（法人向け）</a>のページに中身を載せています。</p>
+<p>社内の承認に使う稟議書の文例と、入力してよい情報を決めるルールの雛形は、下の枠から受け取れます。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="token-kokusan-llm-ryokin" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<ul class="sources">
+<li><a href="https://plamo.preferredai.jp/api" target="_blank" rel="noopener noreferrer">Preferred Networks「PLaMo API」料金プランとモデルの料金</a></li>
+<li><a href="https://docs.plamo.preferredai.jp/ja/pricing" target="_blank" rel="noopener noreferrer">PLaMo リファレンス「料金とデータの取り扱い」</a></li>
+<li><a href="https://docs.plamo.preferredai.jp/ja/limit" target="_blank" rel="noopener noreferrer">PLaMo リファレンス「制限事項」</a></li>
+<li><a href="https://docs.plamo.preferredai.jp/ja/getting-started" target="_blank" rel="noopener noreferrer">PLaMo リファレンス「API 利用方法」</a></li>
+<li><a href="https://www.preferred.jp/ja/news/pr20261214" target="_blank" rel="noopener noreferrer">Preferred Networks「当社システムへの不正アクセスに関するお知らせ（第２報）」</a>（2026年12月14日）</li>
+<li><a href="https://plamo.preferredai.jp/info/commerce" target="_blank" rel="noopener noreferrer">Preferred Networks「特定商取引法（通信販売）に基づく表記」</a></li>
+<li><a href="https://ai.sakura.ad.jp/sakura-ai/ai-engine/" target="_blank" rel="noopener noreferrer">さくらインターネット「さくらのAI Engine」提供モデルと料金</a></li>
+<li><a href="https://manual.sakura.ad.jp/cloud/ai-engine/06-closed-model.html" target="_blank" rel="noopener noreferrer">さくらのクラウド マニュアル「クローズドモデルの利用に関して」</a></li>
+<li><a href="https://manual.sakura.ad.jp/cloud/ai-engine/chat-models.html" target="_blank" rel="noopener noreferrer">さくらのクラウド マニュアル「チャット生成モデルの仕様」</a>（2026年12月8日更新）、<a href="https://manual.sakura.ad.jp/cloud/ai-engine/01-basics.html" target="_blank" rel="noopener noreferrer">「サービス基本情報」</a></li>
+<li><a href="https://www.sakura.ad.jp/corporate/wp-content/themes/sakura-corporate/assets/pdf/yakkan_ai-engine.pdf" target="_blank" rel="noopener noreferrer">さくらインターネット「さくらのAI Engine」の約款（PDF）</a>、<a href="https://manual.sakura.ad.jp/cloud/payment/prepaid.html" target="_blank" rel="noopener noreferrer">さくらのクラウド マニュアル「プリペイド」</a>、<a href="https://help.sakura.ad.jp/notification/n-2609/" target="_blank" rel="noopener noreferrer">さくらのサポート情報「適格請求書等保存方式（インボイス制度）の対応について」</a></li>
+<li><a href="https://www.softbank.jp/business/service/ai/sarashina-api/" target="_blank" rel="noopener noreferrer">ソフトバンク「Cloud PF Type A 生成AIサービス・機能」</a></li>
+<li><a href="https://sarashina.ai/" target="_blank" rel="noopener noreferrer">SB Intuitions「Sarashina」</a>、<a href="https://sarashina.ai/terms" target="_blank" rel="noopener noreferrer">利用規約</a>、<a href="https://www.sbintuitions.co.jp/news/press/20261013_01/" target="_blank" rel="noopener noreferrer">無償ベータ版の発表</a>（2026年10月13日）</li>
+<li><a href="https://www.nttdata.com/global/ja/news/topics/2026/052001" target="_blank" rel="noopener noreferrer">NTTデータ「Microsoft Azure上で『tsuzumi 2』の提供開始」</a>（2026年5月20日）、<a href="https://marketplace.microsoft.com/en-us/product/1681106214127.nttdata-tsuzumi-2-instruct-offer" target="_blank" rel="noopener noreferrer">Microsoft Marketplace「NTTDATA tsuzumi 2 Instruct」</a></li>
+<li><a href="https://huggingface.co/llm-jp/llm-jp-3.1-8x13b-instruct4" target="_blank" rel="noopener noreferrer">国立情報学研究所「llm-jp-3.1-8x13b-instruct4」</a></li>
+<li><a href="https://platform.claude.com/docs/en/about-claude/pricing" target="_blank" rel="noopener noreferrer">Anthropic「Pricing」</a></li>
+<li><a href="https://laws.e-gov.go.jp/law/415AC0000000057" target="_blank" rel="noopener noreferrer">e-Gov法令検索「個人情報の保護に関する法律」</a></li>
+<li><a href="https://www.x-rates.com/calculator/?from=USD&amp;to=JPY&amp;amount=1" target="_blank" rel="noopener noreferrer">x-rates.com「USD/JPY」</a>（2026年12月24日21時07分UTC、1ドル161.93円）</li>
+</ul>
+<p class="source-note">確認日：2026年12月25日。トークン数は当社が3つの文書で1回ずつ数えた値で、ほかの文書では変わります。PLaMo 3の値は、公開されている翻訳モデル（PLaMo 3 Translate 8B）の分割の道具で数えました。PLaMo 3.1 Primeと同じかは確かめていません。各モデルの答えの質、速さ、実際の請求額、さくらの1万トークンの数え方は確かめていません。料金は変わることがあるため、契約の前に公式ページで確かめてください。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>どの仕事を、どのモデルに任せるかを一緒に決めます。</h3>
+    <p>情報の扱いの条件の整理、モデルの比べ方、費用の見積もりから、社員が使い続けるための研修まで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=token-kokusan-llm-ryokin&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="token/">← Token ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="token-cost.html" class="related-card"><span class="rc-cat">料金と計算</span><div class="rc-title">トークンコストとは｜生成AIのAPI料金の計算方法と主要モデルの単価表・月額の見積もり例</div></a>
+    <a href="token-model-routing.html" class="related-card"><span class="rc-cat">モデルの使い分け</span><div class="rc-title">モデルルーティングとは｜仕事ごとにAIのモデルを分ける考え方と費用</div></a>
+    <a href="kenshu/digital-cho-seisei-ai-guideline.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">デジタル庁の生成AIガイドラインを民間の会社で使う</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Preferred Networks、さくらインターネット、ソフトバンク、SB Intuitions、NTTデータ、NEC、OpenAI、Anthropicとの提携・後援・承認を受けたものではありません。PLaMo、さくらのAI Engine、Sarashina、tsuzumi、cotomi、Claudeなどの製品名・社名は、各社の商標または登録商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="lead.js?v=20261120f" defer></script>
+</body>
+</html>
