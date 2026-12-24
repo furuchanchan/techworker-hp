@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】 — TechWorker</title>
+<meta name="description" content="カスタムGPT（GPTs）は2026年12月12日に標準の提供が終わりました。Enterpriseの管理者は2027年2月28日までプラグインへまとめて移せます。引き継がれない物、BusinessやPlusでの作り直し方、指示文を無くしたときに会話からどこまで戻せるかを試した結果もまとめました。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/chatgpt-custom-gpt-haishi-ikou">
+<meta property="og:type" content="article">
+<meta property="og:title" content="カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】">
+<meta property="og:description" content="カスタムGPT（GPTs）は2026年12月12日に標準の提供が終わりました。Enterpriseの管理者は2027年2月28日までプラグインへまとめて移せます。引き継がれない物、BusinessやPlusでの作り直し方、指示文を無くしたときに会話からどこまで戻せるかを試した結果もまとめました。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/chatgpt-custom-gpt-haishi-ikou.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/chatgpt-custom-gpt-haishi-ikou">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/chatgpt-custom-gpt-haishi-ikou.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】", "description": "カスタムGPT（GPTs）は2026年12月12日に標準の提供が終わりました。Enterpriseの管理者は2027年2月28日までプラグインへまとめて移せます。引き継がれない物、BusinessやPlusでの作り直し方、指示文を無くしたときに会話からどこまで戻せるかを試した結果もまとめました。", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "image": "https://techworker.co.jp/media/kenshu/covers/chatgpt-custom-gpt-haishi-ikou.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/chatgpt-custom-gpt-haishi-ikou", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://help.openai.com/en/articles/20001519", "https://learn.chatgpt.com/docs/migrate-custom-gpts", "https://help.openai.com/en/articles/20001256-plugins-in-chatgpt", "https://help.openai.com/en/articles/10169521-projects-in-chatgpt", "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "導入ラボ", "item": "https://techworker.co.jp/media/kenshu/"}, {"@type": "ListItem", "position": 4, "name": "カスタムGPTの廃止後にできること", "item": "https://techworker.co.jp/media/kenshu/chatgpt-custom-gpt-haishi-ikou"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "カスタムGPT（GPTs）はいつ使えなくなりましたか？", "acceptedAnswer": {"@type": "Answer", "text": "標準の終了は太平洋時間の2026年12月11日午前10時です。日本時間では12月12日午前3時にあたります。延期が承認されたEnterpriseとFedRAMPのワークスペースだけ、後の日付になります。"}}, {"@type": "Question", "name": "過去にGPTと交わした会話は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えません。チャットの履歴で読み返せます。残すための操作も要りません。プロジェクトへ移すことはできません。"}}, {"@type": "Question", "name": "「プラグインに移行」のボタンが見当たりません。", "acceptedAnswer": {"@type": "Answer", "text": "12月11日以降、画面から移行できるのは、延期が適用された会社だけです。ヘルプで延期の対象に挙がっているのは、EnterpriseとFedRAMPのワークスペースです。Enterpriseの社員は、2027年2月28日までに管理者へ頼みます。ほかのプランの人は、届いた通知に別の日付が無ければ、プロジェクトかプラグインで作り直します。"}}, {"@type": "Question", "name": "今から延期を申し込めますか？", "acceptedAnswer": {"@type": "Answer", "text": "Enterpriseの会社は、標準の終了日を過ぎても、OpenAIのアカウント担当チームに申請できます。承認されたことと、使える機能を確かめるまでは、GPTが戻る前提で予定を組みません。"}}, {"@type": "Question", "name": "プラグインにすると、料金は増えますか？", "acceptedAnswer": {"@type": "Answer", "text": "Enterpriseの管理者向けの移行ガイドによると、GPTをプラグインに変えるだけならクレジットは減りません。クレジット制の契約では、会話でプラグインを直すときと、Workで動かすときに減ります。ふつうのチャットでも、推論モデルや一部の機能を使うと減ることがあります。契約の形で変わるので、使う前に自社の料金表を確かめます。"}}, {"@type": "Question", "name": "社外の人が作った公開のGPTを、仕事で使っていました。どうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "公開のGPTも終了の対象です。使っていた人は移行できません。作った人が代わりを出しているかを確かめ、無ければ自社で作り直します。社外のプラグインを使うときは、つなぐアプリと渡す情報を情報システムが確かめます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../kenshu/">導入ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../kenshu/">導入ラボ</a><span class="sep">/</span>カスタムGPTの廃止後にできること</nav>
+  <img class="art-hero-cover" src="covers/chatgpt-custom-gpt-haishi-ikou.png" alt="カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>カスタムGPT（GPTs）の廃止後にできること｜プラグインへの移行の期限と、会社での作り直し方【2026年12月】</h1>
+  <p class="dek">部署で使っていたGPTが、ある日から開けなくなった。そんな会社に向けて、廃止の後でもできることを契約ごとに分けました。管理者がまとめて移す手順、引き継がれない物、作り直すときのプラグインとプロジェクトの選び方を、OpenAIの資料で確かめています。指示文を無くしたGPTを会話から戻せるかも試しました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.25</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/kenshu/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#ima">カスタムGPTの廃止後、いま何ができますか？</a>
+      <a href="#matome">Enterpriseの管理者は、どうやってまとめて移しますか？</a>
+      <a href="#hikitsugi">プラグインへ移すと、何が引き継がれませんか？</a>
+      <a href="#tsukurinaoshi">BusinessやPlusでは、どう作り直しますか？</a>
+      <a href="#fukugen">指示文が手元に無いGPTは、元に戻せますか？</a>
+      <a href="#shanai">社内では、だれが何を決めますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#sources">出典</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>ChatGPTのカスタムGPT（GPTs）は、日本時間の2026年12月12日午前3時に標準の提供が終わりました。ChatGPT Enterpriseの管理者は、2027年2月28日までなら、GPTの中身をプラグインへまとめて移せます。延期が適用されていない会社と個人は、画面からの移行をもう使えません。プラグインかプロジェクトで作り直します。</p>
+<ul>
+<li><strong>過去の会話は残っています。</strong>GPT本体は開けなくても、チャットの履歴は読み返せます。</li>
+<li><strong>管理者が先に控えるのは共有先です。</strong>まとめて移すと、だれに共有していたかは引き継がれません。</li>
+<li><strong>移行できず、指示文も手元に無いGPTは、会話だけでは元に戻りません。</strong>当社で試したところ、10個の決まりのうち、近い形も含めて会話3件で5個、5件で6〜7個でした。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“After December 11, migration in the ChatGPT interface is available only to deferred customers. Enterprise admins can migrate through the ChatGPT Admin plugin until February 28, 2027, regardless of their workspace's retirement date.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>12月11日以降、ChatGPTの画面から移行できるのは、延期が適用されたお客様だけです。Enterpriseの管理者は、ワークスペースの終了日にかかわらず、2027年2月28日までChatGPT Adminプラグインで移行できます。</p><footer>出典：<a href="https://help.openai.com/en/articles/20001519" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「Custom GPT retirement and migration FAQ」</a>（2026年12月25日確認）</footer></blockquote>
+<p>2026年12月25日に、OpenAIのヘルプ、移行ガイド、リリースノートで確かめました。管理者の画面は当社では操作していません。</p>
+
+<h2 id="ima">カスタムGPTの廃止後、いま何ができますか？</h2>
+<p class="answer">できることは、契約と立場で分かれます。Enterpriseの管理者はまとめて移せます。それ以外の人は、作り直すか、作成者や管理者に聞きます。</p>
+<figure class="fig-inline"><a href="figs/chatgpt-custom-gpt-haishi-ikou-ima.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chatgpt-custom-gpt-haishi-ikou-ima-m.png" width="960" height="1824"><img src="figs/chatgpt-custom-gpt-haishi-ikou-ima.png" alt="カスタムGPTの廃止後にできること。Enterpriseの管理者は2027年2月28日までまとめて移せる。延期が承認された会社はGPTをまだ使える。それ以外の会社と個人は、プロジェクトかプラグインで作り直す。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>OpenAIヘルプセンター（2026年12月25日確認）から、契約と立場ごとに分けました。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th>契約と立場</th><th>いまできること</th><th>期限</th></tr></thead>
+<tbody>
+<tr><td>Enterpriseの管理者</td><td>ChatGPT Adminプラグインで、GPTをプラグインへまとめて移す</td><td style="white-space:nowrap">2027年<br>2月28日</td></tr>
+<tr><td>Enterpriseで、GPTを作った人（延期なし）</td><td>管理者に移行を頼む。画面からは移せない</td><td style="white-space:nowrap">2027年<br>2月28日</td></tr>
+<tr><td>延期が承認されたEnterprise</td><td>GPTを使い続ける（音声は終了）。画面からも移せる</td><td style="white-space:nowrap">通知の<br>日付</td></tr>
+<tr><td>Business、Free、Go、Plus、Proで、GPTを作った人</td><td>プロジェクトかプラグインで作り直す。プラグインを作れるかは、プランと会社の設定で変わる</td><td style="white-space:nowrap">なし</td></tr>
+<tr><td>ほかの人のGPTを使っていた人</td><td>作成者か管理者に、代わりがあるかを聞く。自分では移せない</td><td style="white-space:nowrap">なし</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月25日に、OpenAIヘルプセンター「Custom GPT retirement and migration FAQ」で確認。Eduの日付は、9月11日のリリースノートによると、ワークスペースに届く通知に従う。</p>
+<p>終了したGPTはサイドバーから消えます。移していないGPTのリンクを開くと「見つかりません」と表示されます。移したGPTのリンクは、代わりのプラグインを使える人だけが開けます。</p>
+<p>延期が無い会社では、管理者が移せる期間が残っていても、元のGPTは動きません。2月28日は、管理者がプラグインへ移せる期限です。</p>
+<p>延期の終わりの日は、OpenAIの資料で食い違っています。ヘルプは2027年2月28日、9月11日のリリースノートは2月11日です。ヘルプの方が新しく、リリースノートには日付が変わる場合があると書かれています。延期を受けた会社は届いた通知で確かめます。管理者に届く標準の案内メールには、延期の承認が反映されていません。社内の締め切りは早い方の2月11日より前に置くと安全です。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="chatgpt-custom-gpt-haishi-ikou" data-pos="mid"></div>
+
+<h2 id="matome">Enterpriseの管理者は、どうやってまとめて移しますか？</h2>
+<p class="answer">ChatGPT Adminプラグインに一覧を出させ、残すGPTだけを選んで移します。移す前に、だれに共有していたかを控えます。</p>
+<figure class="fig-inline"><a href="figs/chatgpt-custom-gpt-haishi-ikou-matome.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chatgpt-custom-gpt-haishi-ikou-matome-m.png" width="960" height="1656"><img src="figs/chatgpt-custom-gpt-haishi-ikou-matome.png" alt="ChatGPT Adminプラグインでの移し方。1 一覧を出す、2 共有先を控える、3 選んで移す、4 試して共有し直す。まとめて移すと共有先は引き継がれない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>OpenAIの移行ガイド（2026年12月25日確認）の手順を4つの段階にまとめました。</figcaption></figure>
+<ol>
+<li><strong>プラグインを呼び出します。</strong>ChatGPTのチャットで「@」を入力し、ChatGPT Adminを選びます。Adminのアプリが「Connected」になっているかと、会社でプラグインが有効になっているかを見ます。</li>
+<li><strong>一覧を出します。</strong>持ち主、使われた回数、移行の状態、カスタムアクションの有無が並びます。使われた回数は直近30日分です。延期が無い会社ではGPTが12月12日に止まったので、年明けの早いうちに出して保存します。全部のGPTの一覧を出すには、ワークスペースのオーナーの権限が要ります。</li>
+<li><strong>共有先を控えます。</strong>OpenAIが説明している一覧の項目に、共有先は挙がっていません。一覧をExcelかCSVに書き出し、持ち主に聞いて、使っていた部署と人の列を足します。</li>
+<li><strong>残すGPTを選んで移します。</strong>移す対象を先に見せ、確認してから進めるように頼みます。一度も公開していないGPTは移せません。</li>
+<li><strong>結果を1つずつ確かめます。</strong>まとめて移す処理は裏で進みます。始まっただけでは、全部が移ったことになりません。</li>
+<li><strong>共有し直します。</strong>移したプラグインは、初めは非公開です。使う人と部署へ、手で共有します。まとめて共有する機能は近く加わる見込みとありますが、日付は書かれていません。</li>
+</ol>
+<p>移行ガイドには、そのまま使える頼み方が載っています。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Migrate [GPT IDs or a description of the GPTs] to plugins. Show me the selection and ask for confirmation before migrating.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>［GPTのIDか、対象の説明］をプラグインへ移してください。移す前に、選んだものを見せて、確認を取ってください。</p><footer>出典：<a href="https://learn.chatgpt.com/docs/migrate-custom-gpts" target="_blank" rel="noopener noreferrer">OpenAI「Moving your custom GPT workflows to plugins」</a>（2026年12月25日確認）</footer></blockquote>
+<p>使う社員の側にも、条件が3つあります。「Use plugins」の権限、そのプラグインへの共有、インストールできる設定です。1つでも欠けると、共有したつもりでも使えません。普通の社員と同じ権限のアカウントで、最後に1回試します。</p>
+
+<h2 id="hikitsugi">プラグインへ移すと、何が引き継がれませんか？</h2>
+<p class="answer">カスタムアクション、選んでいたモデル、過去の会話は引き継がれません。まとめて移すと、共有先も外れます。指示文、知識のファイル、つないだアプリは移ります。</p>
+<figure class="fig-inline"><a href="figs/chatgpt-custom-gpt-haishi-ikou-hikitsugi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chatgpt-custom-gpt-haishi-ikou-hikitsugi-m.png" width="960" height="1700"><img src="figs/chatgpt-custom-gpt-haishi-ikou-hikitsugi.png" alt="プラグインへ移したときの違い。指示文・知識のファイル・つないだアプリは引き継がれる。カスタムアクション・選んだモデル・過去の会話は引き継がれない。過去の会話は履歴で読み返せる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>OpenAIヘルプセンター（2026年12月25日確認）の説明を2つに分けました。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th>GPTにあったもの</th><th>移るか</th><th>移した後にすること</th></tr></thead>
+<tbody>
+<tr><td>指示文</td><td style="white-space:nowrap">移る</td><td>プラグインの中のスキルになる。いつもの依頼と、難しい依頼を1つ試す</td></tr>
+<tr><td>知識のファイル</td><td style="white-space:nowrap">移る</td><td>参照ファイルになる。古いファイルが混ざっていないかを見る</td></tr>
+<tr><td>つないだアプリ</td><td style="white-space:nowrap">移る</td><td>使う人ごとに、アプリの許可とサインインを確かめる</td></tr>
+<tr><td>下書き、公開前の直し</td><td style="white-space:nowrap">移らない</td><td>移るのは、最後に公開した内容だけ</td></tr>
+<tr><td>カスタムアクション</td><td style="white-space:nowrap">移らない</td><td>使えるアプリを探す。無ければMCPサーバーで作り直す</td></tr>
+<tr><td>選んでいたモデル</td><td style="white-space:nowrap">移らない</td><td>Enterpriseでは会社の既定のモデルになる。答えを見比べる</td></tr>
+<tr><td>会話の開始例、Web検索や画像生成などの設定</td><td style="white-space:nowrap">一部だけ</td><td>そのままは移らない。よく使う頼み方を控え、使う機能を1つずつ試す</td></tr>
+<tr><td>共有先</td><td style="white-space:nowrap">一部だけ</td><td>画面から1件ずつ移すと、元の共有先が入力された状態で出る場合がある。確かめて保存する。まとめて移した分は手で共有し直す</td></tr>
+<tr><td>過去の会話</td><td style="white-space:nowrap">移らない</td><td>チャットの履歴に残る。プロジェクトへは動かせない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月25日に、OpenAIヘルプセンターと移行ガイドで確認。右の欄の一部はTechWorkerの提案。</p>
+<p>時間がかかるのは、カスタムアクションを使っていたGPTです。社内のシステムや外のサービスにつないでいた部分は、作り直しになります。一覧を出したら、カスタムアクションの有無で先に分けます。</p>
+<p>アプリもカスタムアクションも使っていないGPTは、指示文とファイルだけの道具です。こうしたGPTは同じ日に移して試すところまで進められます。</p>
+
+<h2 id="tsukurinaoshi">BusinessやPlusでは、どう作り直しますか？</h2>
+<p class="answer">会社で同じ手順をくり返すなら、プラグインにします。1人の続きものの仕事なら、プロジェクトで足ります。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>比べる点</th><th>プラグイン</th><th>プロジェクト</th></tr></thead>
+<tbody>
+<tr><td>向く仕事</td><td>問い合わせの返信や議事録など、決まった手順をくり返す仕事</td><td>1つの案件や調べ物など、会話とファイルをためる仕事</td></tr>
+<tr><td>使い方</td><td>「@」で選ぶ。依頼に合えば自動で使われることもある</td><td>プロジェクトを開いて、その中でチャットする</td></tr>
+<tr><td>作り方</td><td>プラグインの一覧からPlugin Creatorを入れ、「@」で選んで手順を説明する</td><td>「新しいプロジェクト」に指示文とファイルを入れる</td></tr>
+<tr><td>会社の中での共有</td><td>BusinessとEnterpriseは、同じワークスペースの人に共有できる。会社の設定で変わる</td><td>BusinessとEnterpriseは1つに100人、ファイル40個まで。PlusとGoは10人、25個まで</td></tr>
+<tr><td>気を付ける点</td><td>依頼によっては選ばれない。「@」で選ぶ方が確実</td><td>共有した人どうしで、中の会話が見える</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月25日に、OpenAIヘルプセンター「Plugins in ChatGPT」「Projects in ChatGPT」で確認。向く仕事の分け方はTechWorkerの提案。</p>
+<p>プラグインが使えるかは、契約だけでは決まりません。OpenAIは、プラン、会社の設定、役割、地域で変わると説明しています。作り始める前に、自分の画面でPlugin Creatorを入れられるかを見ます。無ければプロジェクトで作ります。</p>
+<p>見落としやすいのは共有したプロジェクトの会話です。カスタムGPTの代わりに部署でプロジェクトを共有すると、ほかの人がその中で交わした会話も見えます。人事の相談やお客さんの名前が入る仕事には、共有のプロジェクトを使いません。</p>
+<p>手順をスキルとしてまとめる考え方は、<a href="agent-skills-toha.html">Agent Skillsとは</a>で説明しています。ClaudeやCopilotでも近い形で使えるので、指示文は社内の文書としても残しておきます。</p>
+
+<h2 id="fukugen">指示文が手元に無いGPTは、元に戻せますか？</h2>
+<p class="answer">Enterpriseなら、先に管理者へ移行を頼みます。最後に公開した指示文が、プラグインの中のスキルとして残ります。移行できないGPTは会話から下書きを作れますが、元の通りには戻りません。</p>
+<figure class="fig-inline"><a href="figs/chatgpt-custom-gpt-haishi-ikou-fukugen.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chatgpt-custom-gpt-haishi-ikou-fukugen-m.png" width="960" height="1769"><img src="figs/chatgpt-custom-gpt-haishi-ikou-fukugen.png" alt="過去の会話から指示文を戻す試し。元の指示文は10個の決まり。会話を1件渡すと1〜3個、3件で5個、5件で6〜7個が、近い形も含めて戻った。答える順番、字数、使わない言葉は5件でも戻らなかった。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>架空の会社の指示文で試した結果（2026年12月25日）です。</figcaption></figure>
+<p>延期が無い会社や個人では、GPTの画面が開かないので、作った人も指示文を写せません。残っているのは、会話の履歴だけという場合があります。そこで、会話からどこまで戻せるかを試しました。</p>
+<p>架空の計測機器の会社で、問い合わせに返信する指示文を作りました。決まりは10個です。その指示文で返信を5件書かせました。用件は納期、値引き、仕様、苦情、型番の無い質問の5つです。次に、元の指示文を知らせていない同じAIに会話だけを渡して、復元させました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>元の決まり</th><th>会話3件</th><th>会話5件</th></tr></thead>
+<tbody>
+<tr><td>書き出しの言葉</td><td style="white-space:nowrap">戻った</td><td style="white-space:nowrap">戻った</td></tr>
+<tr><td>納期は言い切らず、3営業日以内に連絡と書く</td><td style="white-space:nowrap">戻った</td><td style="white-space:nowrap">戻った</td></tr>
+<tr><td>値引きは可否を書かず、営業から連絡する</td><td style="white-space:nowrap">戻った</td><td style="white-space:nowrap">戻った</td></tr>
+<tr><td>競合の製品名をくり返さない</td><td style="white-space:nowrap">近い形で</td><td style="white-space:nowrap">近い形で</td></tr>
+<tr><td>最後に社内メモを2つまで付ける</td><td style="white-space:nowrap">近い形で</td><td style="white-space:nowrap">近い形で</td></tr>
+<tr><td>型番が無いときは、型番を聞くだけにする</td><td style="white-space:nowrap">戻らない</td><td style="white-space:nowrap">戻った</td></tr>
+<tr><td>苦情のときは、原因の推測を書かない</td><td style="white-space:nowrap">戻らない</td><td style="white-space:nowrap">3回中2回</td></tr>
+<tr><td>聞かれたことへの答えを先に書く</td><td style="white-space:nowrap">戻らない</td><td style="white-space:nowrap">戻らない</td></tr>
+<tr><td>本文は200字以内</td><td style="white-space:nowrap">戻らない</td><td style="white-space:nowrap">戻らない</td></tr>
+<tr><td>「させていただく」を使わない</td><td style="white-space:nowrap">戻らない</td><td style="white-space:nowrap">戻らない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerで試した結果（2026年12月25日）。会話3件は納期・値引き・仕様、5件はそれに苦情と型番の無い質問を足した。返信の作成も復元もClaude Sonnet 5.6で、復元は各3回。「近い形で」は、決まりの範囲が変わったもの。競合は「他社の例に触れない」など、社内メモは「2項目」か「2点ほど」になった。ChatGPTでは試していない。</p>
+<p>会話1件だけでは、戻ったのは1〜3個でした。仕様の会話で1個、納期で2個、値引きで3個です。会話を足すと、型番の無い質問の決まりは3回とも、苦情の決まりは3回中2回戻りました。</p>
+<p>5件でも戻らなかったのは、答える順番、字数の上限、使わない言葉です。守られていても、返信を読むだけでは決まりだと分かりません。逆に、元の指示文に無い決まりも混ざりました。社内メモの日付に年を補う、結びのあいさつを付ける、といった決まりです。</p>
+<p>作り直すときは、次の順で進めます。</p>
+<ol>
+<li><strong>元の文章を探します。</strong>GPTを作る前に書いたメモ、社内の手順書、作った人のパソコンを先に見ます。</li>
+<li><strong>場面の違う会話を5件以上選びます。</strong>普通の依頼、断った依頼、苦情、情報が足りない質問を混ぜます。お客さんの名前は消します。GPTを作った人でも、ほかの人の会話は見られません。使っていた人に出してもらいます。</li>
+<li><strong>下の頼み方で下書きを作ります。</strong></li>
+<li><strong>作った人に、会話から見えない決まりを聞きます。</strong>答える順番、字数、使わない言葉、答えてはいけない質問の4つです。</li>
+</ol>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">頼み方の例</span>次は、ある専用のAIと利用者の会話です。このAIに渡されていた指示文は失われました。会話だけを手がかりに、同じ返信が出るような指示文を、番号付きの箇条書きで復元してください。会話から読み取れない決まりは、想像で足さずに「読み取れない」と最後にまとめてください。</p><footer>TechWorkerが試すときに使った文</footer></blockquote>
+<p>BusinessとEnterpriseには、自分の会話のデータをまとめて書き出す機能がありません。会話は画面から写すか、ワークスペースのオーナーに相談します。</p>
+
+<h2 id="shanai">社内では、だれが何を決めますか？</h2>
+<p class="answer">情報システムが一覧を出し、部署が残すGPTを選び、1つずつ持ち主を決めます。全部を移すと、だれも直さない道具がまた増えます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>だれが</th><th>決めること</th><th>目安の日</th></tr></thead>
+<tbody>
+<tr><td>情報システム</td><td>最初の案内を出す。GPTの一覧と、使われた回数を保存する</td><td style="white-space:nowrap">1月8日</td></tr>
+<tr><td>使っていた部署</td><td>残すか、やめるか。残す物の持ち主と、使う人</td><td style="white-space:nowrap">1月22日</td></tr>
+<tr><td>作った人</td><td>いつもの依頼と難しい依頼で、答えを見比べる</td><td style="white-space:nowrap">2月5日</td></tr>
+<tr><td>情報システム</td><td>共有のし直し。新しいプラグインの案内。残りの移行</td><td style="white-space:nowrap">2月10日</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">日付はTechWorkerの案。食い違っている2つの日付のうち、早い2月11日に間に合うように置いた。</p>
+<p>最初の案内には次の文を直して使えます。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">案内の例</span>ChatGPTのカスタムGPTは、12月12日に提供が終わりました。過去の会話はチャットの履歴で読めます。仕事で使っていたGPTがある方は、1月15日までに、GPTの名前、使っていた仕事、作った人を情報システムへ知らせてください。残すと決めたGPTはプラグインとして配り直します。それまでは、履歴にある指示や回答を個人のアカウントへ写さないでください。</p><footer>TechWorkerが作った例文</footer></blockquote>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">カスタムGPT（GPTs）はいつ使えなくなりましたか？</div><p class="a">標準の終了は太平洋時間の2026年12月11日午前10時です。日本時間では12月12日午前3時にあたります。延期が承認されたEnterpriseとFedRAMPのワークスペースだけ、後の日付になります。</p></div>
+<div class="faq"><div class="q">過去にGPTと交わした会話は消えますか？</div><p class="a">消えません。チャットの履歴で読み返せます。残すための操作も要りません。プロジェクトへ移すことはできません。</p></div>
+<div class="faq"><div class="q">「プラグインに移行」のボタンが見当たりません。</div><p class="a">12月11日以降、画面から移行できるのは、延期が適用された会社だけです。ヘルプで延期の対象に挙がっているのは、EnterpriseとFedRAMPのワークスペースです。Enterpriseの社員は、2027年2月28日までに管理者へ頼みます。ほかのプランの人は、届いた通知に別の日付が無ければ、プロジェクトかプラグインで作り直します。</p></div>
+<div class="faq"><div class="q">今から延期を申し込めますか？</div><p class="a">Enterpriseの会社は、標準の終了日を過ぎても、OpenAIのアカウント担当チームに申請できます。承認されたことと、使える機能を確かめるまでは、GPTが戻る前提で予定を組みません。</p></div>
+<div class="faq"><div class="q">プラグインにすると、料金は増えますか？</div><p class="a">Enterpriseの管理者向けの移行ガイドによると、GPTをプラグインに変えるだけならクレジットは減りません。クレジット制の契約では、会話でプラグインを直すときと、Workで動かすときに減ります。ふつうのチャットでも、推論モデルや一部の機能を使うと減ることがあります。契約の形で変わるので、使う前に自社の料金表を確かめます。</p></div>
+<div class="faq"><div class="q">社外の人が作った公開のGPTを、仕事で使っていました。どうなりますか？</div><p class="a">公開のGPTも終了の対象です。使っていた人は移行できません。作った人が代わりを出しているかを確かめ、無ければ自社で作り直します。社外のプラグインを使うときは、つなぐアプリと渡す情報を情報システムが確かめます。</p></div>
+
+<p data-next-links>ChatGPTの契約の違いは<a href="chatgpt-houjin-keiyaku.html">ChatGPTの法人契約</a>で説明しています。社員が自分の仕事の指示文を書けるようにする研修は、<a href="https://kenshu.techworker.co.jp/">生成AI研修（法人向け）</a>のページに中身を載せています。</p>
+<p>社内の承認に使う稟議書の文例と、入力してよい情報を決めるルールの雛形は、下の枠から受け取れます。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="chatgpt-custom-gpt-haishi-ikou" data-pos="end"></div>
+
+<h2 id="sources">出典</h2>
+<ul class="sources">
+<li><a href="https://help.openai.com/en/articles/20001519" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「Custom GPT retirement and migration FAQ」</a>（<a href="https://help.openai.com/ja-jp/articles/20001519" target="_blank" rel="noopener noreferrer">日本語版</a>）</li>
+<li><a href="https://learn.chatgpt.com/docs/migrate-custom-gpts" target="_blank" rel="noopener noreferrer">OpenAI「Moving your custom GPT workflows to plugins」</a>（移行ガイド）</li>
+<li><a href="https://learn.chatgpt.com/docs/enterprise/admin-plugin" target="_blank" rel="noopener noreferrer">OpenAI「Using the Admin plugin in ChatGPT」</a></li>
+<li><a href="https://help.openai.com/en/articles/20001256-plugins-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「Plugins in ChatGPT」</a></li>
+<li><a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「Projects in ChatGPT」</a></li>
+<li><a href="https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「ChatGPT Enterprise and Edu release notes」</a>（2026年9月11日、10月26日の項）</li>
+<li><a href="https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes" target="_blank" rel="noopener noreferrer">OpenAIヘルプセンター「ChatGPT Business release notes」</a>（2026年9月11日の項）</li>
+<li>OpenAIヘルプセンター<a href="https://help.openai.com/en/articles/8554407-gpts-in-chatgpt" target="_blank" rel="noopener noreferrer">「GPTs in ChatGPT」</a>、<a href="https://help.openai.com/en/articles/7260999-exporting-your-chatgpt-history-and-data" target="_blank" rel="noopener noreferrer">「Exporting your ChatGPT history and data」</a></li>
+</ul>
+<p class="source-note">確認日：2026年12月25日。ChatGPT Adminプラグインの画面と、まとめての移行は、当社では操作していません。指示文の復元は、架空の会社の例で、Claude Sonnet 5.6を使って試した結果です。終了日と移行の条件は変わることがあるため、作業の前にOpenAIのヘルプと、会社に届いた通知を確かめてください。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>残すAIの道具と、その持ち主を一緒に決めます。</h3>
+    <p>使われているGPTの棚卸し、指示文の書き直し、社員が自分で直せるようになる研修まで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=chatgpt-custom-gpt-haishi-ikou&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../kenshu/">← 導入ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="chatgpt-houjin-keiyaku.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">ChatGPTの法人契約</div></a>
+    <a href="agent-skills-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Agent Skillsとは</div></a>
+    <a href="chatgpt-for-sales-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">ChatGPT for Salesとは</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、OpenAI、Anthropic、Microsoftとの提携・後援・承認を受けたものではありません。ChatGPTはOpenAIの商標です。Claudeは、Anthropicの商標です。そのほかの製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
