@@ -492,7 +492,7 @@ test('ヒンバンAI の資料の申込は、入れたアドレスに資料の�
   assert.ok(mail.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
   // PDF は sokumitsu-site で差し替わるので、本文に枚数を書かない
   assert.ok(!/\d+枚/.test(mail.text + mail.html));
-  for (const s of [DECK_PDF, '資料（PDF）', 'https://hinban.techworker.co.jp/contact.html', '090-9258-5636', '平日 9:00〜18:00']) {
+  for (const s of [DECK_PDF, '資料（PDF）', 'https://calendar.app.google/Brhn6QYFKuccQ97v8', 'https://hinban.techworker.co.jp/contact.html', '090-9258-5636', '平日 9:00〜18:00']) {
     assert.ok(mail.text.includes(s), s);
     assert.ok(mail.html.includes(s), s);
   }
@@ -1069,4 +1069,18 @@ test('セツビAI の資料と相談は、6項目のどれが欠けても 400 �
       assert.equal(calls.length, 0, `${inquiry_type} / ${k}`);
     }
   }
+});
+
+// 資料のメールの予約ページ（60分の事前デモ、2026-12-25）は、FAX「値上げのお願い文」の申込（utm_content=fax_denzai_neage）には載せない
+test('FAX「値上げのお願い文」の申込の資料のメールには、予約ページのリンクを載せない', async () => {
+  const BOOK = 'https://calendar.app.google/Brhn6QYFKuccQ97v8';
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_n1' } } });
+  await postForm({ ...FAX_DECK, utm_content: 'fax_denzai_neage', page_url: FAX_DECK.page_url.replace('fax_a1_kairan', 'fax_denzai_neage') }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.ok(!mail.text.includes(BOOK) && !mail.html.includes(BOOK));
+  const calls2 = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_n2' } } });
+  await postForm(FAX_DECK, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  const mail2 = calls2.find((c) => c.url === 'https://api.resend.com/emails').body;
+  assert.ok(mail2.text.includes(BOOK) && mail2.html.includes(BOOK));
+  if (process.env.SHOW_MAIL) console.log('---text---\n' + mail2.text + '\n---html---\n' + mail2.html);
 });

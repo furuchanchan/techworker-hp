@@ -177,10 +177,13 @@ function hayamihyoMail(data) {
 const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
 const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
 const HINBAN_TEL = '090-9258-5636';
+// 60分の事前デモの予約ページ（Google カレンダー。2026-12-25 から資料のメールに載せる。FAX「値上げのお願い文」の申込には載せない）
+const HINBAN_BOOKING = 'https://calendar.app.google/Brhn6QYFKuccQ97v8';
 
 function hinbanDeckMail(data) {
   // FAX DM の資料請求はお名前が任意なので、無ければ「ご担当者様」にする
   const who = data.name ? `${data.name} 様` : 'ご担当者様';
+  const book = !(isFaxDmDeck(data) && currentUtm(data).utm_content === 'fax_denzai_neage');
   const lines = [
     data.company,
     who,
@@ -190,6 +193,7 @@ function hinbanDeckMail(data) {
     HINBAN_DECK_PDF,
     '',
     '御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。',
+    ...(book ? ['空いている日時は次のページで選べます。', HINBAN_BOOKING, 'フォームから申し込む場合は、次のページからどうぞ。'] : []),
     HINBAN_DEMO,
     '',
     `お電話でのご相談も受け付けています。${HINBAN_TEL}（平日 9:00〜18:00）`,
@@ -204,7 +208,7 @@ function hinbanDeckMail(data) {
   const html = [
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(who)}</p>`,
     `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
-    `<p>御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
+    `<p>御社の見積依頼や FAX がどこまで読めるかは、60分の事前デモ（無料・オンライン）で確かめられます。実際の帳票1〜3件をお持ちいただければ、その場で品番の照合と下書きを実演します。<br>${book ? `${a(HINBAN_BOOKING, '空いている日時から60分の事前デモを選ぶ')}<br>${a(HINBAN_DEMO, 'フォームから申し込む')}` : a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
     `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
     `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
     '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
@@ -370,7 +374,7 @@ function documentMail(data) {
     `${d.title}は、次のリンクから開けます。`,
     d.url,
     '',
-    'ご質問は、このメールにそのままご返信ください。30分の無料相談（オンライン）は、次のページで日時を選べます。',
+    'ご質問は、このメールにそのままご返信ください。60分の無料相談（オンライン）は、次のページで日時を選べます。',
     CONSULT_BOOKING,
     '',
     '株式会社TechWorker',
@@ -382,7 +386,7 @@ function documentMail(data) {
   const html = [
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(data.name)} 様</p>`,
     `<p>資料をお申し込みいただき、ありがとうございます。<br>${escapeHtml(d.title)}は、次のリンクから開けます。<br>${a(d.url, d.url)}</p>`,
-    `<p>ご質問は、このメールにそのままご返信ください。30分の無料相談（オンライン）は、次のページで日時を選べます。<br>${a(CONSULT_BOOKING, '30分の無料相談の日時を選ぶ')}</p>`,
+    `<p>ご質問は、このメールにそのままご返信ください。60分の無料相談（オンライン）は、次のページで日時を選べます。<br>${a(CONSULT_BOOKING, '60分の無料相談の日時を選ぶ')}</p>`,
     `<p>株式会社TechWorker<br>${a('https://techworker.co.jp/', 'https://techworker.co.jp/')}</p>`,
     '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
   ].join('\n');
