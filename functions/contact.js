@@ -712,16 +712,26 @@ function visitSummary(data) {
   return `${data.intent_visits || '1'}回目の訪問${first}｜今回の流入元 ${data.intent_referrer || '-'}（${classifyChannel(data)}）｜${data.intent_pages || '-'}`;
 }
 
+// 長い本文の分け方（2026-12-25）。Notion の rich_text は1つ2,000字まで、Slack の section は1つ3,000字までで、超えるとどちらも丸ごと断る。
+// max に入る文はそのまま1つで返し、超える文だけを行の切れ目で分ける（1行が900字を超える時だけ、行の途中で分ける）。Notion に残すのは50個（約4万5千字）まで
+const splitText = (s, max) => (s.length <= max ? [s] : s.match(/[\s\S]{1,900}(?:\n|$)|[\s\S]{1,900}/gu));
+
+// Slack の section。1通は50個までなので、とても長い文は途中を省く。最後の1つ（メールの結果の行がある）は残す
+function slackSections(text) {
+  const parts = splitText(text, 3000);
+  const shown = parts.length <= 12 ? parts : [...parts.slice(0, 10), '（長いので途中を省きました。全文は Notion の相談内容にあります）', parts.at(-1)];
+  return shown.map((t) => ({ type: 'section', text: { type: 'mrkdwn', text: t } }));
+}
+
 async function saveToNotion(data, apiKey, salesReason, slackStatus) {
   let msg = ((data.diag_score != null)
     ? `【📊AI活用度診断 ${data.diag_band || ''}（${data.diag_score}/${data.diag_max || 100}）】\n${data.diag_answers || ''}\n${data.message || ''}`
     : (data.message || '')).trim();
   if (salesReason) msg = `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}`;
-  msg = msg.slice(0, 1900);
   const properties = {
     'お名前':     { title:     [{ text: { content: data.name    || '' } }] },
     '会社名':     { rich_text: [{ text: { content: data.company || '' } }] },
-    '相談内容':   { rich_text: [{ text: { content: msg } }] },
+    '相談内容':   { rich_text: splitText(msg, 1900).slice(0, 50).map((content) => ({ text: { content } })) },
     'ステータス': { select:    { name: salesReason ? SALES_STATUS : '未対応' } },
     'Slack通知':  { select:    { name: slackStatus } },
   };
@@ -799,18 +809,9 @@ async function sendSlackNotification(data, webhookUrl) {
           { type: 'mrkdwn', text: `*UTM（今回）*\n${utmLine(data) || '-'}` },
         ],
       },
-      {
-        type: 'section',
-        text: { type: 'mrkdwn', text: `*相談内容*\n${data.message || '-'}` },
-      },
-      ...(data.diag_score != null ? [{
-        type: 'section',
-        text: { type: 'mrkdwn', text: `*📊 AI活用度診断結果*\n成熟度: ${data.diag_band || '-'}（${data.diag_score}/${data.diag_max || 100}）${data.diag_answers ? '\n' + data.diag_answers : ''}` },
-      }] : []),
-      {
-        type: 'section',
-        text: { type: 'mrkdwn', text: intentText },
-      },
+      ...slackSections(`*相談内容*\n${data.message || '-'}`),
+      ...(data.diag_score != null ? slackSections(`*📊 AI活用度診断結果*\n成熟度: ${data.diag_band || '-'}（${data.diag_score}/${data.diag_max || 100}）${data.diag_answers ? '\n' + data.diag_answers : ''}`) : []),
+      ...slackSections(intentText),
       {
         type: 'context',
         elements: [
