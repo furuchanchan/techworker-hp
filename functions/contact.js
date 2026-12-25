@@ -92,6 +92,9 @@ const FREE_MAIL_DOMAINS = new Set([
 // FAX DM 経由の資料請求は、必須はそのままで、Slack の件名の【】と相談内容の1行で一目で分かるようにだけする。今回の UTM は欄・page_url・今回の訪問の記録（intent_utm）の順に見る
 const isFaxDmDeck = (data) => data.inquiry_type === 'hinban_deck'
   && [currentUtm(data).utm_source, String(data.intent_utm ?? '').split('|')[0]].some((v) => String(v ?? '').trim().toLowerCase() === 'faxdm');
+// FAX「値上げのお願い文」の QR から来た人（2026-12-25）。お願い文と新旧単価表の2点を翌営業日までに人が送る約束なので、
+// 自動メールを紙と同じ中身にし（neageMail）、営業の判定にかけない（止めると約束の2点を送り損ねる）
+const isFaxNeage = (data) => isFaxDmDeck(data) && currentUtm(data).utm_content === 'fax_denzai_neage';
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
@@ -178,7 +181,30 @@ const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_
 const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
 const HINBAN_TEL = '090-9258-5636';
 
+// FAX「値上げのお願い文」の人へのメール。約束（2点・翌営業日まで・100品番まで・提携と代理は無い）は紙面と sokumitsu-site の template#fx-neage にそろえる。携帯番号は載せない
+function neageMail(data) {
+  const p = [
+    [data.company, `${data.name} 様`],
+    ['値上げのお願い文と新旧単価表をお申し込みいただき、ありがとうございます。', 'お願い文（Word）と新旧単価表（Excel）の2点は翌営業日までに、このメールとは別のメールでお送りします。'],
+    ['パナソニックの品番をメールでいただければ、100品番まで定価を入れてお返しします。このメールにそのままご返信ください。'],
+    ['この2点は見積を助ける「ヒンバンAI」を知っていただくための無料配布です。ヒンバンAI のサービス概要資料（PDF）は次のリンクからダウンロードできます。', HINBAN_DECK_PDF],
+    ['パナソニックとの提携・代理はありません。'],
+    ['株式会社TechWorker', MAIL_REPLY_TO, 'https://hinban.techworker.co.jp/'],
+    ['お心当たりが無い場合は、このメールを破棄してください。'],
+  ];
+  const line = (s) => (s === HINBAN_DECK_PDF || s === 'https://hinban.techworker.co.jp/' ? `<a href="${s}">${s}</a>` : escapeHtml(s));
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: '【株式会社TechWorker】お願い文と単価表は翌営業日までにお送りします',
+    text: p.map((l) => l.join('\n')).join('\n\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${p.map((l) => `<p>${l.map(line).join('<br>')}</p>`).join('\n')}\n</div>`,
+  };
+}
+
 function hinbanDeckMail(data) {
+  if (isFaxNeage(data)) return neageMail(data);
   // FAX DM の資料請求はお名前が任意なので、無ければ「ご担当者様」にする
   const who = data.name ? `${data.name} 様` : 'ご担当者様';
   const lines = [
@@ -946,7 +972,8 @@ export async function onRequestPost({ request, env }) {
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは朝の1通に出る件数から Notion を見る）
   // 募集の応募は営業の判定にかけない（応募者が自分の経歴や会社を書くのは売り込みではない）
-  const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
+  // FAX「値上げのお願い文」の人も判定にかけない（isFaxNeage の説明を参照）
+  const verdict = written && data.inquiry_type !== RECRUIT_TYPE && !isFaxNeage(data) ? await classifySales(data, env) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 

@@ -703,6 +703,102 @@ test('FAX DM の資料請求は、UTM の欄が無くても page_url か今回�
   }
 });
 
+// FAX「値上げのお願い文」の QR（utm_content=fax_denzai_neage、2026-12-25）：紙の約束と同じ文のメールを送り、営業の判定で止めない
+const NEAGE_DECK = {
+  ...FAX_DECK, utm_content: 'fax_denzai_neage',
+  page_url: 'https://hinban.techworker.co.jp/?utm_source=faxdm&utm_medium=offline&utm_campaign=202612&utm_content=fax_denzai_neage#contact',
+};
+const NEAGE_SUBJECT = '【株式会社TechWorker】お願い文と単価表は翌営業日までにお送りします';
+const NEAGE_TEXT = `試験商事株式会社
+試験 花子 様
+
+値上げのお願い文と新旧単価表をお申し込みいただき、ありがとうございます。
+お願い文（Word）と新旧単価表（Excel）の2点は翌営業日までに、このメールとは別のメールでお送りします。
+
+パナソニックの品番をメールでいただければ、100品番まで定価を入れてお返しします。このメールにそのままご返信ください。
+
+この2点は見積を助ける「ヒンバンAI」を知っていただくための無料配布です。ヒンバンAI のサービス概要資料（PDF）は次のリンクからダウンロードできます。
+${DECK_PDF}
+
+パナソニックとの提携・代理はありません。
+
+株式会社TechWorker
+info@techworker.co.jp
+https://hinban.techworker.co.jp/
+
+お心当たりが無い場合は、このメールを破棄してください。`;
+const SALES_PITCH = '貴社のお役に立てると思い、広告枠のご提案です';
+const allRoutes = () => ({ 'https://api.anthropic.com': SALES_VERDICT, 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_n1' } } });
+const mailBody = (calls) => calls.find((c) => c.url === 'https://api.resend.com/emails')?.body;
+
+test('FAX「値上げのお願い文」の人には、紙の約束と同じ文のメールが届き、携帯番号が無い（UTM の欄が無く page_url だけでも同じ）', async () => {
+  const { utm_source, utm_medium, utm_campaign, utm_content, ...pageOnly } = NEAGE_DECK;
+  for (const form of [NEAGE_DECK, pageOnly]) {
+    const calls = fakeFetch(allRoutes());
+    const res = await postForm(form, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+    const mail = mailBody(calls);
+    assert.equal(mail.subject, NEAGE_SUBJECT);
+    assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+    assert.equal(mail.reply_to, 'info@techworker.co.jp');
+    assert.deepEqual(mail.to, ['jimu@shiken-shoji.co.jp']);
+    assert.equal(mail.text, NEAGE_TEXT);
+    // HTML もタグを外せば同じ文
+    assert.equal(mail.html.replace(/<br>/g, '\n').replace(/<\/p>\n<p>/g, '\n\n').replace(/<[^>]+>/g, '').trim(), NEAGE_TEXT);
+    assert.ok(mail.html.includes(`<a href="${DECK_PDF}">`));
+    assert.ok(!/0[789]0-?\d{4}-?\d{4}|tel:/.test(mail.subject + mail.text + mail.html));
+  }
+});
+
+test('FAX「値上げのお願い文」のメールの HTML は、入れた名前と会社名をそのまま組み込まない', async () => {
+  const calls = fakeFetch(allRoutes());
+  await postForm({ ...NEAGE_DECK, name: '<img src=x>', company: 'A&B' }, { RESEND_API_KEY: 'r' });
+  assert.ok(mailBody(calls).html.includes('<p>A&amp;B<br>&lt;img src=x&gt; 様</p>'));
+});
+
+test('FAX「値上げのお願い文」の人は、質問欄が営業と判定される文でも、Slack の通知とメールを止めず、Notion は未対応で残す', async () => {
+  const calls = fakeFetch(allRoutes());
+  const res = await postForm({ ...NEAGE_DECK, message: SALES_PITCH }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.equal(mailBody(calls).subject, NEAGE_SUBJECT);
+  assert.ok(slackText(calls).includes(SALES_PITCH) && slackText(calls).includes('utm_content=fax_denzai_neage'));
+  assert.equal(notionProps(calls)['Slack通知'].select.name, '届いた');
+  assert.equal(notionProps(calls)['ステータス'].select.name, '未対応');
+});
+
+test('FAX「値上げのお願い文」の人でも、ボット対策・送信元・必須の6項目の点検は外れない', async () => {
+  const calls = fakeFetch({});
+  const env = { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' };
+  assert.deepEqual(await (await postForm({ ...NEAGE_DECK, website: 'http://bot.example' }, env)).json(), { success: true });
+  for (const k of Object.keys(SIX)) assert.equal((await postForm({ ...NEAGE_DECK, [k]: '' }, env)).status, 400, k);
+  const request = new Request('https://techworker.co.jp/contact', { method: 'POST', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(NEAGE_DECK) });
+  assert.equal((await onRequestPost({ request, env: { NOTION_API_KEY: 'n', ...env } })).status, 403);
+  assert.equal(calls.length, 0);
+});
+
+test('ほかの utm・utm なし・faxdm でない人・ほかの受け口は、メールも営業の判定の扱いも変わらない', async () => {
+  const others = {
+    'ほかの FAX': FAX_DECK,
+    'utm なし': DECK,
+    'utm_content は同じでも faxdm でない': { ...NEAGE_DECK, utm_source: 'google' },
+    'お試し直後の受け口': { ...NEAGE_DECK, inquiry_type: 'hinban_try_deck' },
+  };
+  for (const [label, form] of Object.entries(others)) {
+    let calls = fakeFetch(allRoutes());
+    await postForm(form, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    const mail = mailBody(calls);
+    assert.equal(mail.subject, '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け', label);
+    assert.ok(mail.text.includes('090-9258-5636') && !mail.text.includes('お願い文'), label);
+
+    calls = fakeFetch(allRoutes());
+    const res = await postForm({ ...form, message: SALES_PITCH }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    assert.deepEqual(await res.json(), { success: true, lead: false }, label);
+    assert.equal(mailBody(calls), undefined, label);
+    assert.ok(!calls.some((c) => c.url.startsWith('https://hooks.slack.test')), label);
+    assert.equal(notionSlack(calls), '流さず（営業）', label);
+  }
+});
+
 test('通常の hinban_deck の Slack の件名に FAX DM は付かない', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
   await postForm(DECK, { RESEND_API_KEY: 'r' });
