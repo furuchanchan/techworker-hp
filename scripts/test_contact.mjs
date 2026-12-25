@@ -1205,3 +1205,70 @@ test('FAX「値上げのお願い文」の申込の資料のメールには、�
   assert.ok(mail2.text.includes(BOOK) && mail2.html.includes(BOOK));
   if (process.env.SHOW_MAIL) console.log('---text---\n' + mail2.text + '\n---html---\n' + mail2.html);
 });
+
+// ─── 長い相談内容（2026-12-25）───
+// Notion の rich_text は1つ2,000字・100個まで、Slack の section は1つ3,000字・1通50個まで。超えると、どちらも丸ごと断る。その断り方をまねた偽の受け口で確かめる
+function strictFetch() {
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    const body = JSON.parse(init.body);
+    calls.push({ url, body });
+    if (url.startsWith('https://hooks.slack.test') && (body.blocks.length > 50 || body.blocks.some((b) => b.type === 'section' && b.text?.text.length > 3000))) {
+      return new Response('invalid_blocks', { status: 400 });
+    }
+    if (url.startsWith('https://api.notion.com')) {
+      const texts = body.properties['相談内容'].rich_text;
+      if (texts.length > 100 || texts.some((t) => t.text.content.length > 2000)) return new Response('{"code":"validation_error"}', { status: 400 });
+    }
+    return new Response('{"id":"em_l1"}', { status: 200 });
+  };
+  return calls;
+}
+const notionTexts = (calls) => notionProps(calls)['相談内容'].rich_text.map((t) => t.text.content);
+const slackSections = (calls) => slackBody(calls).blocks.filter((b) => b.type === 'section' && b.text).map((b) => b.text.text);
+const longRows = (n) => Array.from({ length: n }, (_, i) => `${i + 1}行目：WTP${50000 + i}WP 埋込ダブルコンセント 見積をお願いします`);
+
+test('長い相談内容でも、Slack の通知が断られず、Notion と Slack に最後の行まで残る（行の途中で切らない）', async () => {
+  const rows = longRows(110);
+  assert.ok(rows.join('\n').length > 3000);
+  for (const form of [FORM, DECK]) {
+    const calls = strictFetch();
+    const res = await postForm({ ...form, message: rows.join('\n') }, { RESEND_API_KEY: 'r' });
+    assert.equal(res.status, 200, form.inquiry_type);
+    assert.equal(notionSlack(calls), '届いた', form.inquiry_type);
+    assert.ok(notionTexts(calls).join('').includes(rows.join('\n')), form.inquiry_type);
+    assert.ok(slackSections(calls).join('').includes(rows.join('\n')), form.inquiry_type);
+    for (const row of rows) assert.ok(slackSections(calls).some((t) => t.includes(row)), row);
+  }
+});
+
+test('診断の回答や見たページの記録が長くても、Slack の通知が断られない', async () => {
+  const calls = strictFetch();
+  const long = longRows(110).join('\n');
+  await postForm({ ...FORM, diag_score: 40, diag_band: '初期', diag_answers: long, intent_referrer: '(direct)', intent_landing: '/', intent_pages: '/media/x > '.repeat(400) });
+  assert.equal(notionSlack(calls), '届いた');
+  assert.ok(notionTexts(calls).join('').includes(long));
+  assert.ok(slackSections(calls).join('').includes(long));
+});
+
+test('とても長い相談内容は、Slack では途中を省いて Notion にあると書き、メールの結果の行は残す。Notion には全部残る', async () => {
+  const calls = strictFetch();
+  const long = longRows(700).join('\n');
+  const res = await postForm({ ...DECK, message: long }, { RESEND_API_KEY: 'r' });
+  assert.equal(res.status, 200);
+  assert.equal(notionSlack(calls), '届いた');
+  assert.ok(notionTexts(calls).join('').includes(long));
+  const slack = slackSections(calls).join('\n');
+  assert.ok(slack.includes('全文は Notion の相談内容にあります') && slack.includes('資料のメール：送った（em_l1）'));
+});
+
+test('上限に入る相談内容は、今まで通り Notion も Slack も1つの欄で、1字も変えない', async () => {
+  const slackHead = '*相談内容*\n';
+  for (const message of ['AI研修の相談です', 'a\n\nb', 'あ'.repeat(1900), 'い'.repeat(3000 - slackHead.length)]) {
+    const calls = strictFetch();
+    await postForm({ ...FORM, message });
+    assert.deepEqual(slackSections(calls).filter((t) => t.startsWith(slackHead)), [slackHead + message]);
+    assert.equal(slackBody(calls).blocks.length, 6);
+    if (message.length <= 1900) assert.deepEqual(notionTexts(calls), [message]);
+  }
+});
