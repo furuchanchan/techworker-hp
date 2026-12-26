@@ -1,4 +1,4 @@
-// media/cv-dock.js の右下の枠：Copilot の記事だけ、公開講座の案内を申込締切（日本時間 2027-01-15 いっぱい）まで出すことの確かめ。
+// media/cv-dock.js の右下の枠：Copilot の記事だけ、公開講座の案内を申込締切（日本時間 2027-01-15 いっぱい）まで出すことと、記事の名前で決まるラボの枠の確かめ。
 // 実行: node --test scripts/test_cv_dock.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,6 +71,13 @@ test('Copilot 以外の記事と一覧ページは、締切の前でも変えな
   assert.equal(dock('/media/copilot/', BEFORE).offer, 'sheet_copilot_ignite');
   assert.equal(dock('/media/copilot/index.html', BEFORE).offer, 'sheet_copilot_ignite');
   assert.equal(dock('/media/kenshu/', BEFORE).offer, 'training_consult');
+});
+
+// 2026-11-23：記事が /media/kenshu/ にあるため、フォルダの研修の枠が出ていた（147c65d7）
+test('Codex の記事は、置き場が kenshu でも稟議パックを出す', () => {
+  const lab = dock('/media/codex/', BEFORE).offer;
+  assert.notEqual(lab, 'training_consult');
+  for (const p of ['/media/kenshu/codex-houjin-keiyaku-ryokin', '/media/kenshu/codex-shanai-donyu-settei.html']) assert.equal(dock(p, BEFORE).offer, lab, p);
 });
 
 test('文面の決まり：講座の条件を書き、助成金とかぎ括弧は書かない', () => {
