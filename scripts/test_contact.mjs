@@ -541,6 +541,20 @@ test('ヒンバンAI の資料のメールの HTML は、入れた名前と会�
   assert.ok(!mail.html.includes('<img src=x>'));
 });
 
+// 営業資料 v26：秘密保持契約の前は弊社の見本の帳票で実演し、御社の帳票は契約の後。前の文（帳票をお持ちいただければその場で実演）が戻ったら落とす
+test('ヒンバンAI の資料のメール2種は、見本の帳票の実演と、秘密保持契約の後の帳票のお試しを書く', async () => {
+  for (const body of [DECK, TRY]) {
+    const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_v26' } } });
+    await postForm(body, { RESEND_API_KEY: 'r' });
+    const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
+    for (const part of [mail.text, mail.html]) {
+      assert.ok(part.includes('弊社の見本の帳票で品番の照合と下書きを実演します'), body.inquiry_type);
+      assert.ok(part.includes('秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます'), body.inquiry_type);
+      assert.ok(!/お持ちいただければ|2週間の無料検証/.test(part), body.inquiry_type);
+    }
+  }
+});
+
 test('ヒンバンAI のほかの申込（事前デモ・レポート）ではメールを送らない', async () => {
   for (const inquiry_type of ['sokumitsu_demo', 'sokumitsu_report']) {
     const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {} });

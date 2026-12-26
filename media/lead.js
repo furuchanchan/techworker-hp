@@ -71,17 +71,17 @@ img: "/library/figs/gyomuzu/accounting.png",
       nl: "gyomuzu"
     },
     "hinban-demo": {
-      title: "ヒンバンAI（受注AI）— 御社のFAX・注文書で無料デモ検証",
+      title: "ヒンバンAI（受注AI）— 見本の帳票で無料の実演",
       sub: "左にFAX原本、右にAIの品番・掛率照合と確認ボタン。今の販売管理を替えずに外付け導入できます",
       points: [
         "取引先のFAX・メール形式はそのまま、AIが明細を下書きし「迷う行だけ」を人が数秒で確認",
-        "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（導入前に実帳票で無料検証）",
-        "お申し込み後、御社の実際の注文書（見本可）を使った無料デモ検証と導入資料をご案内します"
+        "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（本導入の前に1か月の精度検証（有料）で確かめます）",
+        "弊社の見本の帳票で実演し（60分・無料）、導入資料をご案内します。御社の帳票は秘密保持契約の後に1〜3件でお試しいただけます"
       ],
       img: "/media/gyomuzu/figs/quotation-draft-review-process-map-source.png",
       imgAlt: "ヒンバンAIの実際の操作画面。左にFAX注文書の原本、右にAIが照合した品番候補・数量・未確認項目と承認ボタンが並んでいます。",
       logos: [["/assets/copilot/microsoft/excel.svg", "Excel"], ["/assets/logos/gmail.png", "メール"]],
-      cta: "無料デモ検証を申し込む",
+      cta: "無料の実演を申し込む",
       url: "https://hinban.techworker.co.jp/?utm_source=techworker_media&utm_medium=lead_form&utm_campaign=hinban_demo",
       nl: "juchu"
     }
