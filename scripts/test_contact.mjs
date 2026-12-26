@@ -717,6 +717,128 @@ test('FAX DM の資料請求は、UTM の欄が無くても page_url か今回�
   }
 });
 
+// 値上げのページ（hinban.techworker.co.jp/neage/、2026-12-25）の品番の申込：ページの約束と同じ文のメールを送り、営業の判定で止めず、品番を全部残す。見分けは送ったページだけ（utm は見ない）
+const NEAGE = { ...DECK, page_url: 'https://hinban.techworker.co.jp/neage/', message: 'WTP50011WP\nWN1001SW' };
+const NEAGE_SUBJECT = '【株式会社TechWorker】品番のお申し込みを受け付けました';
+const NEAGE_TEXT = `試験商事株式会社
+試験 花子 様
+
+お申し込みいただき、ありがとうございます。パナソニックの品番に定価を入れるお申し込みを受け付けました。
+
+申込欄に品番をお書きいただいた場合は、定価を入れてメールでお返しします。
+まだお書きでない場合は、このメールにそのまま返信して、品番をお送りください。同じように定価を入れてお返しします。
+定価を入れてお返しするのは、申込欄にお書きいただいた分と返信でお送りいただいた分を合わせて、1社100品番までです。
+
+パナソニックとの提携・代理はありません。
+正はメーカーの価格表です。
+
+値上げのお願い文（Word）と新旧単価表（Excel）は、次のページからいつでも保存できます。
+https://hinban.techworker.co.jp/neage/
+
+ヒンバンAI のサービス概要資料（PDF）は、次のリンクからダウンロードできます。
+${DECK_PDF}
+
+株式会社TechWorker
+info@techworker.co.jp
+https://hinban.techworker.co.jp/
+
+お心当たりが無い場合は、このメールを破棄してください。`;
+const SALES_PITCH = '貴社のお役に立てると思い、広告枠のご提案です';
+const allRoutes = () => ({ 'https://api.anthropic.com': SALES_VERDICT, 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'em_n1' } } });
+const mailBody = (calls) => calls.find((c) => c.url === 'https://api.resend.com/emails')?.body;
+
+test('値上げのページの品番の申込には、ページの約束と同じ文のメールが届き、携帯番号が無い（utm なし・品番なし・FAX の utm つきでも同じ）', async () => {
+  for (const form of [NEAGE, { ...NEAGE, message: '' }, { ...NEAGE, page_url: 'https://hinban.techworker.co.jp/neage' },
+    { ...NEAGE, ...FAX_UTM, page_url: 'https://hinban.techworker.co.jp/neage/?utm_source=faxdm&utm_content=fax_denzai_neage#form' }]) {
+    const calls = fakeFetch(allRoutes());
+    const res = await postForm(form, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+    const mail = mailBody(calls);
+    assert.equal(mail.subject, NEAGE_SUBJECT);
+    assert.equal(mail.from, '株式会社TechWorker <media@news.techworker.co.jp>');
+    assert.equal(mail.reply_to, 'info@techworker.co.jp');
+    assert.deepEqual(mail.to, ['hanako@shiken-shoji.co.jp']);
+    assert.equal(mail.text, NEAGE_TEXT);
+    // HTML もタグを外せば同じ文
+    assert.equal(mail.html.replace(/<br>/g, '\n').replace(/<\/p>\n<p>/g, '\n\n').replace(/<[^>]+>/g, '').trim(), NEAGE_TEXT);
+    assert.ok(mail.html.includes('<a href="https://hinban.techworker.co.jp/neage/">') && mail.html.includes(`<a href="${DECK_PDF}">`));
+    assert.ok(!/0[789]0-?\d{4}-?\d{4}|tel:|営業日/.test(mail.subject + mail.text + mail.html));
+    assert.match(slackBody(calls).blocks[0].text.text, /^【ヒンバンAI サービス概要資料｜値上げのページ 品番の申込(｜FAX DM 資料請求)?】問い合わせ: 試験 花子$/);
+    assert.ok(slackBody(calls).text.includes('値上げのページ 品番の申込'));
+    assert.ok(notionMessage(calls).includes('値上げのページ（/neage/）の品番の申込から'));
+  }
+});
+
+test('値上げのページのメールの HTML は、入れた名前と会社名をそのまま組み込まない', async () => {
+  const calls = fakeFetch(allRoutes());
+  await postForm({ ...NEAGE, name: '<img src=x>', company: 'A&B' }, { RESEND_API_KEY: 'r' });
+  assert.ok(mailBody(calls).html.includes('<p>A&amp;B<br>&lt;img src=x&gt; 様</p>'));
+});
+
+test('値上げのページの品番の申込は、営業と判定される文でも止めず、Slack・メール・Notion（未対応）に出す', async () => {
+  const calls = fakeFetch(allRoutes());
+  const res = await postForm({ ...NEAGE, message: SALES_PITCH }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.equal(mailBody(calls).subject, NEAGE_SUBJECT);
+  assert.ok(slackText(calls).includes(SALES_PITCH));
+  assert.equal(notionSlack(calls), '届いた');
+  assert.equal(notionProps(calls)['ステータス'].select.name, '未対応');
+});
+
+test('値上げのページの申込でも、ボット対策・送信元・必須の6項目の点検は外れない', async () => {
+  const calls = fakeFetch({});
+  const env = { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' };
+  assert.deepEqual(await (await postForm({ ...NEAGE, website: 'http://bot.example' }, env)).json(), { success: true });
+  for (const k of SIX_FIELDS) assert.equal((await postForm({ ...NEAGE, [k]: '' }, env)).status, 400, k);
+  const request = new Request('https://techworker.co.jp/contact', { method: 'POST', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(NEAGE) });
+  assert.equal((await onRequestPost({ request, env: { NOTION_API_KEY: 'n', ...env } })).status, 403);
+  assert.equal(calls.length, 0);
+});
+
+test('値上げのページの100品番（品名・数量つき）は、Notion と Slack に1つも欠けずに残り、どちらの長さの上限も超えない', async () => {
+  const rows = Array.from({ length: 100 }, (_, i) => `WTP${50000 + i}WP コスモシリーズワイド21 埋込ダブルコンセント ${i + 1}個`);
+  const calls = fakeFetch(allRoutes());
+  const res = await postForm({ ...NEAGE, message: rows.join('\n') }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.ok(rows.join('\n').length > 3000);
+  const notion = notionProps(calls)['相談内容'].rich_text.map((t) => t.text.content);
+  const slack = slackBody(calls).blocks.filter((b) => b.text).map((b) => b.text.text);
+  // Notion の rich_text は1つ2,000字・100個まで、Slack の section は1つ3,000字・50個まで
+  assert.ok(notion.every((t) => t.length <= 2000) && notion.length <= 100);
+  assert.ok(slack.every((t) => t.length <= 3000) && slackBody(calls).blocks.length <= 50);
+  for (const all of [notion.join(''), slack.join('')]) {
+    assert.ok(all.includes(rows.join('\n')));
+    assert.ok(all.includes('資料のメール：送った（em_n1）'));
+  }
+  // 行の途中で切らない
+  for (const row of rows) assert.ok(slack.some((t) => t.includes(row)), row);
+});
+
+test('ほかのページ・ほかの受け口・page_url の無い申込は、メールも営業の判定も Slack の件名も変わらない', async () => {
+  const others = {
+    'page_url なし': DECK,
+    'トップ': { ...DECK, page_url: 'https://hinban.techworker.co.jp/' },
+    '紙の utm でトップ': { ...DECK, page_url: 'https://hinban.techworker.co.jp/?utm_source=faxdm&utm_content=fax_denzai_neage#contact' },
+    '下の階層': { ...DECK, page_url: 'https://hinban.techworker.co.jp/neage/x' },
+    'ほかの host': { ...DECK, page_url: 'https://hinban.techworker.co.jp.evil.example/neage/' },
+    'URL でない': { ...DECK, page_url: '/neage/' },
+    'お試し直後の受け口': { ...DECK, inquiry_type: 'hinban_try_deck', page_url: NEAGE.page_url },
+  };
+  for (const [label, form] of Object.entries(others)) {
+    let calls = fakeFetch(allRoutes());
+    await postForm(form, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    assert.equal(mailBody(calls).subject, '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け', label);
+    assert.ok(mailBody(calls).text.includes('090-9258-5636'), label);
+    assert.ok(!slackText(calls).includes('値上げのページ'), label);
+
+    calls = fakeFetch(allRoutes());
+    const res = await postForm({ ...form, message: SALES_PITCH }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' });
+    assert.deepEqual(await res.json(), { success: true, lead: false }, label);
+    assert.equal(mailBody(calls), undefined, label);
+    assert.equal(notionSlack(calls), '流さず（営業）', label);
+  }
+});
+
 test('通常の hinban_deck の Slack の件名に FAX DM は付かない', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.notion.com': {}, 'https://api.resend.com': { body: { id: 'x' } } });
   await postForm(DECK, { RESEND_API_KEY: 'r' });

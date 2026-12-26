@@ -92,6 +92,15 @@ const FREE_MAIL_DOMAINS = new Set([
 // FAX DM 経由の資料請求は、必須はそのままで、Slack の件名の【】と相談内容の1行で一目で分かるようにだけする。今回の UTM は欄・page_url・今回の訪問の記録（intent_utm）の順に見る
 const isFaxDmDeck = (data) => data.inquiry_type === 'hinban_deck'
   && [currentUtm(data).utm_source, String(data.intent_utm ?? '').split('|')[0]].some((v) => String(v ?? '').trim().toLowerCase() === 'faxdm');
+// 値上げのページ（hinban.techworker.co.jp/neage/、2026-12-25）の品番の申込。品番に定価を入れて人が返す約束なので、自動メールをページの約束にそろえ（neageMail）、
+// 営業の判定にかけない（品番だけの文が誤って止まると返せない）。utm の無い人（URL の手打ち）もいるので、送ったページで見分ける
+function isNeageParts(data) {
+  if (data.inquiry_type !== 'hinban_deck') return false;
+  try {
+    const u = new URL(String(data.page_url ?? '').trim());
+    return u.host === 'hinban.techworker.co.jp' && (u.pathname === '/neage/' || u.pathname === '/neage');
+  } catch { return false; }
+}
 const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop().trim().toLowerCase());
 
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
@@ -180,7 +189,33 @@ const HINBAN_TEL = '090-9258-5636';
 // 60分の事前デモの予約ページ（Google カレンダー。2026-12-25 から資料のメールに載せる。FAX「値上げのお願い文」の申込には載せない）
 const HINBAN_BOOKING = 'https://calendar.app.google/Brhn6QYFKuccQ97v8';
 
+// 値上げのページの品番の申込へのメール。約束（定価を入れて返す・申込欄と返信を合わせて1社100品番まで・提携と代理は無い・正はメーカーの価格表）は sokumitsu-site の /neage/ とそろえる。返す日数と携帯番号は書かない
+const HINBAN_NEAGE = 'https://hinban.techworker.co.jp/neage/';
+function neageMail(data) {
+  const site = 'https://hinban.techworker.co.jp/';
+  const paragraphs = [
+    [data.company, `${data.name} 様`],
+    ['お申し込みいただき、ありがとうございます。パナソニックの品番に定価を入れるお申し込みを受け付けました。'],
+    ['申込欄に品番をお書きいただいた場合は、定価を入れてメールでお返しします。', 'まだお書きでない場合は、このメールにそのまま返信して、品番をお送りください。同じように定価を入れてお返しします。', '定価を入れてお返しするのは、申込欄にお書きいただいた分と返信でお送りいただいた分を合わせて、1社100品番までです。'],
+    ['パナソニックとの提携・代理はありません。', '正はメーカーの価格表です。'],
+    ['値上げのお願い文（Word）と新旧単価表（Excel）は、次のページからいつでも保存できます。', HINBAN_NEAGE],
+    ['ヒンバンAI のサービス概要資料（PDF）は、次のリンクからダウンロードできます。', HINBAN_DECK_PDF],
+    ['株式会社TechWorker', MAIL_REPLY_TO, site],
+    ['お心当たりが無い場合は、このメールを破棄してください。'],
+  ];
+  const line = (s) => ([HINBAN_NEAGE, HINBAN_DECK_PDF, site].includes(s) ? `<a href="${s}">${s}</a>` : escapeHtml(s));
+  return {
+    from: MAIL_FROM,
+    to: [data.email],
+    reply_to: MAIL_REPLY_TO,
+    subject: '【株式会社TechWorker】品番のお申し込みを受け付けました',
+    text: paragraphs.map((p) => p.join('\n')).join('\n\n'),
+    html: `<div style="font-family:sans-serif;font-size:15px;line-height:1.8;color:#222">\n${paragraphs.map((p) => `<p>${p.map(line).join('<br>')}</p>`).join('\n')}\n</div>`,
+  };
+}
+
 function hinbanDeckMail(data) {
+  if (isNeageParts(data)) return neageMail(data);
   // FAX DM の資料請求はお名前が任意なので、無ければ「ご担当者様」にする
   const who = data.name ? `${data.name} 様` : 'ご担当者様';
   const book = !(isFaxDmDeck(data) && currentUtm(data).utm_content === 'fax_denzai_neage');
@@ -781,7 +816,7 @@ async function sendSlackNotification(data, webhookUrl) {
     ...(data.intent_landing ? [`今回: ${visitSummary(data)}`] : []),
   ].join('\n');
   // FAX DM（utm_source=faxdm）の資料請求は、件名の【】で一目で分かるようにする（Notion の種別は hinban_deck のまま。FAX DM かは UTM の列で見る）
-  const typeTag = data.inquiry_type === RECRUIT_TYPE ? '【採用の応募】' : SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}${isFaxDmDeck(data) ? '｜FAX DM 資料請求' : ''}】` : '';
+  const typeTag = data.inquiry_type === RECRUIT_TYPE ? '【採用の応募】' : SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}${isNeageParts(data) ? '｜値上げのページ 品番の申込' : ''}${isFaxDmDeck(data) ? '｜FAX DM 資料請求' : ''}】` : '';
   const who = data.name || (data.company ? `${data.company}（名前なし）` : '(名前なし)');
   const headerText = `${intent.emoji ? intent.emoji + ' ' + intent.label + '｜' : ''}${typeTag}問い合わせ: ${who}`;
   const payload = {
@@ -895,6 +930,7 @@ export async function onRequestPost({ request, env }) {
     data.message = [
       String(data.message ?? '').trim(),
       data.inquiry_type === 'hinban_try_deck' ? 'お試し直後のフォームから' : '',
+      isNeageParts(data) ? '値上げのページ（/neage/）の品番の申込から。品番に定価を入れて返す' : '',
       isFaxDmDeck(data) ? 'FAX DM の資料請求から' : '',
       industry ? `試した見本：${industry}` : '',
       summary ? `お試しの結果：${summary}` : '',
@@ -951,7 +987,8 @@ export async function onRequestPost({ request, env }) {
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは朝の1通に出る件数から Notion を見る）
   // 募集の応募は営業の判定にかけない（応募者が自分の経歴や会社を書くのは売り込みではない）
-  const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
+  // 値上げのページの品番の申込もかけない（isNeageParts の説明を参照）
+  const verdict = written && data.inquiry_type !== RECRUIT_TYPE && !isNeageParts(data) ? await classifySales(data, env) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
