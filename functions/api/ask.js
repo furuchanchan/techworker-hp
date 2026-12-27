@@ -6,7 +6,7 @@
 // サイトごとの違い（相手・費用の答え方・勧める入口・そのサイトだけの決まり rules・数字の入った製品の名前 names）は knowledge.json に書いてあり、無い項目はヒンバンAI の決まりで答える。
 // サイトを足すときは、下の SITES に1行足す（窓の本体は assets/ask/ask.js を各サイトが読み込む）。
 // 記事のページで聞かれたときは、その記事の本文（/ask/p/<id>.txt）も読んで答える。
-// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。回数の上限と質問の記録。無ければ AI を呼ばない）
+// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、INQUIRIES（D1。回数の上限 ask_counts。表は scripts/ask_counts.sql。使えなければ AI を呼ばない）、ASSESS_LIMIT（KV。質問の記録）
 import { recordStop } from '../_ai_stop.js';
 
 const SITES = {
@@ -269,14 +269,28 @@ function sourceOrigin(request) {
 }
 
 // Origin は偽れるので、これが課金の歯止め。数えられないときは AI を呼ばない
-async function overLimit(env, ip) {
-  if (!env.ASSESS_LIMIT) return true;
+// 上限より少ない時だけ1を足し、足せたら新しい数を、上限なら null を返す。1つの文なので、同時に来ても上限を超えない
+const COUNT_UP = 'INSERT INTO ask_counts (day, who, n) VALUES (?1, ?2, 1) ON CONFLICT (day, who) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n';
+
+// IP はそのまま残さない。日付と合わせ、秘密の鍵つきのハッシュにする（鍵が無いと、IP を総当たりして元に戻せるため）
+async function hashIp(env, day, ip) {
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(env.ANTHROPIC_API_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`ask:${day}:${ip}`));
+  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// IP の上限を先に見る。断った分が全体の数を減らさないようにするため
+async function overLimit(env, ip, waitUntil) {
   const day = new Date().toISOString().slice(0, 10);
-  const ks = [`ha:all:${day}`, `ha:ip:${day}:${ip || 'unknown'}`], caps = [LIMIT_ALL, LIMIT_PER_IP];
-  const counts = await Promise.all(ks.map(async (k) => parseInt(await env.ASSESS_LIMIT.get(k), 10) || 0));
-  if (counts.some((n, i) => n >= caps[i])) return true;
-  await Promise.all(ks.map((k, i) => env.ASSESS_LIMIT.put(k, String(counts[i] + 1), { expirationTtl: 172800 })));
-  return false;
+  const up = (who, cap) => env.INQUIRIES.prepare(COUNT_UP).bind(day, who, cap).first('n');
+  if (await up(await hashIp(env, day, ip || 'unknown'), LIMIT_PER_IP) === null) return true;
+  const all = await up('all', LIMIT_ALL);
+  if (all === 1) {
+    const sweep = env.INQUIRIES.prepare('DELETE FROM ask_counts WHERE day < ?1').bind(day).run().catch((e) => console.error('ask sweep', String(e)));
+    if (waitUntil) waitUntil(sweep); else await sweep;
+  }
+  return all === null;
 }
 
 export async function onRequestOptions({ request }) {
@@ -308,8 +322,14 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   const req = buildRequest(body || {}, k, open);
   if (req.error) return json({ ok: false, reason: req.error }, 400);
-  if (!env.ANTHROPIC_API_KEY) return json({ ok: false, reason: 'not_configured' }, 503);
-  if (await overLimit(env, request.headers.get('CF-Connecting-IP'))) return json({ ok: false, reason: 'rate_limited' }, 429);
+  if (!env.ANTHROPIC_API_KEY || !env.ASSESS_LIMIT) return json({ ok: false, reason: 'not_configured' }, 503);
+  // 数えられない時は AI を呼ばない（窓は、お問い合わせへの案内を出す）
+  let over;
+  try { over = await overLimit(env, request.headers.get('CF-Connecting-IP'), waitUntil); } catch (e) {
+    console.error('ask limit', String(e));
+    return json({ ok: false, reason: 'limit_unavailable' }, 503);
+  }
+  if (over) return json({ ok: false, reason: 'rate_limited' }, 429);
 
   let resp;
   try {

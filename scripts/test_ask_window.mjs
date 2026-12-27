@@ -91,3 +91,11 @@ test('1日の上限に当たったら、その旨とお問い合わせへのボ�
     assert.equal(w.dialog().querySelector('.aq-form button').disabled, false);
   }
 });
+
+test('回数を数えられない時も、お問い合わせへのボタンを出す', async () => {
+  const w = page({ url: COPILOT, reply: { ok: false, status: 503, reason: 'limit_unavailable' } });
+  w.openByLaunch();
+  await w.ask('質問');
+  assert.match(w.log().findLast((c) => c.className === 'aq-b ai').textContent, /お問い合わせのページから/);
+  assert.ok(w.log().at(-1).innerHTML.includes('href="/contact">お問い合わせへ</a>'));
+});
