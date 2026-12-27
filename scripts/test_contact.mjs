@@ -48,11 +48,11 @@ function memKV(init = {}) {
 
 const SALES_VERDICT = { body: { content: [{ type: 'tool_use', input: { sales: true, reason: '広告の売り込み' } }] } };
 
-function post(env) {
+function post(env, form = FORM) {
   const request = new Request('https://techworker.co.jp/contact', {
     method: 'POST',
     headers: { Origin: 'https://techworker.co.jp', 'Content-Type': 'application/json' },
-    body: JSON.stringify(FORM),
+    body: JSON.stringify(form),
   });
   return onRequestPost({ request, env: { INQUIRIES: memDB(), SLACK_WEBHOOK_URL: 'https://hooks.slack.test/x', ASSESS_LIMIT: memKV(), ...env } });
 }
@@ -95,6 +95,21 @@ test('営業と判定したら Slack に送らず「流さず（営業）」を�
   assert.equal(savedSlack(calls), '流さず（営業）');
 });
 
+// 保存できなかった時に社内へ送った知らせの全文（何通に分かれていてもつなぐ）
+const alertText = (calls) => calls.filter((c) => c.body?.text?.startsWith('🚨')).flatMap((c) => c.body.blocks.map((b) => b.text.text)).join('');
+
+test('保存できなかった知らせは、長い相談内容でも途中を省かず、募集の希望枠と診断の結果も載せる', async () => {
+  const calls = strictFetch();
+  const long = longRows(700).join('\n');
+  assert.equal((await post({ INQUIRIES: memDB(3) }, { ...FORM, message: long, diag_score: 40, diag_band: '初期', diag_answers: '回答A' })).status, 500);
+  assert.ok(alertText(calls).includes(long));
+  assert.match(alertText(calls), /初期（40\/100）[\s\S]*回答A/);
+  for (const c of calls) assert.ok(c.body.blocks.length <= 50 && c.body.blocks.every((b) => (b.text?.text.length ?? 0) <= 3000));
+  const calls2 = strictFetch();
+  await post({ INQUIRIES: undefined }, { name: '応募 太郎', email: 'a@example.com', slot: 'fde', message: 'メモです', inquiry_type: 'kenshu_recruit' });
+  assert.match(alertText(calls2), /希望の枠：定着支援・FDE[\s\S]*メモです/);
+});
+
 test('置き場への書き込みが続けて落ちたら、Slack に届いていても失敗を返し、中身ごと社内へ知らせる', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {} });
   const db = memDB(3);
@@ -103,21 +118,21 @@ test('置き場への書き込みが続けて落ちたら、Slack に届いて�
   assert.equal(db.tries, 3);
   assert.deepEqual(await res.json(), { error: 'Failed to save' });   // 中の事情（エラーの文）は外へ出さない
   assert.ok(!calls.some((c) => c.url === 'd1'));
-  const alert = calls.at(-1).body.text;
+  const alert = alertText(calls);
   for (const t of ['保存できませんでした', 'Network connection lost', FORM.name, FORM.company, FORM.email, FORM.message]) assert.ok(alert.includes(t), t);
 });
 
 test('営業と判定した送信でも、置き場に書けなければ社内へ知らせる', async () => {
   const calls = fakeFetch({ 'https://api.anthropic.com': SALES_VERDICT, 'https://hooks.slack.test': {} });
   assert.equal((await post({ ANTHROPIC_API_KEY: 'a', INQUIRIES: memDB(3) })).status, 500);
-  assert.match(calls.at(-1).body.text, /保存できませんでした/);
+  assert.match(alertText(calls), /保存できませんでした[\s\S]*広告の売り込み/);
 });
 
 test('置き場の binding が無ければ、資料のメールを送る前に止め、社内へ知らせる', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {} });
   assert.equal((await post({ INQUIRIES: undefined, RESEND_API_KEY: 'r' })).status, 500);
   assert.equal(calls.length, 1);
-  assert.match(calls[0].body.text, /binding が無い/);
+  assert.match(alertText(calls), /binding が無い/);
 });
 
 test('置き場への書き込みが1回だけ落ちたら、書き直して受け付け、行は1つだけ残る', async () => {

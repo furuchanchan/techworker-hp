@@ -722,12 +722,16 @@ function slackSections(text) {
   return shown.map((t) => ({ type: 'section', text: { type: 'mrkdwn', text: t } }));
 }
 
-// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
-async function saveInquiry(db, data, salesReason, slackStatus) {
-  let msg = ((data.diag_score != null)
+// 残す相談内容。診断から来た人は点数と回答を、営業と判定した送信は理由を頭に付ける
+function inquiryText(data, salesReason) {
+  const msg = ((data.diag_score != null)
     ? `【📊AI活用度診断 ${data.diag_band || ''}（${data.diag_score}/${data.diag_max || 100}）】\n${data.diag_answers || ''}\n${data.message || ''}`
     : (data.message || '')).trim();
-  if (salesReason) msg = `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}`;
+  return salesReason ? `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}` : msg;
+}
+
+// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
+async function saveInquiry(db, data, salesReason, slackStatus) {
   const first = firstTouch(data);
   const now = new Date().toISOString();
   const row = {
@@ -741,7 +745,7 @@ async function saveInquiry(db, data, salesReason, slackStatus) {
     '部署': data.department,
     '役職': data.position,
     '問い合わせ種別': data.inquiry_type ? INQUIRY_MAP[data.inquiry_type] || '無料相談' : '',
-    '相談内容': msg,
+    '相談内容': inquiryText(data, salesReason),
     'ステータス': salesReason ? SALES_STATUS : '未対応',
     'Slack通知': slackStatus,
     'ソース': data.source,
@@ -764,7 +768,8 @@ async function saveInquiry(db, data, salesReason, slackStatus) {
 }
 
 // 置き場に残せなかった問い合わせを黙って落とさない：社内（Slack）へ中身ごと知らせ、送った人には失敗を返す
-async function saveFailed(data, err, env, headers) {
+// 長い相談内容は途中を省かず、1通に12個（約1万字）ずつ分けて送る。10通（約10万字）を超えた分だけは、省いたと書く
+async function saveFailed(data, err, env, headers, salesReason) {
   console.error('Inquiry save failed:', err?.message || err);
   const text = [
     '🚨 HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人には失敗と出ています。下の中身を見て、こちらから連絡してください。',
@@ -772,11 +777,16 @@ async function saveFailed(data, err, env, headers) {
     `種別: ${INQUIRY_MAP[data.inquiry_type] || data.inquiry_type || '-'}／ソース: ${data.source || 'HP本体'}`,
     `${data.company || '-'}／${data.department || '-'}／${data.position || '-'}／${data.name || '-'}`,
     `${data.email || '-'}／${data.phone || '-'}`,
-    String(data.message || '-').slice(0, 3000),
+    inquiryText(data, salesReason) || '-',
   ].join('\n');
+  const parts = splitText(text, 3000);
+  if (parts.length > 120) parts.splice(119, Infinity, '（長すぎるので、ここから後ろを省きました）');
   try {
-    const res = await fetch(env.SLACK_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text }) });
-    if (!res.ok) throw new Error(`Slack ${res.status}`);
+    for (let i = 0; i < parts.length; i += 12) {
+      const blocks = parts.slice(i, i + 12).map((t) => ({ type: 'section', text: { type: 'plain_text', text: t } }));
+      const res = await fetch(env.SLACK_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: '🚨 HP の問い合わせを保存できませんでした', blocks }) });
+      if (!res.ok) throw new Error(`Slack ${res.status}`);
+    }
   } catch (e) {
     console.error('Save failure alert failed:', e?.message || e);
   }
@@ -943,13 +953,13 @@ export async function onRequestPost({ request, env }) {
     });
   }
 
+  if (data.inquiry_type === RECRUIT_TYPE) data.message = `希望の枠：${RECRUIT_SLOTS[data.slot]}\n${recruitMemo}`;
+
   // 置き場が無ければ、資料のメールを送る前に止める
   if (!env.INQUIRIES) return saveFailed(data, new Error('INQUIRIES（D1）の binding が無い'), env, { ...CORS, 'Content-Type': 'application/json' });
 
   if (data.intent_referrer)       data.intent_referrer       = normalizeReferrer(String(data.intent_referrer));
   if (data.intent_first_referrer) data.intent_first_referrer = normalizeReferrer(String(data.intent_first_referrer));
-
-  if (data.inquiry_type === RECRUIT_TYPE) data.message = `希望の枠：${RECRUIT_SLOTS[data.slot]}\n${recruitMemo}`;
 
   // 早見表は Slack・置き場 より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
@@ -997,7 +1007,7 @@ export async function onRequestPost({ request, env }) {
   try {
     await saveInquiry(env.INQUIRIES, data, salesReason, slackStatus);
   } catch (err) {
-    return saveFailed(data, err, env, { ...CORS, 'Content-Type': 'application/json' });
+    return saveFailed(data, err, env, { ...CORS, 'Content-Type': 'application/json' }, salesReason);
   }
   console.log('Slack result:', slackStatus);
 
