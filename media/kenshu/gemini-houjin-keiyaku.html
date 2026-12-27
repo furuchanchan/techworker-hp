@@ -98,7 +98,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <ul>
 <li><strong>Google Workspaceを使っている、またはこれから入れる：</strong>Workspaceのプランです。Geminiは料金に含まれ、Business Starterは1人月800円、Standardは月1,600円です（年間プラン・税別）。</li>
 <li><strong>Microsoft 365など、Workspace以外の業務アプリにつないで使う：</strong>Gemini Enterpriseです。Businessエディションは1席月21ドルからです。StandardとPlusの金額は公式ページに掲載がなく、営業窓口で見積もります。</li>
-<li><strong>自社のシステムや製品に組み込む：</strong>APIです。使ったトークンの分だけ払います。Gemini 4 Argonの単価は2026年12月1日に上がります。</li>
+<li><strong>自社のシステムや製品に組み込む：</strong>APIです。使ったトークンの分だけ払います。Gemini 4 Argonは2026年12月15日に終了し、呼び出しはGemini Carbonの単価になりました。</li>
 </ul>
 <figure class="fig-inline"><a href="figs/gemini-houjin-keiyaku-1.png" target="_blank" rel="noopener"><img src="figs/gemini-houjin-keiyaku-1.png" alt="Geminiの法人契約を2つの質問で選ぶ図。自社のシステムや製品に組み込むならAPI。会社のメールと文書がGoogle WorkspaceにあるならWorkspaceのプラン。どちらでもなければGemini Enterprise。" width="1200" height="802" loading="lazy" decoding="async"></a></figure>
 <p>WorkspaceとGemini Enterpriseでは、入力したデータはモデルの学習に使われません。APIは無料枠と有料枠で扱いが分かれます。この記事ではGoogleの公式ページを2026年11月11日に確認し、料金表、プランごとの違い、選び方、申込みの手順、稟議で聞かれることをまとめます。</p>
@@ -120,7 +120,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
     <tr><td>Google Workspace<br>Enterprise</td><td>問い合わせ（公式ページに金額の掲載なし）</td><td>営業窓口に問い合わせ。ユーザー数の上限・下限なし</td><td>300人を超える会社、DLPやデータの保存地域の指定が要る会社</td></tr>
     <tr><td>Gemini Enterprise<br>Business</td><td>1席月21ドルから</td><td>Webから申込み。30日間の無料試用あり。ITのセットアップは不要</td><td>Workspace以外の業務アプリにつないで使う小規模な会社・チーム</td></tr>
     <tr><td>Gemini Enterprise<br>Standard／Plus</td><td>営業窓口で見積もり（公式ページに金額の掲載なし）</td><td>Google Cloudコンソールか営業経由。1ユーザーから。月単位か年間のサブスクリプション</td><td>統制とコンプライアンスの要件が強い組織</td></tr>
-    <tr><td>API<br>（Gemini API／Agent Platform）</td><td>モデル別のトークン単価<br>例：Gemini 4 Argonは100万トークン当たり入力2ドル、出力10ドル（11月30日まで）</td><td>Google AI StudioかGoogle Cloudで契約。席の契約とは別請求</td><td>社内システムや自社製品に組み込む組織</td></tr>
+    <tr><td>API<br>（Gemini API／Agent Platform）</td><td>モデル別のトークン単価<br>例：Gemini Carbonは100万トークン当たり入力4ドル、出力20ドル</td><td>Google AI StudioかGoogle Cloudで契約。席の契約とは別請求</td><td>社内システムや自社製品に組み込む組織</td></tr>
   </table>
 </div>
 <p class="fig-cap">出典：Google Workspace 料金ページ、Google Cloud「Gemini Enterprise」各ページ、Gemini APIとAgent Platformの料金ページ（2026年11月11日確認）。Workspaceの額は税別で、日本から開いたときの表示です。</p>
@@ -179,12 +179,13 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p>Gemini APIの料金ページには、Free・Paid・Enterpriseの3つの段階が載っています。EnterpriseはGemini Enterprise Agent Platformで提供される段階です。Googleの公式FAQはAgent Platformを「Vertex AIの進化版」と説明しています。以前のVertex AIの料金ページを開くと、いまは「Agent Platformの料金」に移ります。</p>
 <p>主なモデルの標準の単価は次のとおりです。単位は米ドルで、100万トークン当たりです。</p>
 <ul>
-<li>Gemini 4 Argonは2026年11月30日まで入力2ドル、出力10ドルです。12月1日からは入力4ドル、出力20ドルになります。</li>
+<li>Gemini Carbonは入力4ドル、出力20ドル、Gemini Neonは入力3ドル、出力15ドル、Gemini Heliumは入力1.50ドル、出力7.50ドルです（2026年12月28日確認）。</li>
+<li>Gemini 4 Argonは2026年12月15日に終了しました。既存のプロジェクトから呼び出すと、Gemini Carbonに切り替わり、Carbonの単価がかかります。</li>
 <li>Gemini 3.8 Flashは2026年12月31日まで入力0.75ドル、出力3.75ドルです。2027年1月1日からは入力1.50ドル、出力7.50ドルになります。</li>
 </ul>
-<p>この単価はGemini APIの有料枠と、Agent Platformのグローバルエンドポイントで同じでした。Agent Platformでグローバル以外のエンドポイントを使うと、Gemini 4 Argonは入力2.20ドル、出力11ドルです（11月30日まで）。Gemini APIの有料枠では、Batch APIを使うと費用が50%下がります。</p>
-<p>法人で気をつけるのはデータの扱いです。Gemini APIの無料枠では入力した内容がGoogleの製品の改善に使われます。有料枠では使われません。社内のデータを扱う検証は、有料枠かAgent Platformで行います。Gemini 4 Argonは無料枠では使えません。</p>
-<p>Gemini 4 ArgonをAPIで試すときの地域と利用条件は<a href="gemini-4-argon-business-trial.html">Gemini 4 Argonの法人試用</a>で確認できます。</p>
+<p>この単価はGemini APIの有料枠と、Agent Platformのグローバルエンドポイントで同じでした。Agent Platformでグローバル以外のエンドポイントを使うときの単価は、モデルごとに料金ページで確かめます。Gemini APIの有料枠では、Batch APIを使うと費用が50%下がります。</p>
+<p>法人で気をつけるのはデータの扱いです。Gemini APIの無料枠では入力した内容がGoogleの製品の改善に使われます。有料枠では使われません。社内のデータを扱う検証は、有料枠かAgent Platformで行います。Gemini CarbonとNeonは無料枠では使えません。</p>
+<p>10月に出たGemini 4 Argonの利用条件の記録は<a href="gemini-4-argon-business-trial.html">Gemini 4 Argonの法人試用</a>に残しています。</p>
 
 <h2 id="choose">どの会社・人数ならどの契約を選びますか？</h2>
 <p class="answer">すでにGoogle Workspaceを使っている会社は、いまのプランを確かめるところから始めます。Business Standard以上なら、新しい契約をしなくてもGeminiを使えます。</p>
@@ -236,7 +237,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <li><strong>個人のGoogleアカウントで業務に使ってしまう。</strong>個人向けのGeminiはアカウントの設定によっては、やり取りがGoogleの製品やモデルの改善に使われることがあります。業務では会社のアカウントで使います。</li>
 <li><strong>WorkspaceのEnterpriseとGemini Enterpriseを取り違える。</strong>前者はWorkspaceの最上位のプラン、後者はGoogle Cloudの別製品です。見積もりの依頼先も契約も別です。</li>
 <li><strong>APIの無料枠で社内のデータを試してしまう。</strong>無料枠の入力は製品の改善に使われます。社内のデータは有料枠で扱います。</li>
-<li><strong>12月の単価の改定を入れずに、APIの予算を組む。</strong>Gemini 4 Argonは12月1日から入力も出力も2倍になります。11月の実測値をそのまま年額にすると、予算が足りなくなります。</li>
+<li><strong>単価の改定を入れずに、APIの予算を組む。</strong>Gemini 4 Argonは12月に単価が2倍になり、その後終了しました。Gemini 3.8 Flashも2027年1月1日から2倍になります。過去の実測値をそのまま年額にすると、予算が足りなくなります。</li>
 <li><strong>割引後の額で稟議を書いてしまう。</strong>新規契約の割引は期間限定です。通常の料金で年額を出し、割引は差額として別に書きます。</li>
 </ul>
 
