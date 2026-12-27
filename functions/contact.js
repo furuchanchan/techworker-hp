@@ -1,7 +1,7 @@
 import { recordStop } from './_ai_stop.js';
 
-
-const DATABASE_ID  = 'e6ed3221-1c4f-460d-a15a-b9d18aa677c7';
+// 問い合わせの置き場は D1「techworker-inquiries」（binding INQUIRIES、表の形は scripts/inquiries_schema.sql）。
+// 社内の読み書きは ~/scripts/hp_inquiries.py。2026-12-27 に Notion「HP問い合わせ管理」から移した
 
 // 自サイトのオリジンのみ許可（スパム・他サイトからの不正POST対策）
 const ALLOWED_ORIGINS = new Set([
@@ -97,7 +97,7 @@ const isFreeMail = (email) => FREE_MAIL_DOMAINS.has(String(email).split('@').pop
 // 早見表は、入れたアドレスに PDF のリンクをメールで送る（2026-12-09）。画面で PDF を渡すと、よその会社のアドレスを打っても受け取れて、
 // どの会社の人かが確かめられないため。鍵（RESEND_API_KEY）と差出人のアドレスは、メディアのメール配信（functions/api/newsletter.js と
 // founder-os の scripts/newsletter/config.json）と同じ物を使う。Resend が送れなかったとき（送信の枠を超えた 429 を含む）だけ、
-// 返事に pdf を付けて画面で PDF を渡し、送れなかったことを相談内容の1行（Notion と Slack）に残す。受け取れない人を出さないため
+// 返事に pdf を付けて画面で PDF を渡し、送れなかったことを相談内容の1行（置き場と Slack）に残す。受け取れない人を出さないため
 // 早見表の種類ごとの PDF・相談の入口・件名・本文の言葉。PDF は kenshu-site の public/dl/ に置き、検索に出さない（Worker が .pdf に noindex を付ける）
 const HAYAMIHYO = {
   copilot_hayamihyo: {
@@ -173,7 +173,7 @@ function hayamihyoMail(data) {
 // それまでは受け口が送らず、届いてから人が 12/2 版をメールで送っていた。営業と判定した送信には送らない。
 // 送る PDF は sokumitsu-site の public/dl/94645831a0/ にあり（検索に出さない。Worker が PDF に X-Robots-Tag: noindex を付ける）、正本の差し替えには sokumitsu-site の src/docs_follow.sh が同じ URL のまま追従する。
 // 枚数は差し替えのたびに変わるので、メールの本文には書かない（2026-12-11 から。それまでは「41枚」などと書いていた）。
-// 送れなかったときは、相談内容の1行（Notion と Slack）に残し、今まで通り人が送る
+// 送れなかったときは、相談内容の1行（置き場と Slack）に残し、今まで通り人が送る
 const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
 const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
 const HINBAN_TEL = '090-9258-5636';
@@ -461,9 +461,9 @@ const INQUIRY_MAP = {
   horidashi_download: 'ホリダシAIの資料ダウンロード',
   sokumitsu_demo: '卸・商社の見積の実演',
   sokumitsu_report: '卸・商社のAI活用レポート',
-  // ヒンバンAI のトップの資料の申込（12/2 版のサービス概要資料）。12/3 まではレポートの種別で送っていて、Notion・Slack に「卸・商社のAI活用レポート」と出ていた
+  // ヒンバンAI のトップの資料の申込（12/2 版のサービス概要資料）。12/3 まではレポートの種別で送っていて、置き場・Slack に「卸・商社のAI活用レポート」と出ていた
   hinban_deck: 'ヒンバンAI サービス概要資料',
-  // お試しの窓の直後の受け口（必須は6項目）。Notion の種別と Slack の件名の【】で、どのフォームから来たかが分かるようにする
+  // お試しの窓の直後の受け口（必須は6項目）。種別と Slack の件名の【】で、どのフォームから来たかが分かるようにする
   hinban_try_deck: 'ヒンバンAI お試し直後の資料',
   sokumitsu_partner: 'パートナーの個別説明会',
   sokumitsu_webinar: '卸・商社の見積AIのウェビナー',
@@ -481,8 +481,7 @@ const INQUIRY_MAP = {
   setsubi_consult: 'セツビAI 個別相談・診断',
 };
 
-// フォームの任意の問い「当社を知ったきっかけ」の選択肢（Notion の「知ったきっかけ」の select と同じ名前）。
-// 選択肢に無い値は捨てる（Notion に勝手な選択肢を増やさない）
+// フォームの任意の問い「当社を知ったきっかけ」の選択肢。選択肢に無い値は捨てる
 const HEARD_FROM = new Set([
   'LinkedIn',
   'X（旧Twitter）',
@@ -535,7 +534,7 @@ function computeIntent(data) {
 // 本物の相談を取りこぼす損のほうが、営業が1通混ざる損より大きいため。
 const SALES_MODEL = 'claude-haiku-5-5';
 const SALES_STATUS = '営業（自動判定）';
-// Notion の「Slack通知」の値。朝の1通は「届かず」の数を出す
+// 「Slack通知」の列の値
 const SLACK_SENT = '届いた';
 const SLACK_FAILED = '届かず';
 const SLACK_SKIPPED = '流さず（営業）';
@@ -638,7 +637,7 @@ function normalizeReferrer(ref) {
   return ref;
 }
 
-// 流入元とUTMから、どこから来たかを分ける（Notionの「流入チャネル」とSlackの行動シグナルに出す）
+// 流入元とUTMから、どこから来たかを分ける（「流入チャネル」の列と Slack の行動シグナルに出す）
 const AI_HOST     = /(^|\.)(chatgpt\.com|openai\.com|perplexity\.ai|claude\.ai|gemini\.google\.com|copilot\.microsoft\.com|copilot\.com|notebooklm\.google\.com|felo\.ai|genspark\.ai)$/;
 const SEARCH_HOST = /^(www\.)?(google\.[a-z.]+|bing\.com|duckduckgo\.com|ecosia\.org|baidu\.com)$|^(search\.)?yahoo\.co\.jp$|^search\.yahoo\.com$|^search\.naver\.com$/;
 const SNS_HOST    = /(^|\.)(t\.co|x\.com|twitter\.com|facebook\.com|fb\.com|instagram\.com|linkedin\.com|lnkd\.in|youtube\.com|threads\.net)$/;
@@ -694,7 +693,7 @@ function currentUtm(data) {
   return utm;
 }
 
-// Notion の「UTM」と Slack に出す1行（例 utm_source=faxdm / utm_medium=offline / utm_campaign=202612 / utm_content=fax_a1_kairan｜初回の訪問 google|cpc|x）。
+// 「UTM」の列と Slack に出す1行（例 utm_source=faxdm / utm_medium=offline / utm_campaign=202612 / utm_content=fax_a1_kairan｜初回の訪問 google|cpc|x）。
 // 今回の UTM が無ければ、今まで通り初回の訪問の UTM（source|medium|campaign）だけを出す
 function utmLine(data) {
   const utm = currentUtm(data);
@@ -712,60 +711,89 @@ function visitSummary(data) {
   return `${data.intent_visits || '1'}回目の訪問${first}｜今回の流入元 ${data.intent_referrer || '-'}（${classifyChannel(data)}）｜${data.intent_pages || '-'}`;
 }
 
-// 長い本文の分け方（2026-12-25）。Notion の rich_text は1つ2,000字まで、Slack の section は1つ3,000字までで、超えるとどちらも丸ごと断る。
-// max に入る文はそのまま1つで返し、超える文だけを行の切れ目で分ける（1行が900字を超える時だけ、行の途中で分ける）。Notion に残すのは50個（約4万5千字）まで
+// 長い本文の分け方（2026-12-25）。Slack の section は1つ3,000字までで、超えると丸ごと断る。
+// max に入る文はそのまま1つで返し、超える文だけを行の切れ目で分ける（1行が900字を超える時だけ、行の途中で分ける）
 const splitText = (s, max) => (s.length <= max ? [s] : s.match(/[\s\S]{1,900}(?:\n|$)|[\s\S]{1,900}/gu));
 
 // Slack の section。1通は50個までなので、とても長い文は途中を省く。最後の1つ（メールの結果の行がある）は残す
 function slackSections(text) {
   const parts = splitText(text, 3000);
-  const shown = parts.length <= 12 ? parts : [...parts.slice(0, 10), '（長いので途中を省きました。全文は Notion の相談内容にあります）', parts.at(-1)];
+  const shown = parts.length <= 12 ? parts : [...parts.slice(0, 10), '（長いので途中を省きました。全文は問い合わせの置き場の相談内容にあります）', parts.at(-1)];
   return shown.map((t) => ({ type: 'section', text: { type: 'mrkdwn', text: t } }));
 }
 
-async function saveToNotion(data, apiKey, salesReason, slackStatus) {
-  let msg = ((data.diag_score != null)
+const MAX_TEXT = 100000;
+
+// 残す相談内容。診断から来た人は点数と回答を、営業と判定した送信は理由を頭に付ける
+function inquiryText(data, salesReason) {
+  const msg = ((data.diag_score != null)
     ? `【📊AI活用度診断 ${data.diag_band || ''}（${data.diag_score}/${data.diag_max || 100}）】\n${data.diag_answers || ''}\n${data.message || ''}`
     : (data.message || '')).trim();
-  if (salesReason) msg = `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}`;
-  const properties = {
-    'お名前':     { title:     [{ text: { content: data.name    || '' } }] },
-    '会社名':     { rich_text: [{ text: { content: data.company || '' } }] },
-    '相談内容':   { rich_text: splitText(msg, 1900).slice(0, 50).map((content) => ({ text: { content } })) },
-    'ステータス': { select:    { name: salesReason ? SALES_STATUS : '未対応' } },
-    'Slack通知':  { select:    { name: slackStatus } },
-  };
-  if (data.email)        properties['メール']         = { email:        data.email };
-  if (data.phone)        properties['電話番号']       = { phone_number: data.phone };
-  if (data.department)   properties['部署']           = { rich_text: [{ text: { content: data.department } }] };
-  if (data.position)     properties['役職']           = { rich_text: [{ text: { content: data.position } }] };
-  if (data.inquiry_type) properties['問い合わせ種別'] = { select:       { name: INQUIRY_MAP[data.inquiry_type] || '無料相談' } };
-  if (data.source)       properties['ソース']         = { select:       { name: data.source } };
-  if (data.heard_from)   properties['知ったきっかけ'] = { select:       { name: data.heard_from } };
-  const first = firstTouch(data);
-  const text = (v) => ({ rich_text: [{ text: { content: String(v).slice(0, 1900) } }] });
-  properties['流入チャネル'] = { select: { name: classifyChannel(first) } };
-  if (first.intent_referrer)     properties['流入元']      = text(first.intent_referrer);
-  if (first.intent_landing)      properties['ランディング'] = text(first.title ? `${first.intent_landing}｜${first.title}` : first.intent_landing);
-  const utm = utmLine(data);
-  if (utm)                       properties['UTM']         = text(utm);
-  if (data.intent_landing)       properties['今回の訪問']   = text(visitSummary(data));
+  return salesReason ? `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}` : msg;
+}
 
-  const res = await fetch('https://api.notion.com/v1/pages', {
-    method: 'POST',
-    headers: {
-      Authorization:    `Bearer ${apiKey}`,
-      'Content-Type':   'application/json',
-      'Notion-Version': '2022-06-28',
-    },
-    body: JSON.stringify({ parent: { database_id: DATABASE_ID }, properties }),
-  });
-  const body = await res.text();
-  if (!res.ok) {
-    console.error('Notion API error:', res.status, body);
-    throw new Error(`Notion ${res.status}: ${body}`);
+// 置き場に残す1行
+function inquiryRow(data, salesReason, slackStatus) {
+  const first = firstTouch(data);
+  const now = new Date().toISOString();
+  return {
+    'id': crypto.randomUUID(),
+    '問い合わせ日': now,
+    '更新日': now,
+    'お名前': data.name,
+    '会社名': data.company,
+    'メール': data.email,
+    '電話番号': data.phone,
+    '部署': data.department,
+    '役職': data.position,
+    '問い合わせ種別': data.inquiry_type ? INQUIRY_MAP[data.inquiry_type] || '無料相談' : '',
+    '相談内容': inquiryText(data, salesReason),
+    'ステータス': salesReason ? SALES_STATUS : '未対応',
+    'Slack通知': slackStatus,
+    'ソース': data.source,
+    '流入チャネル': classifyChannel(first),
+    '流入元': first.intent_referrer,
+    'ランディング': first.intent_landing && first.title ? `${first.intent_landing}｜${first.title}` : first.intent_landing,
+    'UTM': utmLine(data),
+    '今回の訪問': data.intent_landing ? visitSummary(data) : '',
+    '知ったきっかけ': data.heard_from,
+  };
+}
+
+// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
+async function saveInquiry(db, row) {
+  const cols = Object.keys(row);
+  const stmt = db.prepare(`INSERT INTO inquiries (${cols.map((c) => `"${c}"`).join(',')}) VALUES (${cols.map(() => '?').join(',')}) ON CONFLICT("id") DO NOTHING`)
+    .bind(...Object.values(row).map((v) => String(v ?? '')));
+  for (let i = 0; ; i++) {
+    try { return await stmt.run(); } catch (err) {
+      if (i === 2) throw err;
+      await new Promise((r) => setTimeout(r, 200 * 2 ** i));
+    }
   }
-  return true;
+}
+
+// 置き場に残せなかった問い合わせを黙って落とさない：残すはずだった行の全部の列を社内（Slack）へ知らせ、送った人には失敗を返す。
+// 長い相談内容も省かず、1通に12個（約1万字）ずつ分けて送る。2件が重なっても分かるよう、どの通にも id と通し番号を付ける
+async function saveFailed(row, err, env, headers) {
+  console.error('Inquiry save failed:', err?.message || err);
+  const parts = splitText([
+    'HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人の画面には失敗と出ていて、画面での資料の受け渡しもできていません（相談内容に「画面で渡した」とあっても渡っていません）。下の中身を見て、こちらから連絡してください。',
+    `理由: ${err?.message || err}`,
+    ...Object.entries(row).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+  ].join('\n'), 3000);
+  const total = Math.ceil(parts.length / 12);
+  try {
+    for (let n = 0; n < total; n++) {
+      const text = `🚨 HP の問い合わせを保存できませんでした（${n + 1}/${total}、${row.id}）`;
+      const blocks = [text, ...parts.slice(n * 12, n * 12 + 12)].map((t) => ({ type: 'section', text: { type: 'plain_text', text: t } }));
+      const res = await fetch(env.SLACK_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, blocks }) });
+      if (!res.ok) throw new Error(`Slack ${res.status}`);
+    }
+  } catch (e) {
+    console.error('Save failure alert failed:', e?.message || e);
+  }
+  return new Response(JSON.stringify({ error: 'Failed to save' }), { status: 500, headers });
 }
 
 async function sendSlackNotification(data, webhookUrl) {
@@ -780,7 +808,7 @@ async function sendSlackNotification(data, webhookUrl) {
     ...(utmLine(data) ? [`UTM: ${utmLine(data)}`] : []),
     ...(data.intent_landing ? [`今回: ${visitSummary(data)}`] : []),
   ].join('\n');
-  // FAX DM（utm_source=faxdm）の資料請求は、件名の【】で一目で分かるようにする（Notion の種別は hinban_deck のまま。FAX DM かは UTM の列で見る）
+  // FAX DM（utm_source=faxdm）の資料請求は、件名の【】で一目で分かるようにする（種別の列は hinban_deck のまま。FAX DM かは UTM の列で見る）
   const typeTag = data.inquiry_type === RECRUIT_TYPE ? '【採用の応募】' : SITE_FORM_TYPES.has(data.inquiry_type) ? `【${type}${isFaxDmDeck(data) ? '｜FAX DM 資料請求' : ''}】` : '';
   const who = data.name || (data.company ? `${data.company}（名前なし）` : '(名前なし)');
   const headerText = `${intent.emoji ? intent.emoji + ' ' + intent.label + '｜' : ''}${typeTag}問い合わせ: ${who}`;
@@ -928,18 +956,21 @@ export async function onRequestPost({ request, env }) {
     });
   }
 
-  if (!env.NOTION_API_KEY) {
-    return new Response(JSON.stringify({ error: 'NOTION_API_KEY not configured' }), {
-      status: 500, headers: { ...CORS, 'Content-Type': 'application/json' },
+  if (data.inquiry_type === RECRUIT_TYPE) data.message = `希望の枠：${RECRUIT_SLOTS[data.slot]}\n${recruitMemo}`;
+
+  // 人が書く長さを大きく超えた相談内容は受け付けない（黙って途中で切らず、送った人に失敗を返す）
+  if (inquiryText(data).length > MAX_TEXT) {
+    return new Response(JSON.stringify({ error: 'Message too long', fields: ['message'] }), {
+      status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
     });
   }
+  // 置き場が無ければ、資料のメールを送る前に止める
+  if (!env.INQUIRIES) return saveFailed(inquiryRow(data, null, ''), new Error('INQUIRIES（D1）の binding が無い'), env, { ...CORS, 'Content-Type': 'application/json' });
 
   if (data.intent_referrer)       data.intent_referrer       = normalizeReferrer(String(data.intent_referrer));
   if (data.intent_first_referrer) data.intent_first_referrer = normalizeReferrer(String(data.intent_first_referrer));
 
-  if (data.inquiry_type === RECRUIT_TYPE) data.message = `希望の枠：${RECRUIT_SLOTS[data.slot]}\n${recruitMemo}`;
-
-  // 早見表は Slack・Notion より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
+  // 早見表は Slack・置き場 より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
   let mail = null;
   if (HAYAMIHYO[data.inquiry_type]) {
     mail = await sendMailGuarded(hayamihyoMail(data), env, ip);
@@ -947,30 +978,30 @@ export async function onRequestPost({ request, env }) {
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
 
-  // 営業・売り込みと判定した送信は Slack に流さず、Notion に「営業（自動判定）」で残す。
+  // 営業・売り込みと判定した送信は Slack に流さず、ステータス「営業（自動判定）」で残す。
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
-  // 拾い直しは朝の1通に出る件数から Notion を見る）
+  // 拾い直しは ~/scripts/hp_inquiries.py list で見る）
   // 募集の応募は営業の判定にかけない（応募者が自分の経歴や会社を書くのは売り込みではない）
   const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
-  // ヒンバンAI のサービス概要資料とセツビAI の導入ガイドは、営業でない申込にだけ、Slack・Notion より先にメールで送る（送れたかを相談内容の1行に足す）
+  // ヒンバンAI のサービス概要資料とセツビAI の導入ガイドは、営業でない申込にだけ、Slack・置き場 より先にメールで送る（送れたかを相談内容の1行に足す）
   if (Object.hasOwn(DECK_MAILS, data.inquiry_type) && !salesReason) {
     mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip);
     const line = mail.ok ? `資料のメール：送った（${mail.id}）` : mail.limited ? `資料のメール：送らず（${mail.detail}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
 
-  // HP 本体の資料請求も、営業でない申込にだけ、Slack・Notion より先にメールで送る。どの資料かと送れたかを相談内容に足す
+  // HP 本体の資料請求も、営業でない申込にだけ、Slack・置き場 より先にメールで送る。どの資料かと送れたかを相談内容に足す
   if (isHpDocument(data) && !salesReason) {
     mail = await sendMailGuarded(documentMail(data), env, ip);
     const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で資料を渡した`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
 
-  // Slack に届かなくても受付は Notion に残し、送った人には受付の画面を出す。
-  // 届かなかったことは Notion の「Slack通知」に「届かず」で残し、朝の1通の件数で気づく
+  // Slack に届かなくても受付は置き場に残し、送った人には受付の画面を出す。
+  // 届かなかったことは「Slack通知」の列に「届かず」で残す
   let slackStatus = SLACK_SKIPPED;
   if (!salesReason) {
     slackStatus = SLACK_SENT;
@@ -982,13 +1013,11 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  const row = inquiryRow(data, salesReason, slackStatus);
   try {
-    await saveToNotion(data, env.NOTION_API_KEY, salesReason, slackStatus);
+    await saveInquiry(env.INQUIRIES, row);
   } catch (err) {
-    console.error('Notion save failed:', err.message);
-    return new Response(JSON.stringify({ error: 'Failed to save', detail: String(err.message) }), {
-      status: 500, headers: { ...CORS, 'Content-Type': 'application/json' },
-    });
+    return saveFailed(row, err, env, { ...CORS, 'Content-Type': 'application/json' });
   }
   console.log('Slack result:', slackStatus);
 
