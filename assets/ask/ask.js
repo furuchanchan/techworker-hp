@@ -27,7 +27,7 @@
 
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = HOME + '/assets/ask/ask.css?v=20261227a';
+    css.href = HOME + '/assets/ask/ask.css?v=20261227b';
     document.head.appendChild(css);
 
     // 記事・事例・お知らせ・資料の1ページ（一覧のページは除く）では、そのページのことを聞けるようにする
@@ -253,12 +253,27 @@
       inl.className = 'aq-inl';
       inl.appendChild(deck(q, r));
       log.appendChild(inl);
+      if (window.twCopilotTrial) trial(window.twCopilotTrial('ask'));
       if (r.next && r.next.length) {
         var nx = document.createElement('div');
         nx.className = 'aq-next';
         nx.innerHTML = r.next.map(function (n) { return '<button type="button" data-q="' + esc(n) + '">' + esc(n) + '</button>'; }).join('');
         log.appendChild(nx);
       }
+    }
+
+    // 答えの下の無料トライアルの案内。Copilot の記事だけ（media/cv-dock.js が twCopilotTrial を置いたページ）。次の質問をしたら消し、いつも1つにする
+    function trial(url) {
+      var d = document.createElement('div');
+      d.className = 'aq-trial';
+      d.setAttribute('data-cta-placement', 'ask');
+      d.innerHTML = '<p>続きは7日間無料で。質問のほか、業務に合わせた講座も頼めます</p><a class="aq-btn" href="' + esc(url) + '" target="_blank" rel="noopener" data-cta-offer="copilot_trial">無料で試す</a>';
+      log.appendChild(d);
+      new IntersectionObserver(function (es, io) {
+        if (!es.some(function (e) { return e.isIntersecting; })) return;
+        io.disconnect();
+        track('ask_trial_view', { page: path, cta_placement: 'ask', cta_offer: 'copilot_trial' });
+      }, { threshold: 0.5 }).observe(d);
     }
 
     // 担当者へ：聞いたことをお問い合わせの相談欄に入れて、お問い合わせへ進む
@@ -275,7 +290,7 @@
       busy = true;
       input.value = '';
       sendBtn.disabled = true;
-      Array.prototype.forEach.call(log.querySelectorAll('.aq-next'), function (n) { n.remove(); });
+      Array.prototype.forEach.call(log.querySelectorAll('.aq-next,.aq-trial'), function (n) { n.remove(); });
       bubble('me', q);
       turns.push({ role: 'user', text: q });
       var wait = bubble('ai wait', 'サイトの記載を確かめています');
