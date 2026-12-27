@@ -20,7 +20,7 @@ const SITES = {
 // 1問の費用は、このサイトで約$0.19（書き置きが効けば約$0.01）。Haiku は約$0.01
 const MODEL = 'claude-sonnet-5-6';
 const MAX_TOKENS = 3000; // 考える分も含む
-const LIMIT_PER_IP = 30, LIMIT_ALL = 1500; // 1日あたり（UTC）
+const LIMIT_PER_IP = 20, LIMIT_ALL = 75; // 1日あたり（UTC）。1問が約$0.19 なので、75問で約$14
 const MAX_Q = 200, MAX_TURNS = 6;
 const KNOWLEDGE_TTL = 10 * 60 * 1000;
 const LOG_TTL = 90 * 86400; // 質問の記録を残す日数

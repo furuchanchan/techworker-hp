@@ -38,7 +38,7 @@ function page({ url, conf, reply = ANSWER }) {
   vm.runInNewContext(SRC, {
     window, document, location: at, URL, sessionStorage: { getItem: () => null }, scrollY: 0, innerHeight: 900, innerWidth: 1440,
     matchMedia: () => ({ matches: true }), addEventListener() {}, setInterval() {}, setTimeout() {}, requestAnimationFrame() {},
-    fetch: async (to) => { asked.push(to); return { status: reply.ok ? 200 : 502, json: async () => ({ ...reply }) }; },
+    fetch: async (to) => { asked.push(to); return { status: reply.ok ? 200 : reply.status || 502, json: async () => ({ ...reply }) }; },
   });
   const launch = body.children.find((c) => c.className === 'aq-launch');
   const dialog = () => body.children.find((c) => c.tag === 'dialog');
@@ -79,4 +79,15 @@ test('記事の途中のボタンから開け、どこから開いたかを数�
   w.document.fire('click', { target: b });
   assert.equal(w.dialog().open, true);
   assert.equal(w.events.find(([n]) => n === 'ask_open')[1].cta_placement, 'article_mid');
+});
+
+test('1日の上限に当たったら、その旨とお問い合わせへのボタンを出し、続けて入力できる', async () => {
+  for (const [conf, to] of [[undefined, '/contact'], [{ name: 'ヒンバンAI', contact: '/#contact' }, '/#contact']]) {
+    const w = page({ url: COPILOT, conf, reply: { ok: false, status: 429, reason: 'rate_limited' } });
+    w.openByLaunch();
+    await w.ask('質問');
+    assert.match(w.log().findLast((c) => c.className === 'aq-b ai').textContent, /上限に達しました.*お問い合わせのページから/);
+    assert.ok(w.log().at(-1).innerHTML.includes(`href="${to}">お問い合わせへ</a>`));
+    assert.equal(w.dialog().querySelector('.aq-form button').disabled, false);
+  }
 });
