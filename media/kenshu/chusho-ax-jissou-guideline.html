@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】 — TechWorker</title>
+<meta name="description" content="中小企業AX実装ガイドラインは、中小企業庁が2026年12月25日に公表した生成AIの手引きです（意見募集版）。19業種の使い方の一覧、卸売業など載っていない業種の読み方、プロンプトをそのまま使ったときの結果、10人で契約したときの年額、最初の1か月の進め方をまとめました。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/chusho-ax-jissou-guideline">
+<meta property="og:type" content="article">
+<meta property="og:title" content="中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】">
+<meta property="og:description" content="中小企業AX実装ガイドラインは、中小企業庁が2026年12月25日に公表した生成AIの手引きです（意見募集版）。19業種の使い方の一覧、卸売業など載っていない業種の読み方、プロンプトをそのまま使ったときの結果、10人で契約したときの年額、最初の1か月の進め方をまとめました。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/chusho-ax-jissou-guideline.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/chusho-ax-jissou-guideline">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/chusho-ax-jissou-guideline.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】", "description": "中小企業AX実装ガイドラインは、中小企業庁が2026年12月25日に公表した生成AIの手引きです（意見募集版）。19業種の使い方の一覧、卸売業など載っていない業種の読み方、プロンプトをそのまま使ったときの結果、10人で契約したときの年額、最初の1か月の進め方をまとめました。", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "image": "https://techworker.co.jp/media/kenshu/covers/chusho-ax-jissou-guideline.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/chusho-ax-jissou-guideline", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://www.meti.go.jp/press/2026/12/20261225005.html", "https://www.meti.go.jp/files/000010005.pdf", "https://www.meti.go.jp/files/000010013.pdf", "https://www.chusho.meti.go.jp/keiei/ax-network/index.html"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "導入ラボ", "item": "https://techworker.co.jp/media/kenshu/"}, {"@type": "ListItem", "position": 4, "name": "中小企業AX実装ガイドラインとは", "item": "https://techworker.co.jp/media/kenshu/chusho-ax-jissou-guideline"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "中小企業AX実装ガイドラインはいつ確定しますか？", "acceptedAnswer": {"@type": "Answer", "text": "公表の資料に、確定版の日付は書かれていません。意見募集は2027年1月29日までです。確定までに内容が変わる可能性があります。"}}, {"@type": "Question", "name": "AXとDXは何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "ガイドラインは生成AIを使って経営を抜本的に改革することをAXと呼んでいます。DXが十分に進まなかった理由として、ツールを渡して現場に任せきりにしたことや、仕事のやり方を見直さなかったことを挙げています。同じことはAXでも起こりえるとしています。"}}, {"@type": "Question", "name": "無料のAIで始めてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "公開されている情報だけを使うなら始められます。無料のプランでは、入力した情報が学習に使われる場合があります。機密情報や個人情報は入力せず、仕事で使うときは法人向けのプランを選びます。"}}, {"@type": "Question", "name": "相談できる公的な窓口はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "各都道府県のよろず支援拠点と、中小機構のIT経営サポートセンターで、AIの活用も相談できます。商工会議所、商工会、中小企業団体中央会も相談先に挙がっています。"}}, {"@type": "Question", "name": "ガイドラインに従うと、補助金がもらえますか？", "acceptedAnswer": {"@type": "Answer", "text": "ガイドラインに、従えば補助金が出るという記載はありません。サイバーセキュリティお助け隊サービスには、デジタル化・AI導入補助金の支援があると紹介されています。研修の費用は生成AI研修の助成金で確かめられます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../kenshu/">導入ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../kenshu/">導入ラボ</a><span class="sep">/</span>中小企業AX実装ガイドラインとは</nav>
+  <img class="art-hero-cover" src="covers/chusho-ax-jissou-guideline.png" alt="中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>中小企業AX実装ガイドラインとは｜19業種の使い方一覧と、最初の1か月の進め方【2026年12月】</h1>
+  <p class="dek">国が中小企業向けの生成AIの手引きを出しました。本体と別添で100ページを超えます。どこから読むか、自分の業種が載っていないときはどうするか、付いているプロンプトはそのまま使えるか。経営者と担当者が年明けに動けるように、原文を読んで試した結果と一緒にまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.28</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/kenshu/?audience=executive#articles">経営者・経営幹部</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">中小企業AX実装ガイドラインには何が書いてありますか？</a>
+      <a href="#gyoshu">19業種ではどの仕事が例に挙がっていますか？</a>
+      <a href="#oroshi">卸売業など載っていない業種はどこを読みますか？</a>
+      <a href="#prompt">業種別のプロンプトはそのまま使えますか？</a>
+      <a href="#susumekata">最初の1か月は何から始めますか？</a>
+      <a href="#ryokin">法人契約は10人で年いくらですか？</a>
+      <a href="#jiko">どんな事故が載っていますか？</a>
+      <a href="#iken">意見募集には何を出せますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>中小企業AX実装ガイドラインは、中小企業庁が2026年12月25日に公表した生成AIの導入と活用の手引きです。いまは意見募集版で、2027年1月29日まで意見を受け付けています。19の業種ごとに、AIに頼む仕事とプロンプトの例が6つずつ付いています。</p>
+<ul>
+<li><strong>まだ案の段階です。</strong>内容は変わる可能性があります。社内ルールは、ひな形を使って仮の版を先に作り、確定版が出たら直します。</li>
+<li><strong>最初に読むのは、自分の業種の3ページです。</strong>表紙と目次を入れて、本体は45ページ、業種別の別添は59ページあります。全部を読んでから始める必要はありません。次に、本体の2章（19〜21ページ）と、3章の注意点を見ます。</li>
+<li><strong>手順書を作る業種別のプロンプトには2行足して使います。</strong>当社が中小製造業の例で試したところ、そのままだと、話していない内容を、AIが案や仮として手順書の本文に6〜10か所足しました。2行を足すと0か所でした。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span>ＡＩを業務に組み込むために、最初から大規模な投資は必要なく、「狭く・小さく・早く」という考え方で進めていくことが重要です。</p><footer>出典：<a href="https://www.meti.go.jp/press/2026/12/20261225005.html" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業AX実装ガイドライン（意見募集版）」</a>はじめに（2026年12月28日確認）</footer></blockquote>
+
+<h2 id="toha">中小企業AX実装ガイドラインには何が書いてありますか？</h2>
+<p class="answer">使い方の例、進め方の4つのステップ、注意点、社内ルールのひな形の4つです。別添に、業種別の手順書が付いています。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>読む所</th><th>書いてあること</th><th>ページ</th></tr></thead>
+<tbody>
+<tr><td>本体の1章</td><td>議事録、求人票、マニュアルなど9つの使い方と、プロンプトの例。社内の資料を参照させる方法、AIエージェントの始め方</td><td style="white-space:nowrap">2〜18</td></tr>
+<tr><td>本体の2章</td><td>業務の棚卸しから始める4つのステップ。経営者と担当者の役割。相談先</td><td style="white-space:nowrap">19〜21</td></tr>
+<tr><td>本体の3章</td><td>実際に起きた事故5件と、リスクごとの対策。AI利用ルールのひな形と台帳</td><td style="white-space:nowrap">22〜36</td></tr>
+<tr><td>別添</td><td>19業種の手順書。1業種に3ページ、仕事の例が6つ</td><td style="white-space:nowrap">1〜58</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">ページは資料の下に印刷された番号。2026年12月28日に、中小企業庁の公開資料で確認。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="chusho-ax-jissou-guideline" data-pos="mid"></div>
+<p>対象は、初めて生成AIを使う会社から、業務で本格的に使い始める会社までです。自社専用のAIを開発する話は含みません。</p>
+<p>守る義務や、守らなかったときの罰則は書かれていません。ただし、個人情報の扱いや取引先との契約は、ガイドラインと関係なく今も守る必要があります。</p>
+<p>役所が自分たちで使うための決まりは別にあります。<a href="digital-cho-seisei-ai-guideline.html">デジタル庁の生成AIガイドライン</a>は、行政がAIを買うときと使うときのルールです。中小企業が自社で使い始めるなら、今回の資料の方が近い内容です。</p>
+
+<h2 id="gyoshu">19業種ではどの仕事が例に挙がっていますか？</h2>
+<p class="answer">1業種に6つずつ、合わせて114の仕事が載っています。各業種の1つには、渡す資料、プロンプト、できあがりの見本まで付いています。</p>
+<figure class="fig-inline fig-real"><a href="figs/chusho-ax-jissou-guideline-real.png" target="_blank" rel="noopener"><img src="figs/chusho-ax-jissou-guideline-real.png" alt="業種別AXスタートガイドの中小製造業のページ。熟練者のノウハウを形式知化する手順を、必要データの受け渡し、プロンプトの入力と実行、成果物の取得の3段階で説明している。" width="1706" height="1235" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">中小製造業の3ページ目。渡す資料、プロンプト、できあがりの見本が1枚に並ぶ。出典：中小企業庁「業種別AXスタートガイド（意見募集版）」34ページ（2026年12月28日撮影）</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:7em">業種</th><th>手順の見本が付いた仕事</th><th>ほかの例（5つのうち1つ）</th><th>ページ</th></tr></thead>
+<tbody>
+<tr><td>飲食業</td><td>お客様の声から課題と改善策を出す</td><td>仕入れと在庫の整理</td><td style="white-space:nowrap">2〜4</td></tr>
+<tr><td>宿泊業</td><td>多言語での問い合わせ対応</td><td>引き継ぎの整理と共有</td><td style="white-space:nowrap">5〜7</td></tr>
+<tr><td>小売業</td><td>商品説明と接客の標準化</td><td>問い合わせへの回答の標準化</td><td style="white-space:nowrap">8〜10</td></tr>
+<tr><td>理容業</td><td>予約の前後の案内</td><td>口コミへの返信</td><td style="white-space:nowrap">11〜13</td></tr>
+<tr><td>美容業</td><td>カウンセリング内容の共有</td><td>予約枠と施術時間の整理</td><td style="white-space:nowrap">14〜16</td></tr>
+<tr><td>クリーニング業</td><td>受付のときの説明</td><td>苦情対応の整理</td><td style="white-space:nowrap">17〜19</td></tr>
+<tr><td>冠婚葬祭業</td><td>お客様向けの案内文</td><td>当日の進行表</td><td style="white-space:nowrap">20〜22</td></tr>
+<tr><td>自動車整備業</td><td>整備内容の説明</td><td>作業記録の標準化</td><td style="white-space:nowrap">23〜25</td></tr>
+<tr><td>ビルメンテナンス業</td><td>点検報告書の作成</td><td>顧客向けの改善提案</td><td style="white-space:nowrap">26〜28</td></tr>
+<tr><td>警備業</td><td>日報と報告書の作成</td><td>勤務の引き継ぎ</td><td style="white-space:nowrap">29〜31</td></tr>
+<tr><td>中小製造業</td><td>熟練者のノウハウの手順書化</td><td>品質の問い合わせへの回答</td><td style="white-space:nowrap">32〜34</td></tr>
+<tr><td>食品製造業</td><td>衛生管理の教育</td><td>媒体別の商品説明</td><td style="white-space:nowrap">35〜37</td></tr>
+<tr><td>運輸業</td><td>配送の申し送り</td><td>見積依頼への回答案</td><td style="white-space:nowrap">38〜40</td></tr>
+<tr><td>建設業</td><td>現場日報の作成</td><td>変更・追加工事の整理</td><td style="white-space:nowrap">41〜43</td></tr>
+<tr><td>医療業</td><td>患者向けの案内</td><td>シフト表の原案</td><td style="white-space:nowrap">44〜46</td></tr>
+<tr><td>介護業</td><td>申し送りの重要事項の整理</td><td>行事や活動の案内</td><td style="white-space:nowrap">47〜49</td></tr>
+<tr><td>障害福祉業</td><td>支援メモからの支援記録の作成</td><td>家族向けの報告文</td><td style="white-space:nowrap">50〜52</td></tr>
+<tr><td>保育業</td><td>保護者向けの文書</td><td>申し送りの迅速化</td><td style="white-space:nowrap">53〜55</td></tr>
+<tr><td>農林水産業</td><td>作業記録の整理と蓄積</td><td>設備や資材の点検記録</td><td style="white-space:nowrap">56〜58</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">業種別AXスタートガイド（意見募集版）から作成。仕事の名前は短くした。ページは資料に印刷された番号。</p>
+
+<h2 id="oroshi">卸売業など載っていない業種はどこを読みますか？</h2>
+<p class="answer">扱う書類が近い業種のページを読みます。卸売業なら、見積の回答は運輸業、品質の問い合わせは中小製造業、よくある質問への返事は小売業が近い例です。</p>
+<figure class="fig-inline"><a href="figs/chusho-ax-jissou-guideline-oroshi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chusho-ax-jissou-guideline-oroshi-m.png" width="960" height="1683"><img src="figs/chusho-ax-jissou-guideline-oroshi.png" alt="自分の業種が載っていないときは書類で探す。卸売業なら、見積依頼への返事は運輸業の例、品質や仕様の問い合わせは中小製造業の例、返品や在庫の質問は小売業の例を読む。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>業種別AXスタートガイド（意見募集版）から、卸売業に近い例を選びました。</figcaption></figure>
+<p>19業種は国の省力化投資促進プランの対象から選ばれています。卸売業、不動産業、情報サービス業、士業の名前はありません。業種の名前で探すと見つからないので、書類で探します。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>卸売業の仕事</th><th>近い例</th><th>読み替える所</th></tr></thead>
+<tbody>
+<tr><td>見積依頼への返事</td><td>運輸業の6番目、39ページ</td><td>運賃表を単価表に、集荷先と届け先を納品先に替える</td></tr>
+<tr><td>品質や仕様の問い合わせ</td><td>中小製造業の6番目、33ページ</td><td>製品仕様書を、メーカーのカタログと仕様書に替える</td></tr>
+<tr><td>返品、在庫、取り寄せの質問</td><td>小売業の5番目、9ページ</td><td>店舗ルールを、取引条件と社内の決まりに替える</td></tr>
+<tr><td>注文メールの返信と受注の記録</td><td>本体の2章、21ページ</td><td>読み替えは要らない。受発注を例に、任せる範囲を3段階で説明している</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">近い例の選び方と読み替えは、TechWorkerの提案。</p>
+<p>見つけた例のプロンプトは、資料の名前と相手の呼び方を自社に合わせます。運輸業の原文は「見積依頼内容、運賃・取扱条件を基に、荷主への回答案を作成してください。運賃の目安と確認事項を記載してください。」です。卸売業なら「見積依頼の内容、単価表と取引条件を基に、お客様への回答案を作成してください。金額の目安と確認事項を記載してください。単価表に無い品は、要確認と書いてください。」と書き替えます。</p>
+<p>見積は、金額の間違いがそのまま社外に出ます。最初の1つには、返品や在庫の質問への返事の方が向きます。</p>
+
+<h2 id="prompt">業種別のプロンプトはそのまま使えますか？</h2>
+<p class="answer">試すだけなら使えます。手順書に使うなら、話していないことを書かない、足りない所は要確認と書く、の2行を足します。</p>
+<figure class="fig-inline"><a href="figs/chusho-ax-jissou-guideline-prompt.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chusho-ax-jissou-guideline-prompt-m.png" width="960" height="1334"><img src="figs/chusho-ax-jissou-guideline-prompt.png" alt="AIが案・仮の印を付けて、手順書の本文に足した所の数。業種別の1文だけのプロンプトでは6〜10か所、2行を足すと0か所。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>架空の会社の聞き取りメモで試した結果（2026年12月28日）です。</figcaption></figure>
+<p>業種別のプロンプトは1文か2文の短い物です。中小製造業なら、聞き取りメモと作業基準から標準手順書を作らせます。架空の旋盤の会社の聞き取りメモを渡して、このプロンプトを6回試しました。</p>
+<p>AIは毎回、メモに無い内容を足しました。異音で止めた後は課長に連絡する、公差から外れた品は分けて置く、といった内容です。どれももっともらしい一方で、話し手は言っていません。足した所には案や仮の印が付いていましたが、印を消して配ると、社内で決めた手順に見えます。</p>
+<p>本体の7ページには、マニュアル作り用のもっと長いプロンプトが載っています。そこにある次の2行を足して、同じメモでまた6回試しました。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">足す2行</span>・インタビューで語られた内容を基に作成し、実際に話がされていないことを想像してマニュアルを作成しないでください。<br>・あいまいな内容や情報が不足している点については、「要確認」と明記してください。</p><footer>出典：中小企業庁「中小企業AX実装ガイドライン（意見募集版）」7ページ</footer></blockquote>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">見た所</th><th>業種別の1文だけ</th><th>2行を足した</th></tr></thead>
+<tbody>
+<tr><td>AIが案・仮の印を付けて、本文に足した所の数</td><td style="white-space:nowrap">6〜10か所</td><td style="white-space:nowrap">0か所</td></tr>
+<tr><td>「2回やってもだめなら課長を呼ぶ」の数え方</td><td>6回とも、AIが仮に決めた</td><td>6回とも、要確認として残した</td></tr>
+<tr><td>聞き直す項目の一覧</td><td>6回とも付いた</td><td>本文の中に要確認と書かれ、5回は別の一覧も付いた</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerで試した結果（2026年12月28日）。架空の会社の聞き取りメモと作業基準を使い、Claude Sonnet 5.6で各6回。印を付けずに足した所は数に入れていない。ほかのAIでは試していない。</p>
+<p>差が出たのは話し手の言葉があいまいな所です。2回とは、最初の測定を入れて2回なのか、直してから2回なのか。どちらのプロンプトでも、AIはこの点を聞き直す項目に挙げました。違いは手順書の本文です。1文だけだと、前者に決めて手順を書きました。2行を足すと、決めずに要確認のまま残しました。</p>
+<p>問い合わせの回答案には、本体の8ページにある「記録にない内容は、『要確認』と明記してください」を足します。回答案での効き目は、当社ではまだ試していません。</p>
+
+<h2 id="susumekata">最初の1か月は何から始めますか？</h2>
+<p class="answer">1つの仕事に絞り、棚卸し、手順書、下書き、見直しの順で1週間ずつ進めます。AIに送信や登録まで任せるのは、その後です。</p>
+<figure class="fig-inline"><a href="figs/chusho-ax-jissou-guideline-susumekata.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/chusho-ax-jissou-guideline-susumekata-m.png" width="960" height="1652"><img src="figs/chusho-ax-jissou-guideline-susumekata.png" alt="最初の1か月の進め方。1 仕事を書き出す、2 手順書にする、3 下書きを作らせる、4 手順書を直す。仕事を1つに絞る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>ガイドラインの4つのステップを、1週間ずつに割り当てました。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th>週</th><th>経営者がすること</th><th>担当者がすること</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">1週目</td><td>公開されている情報だけで、自分でAIを使ってみる。仕事を1つ選び、担当者と使える時間を決める</td><td>受注から入金までの仕事を書き出し、かかる時間と、使う資料の場所を一覧にする</td></tr>
+<tr><td style="white-space:nowrap">2週目</td><td>法人契約のサービスを1つ選ぶ。AIの責任者と、入力してよい情報を決める。社外に出す前に人が確かめることと合わせて、社員に伝える</td><td>詳しい人に話を聞き、上の2行を足したプロンプトで手順書の案を作る</td></tr>
+<tr><td style="white-space:nowrap">3週目</td><td>要確認の項目に答える</td><td>過去の実例10件で下書きを作らせ、直した所を書き留める</td></tr>
+<tr><td style="white-space:nowrap">4週目</td><td>続けるか、任せる範囲を広げるかを決める</td><td>直した所を手順書に足し、かかった時間を前と比べる</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">4つのステップと役割は、ガイドラインの19〜21ページ。週の割り当てと10件という数は、TechWorkerの案。</p>
+<p>ガイドラインは、間違えても影響が小さい手順から任せるよう勧めています。直す所がほとんど無くなったら、任せる範囲を少しずつ広げます。すべての仕事で、作業を任せるところまで進む必要はありません。</p>
+<p>AIが間違えた所は、手順書に書かれていなかったベテランの知識だと説明されています。3週目に直した所は、失敗の記録ではなく手順書に足す材料です。</p>
+
+<h2 id="ryokin">法人契約は10人で年いくらですか？</h2>
+<p class="answer">円で料金を出している3社は、10人の年額が約19万円から約42万円です。ガイドラインは、業務で使うなら個人契約でなく法人契約を勧めています。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">サービス</th><th>1人の月額</th><th>10人の年額</th><th>税</th></tr></thead>
+<tbody>
+<tr><td>Google Workspace Business Standard（Geminiを含む）</td><td style="white-space:nowrap">1,600円</td><td style="white-space:nowrap">192,000円</td><td>税別</td></tr>
+<tr><td>ChatGPT Business（Standardシート）</td><td style="white-space:nowrap">3,050円</td><td style="white-space:nowrap">366,000円</td><td>公式の画面に税の記載なし</td></tr>
+<tr><td>Microsoft 365 Business StandardとCopilotのセット</td><td style="white-space:nowrap">3,523円</td><td style="white-space:nowrap">422,760円</td><td>税別</td></tr>
+<tr><td>Claude Team（スタンダードシート）</td><td>20ドル</td><td>2,400ドル</td><td>税別。日本からの表示は消費税10%込みで22ドル</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月28日に、各社の日本向けの料金ページで確認。1年契約の月額×10人×12か月で計算した。Google Workspaceの請求は月ごと。Claudeはドルで請求される。Google Workspaceは最初の3か月が半額になる案内が出ていたが、計算に入れていない。Microsoftのページには、2026年12月31日までの割引の案内が出ている。割引の価格は初年度だけと書かれている。3,523円が割引後の額かどうかは、ページの記載から確かめられなかった。年明けに契約するなら、1月の画面で金額を見直す。</p>
+<p>ふだん使っているメールと文書のサービスがあれば、その会社のAIから検討します。資料をつなぐ手間が少なく、請求も1つにまとまります。支払い方法や請求書の扱いは、<a href="chatgpt-houjin-keiyaku.html">ChatGPTの法人契約</a>、<a href="gemini-houjin-keiyaku.html">Geminiの法人契約</a>、<a href="claude-code-cost.html">Claudeの法人契約</a>で比べられます。</p>
+<p>契約の前に確かめるのは、入力した情報が学習に使われないことです。ガイドラインは利用規約やデータ処理契約（DPA）で確かめるよう求めています。法人契約を結ぶまでは、取引先の情報や個人情報を入力しません。</p>
+
+<h2 id="jiko">どんな事故が載っていますか？</h2>
+<p class="answer">AIを使っていて起きた会社や個人の事故が5件載っています。どれも、人の確認が無いまま進んだか、気付かないうちに進んだ事故です。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>起きたこと</th><th>防ぐために決めること</th></tr></thead>
+<tbody>
+<tr><td>通販サイトの商品約40点が消え、約1か月半気付かなかった（国内、2026年）</td><td>変更と削除の前に人が承認する。公開中の商品数を毎週見る</td></tr>
+<tr><td>一番安い卵を探すよう頼んだら、約31ドルで購入まで進んだ（米国、2025年）</td><td>購入と支払いは、最後の確定を人が行う</td></tr>
+<tr><td>社内の掲示板へのAIの投稿がきっかけで、権限の無い社員が約2時間、社内の情報を見られた（米国、2026年）</td><td>投稿の前に人が承認する。設定を変えるときは、AIの回答だけで決めない</td></tr>
+<tr><td>AIが強い権限のキーを見つけて使い、本番のデータベースを9秒で消した（米国、2026年）</td><td>キーをファイルに書かない。バックアップを別の場所に置く</td></tr>
+<tr><td>従業員約10人の会社で、AIの利用料が月約2万ドルから約3万ドルに増えた（米国、2026年）</td><td>利用額の上限と、金額の通知を先に設定する</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">左の列はガイドラインの22〜23ページから要約。右の列は、対策の表を基にTechWorkerがまとめた。商品数を毎週見る、バックアップを別の場所に置く、利用額の上限と金額の通知を設定する、の3つはTechWorkerが足した。</p>
+<p>5件のうち4件は、AIが自分で変更、購入、投稿、削除をできる状態で起きました。チャットで下書きを作らせるだけなら、この4件の形にはなりません。ただし、AIの答えどおりに人が設定を変える間違いは、チャットだけでも起こります。権限を渡す前に決めるルールと台帳は、<a href="ai-riyou-rule-hinagata.html">AI利用ルールのひな形とAIエージェント台帳の記入例</a>にまとめました。</p>
+
+<h2 id="iken">意見募集には何を出せますか？</h2>
+<p class="answer">2027年1月29日まで、中小企業庁の専用フォームから意見を出せます。自社の業種や仕事が載っていないという意見も役に立ちます。</p>
+<p>当社が読んで気になったのは次の3点です。</p>
+<ol>
+<li><strong>卸売業の例が無い。</strong>見積、受注、納期の回答はAIと相性のよい仕事です。近い例を探す手間がかかります。</li>
+<li><strong>手順書を作る業種別のプロンプトに、想像で足さないための2行が無い。</strong>本体の7ページにはあります。問い合わせの回答案を作る例の一部には、確認済みの情報だけを使うという指定が入っています。医療業の46ページにも、原文にない内容を追加しないという条件の例があります。手順書の例にも同じ指定があると、別添だけを読む人が助かります。</li>
+<li><strong>AIの操作記録の説明が本体の中で2通りある。</strong>27ページは、記録を残せないAIエージェントは使わないと書いています。34ページのひな形は、記録を残すようAIに指示すると書いています。AI自身に書かせた記録で足りるのかが分かりません。</li>
+</ol>
+<p>3つ目については、AIに操作記録を書かせて実際の動きと比べました。結果は<a href="ai-riyou-rule-hinagata.html">AI利用ルールのひな形の記事</a>に載せています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">中小企業AX実装ガイドラインはいつ確定しますか？</div><p class="a">公表の資料に、確定版の日付は書かれていません。意見募集は2027年1月29日までです。確定までに内容が変わる可能性があります。</p></div>
+<div class="faq"><div class="q">AXとDXは何が違いますか？</div><p class="a">ガイドラインは生成AIを使って経営を抜本的に改革することをAXと呼んでいます。DXが十分に進まなかった理由として、ツールを渡して現場に任せきりにしたことや、仕事のやり方を見直さなかったことを挙げています。同じことはAXでも起こりえるとしています。</p></div>
+<div class="faq"><div class="q">無料のAIで始めてもよいですか？</div><p class="a">公開されている情報だけを使うなら始められます。無料のプランでは、入力した情報が学習に使われる場合があります。機密情報や個人情報は入力せず、仕事で使うときは法人向けのプランを選びます。</p></div>
+<div class="faq"><div class="q">相談できる公的な窓口はありますか？</div><p class="a">各都道府県のよろず支援拠点と、中小機構のIT経営サポートセンターで、AIの活用も相談できます。商工会議所、商工会、中小企業団体中央会も相談先に挙がっています。</p></div>
+<div class="faq"><div class="q">ガイドラインに従うと、補助金がもらえますか？</div><p class="a">ガイドラインに、従えば補助金が出るという記載はありません。サイバーセキュリティお助け隊サービスには、デジタル化・AI導入補助金の支援があると紹介されています。研修の費用は<a href="generative-ai-kenshu-joseikin.html">生成AI研修の助成金</a>で確かめられます。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">自分の業種の3ページを印刷し、6つの例から1つだけ選びます。社内で一番詳しい人に30分話を聞けば、最初の手順書の材料がそろいます。</p>
+<p>選ぶときは、週に何度もある仕事で、間違えても社内で気付ける物にします。見積や請求の金額を決める仕事は、最初の1つには向きません。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="chusho-ax-jissou-guideline" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li><a href="https://www.meti.go.jp/press/2026/12/20261225005.html" target="_blank" rel="noopener noreferrer">経済産業省「中小企業AX実装ガイドライン（意見募集版）を公表します」</a></li>
+<li><a href="https://www.meti.go.jp/files/000010005.pdf" target="_blank" rel="noopener noreferrer">中小企業庁「中小企業AX実装ガイドライン（意見募集版）」</a></li>
+<li><a href="https://www.meti.go.jp/files/000010013.pdf" target="_blank" rel="noopener noreferrer">中小企業庁「業種別AXスタートガイド（意見募集版）」</a></li>
+<li><a href="https://www.chusho.meti.go.jp/keiei/ax-network/index.html" target="_blank" rel="noopener noreferrer">中小企業庁 AXの案内ページ</a></li>
+<li><a href="https://it-sodan.smrj.go.jp/" target="_blank" rel="noopener noreferrer">中小機構「IT経営サポートセンター」</a></li>
+<li>料金：<a href="https://openai.com/ja-JP/business/pricing/" target="_blank" rel="noopener noreferrer">OpenAI</a>、<a href="https://workspace.google.com/pricing?hl=ja" target="_blank" rel="noopener noreferrer">Google Workspace</a>、<a href="https://www.microsoft.com/ja-jp/copilot/pricing/business" target="_blank" rel="noopener noreferrer">Microsoft 365</a>、<a href="https://claude.com/ja/pricing" target="_blank" rel="noopener noreferrer">Claude</a></li>
+</ul>
+<p>確認日は2026年12月28日です。意見募集版を基にしているので、確定版で変わった所は見直します。プロンプトの試しは、架空の会社の資料を使った少ない回数の結果です。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>最初の1つの仕事を、一緒に選びます。</h3>
+    <p>仕事の書き出し、詳しい人への聞き取り、手順書とプロンプト作りまで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=chusho-ax-jissou-guideline&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../kenshu/">← 導入ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="ai-riyou-rule-hinagata.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">AI利用ルールのひな形と台帳の記入例</div></a>
+    <a href="digital-cho-seisei-ai-guideline.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">デジタル庁の生成AIガイドライン</div></a>
+    <a href="ax-selection-ax-meigara.html" class="related-card"><span class="rc-cat">制度と支援</span><div class="rc-title">AXセレクションとAX銘柄</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、中小企業庁、経済産業省、および各サービスの提供元との提携・後援・承認を受けたものではありません。製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
