@@ -130,10 +130,10 @@ fbq('init','1264057945446029');fbq('track','PageView');
 </tbody>
 </table></div>
 <p class="fig-cap">Anthropicの公式の料金ページで確認（2026年12月28日）。年額は年払いの月額×人数×12か月。ビジネスプランという名前の契約は無く、会社で使うのはTeamかEnterpriseになる。</p>
-<p>使う人数と統制の要件で選びます。目安は次の3つです。</p>
+<p>使う人数と統制の要件で選びます。</p>
 <ul>
-<li><strong>2〜150人で使う：</strong>Teamプランです。標準席（Standard）は1人月20ドル、プレミアム席（Premium）は月100ドルです（年払い。月払いは25ドル・125ドル）。</li>
-<li><strong>20席以上で、監査ログやSCIMが要る：</strong>Enterpriseです。席料金の月20ドルに、利用量のAPI従量が加わります。オンライン購入は20席、営業経由は50席からです。人数別の年額は<a href="claude-enterprise-juryo-kakin.html">Claude Enterpriseの従量課金</a>で試算しています。</li>
+<li><strong>2〜150人で使う：</strong>Teamプランです。標準席とプレミアム席を混ぜて使えます。</li>
+<li><strong>20席以上で、監査ログやSCIMが要る：</strong>Enterpriseです。オンライン購入は20席、営業経由は50席からです。人数別の年額は<a href="claude-enterprise-juryo-kakin.html">Claude Enterpriseの従量課金</a>で試算しています。</li>
 <li><strong>夜間処理やCI/CDで自動で動かす：</strong>API従量です。使った分だけ払い、支出上限を置けます。</li>
 </ul>
 <p>支払いは、Teamがカード払いだけです。請求書払いは営業経由かAWS MarketplaceのEnterpriseで、日本円で払う経路と国内の販売会社は<a href="#route">経路の節</a>にまとめています。</p>
@@ -141,7 +141,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p>金額は年払い・税抜です。日本から公式の料金ページを開くと、消費税10%込みで表示されます。Team Standardは22ドル、Premiumは110ドルと出ます（2026年12月28日確認）。</p>
 <figure class="fig-inline fig-real"><a href="figs/claude-code-cost-page-1.jpg" target="_blank" rel="noopener"><img src="figs/claude-code-cost-page-1.jpg" alt="Claudeの公式の料金ページで、Team & Enterpriseのタブを開いた画面。TeamのStandardとPremium、Enterpriseの料金が並び、日本からの表示は消費税10%込み。" width="1600" height="1011" loading="lazy" decoding="async"></a></figure>
 <p class="fig-cap">出典：Anthropic「Claude 料金」の画面（2026年11月20日に撮影）</p>
-<p>ただし、Claude Codeの予算は月額料金だけでは見積もれません。利用量に応じた支払いに加え、変更内容を人が確認する時間も必要です。公式料金表で課金の仕組みを確認し、TechWorkerの利用記録と合わせて予算の組み方を見ていきます。</p>
+<p>ただし、Claude Codeの予算は月額料金だけでは見積もれません。利用量に応じた支払いに加え、変更内容を人が確認する時間も必要です。</p>
 <h2 id="source">公式料金表で、席の料金と従量課金を分ける</h2>
 <blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Seat price + usage at API rates<br>US$20/seat/month + tax, billed annually, 20 seat minimum. Usage cost scales with model and task.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>席の料金に、API料金に基づく使用料が加わります。席の料金は1人当たり月20米ドル（税別）で、年払い、最低20席です。使用料はモデルと作業によって変わります。</p><footer>出典：<a href="https://claude.com/pricing" target="_blank" rel="noopener noreferrer">Anthropic公式料金表・Enterprise</a>（2026年12月5日確認）</footer></blockquote>
 <p>引用はEnterpriseの料金欄です。月20米ドルだけで利用費の全額を賄えるという意味ではありません。Enterpriseのシート料金に、利用枠は含まれません。比較表には、利用量の見込みと超過時の支払いも記録します。</p>
