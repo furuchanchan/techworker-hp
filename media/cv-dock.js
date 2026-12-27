@@ -61,18 +61,15 @@
     note: "送信後、その場で開けます",
     cta: "無料で受け取る", mcta: "受け取る", href: "/library/?doc=copilotsheet", short: "追加分シートを受け取る", mt: "Copilot 稟議の追加分シート（無料）"
   };
-  // 2027年3月の公開講座（2026-12-24）。Copilot の記事の右下だけ、申込締切の日本時間 2027-01-15 いっぱいまで出す。過ぎたら COPILOT_SHEET に戻る。
-  // 中身は講座のページ（kenshu.techworker.co.jp/reskilling/、2026-12-24 に確認）に書いてあることだけ。助成金のことはここに書かない。
-  // 注記は2行まで。枠が画面の高さの半分を超えると、質問の窓のボタン（assets/ask/ask.js）が上によけず、枠の裏に隠れる。
-  // 低い画面（高さ840px以下）では tall の枠の絵を出さない
-  // 絵は同じページで使っている教材の1枚（/assets/materials/agent.jpg）の左右に余白を足した物
-  var RESKILLING_END = Date.parse("2027-01-16T00:00:00+09:00");
-  var RESKILLING = {
-    kind: "申込締切 2027年1月15日", img: "/media/cv/reskilling.jpg?v=20261224", offer: "reskilling_course", logos: ["/assets/copilot/microsoft/copilot.svg"],
-    title: "Copilot の業務エージェントを作る\n3月開講・全4回の公開講座",
+  // Copilot 学習の無料トライアル（2026-12-27）。Copilot の記事の右下と、質問の窓の答えの下（assets/ask/ask.js）から送る。
+  // 行き先を替えるのは、次の1行だけ
+  var COPILOT_TRIAL_URL = "https://kenshu.techworker.co.jp/learn/";
+  var COPILOT_TRIAL = {
+    kind: "無料トライアル", offer: "copilot_trial", logos: ["/assets/copilot/microsoft/copilot.svg"],
+    title: "Copilot の困りごとを、\nその場で聞けます",
     points: [],
-    tall: true, note: "オンライン・10時間40分・定員12名\n1名 280,000円（税別）・3名から開講",
-    cta: "講座の詳細を見る", mcta: "詳細を見る", href: "https://kenshu.techworker.co.jp/reskilling/", short: "3月の公開講座を見る", mt: "Copilot の業務エージェント公開講座"
+    note: "質問への答えと、業務に合わせた短い講座。\n7日間無料で、カードの登録は要りません",
+    cta: "無料で試す", mcta: "無料で試す", href: COPILOT_TRIAL_URL, short: "無料で試す", mt: "困りごとを、その場で聞けます"
   };
   var CONTRACT = {
     kind: "無料ダウンロード", img: "/media/cv/contract.jpg?v=20261123-band", offer: "pack_ai_contract", logos: ["/assets/logos/chatgpt.png", "/assets/logos/claude.svg", "/assets/logos/gemini-2025.png", "/assets/copilot/microsoft/copilot.svg"],
@@ -118,10 +115,8 @@
     security: function () { return TRAINING; },
     infra: function () { return TRAINING; },
     claude: function () { return Object.assign({}, CLAUDE_SHEET, { sub: DIAG }); },
-    // Copilot ラボ：一覧は追加分シート＋活用度診断。記事（/media/kenshu/ の copilot- など）も追加分シートを主にし、2つ目の入口は研修の相談（2026-12-02）。
-    // 11/23〜11/29、本体の着地の上位5本は Copilot ラボの記事で、研修の相談の枠は表示303・クリック0だった
-    // 2026-12-24 から講座の申込締切までは、記事だけ公開講座を主にする（12/2〜12/23 の追加分シートは表示1,100・クリック2）
-    copilot: function () { return Object.assign({}, !isHub && Date.now() < RESKILLING_END ? RESKILLING : COPILOT_SHEET, { sub: isHub ? DIAG : { label: "研修を相談する", href: TRAINING.href, offer: TRAINING.offer } }); },
+    // Copilot ラボ：一覧は追加分シート＋活用度診断。記事（/media/kenshu/ の copilot- など）は無料トライアル（2026-12-27）
+    copilot: function () { return isHub ? Object.assign({}, COPILOT_SHEET, { sub: DIAG }) : COPILOT_TRIAL; },
     gemini: function () { return Object.assign({}, CONTRACT, { sub: DIAG }); },
     // Token ラボ（/media/token/ と media 直下の token-* の記事）。記事は複数社のモデルの単価を比べるので、4社の料金比較表つきの稟議パック。
     // 11/23 まで Claude Code のセキュリティの手引きを出していて、11/11〜11/22 の表示 412回・開いた 0回だった
@@ -157,6 +152,17 @@
     u.searchParams.set("utm_content", (isHub ? "hub" : slug) + "-" + content);
     return u.origin === location.origin ? u.pathname + u.search + u.hash : u.toString();
   }
+  // 無料トライアルへのリンク。印は、置き場所と記事の名前（utm_content）で分ける
+  function trialUrl(placement) {
+    var u = new URL(COPILOT_TRIAL_URL);
+    u.searchParams.set("utm_source", "media");
+    u.searchParams.set("utm_medium", placement);
+    u.searchParams.set("utm_campaign", "copilot_trial");
+    u.searchParams.set("utm_content", placement + "-" + slug);
+    return u.toString();
+  }
+  // 質問の窓は、これがあるページ（Copilot の記事）でだけ、答えの下に無料トライアルの案内を出す
+  if (o === COPILOT_TRIAL) window.twCopilotTrial = trialUrl;
   function gaEvent(name, params) {
     if (typeof window.gtag !== "function") return;
     window.gtag("event", name, Object.assign({ dock_offer: o.offer, dock_media: media, article_path: path, transport_type: "beacon" }, params || {}));
@@ -213,7 +219,6 @@
     ".mid-cta.rich .mc-note{grid-column:2;font-size:12px;color:var(--slate,#5A6677);margin-top:-12px}" +
     "@media(max-width:720px){.mid-cta.rich{grid-template-columns:1fr;gap:14px}.mid-cta.rich .btn,.mid-cta.rich .mc-note{grid-column:1}.mid-cta.rich .mc-note{margin-top:-8px}}" +
     "@media(min-width:761px) and (max-height:760px){.twd-img{display:none}}" +
-    "@media(min-width:761px) and (max-height:840px){.twd-img.tall{display:none}}" +
     ".art-cta .art-chk{color:var(--ink,#11161D)}.art-cta .art-chk a{color:" + A + ";font-weight:700;text-underline-offset:3px}" +
     "@media(prefers-reduced-motion:reduce){.twd,.twd-b{transition:none}.twd-b,.twd-b::after{animation:none}.twd-b::after{display:none}}";
 
@@ -222,7 +227,7 @@
     box.setAttribute("aria-label", o.kind);
     box.setAttribute("data-cta-placement", "dock");
     var card = el("div", "twd-card");
-    var img = el("img", o.tall ? "twd-img tall" : "twd-img"); img.src = o.img; img.alt = o.title + "の見本"; img.width = 1200; img.height = 630; img.loading = "lazy";
+    if (o.img) { var img = el("img", "twd-img"); img.src = o.img; img.alt = o.title + "の見本"; img.width = 1200; img.height = 630; img.loading = "lazy"; card.appendChild(img); }
     // スマホの帯の小さな絵（52px）は、資料の画面だと読めないので、公式ロゴがある資料はロゴを並べる
     var th;
     if (o.logos) { th = el("span", "twd-th twd-thl n" + o.logos.length); o.logos.forEach(function (src) { var li = el("img"); li.src = src; li.alt = ""; th.appendChild(li); }); }
@@ -232,10 +237,10 @@
     inner.appendChild(el("div", "twd-t", o.title));
     // 右下は情報を絞る（見本・題・ボタン・一言だけ）。中身の具体例は記事中の申込みと受け取りフォームに出す
     var mt = el("div", "twd-mt"); mt.appendChild(el("small", "", o.kind)); mt.appendChild(document.createTextNode(o.mt));
-    var b = el("a", "twd-b"); b.href = withUtm(o.href, "primary"); b.setAttribute("data-cta-offer", o.offer);
+    var b = el("a", "twd-b"); b.href = o === COPILOT_TRIAL ? trialUrl("dock") : withUtm(o.href, "primary"); b.setAttribute("data-cta-offer", o.offer);
     b.appendChild(el("span", "twd-lg", o.cta + " →")); b.appendChild(el("span", "twd-sm", o.mcta));
     var x = el("button", "twd-x", "×"); x.type = "button"; x.setAttribute("aria-label", "小さくする");
-    card.appendChild(img); card.appendChild(th); card.appendChild(inner); card.appendChild(mt); card.appendChild(b);
+    card.appendChild(th); card.appendChild(inner); card.appendChild(mt); card.appendChild(b);
     inner.appendChild(b); var nt = el("div", "twd-n", o.note); if (!o.note) nt.style.display = "none"; inner.appendChild(nt);
     card.appendChild(x);
     var pill = el("button", "twd-pill"); pill.type = "button"; pill.setAttribute("aria-label", "申込みを開く");

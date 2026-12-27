@@ -4,7 +4,8 @@
    その場で資料のリンクを出す。計測: media_lead_view（枠が見えた）・media_calc_use（試算を触った）・media_lead_open（入力を開いた）・media_lead_start（入力を始めた）・generate_lead（送れた）。
    2026-11-20: 稟議パックの記事の途中（data-pos="mid"）は、入力の要らない安全度チェック（研修サイト /check/）への案内に替えた。
    11/11〜11/19 に入力の枠は213回見られて入力開始0、申込みに届いた1件は安全度チェックを通っていたため。資料の枠は記事の後ろに残す（途中の枠しか無い記事には本文の最後に足す）。
-   計測: media_check_view（案内が見えた）・media_check_click（押した）。 */
+   計測: media_check_view（案内が見えた）・media_check_click（押した）。
+   2026-12-27: Copilot の記事では、安全度チェックの代わりに質問の窓（assets/ask/ask.js）を開く案内を出す。計測: media_ask_view・media_ask_click。 */
 (function () {
   "use strict";
   if (window.__twLead) return;
@@ -122,6 +123,7 @@ img: "/library/figs/gyomuzu/accounting.png",
     ".tw-lead .tl-done a.tl-open{display:inline-block;margin:10px 0 6px;background:var(--electric-dark,#0047C2);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 20px}" +
     ".tw-lead .tl-err{grid-column:1/-1;color:#B42318;font-size:13px;margin:0}" +
     ".tw-lead a.tl-go{display:inline-block;margin:2px 0 12px;background:var(--electric,#005EFF);color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-radius:8px;padding:12px 20px}" +
+    ".tw-lead .tl-ask{word-break:auto-phrase}.tw-lead .tl-ask+.tl-row{margin:14px 0 12px}" +
     ".tw-lead .tl-calc{margin:14px 0 4px;padding:16px;border-radius:10px;background:#f4f5f7}" +
     ".tw-lead .tl-ch{font-size:15px;font-weight:700;color:var(--ink,#0D1117);margin:0 0 10px}" +
     ".tw-lead .tl-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}" +
@@ -249,19 +251,40 @@ img: "/library/figs/gyomuzu/accounting.png",
     var a = el("a", { class: "tl-go", href: u, "data-cta-offer": "training_check", "data-cta-placement": "article_mid" }, "安全度チェックを始める");
     a.addEventListener("click", function () { ev("media_check_click", { lead_pos: "mid", campaign: camp, transport_type: "beacon" }); });
     box.appendChild(a);
+    box.appendChild(packNote(packId));
+    onSeen(box, function () { ev("media_check_view", { lead_pos: "mid", campaign: camp }); });
+  }
+
+  function packNote(packId) {
     var fine = el("p", { class: "tl-fine" });
     fine.appendChild(document.createTextNode("料金比較表と稟議書の雛形は、"));
     fine.appendChild(el("a", { href: "#" + packId }, "この記事の後ろの枠"));
     fine.appendChild(document.createTextNode("で受け取れます。"));
-    box.appendChild(fine);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (x) {
-          if (x.isIntersecting) { ev("media_check_view", { lead_pos: "mid", campaign: camp }); io.disconnect(); }
-        });
-      }, { threshold: 0.5 });
-      io.observe(box);
-    }
+    return fine;
+  }
+
+  // 枠が半分見えたら1回だけ呼ぶ
+  function onSeen(box, fn) {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { fn(); io.disconnect(); } });
+    }, { threshold: 0.5 });
+    io.observe(box);
+  }
+
+  // Copilot の記事か。記事の頭の対象読者のリンクが指すラボで見る（ラボとの一致は scripts/check_media_audiences.py が確かめている）
+  function isCopilotArticle() { return !!document.querySelector('.article-audience a[href^="/media/copilot/"]'); }
+
+  // Copilot の記事の途中：質問の窓を開く案内。窓は data-ask-open を押されると開く
+  function renderAsk(box, camp, packId) {
+    var p = { cta_placement: "article_mid", cta_offer: "ask", lead_pos: "mid", campaign: camp };
+    box.appendChild(el("p", { class: "tl-title tl-ask" }, "この記事で分からない所を、そのまま聞けます"));
+    var row = el("div", { class: "tl-row" }), b = el("button", { type: "button", "data-ask-open": "article_mid" }, "質問する");
+    b.addEventListener("click", function () { ev("media_ask_click", p); });
+    row.appendChild(b);
+    box.appendChild(row);
+    box.appendChild(packNote(packId));
+    onSeen(box, function () { ev("media_ask_view", p); });
   }
 
   // 途中の枠と同じ資料を渡す、記事の後ろの枠
@@ -289,7 +312,7 @@ img: "/library/figs/gyomuzu/accounting.png",
     box.setAttribute("id", box.id || "tw-lead-" + pos);
     if (pos === "mid" && box.dataset.offer === "ai-contract-pack") {
       var pack = packBoxFor(box);
-      if (pack) { renderCheck(box, camp, pack.id || "tw-lead-" + (pack.dataset.pos || "")); return; }
+      if (pack) { (isCopilotArticle() ? renderAsk : renderCheck)(box, camp, pack.id || "tw-lead-" + (pack.dataset.pos || "")); return; }
     }
     if (done()) { renderDone(box, offer); return; }
 
@@ -401,14 +424,7 @@ img: "/library/figs/gyomuzu/accounting.png",
         });
     });
 
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (x) {
-          if (x.isIntersecting) { ev("media_lead_view", { lead_offer: box.dataset.offer, lead_pos: pos, campaign: camp }); io.disconnect(); }
-        });
-      }, { threshold: 0.5 });
-      io.observe(box);
-    }
+    onSeen(box, function () { ev("media_lead_view", { lead_offer: box.dataset.offer, lead_pos: pos, campaign: camp }); });
   }
 
   function init() {

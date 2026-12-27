@@ -38,8 +38,15 @@ class El {
   }
 }
 
+// 見張り始めたらすぐ、見えた合図を返す
+class IntersectionObserver {
+  constructor(fn) { this.fn = fn; }
+  observe() { this.fn([{ isIntersecting: true }]); }
+  disconnect() {}
+}
+
 // 枠を置いた記事を開き、描いた後の枠を返す
-function open(boxes, fetch) {
+function open(boxes, fetch, { lab = 'kenshu', events = [] } = {}) {
   const article = new El('article');
   for (const [offer, pos] of boxes) {
     const b = new El('div');
@@ -50,6 +57,12 @@ function open(boxes, fetch) {
   const document = {
     readyState: 'complete', head: new El('head'),
     createElement: (t) => new El(t), createTextNode: (s) => ({ textContent: s }),
+    // 記事の頭の対象読者のリンク（どのラボの記事か）
+    querySelector(sel) {
+      const m = sel.match(/^\.article-audience a\[href\^="([^"]+)"\]$/);
+      if (!m) throw new Error(`試験の DOM が知らない指定: ${sel}`);
+      return `/media/${lab}/?audience=it#articles`.startsWith(m[1]) ? new El('a') : null;
+    },
     querySelectorAll(sel) {
       const offer = sel.match(/^\.tw-lead(?:\[data-offer="([^"]+)"\])?$/);
       if (!offer) throw new Error(`試験の DOM が知らない指定: ${sel}`);
@@ -57,7 +70,7 @@ function open(boxes, fetch) {
     },
   };
   vm.runInNewContext(SRC, {
-    window: {}, document, fetch, console: { error() {} }, location: { pathname: '/media/kenshu/test' },
+    window: { IntersectionObserver }, IntersectionObserver, gtag: (_, name, p) => events.push([name, p]), document, fetch, console: { error() {} }, location: { pathname: '/media/kenshu/test' },
     localStorage: { getItem: () => null, setItem() {} },
   });
   return article.children;
@@ -90,6 +103,39 @@ test('稟議パックは、途中が安全度チェックの案内、後ろが�
   assert.match(mid.tags('a')[0].attrs.href, /^https:\/\/kenshu\.techworker\.co\.jp\/check\//);
   assert.equal(mid.tags('form').length, 0);
   assert.ok(submitButton(end));
+});
+
+test('Copilot の記事の途中は、安全度チェックの代わりに質問の窓を開くボタンを出す', () => {
+  const events = [];
+  const [mid, end] = open([['ai-contract-pack', 'mid']], null, { lab: 'copilot', events });
+  assert.match(mid.textContent, /この記事で分からない所を、そのまま聞けます/);
+  assert.doesNotMatch(mid.textContent, /安全度チェック/);
+  const btn = mid.tags('button')[0];
+  assert.equal(btn.textContent, '質問する');
+  assert.equal(btn.attrs['data-ask-open'], 'article_mid');
+  btn.fire('click');
+  const mine = events.filter(([n]) => n.startsWith('media_ask_'));
+  assert.deepEqual(mine.map(([n]) => n), ['media_ask_view', 'media_ask_click']);
+  for (const [, p] of mine) assert.equal(p.cta_placement, 'article_mid');
+  assert.ok(!events.some(([n]) => n.startsWith('media_check_')));
+  assert.ok(submitButton(end), '資料の枠は記事の後ろに残る');
+});
+
+test('Copilot 以外の記事の途中は、安全度チェックのまま', () => {
+  for (const lab of ['kenshu', 'claude', 'gemini', 'security']) {
+    const events = [];
+    const [mid] = open([['ai-contract-pack', 'mid']], null, { lab, events });
+    assert.match(mid.textContent, /生成AI利用の安全度チェック/, lab);
+    assert.equal(mid.tags('button').length, 0, lab);
+    const a = mid.tags('a').find((x) => x.attrs['data-cta-offer'] === 'training_check');
+    assert.match(a.attrs.href, /^https:\/\/kenshu\.techworker\.co\.jp\/check\//);
+    assert.deepEqual(events.filter(([n]) => /check|ask/.test(n)).map(([n]) => n), ['media_check_view'], lab);
+  }
+});
+
+test('Copilot の記事でも、追加分シートの枠は変えない', () => {
+  const [mid] = open([['copilot-ignite-sheet', 'mid'], ['copilot-ignite-sheet', 'end']], null, { lab: 'copilot' });
+  assert.ok(submitButton(mid));
 });
 
 test('送信に失敗したら、ボタンの文言が元に戻り、もう一度押せる', async () => {
