@@ -27,7 +27,7 @@
 
     var css = document.createElement('link');
     css.rel = 'stylesheet';
-    css.href = HOME + '/assets/ask/ask.css?v=20261130b';
+    css.href = HOME + '/assets/ask/ask.css?v=20261227a';
     document.head.appendChild(css);
 
     // 記事・事例・お知らせ・資料の1ページ（一覧のページは除く）では、そのページのことを聞けるようにする
@@ -80,7 +80,13 @@
               var pos = getComputedStyle(n).position;
               if (pos !== 'fixed' && pos !== 'sticky') continue;
               var r = n.getBoundingClientRect();
-              if (r.top > innerHeight * 0.45 && r.height < innerHeight * 0.5 && r.bottom > innerHeight - BASE - 60) top = Math.min(top, r.top);
+              if (r.top > innerHeight * 0.45 && r.height < innerHeight * 0.5 && r.bottom > innerHeight - BASE - 60) {
+                top = Math.min(top, r.top);
+                n.querySelectorAll('a,button').forEach(function (c) {   // 帯の上にはみ出す閉じるボタンや札も避ける
+                  var q = c.getBoundingClientRect();
+                  if (q.width && q.top > innerHeight * 0.45) top = Math.min(top, q.top);
+                });
+              }
               break;
             }
           });
@@ -88,10 +94,33 @@
       });
       launch.style.bottom = top < innerHeight ? (innerHeight - top + 10) + 'px' : '';
     };
-    var tick = function () { fold(); if (!pending) { pending = true; requestAnimationFrame(dodge); } };
+    // スマホの丸い印は、ボタン・リンク・入力欄・短い数字の上に来た間だけ隠す（2026-12-27。「資料を受け取る」と「6,000万円」に重なっていた）
+    var clear = function () {
+      if (!matchMedia('(max-width:767px)').matches) { launch.classList.remove('away'); return; }
+      var r = launch.getBoundingClientRect(), over = false, g = document.createRange();
+      if (r.width) [r.left - 4, r.left + r.width / 2, r.right - 1].forEach(function (x) {
+        [r.top - 4, r.top + r.height / 2, r.bottom + 4].forEach(function (y) {
+          (document.elementsFromPoint(x, y) || []).forEach(function (el) {
+            if (launch.contains(el) || el === document.body || el === document.documentElement) return;
+            var t = el.textContent.trim();
+            if (el.closest('a,button,input,select,textarea,summary') || (t.length <= 16 && /[0-9０-９]/.test(t))) over = true;
+            if (!over) el.childNodes.forEach(function (n) {   // 長い文は、数字の字そのものに重なる時だけ
+              if (n.nodeType === 3) for (var i = 0; i < n.data.length && !over; i++) if (/[0-9０-９]/.test(n.data[i])) {
+                g.setStart(n, i); g.setEnd(n, i + 1);
+                var c = g.getBoundingClientRect();
+                over = c.left < r.right && c.right > r.left && c.top < r.bottom && c.bottom > r.top;
+              }
+            });
+          });
+        });
+      });
+      launch.classList.toggle('away', over);
+    };
+    var tick = function () { fold(); if (!pending) { pending = true; requestAnimationFrame(function () { dodge(); clear(); }); } };
     fold();
     addEventListener('scroll', tick, { passive: true });
     addEventListener('resize', tick);
+    addEventListener('transitionend', tick);  // 下の帯が滑って出終わった時
     setInterval(tick, 1500);  // あとから出てくる小窓にも合わせる
     var show = function () { launch.hidden = false; tick(); };
     if (css.sheet) show(); else css.addEventListener('load', show);
