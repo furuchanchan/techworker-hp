@@ -133,9 +133,23 @@ test('Copilot 以外の記事の途中は、安全度チェックのまま', () 
   }
 });
 
-test('Copilot の記事でも、追加分シートの枠は変えない', () => {
-  const [mid] = open([['copilot-ignite-sheet', 'mid'], ['copilot-ignite-sheet', 'end']], null, { lab: 'copilot' });
-  assert.ok(submitButton(mid));
+test('Copilot の記事は、途中がどの資料の枠でも案内に替え、資料の枠は後ろに1つ残す', () => {
+  for (const placed of [[['copilot-ignite-sheet', 'mid'], ['copilot-ignite-sheet', 'end']], [['copilot-ignite-sheet', 'mid']]]) {
+    const boxes = open(placed, null, { lab: 'copilot' });
+    assert.equal(boxes.length, 2);
+    assert.equal(boxes[0].tags('button')[0].attrs['data-ask-open'], 'article_mid');
+    assert.equal(submitButton(boxes[0]), undefined);
+    assert.match(boxes[0].textContent, /Copilot 稟議の追加分シート（Ignite 2026 対応）は、この記事の後ろの枠で受け取れます/);
+    assert.ok(submitButton(boxes[1]));
+  }
+});
+
+test('Copilot 以外の記事の途中の資料の枠は変えない', () => {
+  for (const offer of ['copilot-ignite-sheet', 'claude-cost-sheet', 'gyomuzu-templates', 'hinban-demo']) {
+    const boxes = open([[offer, 'mid']], null, { lab: 'claude' });
+    assert.equal(boxes.length, 1, offer);
+    assert.ok(submitButton(boxes[0]), offer);
+  }
 });
 
 test('送信に失敗したら、ボタンの文言が元に戻り、もう一度押せる', async () => {

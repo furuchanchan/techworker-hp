@@ -5,7 +5,7 @@
    2026-11-20: 稟議パックの記事の途中（data-pos="mid"）は、入力の要らない安全度チェック（研修サイト /check/）への案内に替えた。
    11/11〜11/19 に入力の枠は213回見られて入力開始0、申込みに届いた1件は安全度チェックを通っていたため。資料の枠は記事の後ろに残す（途中の枠しか無い記事には本文の最後に足す）。
    計測: media_check_view（案内が見えた）・media_check_click（押した）。
-   2026-12-27: Copilot の記事では、安全度チェックの代わりに質問の窓（assets/ask/ask.js）を開く案内を出す。計測: media_ask_view・media_ask_click。 */
+   2026-12-27: Copilot の記事の途中は、どの資料の枠でも、質問の窓（assets/ask/ask.js）を開く案内に替えた。資料の枠は記事の後ろに残す。計測: media_ask_view・media_ask_click。 */
 (function () {
   "use strict";
   if (window.__twLead) return;
@@ -255,9 +255,9 @@ img: "/library/figs/gyomuzu/accounting.png",
     onSeen(box, function () { ev("media_check_view", { lead_pos: "mid", campaign: camp }); });
   }
 
-  function packNote(packId) {
+  function packNote(packId, what) {
     var fine = el("p", { class: "tl-fine" });
-    fine.appendChild(document.createTextNode("料金比較表と稟議書の雛形は、"));
+    fine.appendChild(document.createTextNode((what || "料金比較表と稟議書の雛形") + "は、"));
     fine.appendChild(el("a", { href: "#" + packId }, "この記事の後ろの枠"));
     fine.appendChild(document.createTextNode("で受け取れます。"));
     return fine;
@@ -277,13 +277,14 @@ img: "/library/figs/gyomuzu/accounting.png",
 
   // Copilot の記事の途中：質問の窓を開く案内。窓は data-ask-open を押されると開く
   function renderAsk(box, camp, packId) {
+    var pack = box.dataset.offer === "ai-contract-pack" ? "" : OFFERS[box.dataset.offer].title;
     var p = { cta_placement: "article_mid", cta_offer: "ask", lead_pos: "mid", campaign: camp };
     box.appendChild(el("p", { class: "tl-title tl-ask" }, "この記事で分からない所を、そのまま聞けます"));
     var row = el("div", { class: "tl-row" }), b = el("button", { type: "button", "data-ask-open": "article_mid" }, "質問する");
     b.addEventListener("click", function () { ev("media_ask_click", p); });
     row.appendChild(b);
     box.appendChild(row);
-    box.appendChild(packNote(packId));
+    box.appendChild(packNote(packId, pack));
     onSeen(box, function () { ev("media_ask_view", p); });
   }
 
@@ -293,9 +294,11 @@ img: "/library/figs/gyomuzu/accounting.png",
     for (var i = 0; i < all.length; i++) if (all[i] !== box) return all[i];
     return null;
   }
-  // 途中の枠しか無い記事には、本文の最後に資料の枠を足す（途中を安全度チェックに替えても資料を受け取れるように）
+  // 途中の枠を、資料の代わりに案内（Copilot の記事は質問の窓、ほかの稟議パックの記事は安全度チェック）にするか
+  function isGuide(box) { return box.dataset.pos === "mid" && (isCopilotArticle() || box.dataset.offer === "ai-contract-pack"); }
+  // 途中の枠しか無い記事には、本文の最後に資料の枠を足す（途中を案内に替えても資料を受け取れるように）
   function ensurePackBox(box) {
-    if (box.dataset.pos !== "mid" || box.dataset.offer !== "ai-contract-pack" || packBoxFor(box) || !box.parentNode) return;
+    if (!isGuide(box) || packBoxFor(box) || !box.parentNode) return;
     var e = document.createElement("div");
     e.className = "tw-lead";
     e.setAttribute("data-offer", box.dataset.offer);
@@ -310,7 +313,7 @@ img: "/library/figs/gyomuzu/accounting.png",
     var camp = box.dataset.campaign || location.pathname;
     var pos = box.dataset.pos || "";
     box.setAttribute("id", box.id || "tw-lead-" + pos);
-    if (pos === "mid" && box.dataset.offer === "ai-contract-pack") {
+    if (isGuide(box)) {
       var pack = packBoxFor(box);
       if (pack) { (isCopilotArticle() ? renderAsk : renderCheck)(box, camp, pack.id || "tw-lead-" + (pack.dataset.pos || "")); return; }
     }
