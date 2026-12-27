@@ -96,18 +96,27 @@ test('営業と判定したら Slack に送らず「流さず（営業）」を�
 });
 
 // 保存できなかった時に社内へ送った知らせの全文（何通に分かれていてもつなぐ）
-const alertText = (calls) => calls.filter((c) => c.body?.text?.startsWith('🚨')).flatMap((c) => c.body.blocks.map((b) => b.text.text)).join('');
+const alertText = (calls) => calls.filter((c) => c.body?.text?.startsWith('🚨')).flatMap((c) => c.body.blocks.slice(1).map((b) => b.text.text)).join('');
 
 test('保存できなかった知らせは、長い相談内容でも途中を省かず、募集の希望枠と診断の結果も載せる', async () => {
   const calls = strictFetch();
-  const long = longRows(700).join('\n');
-  assert.equal((await post({ INQUIRIES: memDB(3) }, { ...FORM, message: long, diag_score: 40, diag_band: '初期', diag_answers: '回答A' })).status, 500);
+  const long = longRows(1500).join('\n');
+  assert.equal((await post({ INQUIRIES: memDB(3) }, { ...FORM, message: long, diag_score: 40, diag_band: '初期', diag_answers: '回答A', heard_from: 'LinkedIn' })).status, 500);
   assert.ok(alertText(calls).includes(long));
   assert.match(alertText(calls), /初期（40\/100）[\s\S]*回答A/);
   for (const c of calls) assert.ok(c.body.blocks.length <= 50 && c.body.blocks.every((b) => (b.text?.text.length ?? 0) <= 3000));
+  assert.match(alertText(calls), /知ったきっかけ: LinkedIn/);
+  const heads = calls.filter((c) => c.body.text.startsWith('🚨')).map((c) => c.body.text);
+  assert.ok(heads.length > 1 && heads.every((h, i) => h.includes(`（${i + 1}/${heads.length}、`)) && new Set(heads.map((h) => h.split('、').at(-1))).size === 1);
   const calls2 = strictFetch();
   await post({ INQUIRIES: undefined }, { name: '応募 太郎', email: 'a@example.com', slot: 'fde', message: 'メモです', inquiry_type: 'kenshu_recruit' });
   assert.match(alertText(calls2), /希望の枠：定着支援・FDE[\s\S]*メモです/);
+});
+
+test('10万字を超える相談内容は、切って受け付けずに断る', async () => {
+  const calls = fakeFetch({ 'https://hooks.slack.test': {} });
+  assert.equal((await post({}, { ...FORM, message: 'あ'.repeat(100001) })).status, 400);
+  assert.equal(calls.length, 0);
 });
 
 test('置き場への書き込みが続けて落ちたら、Slack に届いていても失敗を返し、中身ごと社内へ知らせる', async () => {

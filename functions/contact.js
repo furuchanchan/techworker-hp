@@ -722,6 +722,8 @@ function slackSections(text) {
   return shown.map((t) => ({ type: 'section', text: { type: 'mrkdwn', text: t } }));
 }
 
+const MAX_TEXT = 100000;
+
 // 残す相談内容。診断から来た人は点数と回答を、営業と判定した送信は理由を頭に付ける
 function inquiryText(data, salesReason) {
   const msg = ((data.diag_score != null)
@@ -730,11 +732,11 @@ function inquiryText(data, salesReason) {
   return salesReason ? `【営業と自動判定・Slackに流さず】${salesReason}\n${msg}` : msg;
 }
 
-// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
-async function saveInquiry(db, data, salesReason, slackStatus) {
+// 置き場に残す1行
+function inquiryRow(data, salesReason, slackStatus) {
   const first = firstTouch(data);
   const now = new Date().toISOString();
-  const row = {
+  return {
     'id': crypto.randomUUID(),
     '問い合わせ日': now,
     '更新日': now,
@@ -756,6 +758,10 @@ async function saveInquiry(db, data, salesReason, slackStatus) {
     '今回の訪問': data.intent_landing ? visitSummary(data) : '',
     '知ったきっかけ': data.heard_from,
   };
+}
+
+// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
+async function saveInquiry(db, row) {
   const cols = Object.keys(row);
   const stmt = db.prepare(`INSERT INTO inquiries (${cols.map((c) => `"${c}"`).join(',')}) VALUES (${cols.map(() => '?').join(',')}) ON CONFLICT("id") DO NOTHING`)
     .bind(...Object.values(row).map((v) => String(v ?? '')));
@@ -767,24 +773,21 @@ async function saveInquiry(db, data, salesReason, slackStatus) {
   }
 }
 
-// 置き場に残せなかった問い合わせを黙って落とさない：社内（Slack）へ中身ごと知らせ、送った人には失敗を返す
-// 長い相談内容は途中を省かず、1通に12個（約1万字）ずつ分けて送る。10通（約10万字）を超えた分だけは、省いたと書く
-async function saveFailed(data, err, env, headers, salesReason) {
+// 置き場に残せなかった問い合わせを黙って落とさない：残すはずだった行の全部の列を社内（Slack）へ知らせ、送った人には失敗を返す。
+// 長い相談内容も省かず、1通に12個（約1万字）ずつ分けて送る。2件が重なっても分かるよう、どの通にも id と通し番号を付ける
+async function saveFailed(row, err, env, headers) {
   console.error('Inquiry save failed:', err?.message || err);
-  const text = [
-    '🚨 HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人には失敗と出ています。下の中身を見て、こちらから連絡してください。',
+  const parts = splitText([
+    'HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人の画面には失敗と出ていて、画面での資料の受け渡しもできていません（相談内容に「画面で渡した」とあっても渡っていません）。下の中身を見て、こちらから連絡してください。',
     `理由: ${err?.message || err}`,
-    `種別: ${INQUIRY_MAP[data.inquiry_type] || data.inquiry_type || '-'}／ソース: ${data.source || 'HP本体'}`,
-    `${data.company || '-'}／${data.department || '-'}／${data.position || '-'}／${data.name || '-'}`,
-    `${data.email || '-'}／${data.phone || '-'}`,
-    inquiryText(data, salesReason) || '-',
-  ].join('\n');
-  const parts = splitText(text, 3000);
-  if (parts.length > 120) parts.splice(119, Infinity, '（長すぎるので、ここから後ろを省きました）');
+    ...Object.entries(row).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
+  ].join('\n'), 3000);
+  const total = Math.ceil(parts.length / 12);
   try {
-    for (let i = 0; i < parts.length; i += 12) {
-      const blocks = parts.slice(i, i + 12).map((t) => ({ type: 'section', text: { type: 'plain_text', text: t } }));
-      const res = await fetch(env.SLACK_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: '🚨 HP の問い合わせを保存できませんでした', blocks }) });
+    for (let n = 0; n < total; n++) {
+      const text = `🚨 HP の問い合わせを保存できませんでした（${n + 1}/${total}、${row.id}）`;
+      const blocks = [text, ...parts.slice(n * 12, n * 12 + 12)].map((t) => ({ type: 'section', text: { type: 'plain_text', text: t } }));
+      const res = await fetch(env.SLACK_WEBHOOK_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text, blocks }) });
       if (!res.ok) throw new Error(`Slack ${res.status}`);
     }
   } catch (e) {
@@ -955,8 +958,14 @@ export async function onRequestPost({ request, env }) {
 
   if (data.inquiry_type === RECRUIT_TYPE) data.message = `希望の枠：${RECRUIT_SLOTS[data.slot]}\n${recruitMemo}`;
 
+  // 人が書く長さを大きく超えた相談内容は受け付けない（黙って途中で切らず、送った人に失敗を返す）
+  if (inquiryText(data).length > MAX_TEXT) {
+    return new Response(JSON.stringify({ error: 'Message too long', fields: ['message'] }), {
+      status: 400, headers: { ...CORS, 'Content-Type': 'application/json' },
+    });
+  }
   // 置き場が無ければ、資料のメールを送る前に止める
-  if (!env.INQUIRIES) return saveFailed(data, new Error('INQUIRIES（D1）の binding が無い'), env, { ...CORS, 'Content-Type': 'application/json' });
+  if (!env.INQUIRIES) return saveFailed(inquiryRow(data, null, ''), new Error('INQUIRIES（D1）の binding が無い'), env, { ...CORS, 'Content-Type': 'application/json' });
 
   if (data.intent_referrer)       data.intent_referrer       = normalizeReferrer(String(data.intent_referrer));
   if (data.intent_first_referrer) data.intent_first_referrer = normalizeReferrer(String(data.intent_first_referrer));
@@ -1004,10 +1013,11 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  const row = inquiryRow(data, salesReason, slackStatus);
   try {
-    await saveInquiry(env.INQUIRIES, data, salesReason, slackStatus);
+    await saveInquiry(env.INQUIRIES, row);
   } catch (err) {
-    return saveFailed(data, err, env, { ...CORS, 'Content-Type': 'application/json' }, salesReason);
+    return saveFailed(row, err, env, { ...CORS, 'Content-Type': 'application/json' });
   }
   console.log('Slack result:', slackStatus);
 
