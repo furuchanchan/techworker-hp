@@ -165,9 +165,10 @@
       home();
     }
 
-    function open(q) {
+    // from：入口（右下）以外から開いた時の置き場所
+    function open(q, from) {
       if (!dlg) build();
-      if (!dlg.open) { dlg.showModal(); track('ask_open', { page: path }); }
+      if (!dlg.open) { dlg.showModal(); track('ask_open', from ? { page: path, cta_placement: from } : { page: path }); }
       if (q) ask(q); else if (wide()) input.focus();  // スマホは、開いただけでキーボードを出さない
     }
 
@@ -318,6 +319,11 @@
       open(q);
     });
     launch.querySelector('.aq-pill').addEventListener('click', function () { open(); });
+    // ページの中のボタン（data-ask-open="置き場所"）からも開ける
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-ask-open]');
+      if (b) open('', b.getAttribute('data-ask-open'));
+    });
   }
   if (document.body && document.readyState !== 'loading') start(); else document.addEventListener('DOMContentLoaded', start);
 })();
