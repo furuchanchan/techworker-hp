@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】 — TechWorker</title>
+<meta name="description" content="Claude Desktopに、公式の説明に無い端末の検査機能（Umber Finch）が入っていました。Windows版の19のバージョンを当社で調べ、入っていた10個と消えた時期を一覧にしました。番号の大小だけで判定すると見落とす理由、情シスの手順、Anthropicへの問い合わせ文も載せています。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/claude-desktop-tanmatsu-kensa">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】">
+<meta property="og:description" content="Claude Desktopに、公式の説明に無い端末の検査機能（Umber Finch）が入っていました。Windows版の19のバージョンを当社で調べ、入っていた10個と消えた時期を一覧にしました。番号の大小だけで判定すると見落とす理由、情シスの手順、Anthropicへの問い合わせ文も載せています。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/claude-desktop-tanmatsu-kensa.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/claude-desktop-tanmatsu-kensa">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/claude-desktop-tanmatsu-kensa.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】", "description": "Claude Desktopに、公式の説明に無い端末の検査機能（Umber Finch）が入っていました。Windows版の19のバージョンを当社で調べ、入っていた10個と消えた時期を一覧にしました。番号の大小だけで判定すると見落とす理由、情シスの手順、Anthropicへの問い合わせ文も載せています。", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "image": "https://techworker.co.jp/media/kenshu/covers/claude-desktop-tanmatsu-kensa.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/claude-desktop-tanmatsu-kensa", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://x.com/addyosmani/status/2137276318526148657", "https://github.com/LiteLoaderCC/claude-risk-control-report", "https://vallettasoftware.com/blog/post/is-claude-desktop-safe", "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/", "https://claude.com/docs/cowork/claude-desktop-changelog", "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/", "https://claude.com/docs/desktop/enterprise-configuration", "https://claude.com/docs/desktop/deploy-windows", "https://support.claude.com/en/articles/10065433-install-claude-desktop", "https://www.anthropic.com/legal/privacy"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Claude ラボ", "item": "https://techworker.co.jp/media/claude/"}, {"@type": "ListItem", "position": 4, "name": "Claude Desktopの端末検査", "item": "https://techworker.co.jp/media/kenshu/claude-desktop-tanmatsu-kensa"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Umber FinchはClaudeとの会話を読んでいましたか？", "acceptedAnswer": {"@type": "Answer", "text": "Anthropicの社員は読んでいないと説明しています。発見者の解析でも、会話の本文を読む問い合わせは見つかっていません。ただし一部の命令は解読できておらず、発見者も完全な証明とはしていません。"}}, {"@type": "Question", "name": "Claude Codeにも入っていましたか？", "acceptedAnswer": {"@type": "Answer", "text": "ターミナルで使うClaude Codeには無かったと、発見者は報告しています。同じ解析では、Claude Codeは別に、端末とアカウントの識別子や作業フォルダなどを送っています。"}}, {"@type": "Question", "name": "古いバージョンのままでも、試験が止まったなら問題ありませんか？", "acceptedAnswer": {"@type": "Answer", "text": "更新を勧めます。古いバージョンには機能が残っていて、動かすかどうかはサーバー側で決まる作りでした。止まったことを、利用者の側で完全に確かめる方法はありません。"}}, {"@type": "Question", "name": "情報漏えいとして、取引先に報告する必要はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "契約によって変わります。端末の情報を第三者に渡すときに承認や報告が要る契約なら、法務に確かめます。自社の端末が対象だったかがまだ分からないので、分かっている事実と問い合わせ中の点を分けて記録します。"}}, {"@type": "Question", "name": "検査を止める設定はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "この検査だけを止める設定は、公式の管理者向けの一覧に見当たりません。12月28日のバージョンに更新すると、この検査機能は無くなります。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../claude/">Claude ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../claude/">Claude ラボ</a><span class="sep">/</span>Claude Desktopの端末検査</nav>
+  <img class="art-hero-cover" src="covers/claude-desktop-tanmatsu-kensa.png" alt="Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">安全と社内ルール</div>
+  <h1>Claude Desktopの端末検査（Umber Finch）とは｜入っていたバージョンと、情シスが確かめる手順【2026年12月】</h1>
+  <p class="dek">Claude Desktopに、公式の説明に無い端末の検査機能が入っていたことが分かりました。Anthropicの社員は試験だったと認め、止めたと説明しています。会社のパソコンに入れている場合に、どのバージョンが当てはまるか、何をどの順で確かめるかをまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.29</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/claude/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#ban">どのバージョンのClaude Desktopに入っていましたか？</a>
+      <a href="#hantei">自社の端末が当てはまるかは、どう見分けますか？</a>
+      <a href="#nani">Umber Finchは何を調べる作りでしたか？</a>
+      <a href="#kaisha">会社で契約しているアカウントも対象でしたか？</a>
+      <a href="#tejun">情シスは何をどの順で進めますか？</a>
+      <a href="#tsuzukeru">Claude Desktopを使い続けてよいですか？</a>
+      <a href="#toiawase">Anthropicには何を聞きますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>Umber Finch（アンバーフィンチ）は、Claude Desktopに入っていた端末の検査機能の名前です。パソコンの識別番号や安全の設定などを調べる作りですが、公式の変更履歴や管理者向けの説明には書かれていません。2026年12月28日に配られたバージョンからは消えています。</p>
+<ul>
+<li><strong>Windows版（x64）では12月15日から24日までの10個のバージョンに入っていました。</strong>当社が公式の配布ファイル19個を調べた結果です。12月10日までの7個と、28日の2個にはありません。</li>
+<li><strong>バージョンの番号の大小だけで判定すると見落とします。</strong>19.56994.1には検査機能があり、番号がそれより小さい19.39161.8にはありません。</li>
+<li><strong>会社の契約のアカウントが対象だったかは、公式の説明が見つかりません。</strong>集めた中身と保存期間も分かっていません。情シスは更新と問い合わせを分けて進めます。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude, which is against our policy. It didn’t read your chats and we’ve turned off the test.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>これは一部のClaude Desktopのアカウントで行った試験で、アカウントの大量作成や、規約に反するClaudeの利用権の転売を見つけるためのものでした。会話は読んでいません。試験は止めました。</p><footer>出典：<a href="https://x.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener noreferrer">AnthropicのAddy Osmani氏の投稿</a>（日本時間2026年12月28日、12月29日確認）</footer></blockquote>
+
+<h2 id="ban">どのバージョンのClaude Desktopに入っていましたか？</h2>
+<p class="answer">Windows版（x64）では12月15日から24日まで（世界標準時）に配られた10個のバージョンに入っていました。12月28日の19.39161.8と20.3155.2には入っていません。</p>
+<figure class="fig-inline"><a href="figs/claude-desktop-tanmatsu-kensa-ban.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-desktop-tanmatsu-kensa-ban-m.png" width="960" height="1769"><img src="figs/claude-desktop-tanmatsu-kensa-ban.png" alt="Windows版のClaude Desktopに端末の検査機能が入っていた時期。12月3日から10日の7個には無く、12月15日から24日の10個に入っていて、12月28日の2個には無い。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>公式の配布ファイル19個で、検査機能の名前を探した結果です。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:8em">バージョン</th><th>配布日</th><th>検査機能の名前</th></tr></thead>
+<tbody>
+<tr><td>18.35363.0</td><td style="white-space:nowrap">12月3日</td><td>なし</td></tr>
+<tr><td>18.35363.2</td><td style="white-space:nowrap">12月4日</td><td>なし</td></tr>
+<tr><td>18.57950.0、18.57950.1</td><td style="white-space:nowrap">12月8日</td><td>なし</td></tr>
+<tr><td>18.57950.2</td><td style="white-space:nowrap">12月9日</td><td>なし</td></tr>
+<tr><td>19.9903.0、19.9903.1</td><td style="white-space:nowrap">12月10日</td><td>なし</td></tr>
+<tr><td>19.28495.0、19.28495.1</td><td style="white-space:nowrap">12月15日</td><td><strong>あり</strong></td></tr>
+<tr><td>19.39161.0、19.39161.1</td><td style="white-space:nowrap">12月17日</td><td><strong>あり</strong></td></tr>
+<tr><td>19.39161.4</td><td style="white-space:nowrap">12月18日</td><td><strong>あり</strong></td></tr>
+<tr><td>19.39161.7</td><td style="white-space:nowrap">12月21日</td><td><strong>あり</strong></td></tr>
+<tr><td>19.56994.0、19.56994.1</td><td style="white-space:nowrap">12月22日</td><td><strong>あり</strong></td></tr>
+<tr><td>20.3155.0、20.3155.1</td><td style="white-space:nowrap">12月24日</td><td><strong>あり</strong></td></tr>
+<tr><td>19.39161.8</td><td style="white-space:nowrap">12月28日</td><td>なし</td></tr>
+<tr><td>20.3155.2</td><td style="white-space:nowrap">12月28日</td><td>なし</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの確認（2026年12月29日）。公式の配布サーバーにあるWindows版（x64）の更新用ファイルで、umber-finchの文字列を探した。日付はファイルが置かれた日（世界標準時）。公式の変更履歴に載る12月3日以降のバージョンをすべて調べた。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-desktop-tanmatsu-kensa" data-pos="mid"></div>
+<p>この確認で分かるのは、機能がファイルに入っていたかどうかだけです。アプリを動かして送信の中身を見たわけではありません。入っていた端末のすべてで検査が動いた、という意味にもなりません。</p>
+<p>Mac版で確かめたのは2つだけです。12月28日の19.39161.8と、当社のMacに入っていた18.35363.2には、どちらにもありません。発見者はMac版にも同じファイルがあったとXで報告していますが、動かして確かめてはいません。Linux版と、WindowsのArm版も調べていません。</p>
+<p>28日のバージョンにも、device_check_tokenという文字列は残っています。ion-dist.asarというファイルの中で、検査機能が入る前の12月8日のバージョンにもありました。発見者は画面側の別の報告に使うものだと説明しています。</p>
+
+<h2 id="hantei">自社の端末が当てはまるかは、どう見分けますか？</h2>
+<p class="answer">19.39161.8と20.3155.2には、検査機能が入っていません。その間にある19.56994.1や20.3155.1は、番号が大きくても更新が要ります。</p>
+<figure class="fig-inline"><a href="figs/claude-desktop-tanmatsu-kensa-hantei.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-desktop-tanmatsu-kensa-hantei-m.png" width="960" height="1755"><img src="figs/claude-desktop-tanmatsu-kensa-hantei.png" alt="バージョンの番号の見分け方。19.39161.8は検査機能なし。番号が大きい19.56994.1と20.3155.1は検査機能あり。20.3155.2は検査機能なし。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>番号の大小だけで条件を作ると、真ん中のバージョンが漏れます。</figcaption></figure>
+<p>資産管理の道具で「19.39161.8以上は対応済み」と条件を作ると、間にある4個のバージョンが漏れます。条件は次の2つに分けます。</p>
+<ol>
+<li>19.28495.0以上で、19.39161.8未満：更新する</li>
+<li>19.39161.8より大きく、20.3155.2未満：更新する</li>
+</ol>
+<p>番号は左の数字から順に数として比べます。文字として比べると、19.9903.1が19.28495.0より大きいと判定されます。20.3155.2より後のバージョンは、12月29日の朝の時点でまだ出ていません。</p>
+<p>Windowsでは管理者のPowerShellで次の1行を実行すると、MSIXで入れたClaudeのバージョンが出ます。20.3155.2.0のように、末尾に0が付いた4つの数字です。19.39161.8.0は19.39161.8と同じなので、先頭の3つの数字で比べます。</p>
+<pre style="margin:0 0 28px;padding:16px 18px;border:1px solid #d9dcdf;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.75"><code>Get-AppxPackage -Name Claude -AllUsers | Select-Object Name, Version</code></pre>
+<p>Microsoft Store版は別の名前で入るので、この一覧に出ません。古いインストーラーで入れた端末も、出ないことがあります。アプリのHelpからAbout Claudeを開いて確かめます。Macでは次の1行をターミナルで実行します。</p>
+<pre style="margin:0 0 28px;padding:16px 18px;border:1px solid #d9dcdf;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.75"><code>defaults read /Applications/Claude.app/Contents/Info CFBundleShortVersionString</code></pre>
+<p>当社のMac1台で試すと、12月4日の18.35363.2と出ました。検査機能の無いバージョンですが、3週間以上更新されていませんでした。自動で更新されているはず、と決めずに全台を数えることを勧めます。</p>
+
+<h2 id="nani">Umber Finchは何を調べる作りでしたか？</h2>
+<p class="answer">機械の識別番号、安全の設定、利用者名、ネットワークの状態などです。会話の本文を読む問い合わせは、発見者の解析では見つかっていません。</p>
+<p>中身を解析したのは、Claude Desktopの非公式の拡張を作る開発者のLiteLoaderCCです。アカウントを止められたことが開発のきっかけだと本人が書いていて、中立の立場ではありません。一方で、解析に使ったファイルと手順を公開しています。Valletta Softwareは、12月18日と21日の配布ファイルにある部品が、公開された物と一致すると確かめました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:7em">種類</th><th>問い合わせの例</th></tr></thead>
+<tbody>
+<tr><td>機械の識別</td><td>Windowsの識別番号、TPM（暗号の鍵を守る部品）の公開鍵、部品の型番</td></tr>
+<tr><td>安全の設定</td><td>Secure Boot、BitLocker、Defenderなどの状態</td></tr>
+<tr><td>利用者と起動の状態</td><td>利用者名、環境変数、起動の引数、読み込み中の部品</td></tr>
+<tr><td>ネットワーク</td><td>IPアドレス、待ち受け中のポート、DNS、プロキシ、hostsファイルの変更</td></tr>
+<tr><td>キーとマウス</td><td>Claudeの画面で5秒間に押した回数。文字やマウスの位置を読む処理は、発見者の解析では見つかっていない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">LiteLoaderCCの解析（Windows版20.3155.1）から作成。2026年12月29日確認。</p>
+<p>報道にある153と136という数は、発見者が手元で部品だけを動かしたときの、問い合わせの数と報告の項目の数です。実際の利用者から136項目が送られた、という証拠ではありません。</p>
+<p>実際の通信は1回分が記録されています。サーバーが26の検査を指定し、アプリは20項目と、暗号化された8,291バイトの報告を送りました。暗号化された部分に何が入っていたかは、確かめられていません。</p>
+
+<h2 id="kaisha">会社で契約しているアカウントも対象でしたか？</h2>
+<p class="answer">公式の説明は見つかりません。発見者の解析では、既定の設定で使う会社のアカウントは対象になり得る作りでした。</p>
+<p>発見者によると、次の契約や設定の会社では検査が動かない作りでした。どれもAnthropicが認めた条件ではなく、プログラムを読んだ結果です。</p>
+<ul>
+<li>Amazon BedrockやGoogle Cloudなど、クラウド経由でClaudeを使っている</li>
+<li>組織に、医療情報の保護などのコンプライアンスの設定がある</li>
+<li>データの保存期間を既定から変えている、または自社の暗号鍵を使っている</li>
+</ul>
+<p>TeamやEnterpriseを既定のまま使う会社は、この条件では外れません。対象だったかどうかはAnthropicに聞くしかありません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>問い</th><th>12月29日の時点</th></tr></thead>
+<tbody>
+<tr><td>試験をしたか</td><td>した。Osmani氏が認めた</td></tr>
+<tr><td>今も動いているか</td><td>止めたと説明。12月28日のバージョンからは機能も消えた</td></tr>
+<tr><td>対象のアカウントの数と期間</td><td>公表なし</td></tr>
+<tr><td>集めた中身と保存期間</td><td>公表なし</td></tr>
+<tr><td>アカウント停止の判断に使ったか</td><td>公表なし</td></tr>
+<tr><td>代わりの仕組みがあるか</td><td>公表なし</td></tr>
+<tr><td>同じ検査をまた行うか</td><td>未定。続けるなら仕組みを説明すると投稿</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Osmani氏の投稿と、BleepingComputer、Tom's Hardwareの記事から作成。BleepingComputerは追加の質問への回答を得ていない。公表なしは、12月29日までに当社が探して見つからなかったという意味。</p>
+<p>Osmani氏は、Claude Codeに携わるAnthropicの技術者です。別の投稿では、自分はこの変更に関わっておらず、知ってから止めるよう求めたと書いています。公式の変更履歴は12月28日の2つのバージョンを前のバージョンの更新とだけ書いています。検査機能の説明はありません。</p>
+<p>Anthropicの<a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>には、端末の種類、OS、識別子などの情報を受け取り、不正の防止に使うと書かれています。デスクトップのアプリが安全の設定やキーを押した回数まで調べる、という説明は見当たりません。Enterpriseなど会社の契約で預けた内容は、別に顧客との契約で決まります。自社の契約書も確かめます。</p>
+
+<h2 id="tejun">情シスは何をどの順で進めますか？</h2>
+<p class="answer">バージョンを調べる、更新する、仕事始めの日にもう一度調べる、Anthropicに聞く、の順です。最初の3つは、回答を待たずに進められます。</p>
+<figure class="fig-inline"><a href="figs/claude-desktop-tanmatsu-kensa-tejun.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/claude-desktop-tanmatsu-kensa-tejun-m.png" width="960" height="1811"><img src="figs/claude-desktop-tanmatsu-kensa-tejun.png" alt="情シスが進める順番。1 台数とバージョンを調べる、2 更新する、3 年明けに調べ直す、4 文書で聞く。最初の3つは回答を待たずに進める。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>更新の持ち主が決まっていない端末から先に見ます。</figcaption></figure>
+<ol>
+<li><strong>バージョンを調べる。</strong>上のコマンドか資産管理の道具で、Claude Desktopの入った端末とバージョンを一覧にします。</li>
+<li><strong>更新する。</strong>自分で更新する設定なら、アプリのCheck for Updatesで進みます。会社が配っているなら、新しいMSIXかpkgを配ります。</li>
+<li><strong>仕事始めの日にもう一度調べる。</strong>年末年始に電源を切った端末は、次に起動するまで古いバージョンのままです。</li>
+<li><strong>Anthropicに聞く。</strong>対象だったか、何を集めたか、いつ消すかを文書で求めます。</li>
+</ol>
+<p>更新で注意する所が2つあります。</p>
+<p>1つ目は自動更新を止めている会社です。disableAutoUpdatesを設定した端末や、Enterpriseの管理画面でAuto-updatesをオフにした会社が当てはまります。何もしなければ、古いバージョンのまま残ります。</p>
+<p>2つ目は更新の早いLatestを選んでいる端末です。Claudeの管理用の設定を1つでも入れると、その端末は安定版のStableに切り替わります。公式の説明では、より新しい安定版が出るまで今のバージョンのままです。19.56994.1や20.3155.1で止まらないように、先に更新してから設定を入れます。すでに設定を入れた端末がこの2つのままなら、新しいMSIXかpkgを配ります。</p>
+<p>自動更新が有効な端末は、およそ4時間おきに更新を確かめます。準備ができた更新は、既定では72時間後に、10分間操作が無いときの再起動で入ります。急ぐ場合はautoUpdaterEnforcementHoursを短くします。数字を入れると、使用中でも再起動することがあります。この設定も管理用の設定に入るので、Latestの端末は更新が済んでから入れます。</p>
+
+<h2 id="tsuzukeru">Claude Desktopを使い続けてよいですか？</h2>
+<p class="answer">多くの会社は、更新したうえで使い続けられると当社は考えます。端末の情報を外に出すのに承認が要る会社は、回答が来るまでブラウザ版に切り替えます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">会社の状況</th><th>当社が勧める対応</th></tr></thead>
+<tbody>
+<tr><td>一般の事務の端末。端末の情報の持ち出しに、特別な決まりが無い</td><td>28日のバージョンに更新して続ける。問い合わせは並行して出す</td></tr>
+<tr><td>委託元や監督官庁との決まりで、端末の情報の外部提供に承認が要る</td><td>デスクトップ版を止め、ブラウザ版にする。委託元への報告が要るかを、契約で確かめる</td></tr>
+<tr><td>社員が個人のClaudeを会社の端末に入れている</td><td>会社のアカウントに移す。更新が済んでから、forceLoginOrgUUIDで使える組織を限る</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。法律や契約の判断は、自社の法務に確かめる。</p>
+<p>続けられると考える理由は、機能が消えたことを配布ファイルで確かめられたからです。ただし弱い所もあります。同じような検査が別の名前で戻っても、利用者の側からは気付きにくい作りです。</p>
+<p>そこで、やめる線を先に決めます。説明の無い検査がもう一度見つかったら、デスクトップ版を外す。1か月たっても質問への回答が無ければ、入れる端末を必要な人だけに減らす。この2つを社内の記録に残します。</p>
+<p>ブラウザ版ではパソコンの中のファイルを扱うCoworkの作業や、手元のMCPサーバーは使えません。使っている部署を先に確かめます。</p>
+<p>当社もClaudeを毎日使っています。アカウントの転売を防ぐ必要があることは分かります。それでも、端末の中を調べる機能は事前に知らせるべきだったと考えます。</p>
+
+<h2 id="toiawase">Anthropicには何を聞きますか？</h2>
+<p class="answer">対象だったか、集めた項目、保存期間、停止処分との関係、次に行うときの知らせ方の5つです。担当の営業か、privacy@anthropic.comに送ります。</p>
+<p>次の文は会社名と組織IDを入れればそのまま使えます。</p>
+<pre style="margin:0 0 28px;padding:16px 18px;border:1px solid #d9dcdf;border-radius:8px;overflow-x:auto;font-size:14px;line-height:1.75;white-space:pre-wrap"><code>件名：Claude Desktopの端末検査（Umber Finch）についての確認
+
+株式会社○○で、ClaudeのTeam（またはEnterprise）を契約しています。
+組織ID：○○
+
+Claude Desktopの一部のアカウントで端末の検査の試験を行っていたと、
+貴社の社員の方のXの投稿（日本時間2026年12月28日）で知りました。次の5点を文書で教えてください。
+
+1. 当社の組織のアカウントは試験の対象でしたか。対象なら、期間と台数。
+2. 当社の端末から受け取った項目の一覧。
+3. 受け取った情報の保存期間と、消す予定の日。
+4. その情報を、アカウントの停止や制限の判断に使いましたか。
+5. 同じような検査を今後行う場合、管理者への知らせ方と、止める設定の有無。
+
+○月○日までに回答をいただけると助かります。</code></pre>
+<p>通信の記録を残している会社は、自社の側からも手がかりを探せます。発見者によると、検査の始まりにdevice_check_tokenという名前を含むアドレスへ接続します。URLまで記録するプロキシがあれば、12月15日以降の記録を探します。同じ名前は画面側の別の報告にも使われるので、記録があるだけでは検査が動いたと決められません。接続先の名前だけの記録では通常の利用と見分けられません。</p>
+<p>この確認は、社員がどのAIアプリを入れているかを見直す機会にもなります。会社が知らないアプリの見つけ方は、<a href="shadow-ai-toha.html">シャドーAIの記事</a>にまとめています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Umber FinchはClaudeとの会話を読んでいましたか？</div><p class="a">Anthropicの社員は読んでいないと説明しています。発見者の解析でも、会話の本文を読む問い合わせは見つかっていません。ただし一部の命令は解読できておらず、発見者も完全な証明とはしていません。</p></div>
+<div class="faq"><div class="q">Claude Codeにも入っていましたか？</div><p class="a">ターミナルで使うClaude Codeには無かったと、発見者は報告しています。同じ解析では、Claude Codeは別に、端末とアカウントの識別子や作業フォルダなどを送っています。</p></div>
+<div class="faq"><div class="q">古いバージョンのままでも、試験が止まったなら問題ありませんか？</div><p class="a">更新を勧めます。古いバージョンには機能が残っていて、動かすかどうかはサーバー側で決まる作りでした。止まったことを、利用者の側で完全に確かめる方法はありません。</p></div>
+<div class="faq"><div class="q">情報漏えいとして、取引先に報告する必要はありますか？</div><p class="a">契約によって変わります。端末の情報を第三者に渡すときに承認や報告が要る契約なら、法務に確かめます。自社の端末が対象だったかがまだ分からないので、分かっている事実と問い合わせ中の点を分けて記録します。</p></div>
+<div class="faq"><div class="q">検査を止める設定はありますか？</div><p class="a">この検査だけを止める設定は、公式の管理者向けの一覧に見当たりません。12月28日のバージョンに更新すると、この検査機能は無くなります。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">Claude Desktopが入っている端末の台数とバージョンを、今日のうちに一覧にします。12月15日から24日に配られたバージョンの端末があれば、その端末から更新します。</p>
+<p>一覧には更新の持ち主も書きます。アプリが自分で更新するのか、会社が配るのか。ここが決まっていない端末ほど、古いバージョンのまま残ります。</p>
+<p data-next-links>会社でClaudeの設定を見直すときは、<a href="/media/kenshu/claude-enterprise-security-center">Claude Enterpriseのセキュリティの画面</a>で設定を一覧にできます。パソコンの操作までClaudeに任せる場合の決まりは、<a href="/media/kenshu/claude-computer-use-houjin">Claudeのパソコン操作の記事</a>で説明しています。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="claude-desktop-tanmatsu-kensa" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li><a href="https://x.com/addyosmani/status/2137276318526148657" target="_blank" rel="noopener noreferrer">Addy Osmani氏の投稿</a></li>
+<li><a href="https://github.com/LiteLoaderCC/claude-risk-control-report" target="_blank" rel="noopener noreferrer">LiteLoaderCCの解析の報告</a>（非公式の第三者）</li>
+<li><a href="https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/" target="_blank" rel="noopener noreferrer">BleepingComputer「Anthropic removes Claude app system scanner after privacy backlash」</a></li>
+<li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/anthropic-disables-hidden-claude-desktop-device-inspection-test-following-spyware-accusations-umber-finch-component-could-tally-keypresses-check-open-ports-and-scan-hardware-to-detect-misuse" target="_blank" rel="noopener noreferrer">Tom's Hardwareの記事</a></li>
+<li><a href="https://vallettasoftware.com/blog/post/is-claude-desktop-safe" target="_blank" rel="noopener noreferrer">Valletta Softwareの記事</a>（ファイルの一致の確認）、<a href="https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/" target="_blank" rel="noopener noreferrer">Search Engine Journalの記事</a>（Mac版についての発見者の投稿）</li>
+<li>公式の管理者向けの説明：<a href="https://claude.com/docs/desktop/enterprise-configuration" target="_blank" rel="noopener noreferrer">Enterprise configuration</a>、<a href="https://claude.com/docs/desktop/deploy-windows" target="_blank" rel="noopener noreferrer">Deploy Claude Desktop for Windows</a>、<a href="https://support.claude.com/en/articles/10065433-install-claude-desktop" target="_blank" rel="noopener noreferrer">Install Claude Desktop</a>、<a href="https://claude.com/docs/cowork/claude-desktop-changelog" target="_blank" rel="noopener noreferrer">Changelog</a></li>
+<li><a href="https://www.anthropic.com/legal/privacy" target="_blank" rel="noopener noreferrer">Anthropicのプライバシーポリシー</a></li>
+</ul>
+<p>確認日は2026年12月29日です。配布ファイルの確認は、文字列を探しただけで、アプリの実行や暗号の解読はしていません。Anthropicの説明が出たら内容を見直します。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>AIアプリの社内の決まりを、一緒に作ります。</h3>
+    <p>入れてよい端末、更新の持ち主、提供元に確かめる項目まで、情シスと現場の担当者が一緒に決める研修です。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=claude-desktop-tanmatsu-kensa&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../claude/">← Claude ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="claude-enterprise-security-center.html" class="related-card"><span class="rc-cat">安全と管理者の設定</span><div class="rc-title">Claude Enterpriseのセキュリティの画面</div></a>
+    <a href="claude-computer-use-houjin.html" class="related-card"><span class="rc-cat">安全と管理者の設定</span><div class="rc-title">Claudeのパソコン操作を会社で使う前に</div></a>
+    <a href="shadow-ai-toha.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">シャドーAIとは</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Anthropicとの提携・後援・承認を受けたものではありません。ClaudeはAnthropicの商標です。その他の製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>

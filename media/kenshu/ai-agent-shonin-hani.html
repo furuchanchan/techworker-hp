@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】 — TechWorker</title>
+<meta name="description" content="AIエージェントに任せる仕事のうち、人が承認する操作をどう選ぶかをまとめました。米国企業の調査、当社の1週間130,611件の操作の記録、承認の画面に出す5項目、承認を減らしてよい件数の計算、Copilot・Claude・Codexの設定の場所を載せています。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/ai-agent-shonin-hani">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】">
+<meta property="og:description" content="AIエージェントに任せる仕事のうち、人が承認する操作をどう選ぶかをまとめました。米国企業の調査、当社の1週間130,611件の操作の記録、承認の画面に出す5項目、承認を減らしてよい件数の計算、Copilot・Claude・Codexの設定の場所を載せています。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/ai-agent-shonin-hani.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/ai-agent-shonin-hani">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/ai-agent-shonin-hani.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】", "description": "AIエージェントに任せる仕事のうち、人が承認する操作をどう選ぶかをまとめました。米国企業の調査、当社の1週間130,611件の操作の記録、承認の画面に出す5項目、承認を減らしてよい件数の計算、Copilot・Claude・Codexの設定の場所を載せています。", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "image": "https://techworker.co.jp/media/kenshu/covers/ai-agent-shonin-hani.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/ai-agent-shonin-hani", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/", "https://cloud-ace.jp/doc_download/ai-agent-operation-failure-survey/", "https://www.anthropic.com/research/claude-code-auto-mode", "https://openai.com/index/human-oversight-of-ai-research/", "https://learn.microsoft.com/en-us/copilot/cowork/use-cowork", "https://code.claude.com/docs/en/permission-modes", "https://learn.chatgpt.com/docs/agent-approvals-security"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "導入ラボ", "item": "https://techworker.co.jp/media/kenshu/"}, {"@type": "ListItem", "position": 4, "name": "AIエージェントの承認の決め方", "item": "https://techworker.co.jp/media/kenshu/ai-agent-shonin-hani"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Human-in-the-loopとは何ですか？", "acceptedAnswer": {"@type": "Answer", "text": "AIの仕事の途中に、人の確認や判断を入れる進め方です。実行の前に承認する形のほか、実行した後に一部を見る形も含めて使われます。社内で話すときは、どの操作の、実行の前か後かまで決めます。"}}, {"@type": "Question", "name": "AIに別のAIの操作を承認させてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "件数の多い操作の点検には使えます。ただし見落としは残ります。Anthropicは2026年3月、社内で実際にあった行きすぎた操作52件で試し、点検のAIが17%を見落としたと公開しています。件数が少なく、当時のモデルでの値です。社外への送信や支払いは、人の承認を残します。"}}, {"@type": "Question", "name": "承認者は上司と担当者のどちらがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "中身の正しさを判断できる人にします。その仕事を普段している担当者が向いています。金額や契約の条件が社内の決裁の規程に当たるときは、これまでと同じ決裁者の承認も取ります。"}}, {"@type": "Question", "name": "承認の記録はどのくらい残しますか？", "acceptedAnswer": {"@type": "Answer", "text": "社内の決裁の記録と同じ期間にそろえると、管理が1つで済みます。残すのは、誰が、いつ、何を見て許可したかと、実行された結果です。AIに書かせた記録だけでは抜けるので、使う製品の操作の履歴も残します。"}}, {"@type": "Question", "name": "小さい会社でも、承認の一覧は要りますか？", "acceptedAnswer": {"@type": "Answer", "text": "AIに送信や書き換えまで任せるなら要ります。最初は社外への送信、支払い、削除の3行だけで足ります。止まった操作と直した件数を見ながら、行を足します。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../kenshu/">導入ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../kenshu/">導入ラボ</a><span class="sep">/</span>AIエージェントの承認の決め方</nav>
+  <img class="art-hero-cover" src="covers/ai-agent-shonin-hani.png" alt="AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>AIエージェントの承認の決め方｜人が確認する操作の一覧と、全部は確認できない理由【2026年12月】</h1>
+  <p class="dek">AIエージェントに仕事を任せるとき、どこで人が確認するか。全部を確認すると人が追いつかず、何も確認しないと事故に気付けません。調査の数字と当社の記録をもとに、承認する操作の選び方を説明します。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.29</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/kenshu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#dankai">AIエージェントに任せる範囲には、どんな段階がありますか？</a>
+      <a href="#ryo">AIの操作を、人が全部承認できますか？</a>
+      <a href="#sen">どの操作で、人が承認しますか？</a>
+      <a href="#jissai">決まりを入れると、実際には何が止まりますか？</a>
+      <a href="#gamen">承認の画面には、何を出せばよいですか？</a>
+      <a href="#herasu">承認は、いつ減らしてよいですか？</a>
+      <a href="#seihin">Copilot・Claude・Codexでは、どこで設定しますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>AIエージェントの承認とは、AIが操作を実行する前に、人が中身を見て許可する手順です。承認するのは、社外に届く、お金や契約が動く、元に戻せない、のどれかに当てはまる操作に絞ります。権限の追加と秘密の鍵の表示は、AIにさせません。残りは自動で進め、記録を後から抜き取って確かめます。</p>
+<ul>
+<li><strong>全部の承認は、人の時間が足りません。</strong>当社のAIは12月22日から28日の1週間に130,611件の操作をしました。1件5秒で見ても、1日に約26時間かかります。</li>
+<li><strong>承認を増やすと、中身を見なくなる恐れがあります。</strong>Anthropicによると、Claude Codeの利用者は確認の画面の93%を許可していました。</li>
+<li><strong>減らすときは、件数で決めます。</strong>30件続けて直しが無くても、間違いが1割近く残っている可能性を消せません。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“Two-thirds of departments say they use AI agents, and only 17% let an agent complete a task without a person approving each step.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>3分の2の部門がAIエージェントを使っていると答え、人が各段階を承認しなくても仕事を終えられるようにしている部門は17%だけです。</p><footer>出典：<a href="https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/" target="_blank" rel="noopener noreferrer">Wharton Human-AI Research・GBK Collective「2026 AI Adoption Report」</a>（2026年10月、GBK CollectiveのBrian Smith氏の発言。12月29日確認）</footer></blockquote>
+
+<h2 id="dankai">AIエージェントに任せる範囲には、どんな段階がありますか？</h2>
+<p class="answer">AIは案だけを出す、人が承認してから実行する、実行した後に抜き取って見る、自動の監視に任せる、の4段階です。米国の大企業では、実行の前に承認する部門が48%で最も多い結果でした。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:5em">段階</th><th>人がすること</th><th>部門の割合</th><th>3つの条件を満たした割合</th></tr></thead>
+<tbody>
+<tr><td>案だけを出す</td><td>毎回、人が決める</td><td style="white-space:nowrap">35%</td><td style="white-space:nowrap">25%</td></tr>
+<tr><td>承認してから実行</td><td>実行の前に見て許可する</td><td style="white-space:nowrap">48%</td><td style="white-space:nowrap">16%</td></tr>
+<tr><td>抜き取りで確認</td><td>実行の後に一部を見る</td><td style="white-space:nowrap">10%</td><td style="white-space:nowrap">18%</td></tr>
+<tr><td>自動の監視</td><td>監視の仕組みと決めた制限に任せる</td><td style="white-space:nowrap">7%</td><td style="white-space:nowrap">31%</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Wharton・GBKの調査から作成。従業員1,000人以上で売上5,000万ドル超の米国企業の管理職以上984人。2026年7月9日〜29日。3つの条件は、AIが中核の業務に完全に組み込まれている、AIエージェントを使っている、仕事の進め方が大きく変わった。自動の監視は68人と少なく、傾向を見る数字。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="ai-agent-shonin-hani" data-pos="mid"></div>
+<p>3つの条件をすべて満たした部門は、全体では20%です。実行の前に承認する部門は16%、抜き取りで確認する部門は18%で、どちらも全体より低くなりました。承認をやめれば成果が出る、と読むのは早すぎます。仕事の整理が進んだ会社ほど自動化できた、という逆の向きも考えられます。</p>
+<p>クラウドエースは、AIエージェントの運用の担当者111人に聞いています。大抵の場合に手直しをしていると答えた人は、軽い手直しと大幅な手直しを合わせて80.2%でした。想定外の動きの後にとった対策は、人が必ず確認する工程の追加が60.4%で最も多く選ばれています（複数回答）。</p>
+<p>起きた後で確認の工程を足した人が6割います。どの操作に確認を置くかは、AIを動かす前に決めておきます。</p>
+
+<h2 id="ryo">AIの操作を、人が全部承認できますか？</h2>
+<p class="answer">できません。当社の記録では、直近の1週間のAIの操作は1日平均18,659件でした。1件5秒で見ても約26時間かかり、1人の1日では足りません。</p>
+<figure class="fig-inline"><a href="figs/ai-agent-shonin-hani-ryo.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ai-agent-shonin-hani-ryo-m.png" width="960" height="1874"><img src="figs/ai-agent-shonin-hani-ryo.png" alt="AIの操作は1日18,659件。1件5秒で見ると約26時間かかり、8時間働く人が4人要る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>当社の7日間の操作130,611件の平均から計算しました。</figcaption></figure>
+<p>数えたのは、2026年12月22日から28日までの7日間です。当社がClaude Codeに任せた仕事の記録から、AIがファイルを読む、書く、コマンドを実行する、といった操作を1件ずつ数えました。決まった時刻に自動で動く仕事と、補助のAIの操作も含みます。</p>
+<p>この1週間は多い方です。12月1日から21日は1日平均2,972件で、1件5秒なら約4.1時間でした。1人で見られる日もあったことになります。12月19日からの10日間は、毎日5,760件（1件5秒で8時間）を超えました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>1件を見る時間</th><th>1日分（18,659件）</th><th>1日8時間なら（切り上げ）</th></tr></thead>
+<tbody>
+<tr><td>5秒</td><td style="white-space:nowrap">約26時間</td><td style="white-space:nowrap">4人</td></tr>
+<tr><td>15秒</td><td style="white-space:nowrap">約78時間</td><td style="white-space:nowrap">10人</td></tr>
+<tr><td>30秒</td><td style="white-space:nowrap">約155時間</td><td style="white-space:nowrap">20人</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの計算。操作の数は2026年12月22日〜28日の実績で、見る時間は仮の値。</p>
+<p>当社はAIに多くの仕事を任せている小さな会社です。使い始めたばかりの会社なら、1日の操作はずっと少なくなります。それでも、使う人とAIが増えれば同じ壁に当たります。</p>
+<p>数が増えると、見る質も落ちやすくなります。Anthropicは2026年3月、Claude Codeの利用者が確認の画面の93%を許可していると書きました。何度も許可を押すうちに、中身をよく見なくなる。同社はこれを承認疲れと呼んでいます。</p>
+<p>作業の後に中身を理解しているかも、別の問題です。OpenAIは自社の研究者94人に、最近の作業でCodexが何をしたかを3択で聞きました。本人が最も重要とした判断でも、答えた問題の正解は51%です。当てずっぽうなら33%になる問題でした。AIが報告しなかった判断も含みます。</p>
+
+<h2 id="sen">どの操作で、人が承認しますか？</h2>
+<p class="answer">社外に届く、お金や契約が動く、元に戻せない、のどれかに当てはまる操作です。権限の追加と秘密の鍵の表示はAIにさせず、残りは自動で進めて記録を残します。</p>
+<figure class="fig-inline"><a href="figs/ai-agent-shonin-hani-sen.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ai-agent-shonin-hani-sen-m.png" width="960" height="1841"><img src="figs/ai-agent-shonin-hani-sen.png" alt="承認する操作の選び方。読む・下書き・戻せる変更は自動で進める。社外への送信・お金・取り消せない削除は人が承認する。権限の追加・鍵の表示はAIにさせない。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>迷う操作は元に戻す手順を書けるかで決めます。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">操作</th><th>扱い</th><th>決めておくこと</th></tr></thead>
+<tbody>
+<tr><td>資料を読む、探す、まとめる</td><td>自動</td><td>読める範囲を、先に権限で絞る</td></tr>
+<tr><td>下書きを作る、手元のファイルを直す</td><td>自動</td><td>直す前のファイルが残る場所で作業させる</td></tr>
+<tr><td>社内の管理表や顧客管理を書き換える</td><td>戻せるなら自動</td><td>変更の履歴が残るか。まとめて変える件数の上限</td></tr>
+<tr><td>社外へのメール、投稿、申請</td><td>承認</td><td>誰が送る許可を出すか。宛先と全文を見せる</td></tr>
+<tr><td>発注、支払い、契約、値引き</td><td>承認</td><td>金額の上限と、2人目の確認が要る額</td></tr>
+<tr><td>取り消せない削除、大量の削除、本番のシステムの変更</td><td>承認</td><td>控えを取ったか。戻す手順と担当者</td></tr>
+<tr><td>権限の追加、秘密の鍵やパスワードの表示</td><td>させない</td><td>AIのアカウントに、その権限を渡さない</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。業種の規制や社内の決裁の規程がある場合は、そちらを優先する。</p>
+<p>迷う操作は間違えたときに何分で元に戻せるかを書き出します。戻し方を書けない操作は承認に入れます。</p>
+<p>先ほどのWhartonの調査でも、任せる範囲は危険の大きさで変わっていました。AIに作業をさせる部門（実行の前の承認を含む）に、AIだけで進めてよい操作を聞いた結果です。影響の小さい社内の作業は66%でした。お客さんなど社外に関わる操作は45%、取り消せない財務や法務の操作は32%まで下がります。</p>
+<p>同じ質問でも、立場によって答えが違います。取り消せない操作まで任せていると答えたのは、マネージャーとディレクターで24%、VP以上で38%でした。上の役職ほど、任せていると見ています。思い込みのずれを防ぐために、一覧は文書にして両方で見ます。</p>
+
+<h2 id="jissai">決まりを入れると、実際には何が止まりますか？</h2>
+<p class="answer">当社では1週間に702件が止まりました。操作全体の0.54%です。最も多い理由は人への質問の出し方で、249件ありました。</p>
+<figure class="fig-inline"><a href="figs/ai-agent-shonin-hani-jissai.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/ai-agent-shonin-hani-jissai-m.png" width="960" height="1685"><img src="figs/ai-agent-shonin-hani-jissai.png" alt="1週間に止まった702件の内訳。人への質問の出し方が249件、消す操作と人に届く送信が153件、パソコンへの負担や仕事の置き場などが300件。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>止めたときの文を種類に分けて数えました。</figcaption></figure>
+<p>当社は1件ずつの確認の画面に頼らず、止める操作を決まりとしてプログラムに書いています。当てはまったときだけAIを止め、理由の文を返してやり方を変えさせます。702件はこの決まりで止めた数です。ほかに、Claude Codeの権限の設定で止まったものが49件ありました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:7em">止めた理由</th><th>件数</th><th>例</th></tr></thead>
+<tbody>
+<tr><td>人への質問の出し方</td><td style="white-space:nowrap">249件</td><td>推す答えが無い。同じ質問を何度も出す</td></tr>
+<tr><td>仕事の置き場と予定</td><td style="white-space:nowrap">113件</td><td>話の置き場が決まっていない。理由の無い先の日付を置く</td></tr>
+<tr><td>パソコンへの負担</td><td style="white-space:nowrap">111件</td><td>パソコン全体を探す。大きいフォルダを丸ごと写す</td></tr>
+<tr><td>消す操作</td><td style="white-space:nowrap">104件</td><td>消す先をはっきり確かめられない書き方</td></tr>
+<tr><td>人に届く送信と下書き</td><td style="white-space:nowrap">49件</td><td>送る許可が無い。夜間に送る。宛名が足りない</td></tr>
+<tr><td>そのほか</td><td style="white-space:nowrap">76件</td><td>画面の操作、資料の見た目、費用</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの記録（2026年12月22日〜28日）。止めたときの文の特徴から、自動で種類に分けた。止めずに通した送信や削除は含まない。</p>
+<p>消す操作の104件は消す命令の書き方で止めた数です。どこを消すかを機械が確かめられない書き方を止めています。ファイルが消えかけた回数を示す数字とは違います。</p>
+<p>予想と違ったのは、止めた理由で最も多いのが人への質問の出し方だったことです。数えたのは決まりに合わない質問を止めた回数で、質問の総数や人が使った時間は測っていません。承認を減らすときは、AIが人に聞く回数と聞き方も一緒に決めることを勧めます。</p>
+<p>そこで、質問にも条件を付けています。人に聞いてよいのは社外への送信、お金と取り消せないこと、本人の手が要ることの3つだけです。AIは推す答えを1つ付けて出します。</p>
+<p>この数字には限界もあります。1社の1週間の記録で、決まりの数も中身も会社によって違います。止めなくてよい操作を止めた分も入っています。</p>
+
+<h2 id="gamen">承認の画面には、何を出せばよいですか？</h2>
+<p class="answer">相手と件数、送る全文、変える前後の差、根拠の資料、取り消し方の5つです。押す人が画面を移動せずに判断できる形にします。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:7em">出す項目</th><th>見積の返信メールの例</th></tr></thead>
+<tbody>
+<tr><td>相手と件数</td><td>株式会社○○の△△様、1通</td></tr>
+<tr><td>送る全文</td><td>件名、本文、添付の見積書</td></tr>
+<tr><td>前後の差</td><td>前回の見積から、単価が3%上がった</td></tr>
+<tr><td>根拠の資料</td><td>単価表の該当の行と、改定の日付</td></tr>
+<tr><td>取り消し方</td><td>送信後は取り消せない。訂正のメールを送る</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。数字は架空の例。</p>
+<p>操作の名前だけの画面では許可を押す以外にできることがありません。5つのうち書けない項目があれば、その仕事はまだAIに実行まで任せる段階に来ていません。</p>
+<p>押す人も1人に決めます。Whartonの調査では、AIの間違いの責任を誰が負うかで答えが割れました。最も多い、統制やリスクの担当部門でも28%です。はっきりしない、または分からないと答えた人も11%いました。</p>
+
+<h2 id="herasu">承認は、いつ減らしてよいですか？</h2>
+<p class="answer">人が直した件数を数え、直しが無い状態が続いた件数で決めます。30件では足りません。間違いを3%以下と言うには、100件ほど要ります。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th>続けて直しが無かった件数</th><th>間違いの割合の上限</th><th>月に200件の仕事なら</th></tr></thead>
+<tbody>
+<tr><td style="white-space:nowrap">30件</td><td style="white-space:nowrap">9.5%</td><td>約19件まで間違いがありうる</td></tr>
+<tr><td style="white-space:nowrap">60件</td><td style="white-space:nowrap">4.9%</td><td>約10件まで</td></tr>
+<tr><td style="white-space:nowrap">100件</td><td style="white-space:nowrap">3.0%</td><td>約6件まで</td></tr>
+<tr><td style="white-space:nowrap">300件</td><td style="white-space:nowrap">1.0%</td><td>約2件まで</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの計算。1件ごとの間違いやすさが同じと仮定し、95%の確からしさで言える上限。</p>
+<p>この計算は、見る人が間違いに気付けることが前提です。中身を読まずに許可した件は、直しが無かった件に数えません。</p>
+<p>いきなり承認を無くすことはしません。承認してから実行していた仕事を、実行した後に10件に1件見る形に変えます。直しが1件でも出たら、原因が分かるまで全件の承認に戻します。10件に1件では、100件を確かめるのに1,000件の仕事が要ります。月に200件なら約5か月です。</p>
+<p>AIのモデルや指示文、元の資料の形が変わったときも、数え直しです。前の記録は変わった後の仕事の正しさを示しません。</p>
+<p>社外への送信、支払い、取り消せない削除は、件数が貯まっても承認を残すことを勧めます。1件の間違いの損が大きく、割合では判断できないからです。</p>
+
+<h2 id="seihin">Copilot・Claude・Codexでは、どこで設定しますか？</h2>
+<p class="answer">どの製品にも、実行の前に人へ聞く仕組みがあります。利用者が自分で確認を省ける範囲が違うので、管理者が先に上限を決めます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:8em">製品</th><th>最初の動き</th><th>気を付ける所</th></tr></thead>
+<tbody>
+<tr><td>Microsoft Copilot Cowork</td><td>メールの送信やTeamsへの投稿の前に、確認の画面を出す</td><td>利用者は同じ会話の間、似た操作の確認を省ける。メールの着信などで動くタスクは、作るときに許可した操作を毎回確認なしで行う</td></tr>
+<tr><td>Claude Code</td><td>ターミナルとVS Codeでは、別のAIが操作を点検するautoで始まる。autoを使えない設定やモデルでは、人に確認するモードで始まる</td><td>禁止の決まり（deny）は、どのモードでも効く。止めたい操作は、ここに書く</td></tr>
+<tr><td>Codex</td><td>Gitなどで管理するフォルダでは、フォルダの中の編集とコマンドを自動で進め、外の編集やネットワークの利用は確認を求める設定を勧める。それ以外のフォルダでは読み取りだけを勧める</td><td>データを壊すと申告した外部ツールの操作は確認になる。読み取りだけと申告したツールは対象外なので、申告の中身を先に確かめる</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">各社の公式の説明から作成（2026年12月29日確認）。Claude Codeの最初の動きは、バージョン2.1.283以降を対話で使う場合。</p>
+<p>Coworkの社外へのメールは、管理者が許可、承認が必要、制限の3つから選ぶ設定が予告されています。Microsoftの告知（MC1583195）では、一般提供は12月中旬に始まり、12月下旬に終わる予定です。設定の違いは<a href="copilot-cowork-gaibu-mail.html">Copilot Coworkの外部メール送信の記事</a>にまとめました。Codexの管理者の設定は<a href="codex-shanai-donyu-settei.html">Codexの社内導入の記事</a>で説明しています。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Human-in-the-loopとは何ですか？</div><p class="a">AIの仕事の途中に、人の確認や判断を入れる進め方です。実行の前に承認する形のほか、実行した後に一部を見る形も含めて使われます。社内で話すときは、どの操作の、実行の前か後かまで決めます。</p></div>
+<div class="faq"><div class="q">AIに別のAIの操作を承認させてもよいですか？</div><p class="a">件数の多い操作の点検には使えます。ただし見落としは残ります。Anthropicは2026年3月、社内で実際にあった行きすぎた操作52件で試し、点検のAIが17%を見落としたと公開しています。件数が少なく、当時のモデルでの値です。社外への送信や支払いは、人の承認を残します。</p></div>
+<div class="faq"><div class="q">承認者は上司と担当者のどちらがよいですか？</div><p class="a">中身の正しさを判断できる人にします。その仕事を普段している担当者が向いています。金額や契約の条件が社内の決裁の規程に当たるときは、これまでと同じ決裁者の承認も取ります。</p></div>
+<div class="faq"><div class="q">承認の記録はどのくらい残しますか？</div><p class="a">社内の決裁の記録と同じ期間にそろえると、管理が1つで済みます。残すのは、誰が、いつ、何を見て許可したかと、実行された結果です。AIに書かせた記録だけでは抜けるので、使う製品の操作の履歴も残します。</p></div>
+<div class="faq"><div class="q">小さい会社でも、承認の一覧は要りますか？</div><p class="a">AIに送信や書き換えまで任せるなら要ります。最初は社外への送信、支払い、削除の3行だけで足ります。止まった操作と直した件数を見ながら、行を足します。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">AIに任せている仕事を1つ選び、その中の操作を全部書き出します。社外に届く、お金が動く、元に戻せない、の3つに印を付ければ、承認する操作が決まります。権限の追加と秘密の鍵の表示は、AIにさせない操作として別に書きます。</p>
+<p>書き出した一覧は社内のAIのルールに付けます。国のひな形（意見募集版）にはAIエージェントの台帳の欄があり、人が確認する操作を書く所があります。記入例は<a href="ai-riyou-rule-hinagata.html">AI利用ルールのひな形の記事</a>にあります。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="ai-agent-shonin-hani" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li><a href="https://knowledge.wharton.upenn.edu/special-report/2026-ai-adoption-report/" target="_blank" rel="noopener noreferrer">Wharton Human-AI Research・GBK Collective「2026 AI Adoption Report」</a>（全文のPDFを参照。紙面に印字されたページ番号で17、47、53〜55ページ）</li>
+<li>クラウドエース株式会社「AI エージェント運用時の失敗に関する実態調査 2026」<a href="https://cloud-ace.jp/doc_download/ai-agent-operation-failure-survey/" target="_blank" rel="noopener noreferrer">資料のページ</a>（調査日は2026年6月9日、111人）</li>
+<li><a href="https://www.anthropic.com/research/claude-code-auto-mode" target="_blank" rel="noopener noreferrer">Anthropic「Claude Code auto mode」</a></li>
+<li><a href="https://openai.com/index/human-oversight-of-ai-research/" target="_blank" rel="noopener noreferrer">OpenAI「Staying in the loop」</a>（2026年12月18日）</li>
+<li>設定：<a href="https://learn.microsoft.com/en-us/copilot/cowork/use-cowork" target="_blank" rel="noopener noreferrer">Microsoft Learn「Use Copilot Cowork」</a>、<a href="https://code.claude.com/docs/en/permission-modes" target="_blank" rel="noopener noreferrer">Claude Code「Choose a permission mode」</a>、<a href="https://learn.chatgpt.com/docs/agent-approvals-security" target="_blank" rel="noopener noreferrer">OpenAI「Agent approvals &amp; security」</a></li>
+</ul>
+<p>確認日は2026年12月29日です。当社の数字は、当社のパソコンに残るClaude Codeの記録を集計した物です。お客さんの名前や書類の中身は含みません。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>承認する操作の一覧を、一緒に作ります。</h3>
+    <p>受講者の実際の仕事を題材に、AIに任せる作業の書き出し、承認する操作の選定、確認の画面と記録の残し方まで進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=ai-agent-shonin-hani&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../kenshu/">← 導入ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="ai-riyou-rule-hinagata.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">AI利用ルールのひな形と台帳の記入例</div></a>
+    <a href="copilot-cowork-gaibu-mail.html" class="related-card"><span class="rc-cat">管理者の設定</span><div class="rc-title">Copilot Coworkの外部メール送信の設定</div></a>
+    <a href="coding-agent-shanai-donyu.html" class="related-card"><span class="rc-cat">導入の進め方</span><div class="rc-title">コーディングエージェントの社内導入</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、記事に出てくる調査の実施者および各サービスの提供元との提携・後援・承認を受けたものではありません。製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
