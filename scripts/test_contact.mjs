@@ -26,19 +26,24 @@ function fakeFetch(routes) {
   return calls;
 }
 
-// 置き場（D1）の代わり。本番と同じ表（inquiries_schema.sql）を手元の SQLite に作り、本物の SQL を流す。残った行を calls に { url: 'd1', row } で足す。
-// fail 回だけ書き込みを落とす
-const SCHEMA = readFileSync(new URL('./inquiries_schema.sql', import.meta.url), 'utf8');
+// 置き場（D1）の代わり。本番と同じ表（inquiries_schema.sql・ask_counts.sql）を手元の SQLite に作り、本物の SQL を流す。
+// 問い合わせの行を書くたびに、書いた後の行を calls に { url: 'd1', row } で足す。fail は落とす回：数ならその回数だけ頭から、関数なら書き込みの番号（0から）で決める
+const SCHEMA = ['./inquiries_schema.sql', './ask_counts.sql'].map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 function memDB(fail = 0) {
   const db = new DatabaseSync(':memory:');
   db.exec(SCHEMA);
-  return { tries: 0, prepare(sql) { return { bind: (...v) => ({ run: async () => {
-    if (this.tries++ < fail) throw new Error('D1_ERROR: Network connection lost.');
-    db.prepare(sql).run(...v);
-    current.push({ url: 'd1', row: { ...db.prepare('SELECT * FROM inquiries').get() } });
-  } }) }; } };
+  const fails = typeof fail === 'function' ? fail : (i) => i < fail;
+  return { tries: 0, db, prepare(sql) { return { bind: (...v) => ({
+    run: async () => {
+      if (fails(this.tries++)) throw new Error('D1_ERROR: Network connection lost.');
+      db.prepare(sql).run(...v);
+      current.push({ url: 'd1', row: { ...db.prepare('SELECT * FROM inquiries ORDER BY rowid DESC').get() } });
+    },
+    first: async (col) => db.prepare(sql).get(...v)?.[col] ?? null,
+  }) }; } };
 }
-const saved = (calls) => calls.find((c) => c.url === 'd1').row;
+// 送り終えた後の行（最後に書いた形）
+const saved = (calls) => calls.findLast((c) => c.url === 'd1').row;
 
 // 送信の歯止めが数える KV（ASSESS_LIMIT）の偽物。呼ぶたびに空の物を作る（試験どうしで数が混ざらない）
 function memKV(init = {}) {
@@ -146,8 +151,9 @@ test('置き場の binding が無ければ、資料のメールを送る前に�
 
 test('置き場への書き込みが1回だけ落ちたら、書き直して受け付け、行は1つだけ残る', async () => {
   const calls = fakeFetch({ 'https://hooks.slack.test': {} });
-  assert.equal((await post({ INQUIRIES: memDB(1) })).status, 200);
-  assert.equal(calls.filter((c) => c.url === 'd1').length, 1);
+  const db = memDB(1);
+  assert.equal((await post({ INQUIRIES: db })).status, 200);
+  assert.equal(db.db.prepare('SELECT count(*) AS n FROM inquiries').get().n, 1);
   const row = saved(calls);
   assert.match(row.id, /^[0-9a-f-]{36}$/);
   assert.match(row['問い合わせ日'], /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
@@ -359,7 +365,8 @@ test('Copilot 早見表は入れたアドレスにリンクをメールで送り
   assert.ok(mail.text.includes('https://kenshu.techworker.co.jp/contact/?utm_source=copilot-hayamihyo&utm_medium=email#apply'));
   assert.match(savedMessage(calls), /\n早見表のメール：送った（em_1）$/);
   // メールを送ってから Slack・置き場に送る（どちらにも送れたかの1行が載る）
-  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  // 行を書いた後に送る（【保存が先】の試験）
+  assert.deepEqual([calls[0].url, calls[1].url], ['d1', 'https://api.resend.com/emails']);
   assert.match(calls.find((c) => c.url.startsWith('https://hooks.slack.test')).body.blocks.find((b) => b.text?.text?.startsWith('*相談内容*')).text.text, /早見表のメール：送った/);
 });
 
@@ -571,7 +578,8 @@ test('ヒンバンAI の資料の申込は、入れたアドレスに資料の�
   assert.ok(!/[「」]/.test(mail.text));
   // 本文が定型だけなので営業の判定にかけず、メールを送ってから Slack・置き場に送る
   assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
-  assert.equal(calls[0].url, 'https://api.resend.com/emails');
+  // 行を書いた後に送る（【保存が先】の試験）
+  assert.deepEqual([calls[0].url, calls[1].url], ['d1', 'https://api.resend.com/emails']);
   assert.match(savedMessage(calls), /^資料のメール：送った（em_h1）$/);
   const p = saved(calls);
   assert.equal(p['問い合わせ種別'], 'ヒンバンAI サービス概要資料');
@@ -667,8 +675,9 @@ test('お試し直後の受け口は、6項目そろえば受け付け、資料�
   assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
   // 本文は定型だけなので営業の判定にかけず、メールを先に送る
   assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
-  assert.equal(calls[0].url, 'https://api.resend.com/emails');
-  const mail = calls[0].body;
+  // 行を書いた後に送る（【保存が先】の試験）
+  assert.deepEqual([calls[0].url, calls[1].url], ['d1', 'https://api.resend.com/emails']);
+  const mail = calls[1].body;
   assert.deepEqual(mail.to, ['jimu@shiken-shoji.co.jp']);
   assert.equal(mail.subject, '【株式会社TechWorker】ヒンバンAI お試しの結果とサービス概要資料のお届け');
   assert.ok(mail.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
@@ -759,8 +768,9 @@ test('FAX DM の資料請求（hinban_deck・utm_source=faxdm）は、6項目そ
   assert.equal(res.status, 200);
   assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
   assert.equal(calls.some((c) => c.url.startsWith('https://api.anthropic.com')), false);
-  assert.equal(calls[0].url, 'https://api.resend.com/emails');
-  const mail = calls[0].body;
+  // 行を書いた後に送る（【保存が先】の試験）
+  assert.deepEqual([calls[0].url, calls[1].url], ['d1', 'https://api.resend.com/emails']);
+  const mail = calls[1].body;
   assert.deepEqual(mail.to, ['jimu@shiken-shoji.co.jp']);
   assert.equal(mail.subject, '【株式会社TechWorker】ヒンバンAI サービス概要資料のお届け');
   assert.ok(mail.text.startsWith('試験商事株式会社\n試験 花子 様\n'));
@@ -1206,10 +1216,10 @@ test('ヒンバンAI の資料：2回目でも、営業と判定した送信に�
 });
 
 test('歯止め：同じ IP からは1時間に3通まで。4通目は送らない', async () => {
-  const kv = memKV();
+  const kv = memKV(), db = memDB();
   for (let i = 1; i <= 4; i++) {
     const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: `em_${i}` } } });
-    const res = await postHp({ ...HP_DOC, email: `u${i}@example.com` }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv }, '192.0.2.9');
+    const res = await postHp({ ...HP_DOC, email: `u${i}@example.com` }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv, INQUIRIES: db }, '192.0.2.9');
     const body = await res.json();
     assert.equal(body.mailed, i <= 3, `通目 ${i}`);
     assert.equal(calls.some((c) => c.url.startsWith('https://api.resend.com')), i <= 3, `通目 ${i}`);
@@ -1364,4 +1374,82 @@ test('上限に入る相談内容は、今まで通り置き場も Slack も1つ
     assert.equal(slackBody(calls).blocks.length, 6);
     assert.equal(savedMessage(calls), message);
   }
+});
+
+// ===== 2026-12-30 の点検：問い合わせを失わない・二重に送らない =====
+const RESEND = 'https://api.resend.com';
+const SLACK = 'https://hooks.slack.test';
+const MAIL_FORMS = [['hinban_deck', () => DECK], ['document', () => HP_DOC], ['copilot_hayamihyo', () => HAYAMIHYO]];
+
+test('【保存が先】置き場に書けなければ、資料のメールも通常の知らせも送らない（送り直しても二重にならない）', async () => {
+  for (const [name, form] of MAIL_FORMS) {
+    const calls = fakeFetch({ [SLACK]: {}, [RESEND]: { body: { id: 'em_1' } } });
+    assert.equal((await post({ INQUIRIES: memDB(3), RESEND_API_KEY: 'r' }, form())).status, 500, name);
+    assert.equal(calls.filter((c) => c.url.startsWith(RESEND)).length, 0, name);
+    assert.ok(calls.every((c) => c.body.text.startsWith('🚨')), name);
+    assert.match(alertText(calls), /まだ送っていない/, name);
+  }
+});
+
+test('【保存が先】行を書いてからメールと Slack を送り、結果を同じ行に足す', async () => {
+  for (const [name, form] of MAIL_FORMS) {
+    const calls = fakeFetch({ [SLACK]: {}, [RESEND]: { body: { id: 'em_1' } } });
+    const db = memDB();
+    assert.equal((await post({ INQUIRIES: db, RESEND_API_KEY: 'r' }, form())).status, 200, name);
+    assert.deepEqual(calls.map((c) => (c.url === 'd1' ? 'd1' : c.url.startsWith(RESEND) ? 'mail' : 'slack')), ['d1', 'mail', 'slack', 'd1'], name);
+    const first = calls[0].row, last = saved(calls);
+    // 結果の付く前の行を社内の台本（shiryo-reply.py・shiryo_seikyu_check.py）が見ても、送った扱いにしない
+    assert.doesNotMatch(first['相談内容'], /のメール：送った|Resend/, name);
+    assert.equal(first['Slack通知'], '結果待ち', name);
+    assert.match(last['相談内容'], /のメール：送った（em_1）/, name);
+    assert.doesNotMatch(last['相談内容'], /まだ送っていない/, name);
+    assert.equal(last['Slack通知'], '届いた', name);
+    assert.equal(db.db.prepare('SELECT count(*) AS n FROM inquiries').get().n, 1, name);
+  }
+});
+
+test('【保存が先】結果を足す書き込みだけが落ちても、受付は成功を返し、行に「まだ付いていない」印が残る', async () => {
+  const calls = fakeFetch({ [SLACK]: {}, [RESEND]: { body: { id: 'em_1' } } });
+  const res = await post({ INQUIRIES: memDB((i) => i > 0), RESEND_API_KEY: 'r' }, HP_DOC);
+  assert.equal(res.status, 200);
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.match(saved(calls)['相談内容'], /まだ送っていない/);
+  assert.equal(saved(calls)['Slack通知'], '結果待ち');
+});
+
+test('問い合わせ種別「その他」（日英とも other）は「その他」で残る。知らない種別は無料相談にせず、届いた値のまま残す', async () => {
+  for (const [type, label] of [['other', 'その他'], ['mystery', 'mystery'], ['consultation', '無料相談']]) {
+    const calls = fakeFetch({ [SLACK]: {} });
+    assert.equal((await post({}, { ...FORM, inquiry_type: type })).status, 200);
+    assert.equal(saved(calls)['問い合わせ種別'], label);
+    const fields = calls.find((c) => c.url.startsWith(SLACK)).body.blocks.find((b) => b.fields).fields;
+    assert.ok(fields.some((f) => f.text === `*種別*\n${label}`), type);
+  }
+});
+
+test('募集の応募の実務メモは、1,501文字を超えても削らずに全文を残す', async () => {
+  const calls = fakeFetch({ [SLACK]: {} });
+  const memo = 'あ'.repeat(4000) + '終わり';
+  assert.equal((await post({}, { name: '応募 太郎', email: 'a@example.com', slot: 'fde', message: memo, inquiry_type: 'kenshu_recruit' })).status, 200);
+  assert.ok(saved(calls)['相談内容'].endsWith(memo));
+  const slack = calls.find((c) => c.url.startsWith(SLACK)).body.blocks.map((b) => b.text?.text ?? '').join('');
+  assert.ok(slack.includes('終わり'));
+});
+
+// 本物の KV と同じく、読むのに時間がかかる物（一瞬で返る偽物だと、同時の申込の重なりが起きない）
+const slowKV = () => { const kv = memKV(); const get = kv.get; return { ...kv, get: async (k) => { const v = await get(k); await new Promise((r) => setTimeout(r, 20)); return v; } }; };
+
+test('同じあて先への資料請求が同時に来ても、メールは1通だけ', async () => {
+  const calls = fakeFetch({ [SLACK]: {}, [RESEND]: { body: { id: 'em_1' } } });
+  const env = { INQUIRIES: memDB(), RESEND_API_KEY: 'r', ASSESS_LIMIT: slowKV() };
+  const got = await Promise.all([1, 2, 3].map((i) => postHp(HP_DOC, env, `192.0.2.${i}`)));
+  assert.deepEqual(got.map((r) => r.status), [200, 200, 200]);
+  assert.equal(calls.filter((c) => c.url.startsWith(RESEND)).length, 1);
+});
+
+test('同じ IP から違うあて先へ同時に来ても、メールは1時間に3通まで', async () => {
+  const calls = fakeFetch({ [SLACK]: {}, [RESEND]: { body: { id: 'em_1' } } });
+  const env = { INQUIRIES: memDB(), RESEND_API_KEY: 'r', ASSESS_LIMIT: slowKV() };
+  await Promise.all(Array.from({ length: 8 }, (_, i) => postHp({ ...HP_DOC, email: `u${i}@example.com` }, env, '192.0.2.9')));
+  assert.equal(calls.filter((c) => c.url.startsWith(RESEND)).length, 3);
 });

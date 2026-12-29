@@ -52,6 +52,7 @@ before(async () => {
       { type: 'ESModule', path: '/driver.mjs', contents: DRIVER },
       { type: 'ESModule', path: '/functions/api/ask.js', contents: read('../functions/api/ask.js') },
       { type: 'ESModule', path: '/functions/_ai_stop.js', contents: read('../functions/_ai_stop.js') },
+      { type: 'ESModule', path: '/functions/_count.js', contents: read('../functions/_count.js') },
     ],
   });
   db = await mf.getD1Database('INQUIRIES');
