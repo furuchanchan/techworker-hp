@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】 — TechWorker</title>
+<meta name="description" content="Googleが2026年12月29日に公表したGeminiのコード流出を、会社で使う人向けに整理しました。分かったことと書かれていないこと、使い続けるか止めるかの線、契約ごとの通知の約束、通知の届く先の確かめ方、社内案内と問い合わせの文例を載せています。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/gemini-code-ryushutsu-houjin">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】">
+<meta property="og:description" content="Googleが2026年12月29日に公表したGeminiのコード流出を、会社で使う人向けに整理しました。分かったことと書かれていないこと、使い続けるか止めるかの線、契約ごとの通知の約束、通知の届く先の確かめ方、社内案内と問い合わせの文例を載せています。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/gemini-code-ryushutsu-houjin.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/gemini-code-ryushutsu-houjin">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/gemini-code-ryushutsu-houjin.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】", "description": "Googleが2026年12月29日に公表したGeminiのコード流出を、会社で使う人向けに整理しました。分かったことと書かれていないこと、使い続けるか止めるかの線、契約ごとの通知の約束、通知の届く先の確かめ方、社内案内と問い合わせの文例を載せています。", "datePublished": "2026-12-30", "dateModified": "2026-12-30", "image": "https://techworker.co.jp/media/kenshu/covers/gemini-code-ryushutsu-houjin.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/gemini-code-ryushutsu-houjin", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/", "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm", "https://deepmind.google/blog/updating-the-frontier-safety-framework/", "https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf", "https://cloud.google.com/terms/data-processing-addendum", "https://cloud.google.com/terms/service-terms", "https://ai.google.dev/gemini-api/terms", "https://knowledge.workspace.google.com/admin/getting-started/ensure-you-receive-critical-notifications-and-updates-for-your-google-workspace-account", "https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach", "https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Gemini ラボ", "item": "https://techworker.co.jp/media/gemini/"}, {"@type": "ListItem", "position": 4, "name": "Geminiのコード流出", "item": "https://techworker.co.jp/media/kenshu/gemini-code-ryushutsu-houjin"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Geminiとの会話やパスワードは漏れましたか？", "acceptedAnswer": {"@type": "Answer", "text": "Googleは、利用者のデータに不正に触れられた兆候は無いと説明しています。12月30日に読んだ発表の中に、パスワードの変更を求める文はありません。侵入されたのは、モデルを置いた独立した検証環境です。"}}, {"@type": "Question", "name": "Gemini APIを組み込んだ自社の製品は、作り直しが必要ですか？", "acceptedAnswer": {"@type": "Answer", "text": "公表された内容では必要ありません。Googleは、モデルが改ざんされた兆候は無いとしています。続報でモデルの差し替えや停止が案内されたときに備えて、どの機能がどのモデルを呼んでいるかの一覧を作っておきます。"}}, {"@type": "Question", "name": "ClaudeやChatGPTに切り替えたほうが安全ですか？", "acceptedAnswer": {"@type": "Answer", "text": "今回の件だけを理由に切り替えることは勧めません。Googleは、自社とほかのAIの会社に対して、モデルのコードへの侵入や持ち出しの試みがいくつもあったと書いています。比べるなら、データの扱い、通知の約束、管理者の機能の3つを同じ表に並べます。"}}, {"@type": "Question", "name": "Google Workspaceの管理者が、今すぐ変える設定はありますか？", "acceptedAnswer": {"@type": "Answer", "text": "この件のためにGoogleが求めた設定の変更は、12月30日の時点で見つかりませんでした。先に確かめるのは、重要な通知が届くメイン管理者と予備のメールアドレスです。2段階認証を使っていない管理者がいれば、一緒に直します。"}}, {"@type": "Question", "name": "取引先から影響を聞かれたら、どう答えますか？", "acceptedAnswer": {"@type": "Answer", "text": "公表された事実と、自社の使い方を分けて答えます。Googleが示した内容、自社の契約の種類、Geminiに入れているデータの種類、続報を見ている担当者の4つです。影響は無いと言い切らず、確認した日を付けます。"}}, {"@type": "Question", "name": "Mistralの事故と関係がありますか？", "acceptedAnswer": {"@type": "Answer", "text": "分かっていません。フランスのMistralも、数日前に検証環境の事故を公表しました。ITdailyは、ロイターが2つの件のつながりを確かめられなかったと伝えています。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../gemini/">Gemini ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../gemini/">Gemini ラボ</a><span class="sep">/</span>Geminiのコード流出</nav>
+  <img class="art-hero-cover" src="covers/gemini-code-ryushutsu-houjin.png" alt="Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">社内ルールと安全</div>
+  <h1>Geminiのコード流出｜会社で使い続けてよいか、情シスが確かめること【2026年12月】</h1>
+  <p class="dek">Googleが、Geminiの検証環境に侵入され、2つのモデルのコードが複製されたと公表しました。会社で使い続けてよいか、契約によって何が違うか、情シスが今週何を確かめるかを、公式の発表と契約の文面からまとめました。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.30</span><span class="dot">·</span><span>読了 8分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/gemini/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#nani">Geminiのコード流出で、何が分かっていて、何が分かっていませんか？</a>
+      <a href="#tsuzukeru">会社でGeminiを使い続けてよいですか？</a>
+      <a href="#keiyaku">使っている契約によって、データの扱いと通知はどう違いますか？</a>
+      <a href="#tsuchi">Googleからの重要な通知は、会社の誰に届きますか？</a>
+      <a href="#omomi">モデルの重みも取られていたら、使う会社に何が起きますか？</a>
+      <a href="#jisha">自社のAIの検証環境は、どこを点検すればよいですか？</a>
+      <a href="#bunmen">社内への説明とGoogleへの問い合わせは、どう書きますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">次の一歩は何から始めればよいですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>2026年12月29日、GoogleはGeminiの検証環境に侵入され、2つのモデルのコードが複製されたと公表しました。お客さんや利用者のデータに触れられた兆候は無いと説明しています。公表された範囲では、会社でGeminiの利用を止める理由は見つかりません。</p>
+<ul>
+<li><strong>まだ分からないことがあります。</strong>モデルの本体にあたる重みのデータが取られたかは、公式の発表にも米国の届け出にも書かれていません。</li>
+<li><strong>先に見るのは、通知の届く先です。</strong>Google Workspaceの重要な通知は、メイン管理者の1つのアカウントに届きます。退職した人や休暇中の人のままなら、知らせを見落とします。データの事故の通知は別の宛先の場合があるので、一緒に確かめます。</li>
+<li><strong>自社の検証環境も点検します。</strong>今回侵入されたのは独立した検証環境で、使われたのは従業員の認証情報に関わる弱点でした。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“There are no signs of model tampering, insider involvement, or unauthorized access to customer, user, or training data.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>モデルの改ざん、内部の関係者の関与、お客さん・利用者・学習用のデータへの不正アクセスの兆候はありません。</p><footer>出典：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Google「Unauthorized exfiltration from a testing environment」</a>（2026年12月29日。12月30日確認）</footer></blockquote>
+
+<h2 id="nani">Geminiのコード流出で、何が分かっていて、何が分かっていませんか？</h2>
+<p class="answer">侵入の日、場所、複製された2つのモデルの名前は公表されました。重みのデータの有無、複製された量、弱点の中身、侵入した人は、12月30日の時点で分かっていません。</p>
+<figure class="fig-inline"><a href="figs/gemini-code-ryushutsu-houjin-nani.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/gemini-code-ryushutsu-houjin-nani-m.png" width="960" height="1980"><img src="figs/gemini-code-ryushutsu-houjin-nani.png" alt="Geminiのコード流出で公表されたこと。Gemini 4 HydrogenとGemini 4 Carbonのコードの複製が取られた。重みのデータの有無、量、弱点の中身は書かれていない。お客さんと利用者のデータに触れられた兆候は無い。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>Googleの公式ブログとAlphabetの届け出を3つに分けました。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:6em">項目</th><th>公表された内容</th><th>書かれていないこと</th></tr></thead>
+<tbody>
+<tr><td>いつ</td><td>2026年12月24日と25日</td><td>気付いた日と、遮断した日</td></tr>
+<tr><td>どこ</td><td>Geminiのモデルを置いた、独立したクラウドの検証環境</td><td>ほかの環境とのつながり方</td></tr>
+<tr><td>侵入の方法</td><td>従業員の認証情報に関わる弱点</td><td>弱点の中身と、直したかどうか</td></tr>
+<tr><td>取られた物</td><td>Gemini 4 HydrogenとGemini 4 Carbonのコードの複製</td><td>重みのデータの有無、量、どの版か</td></tr>
+<tr><td>お客さんのデータ</td><td>不正に触れられた兆候は無い</td><td>データへの影響の調査が終わったか</td></tr>
+<tr><td>ほかのモデル</td><td>未公開の次世代も含めて、触れられた形跡は無い</td><td>ほかのモデルの調査が終わったか</td></tr>
+<tr><td>サービス</td><td>製品と業務は通常どおり動いている</td><td>利用者に求める対応の有無</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Googleの公式ブログと、親会社Alphabetが米国の証券取引委員会に出した届け出（Form 8-K）から作成。どちらも2026年12月29日付。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="gemini-code-ryushutsu-houjin" data-pos="mid"></div>
+<p>侵入した人の接続は遮断したと、Googleは説明しています。届け出の区分は重要なサイバーセキュリティの事故です。文面はブログとほぼ同じで、損害の額は書かれていません。兆候が無いという説明は、12月29日の時点の物です。捜査機関との調査は続いています。</p>
+<p>対象のHydrogenは2026年11月12日に公開され、12月18日に後継のHeliumが出ました。Carbonは11月から一般に使えるモデルです。どちらも公開済みで、名前を見て慌てて設定を変える必要はありません。</p>
+
+<h2 id="tsuzukeru">会社でGeminiを使い続けてよいですか？</h2>
+<p class="answer">公表された内容のままなら、使い続けて問題ないと当社は考えます。お客さんのデータに影響が出たと公表された、Googleから自社あてに通知が来た、のどちらかが起きたら、その範囲だけを止めます。</p>
+<figure class="fig-inline"><a href="figs/gemini-code-ryushutsu-houjin-tsuzukeru.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/gemini-code-ryushutsu-houjin-tsuzukeru-m.png" width="960" height="1698"><img src="figs/gemini-code-ryushutsu-houjin-tsuzukeru.png" alt="会社でGeminiを止める線。今の公表のままと、重みも取られたと公表された場合は使い続ける。お客さんのデータに影響した場合は、その範囲を止めてGoogleに聞く。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>止めるのは、データへの影響が分かった範囲だけです。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:8em">起きたこと</th><th>会社の対応</th><th>止める範囲</th></tr></thead>
+<tbody>
+<tr><td>今の公表のまま</td><td>使い続ける。通知の宛先と社内への説明を済ませる</td><td>なし</td></tr>
+<tr><td>重みも取られたと公表された</td><td>使い続ける。偽の画像や文面への注意を社内に足す</td><td>なし</td></tr>
+<tr><td>お客さんのデータに触れられたと公表された</td><td>公表された製品を止め、自社が対象かをGoogleに聞く</td><td>公表された製品</td></tr>
+<tr><td>自社あてに事故の通知が来た</td><td>対象のデータを確かめ、社内の事故の手順に入る</td><td>通知に書かれた範囲</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。自社の規程に事故の対応の決まりがあれば、そちらを優先します。</p>
+<p>全社で止めると、別の問題が起きます。仕事で使っていた人が個人のアカウントで続けるおそれがあるためです。個人のアカウントは、入力の扱いが会社の契約と違います。</p>
+<p>個人のGeminiアプリには、入力した内容を人が読み、製品の改良に使う場合があります。Googleのヘルプは、見られたくない機密の情報を入れないよう求めています。止めるなら、個人の利用も止める案内を同時に出します。</p>
+
+<h2 id="keiyaku">使っている契約によって、データの扱いと通知はどう違いますか？</h2>
+<p class="answer">WorkspaceとGoogle Cloudの契約には、お客さんのデータの事故を速やかに知らせる約束があります。APIの無料枠と個人のアカウントは、入力がGoogleの製品の改良に使われる場合があります。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">使い方</th><th>入力を学習や製品の改良に使うか</th><th>データの事故の通知</th></tr></thead>
+<tbody>
+<tr><td>Google Workspace（会社のアカウント）</td><td>会社の許可か指示が無ければ使わない</td><td>気付いた後、速やかに知らせると契約に書かれている</td></tr>
+<tr><td>Google Cloud（Gemini platform。旧Agent Platform）</td><td>会社の許可か指示が無ければ使わない</td><td>同じ契約の決まりが当てはまる</td></tr>
+<tr><td>Gemini APIの有料枠（課金を設定したプロジェクト）</td><td>製品の改良に使わない</td><td>個人データの事故を、速やかに知らせると別の契約に書かれている</td></tr>
+<tr><td>Gemini APIの無料枠</td><td>製品と機械学習の技術の改良に使う。人が読む場合もあり、機密や個人の情報は入れないよう求めている</td><td>上の3つと同じ約束は、確かめられなかった</td></tr>
+<tr><td>個人のGeminiアプリ</td><td>学習に使うかは設定で変わる。オフでも人が読み、サービスの改良に使う場合がある</td><td>上の3つと同じ約束は、確かめられなかった</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Google Cloudのデータ処理の追加条項とサービス別の条件、Workspaceのヘルプ、Gemini APIの追加条件、Geminiアプリのヘルプから作成（2026年12月30日確認）。Workspaceに付くGemini for businessのチームプランは別の規約なので、この表から除きます。</p>
+<p>通知の約束には条件があります。対象は、Googleの守りが破られ、お客さんのデータが不正に見られる、漏れる、消える、書き換わる事故です。今回の被害がモデルのコードだけなら、この条項で知らせる義務は生じないと当社は読んでいます。Googleが任意で案内を出すことはあります。</p>
+<p>どの契約で使っているか分からないときは、<a href="gemini-houjin-keiyaku.html">Geminiの法人契約の選び方</a>で料金と契約の種類を確かめられます。</p>
+
+<h2 id="tsuchi">Googleからの重要な通知は、会社の誰に届きますか？</h2>
+<p class="answer">Google Workspaceでは、メイン管理者に指定した1つの特権管理者のアカウントです。管理コンソールの連絡先情報を開き、今も見ている人かを確かめます。</p>
+<figure class="fig-inline"><a href="figs/gemini-code-ryushutsu-houjin-tsuchi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/gemini-code-ryushutsu-houjin-tsuchi-m.png" width="960" height="1988"><img src="figs/gemini-code-ryushutsu-houjin-tsuchi.png" alt="Google Workspaceの重要な通知の宛先を確かめる手順。1 連絡先情報を開く、2 メイン管理者を確かめる、3 予備の宛先を入れる。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>最初に申し込んだ人のまま残っていないかを見ます。</figcaption></figure>
+<p>届くのは、機能やサービスの変更、支払いの知らせ、サポートからの連絡などです。Googleのヘルプによると、メイン管理者は多くの場合、最初に申し込んだ人です。導入を頼んだ会社や、異動した担当者のままになっていないかを見ます。</p>
+<ol>
+<li>管理コンソールで、アカウント、アカウント設定、プロフィールの順に開きます。ドメインの設定の管理者権限が要ります。</li>
+<li>連絡先情報を押し、メイン管理者に今の担当者を入れます。使うのは特権管理者のユーザー名です。</li>
+<li>予備のメールアドレスに宛先を入れます。Googleのヘルプは、会社のドメインの外のアドレスを使うよう求めています。入れたら保存を押します。</li>
+<li>複数の人で見る場合は、管理者のグループを作り、Googleからのメールをそのグループへ転送するフィルタを設定します。</li>
+</ol>
+<p>Google Cloudは設定の場所が別です。重要な連絡先（Essential Contacts）で、セキュリティと技術の宛先を決めます。Googleは、作ってから90日を過ぎた組織やプロジェクト（組織に属さない物）に、この2つの登録を求めています。</p>
+<p>契約の条項では、データの事故の通知は、管理コンソールか注文書で指定した通知用のメールアドレスに届きます。最新に保つのはお客さんの責任です。このアドレスが画面のどの設定に当たるかは、当社が読んだヘルプには書かれていませんでした。Googleか販売会社に聞いて確かめます。</p>
+<p>予備のアドレスを個人の物にする場合は、持ち主と、退職したときの変え方を記録に残します。</p>
+
+<h2 id="omomi">モデルの重みも取られていたら、使う会社に何が起きますか？</h2>
+<p class="answer">当社の見立てでは、自社のデータが漏れることに直接はつながりません。心配なのは、安全の制限を外したモデルが悪用され、本物に近い詐欺のメールや攻撃が増えることです。</p>
+<p>コードはモデルの組み立て方と動かし方を書いた物で、重みは学習で決まった数値の集まりです。重みと、動かすためのコードと、十分な計算機がそろえば、別の場所で同じモデルを動かせます。フィナンシャル・タイムズは事情を知る人の話として、盗まれたコードからモデルを再現するのは難しいと伝えました（Decryptの記事による）。Googleは、重みの有無を明らかにしていません。</p>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“This is especially important because access to model weights allows removal of most safeguards.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>（重みの持ち出しを防ぐ対策は）特に重要です。モデルの重みに触れられると、安全の制限のほとんどを外せるためです。</p><footer>出典：<a href="https://deepmind.google/blog/updating-the-frontier-safety-framework/" target="_blank" rel="noopener noreferrer">Google DeepMind「Updating the Frontier Safety Framework」</a>（2025年2月4日の版。12月30日確認）</footer></blockquote>
+<p>守りの段階も公開されています。GoogleはCarbonの安全の報告書で、米国のシンクタンクRANDの基準の2段階目を満たし、追加の対策も足していると書きました。いまは3段階目を目指しています。この基準は5段階あります。</p>
+<p>ここからも当社の推測です。重みが取られていても、会社のメールや書類が一緒に漏れるわけではありません。使う会社にとって増えるのは、受け取るメールや電話を疑う手間です。振り込み先の変更は、電話などの別の手段で確かめる決まりにします。</p>
+
+<h2 id="jisha">自社のAIの検証環境は、どこを点検すればよいですか？</h2>
+<p class="answer">残っている鍵、権限の広さ、本番のデータの有無、記録、持ち主の5つです。検証環境は使い終わっても残りやすいので、年明けの最初の週に一覧を作ります。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:7em">点検する所</th><th>確かめること</th><th>直し方</th></tr></thead>
+<tbody>
+<tr><td>残っている鍵</td><td>試しに作ったAPIキーやサービス アカウントの鍵が、今も使えるか</td><td>使っていない鍵を無効にし、困る人がいなければ消す</td></tr>
+<tr><td>権限の広さ</td><td>検証用の鍵やアカウントで、本番に入れるか</td><td>検証用の場所を分け、触れる範囲をそこに絞る</td></tr>
+<tr><td>本番のデータ</td><td>試すために、お客さんの名簿や契約書を置いていないか</td><td>架空のデータに替え、元のファイルを消す</td></tr>
+<tr><td>記録</td><td>誰がいつ入り、何を持ち出したかを後から見られるか</td><td>ログインとダウンロードの記録を残し、見る人を決める</td></tr>
+<tr><td>持ち主</td><td>検証環境ごとに、担当者と終わりの日が決まっているか</td><td>終わりの日を過ぎた環境は止める</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">TechWorkerの提案。Googleが公表した侵入の経緯（従業員の認証情報、独立した検証環境）を、自社に当てはめました。</p>
+<p>Google Cloudのサービス アカウントの鍵は、作ったままでは期限がありません。消すまで使えます。期限の決まりを後から作っても、今ある鍵には効かないので、使っていない鍵は無効にします。Googleは、鍵を作れる場所を組織の決まりで絞ることと、一時的な利用には期限を付けることを勧めています。</p>
+<p>期限は、本番で動いている処理には付けません。切れた日に止まるためです。本番の鍵は、定期的に新しい物へ替えます。</p>
+<p>AIの開発の道具も対象に入れます。Claude CodeやCodexに渡した鍵の点検は、<a href="coding-agent-shanai-donyu.html">コーディングエージェントの社内導入</a>にまとめています。</p>
+
+<h2 id="bunmen">社内への説明とGoogleへの問い合わせは、どう書きますか？</h2>
+<p class="answer">社内には、使い続けてよいことと、偽の案内に気を付けることの2つを伝えます。Googleには、自社のデータが対象かと、続報の届く先の2つを聞きます。</p>
+<p><strong>社内への案内の例</strong></p>
+<pre style="margin:0 0 28px;padding:18px 20px;border:1px solid #d9dcdf;border-radius:8px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.9">Geminiの利用についてお知らせします。
+12月29日、GoogleはGeminiの検証環境に侵入され、2つのモデルのコードが複製されたと公表しました。お客さんや利用者のデータに触れられた兆候は無いと説明しています。
+会社のアカウントでのGeminiの利用は、これまでどおり続けてください。Googleの発表に、パスワードの変更の求めはありません。
+この件を名乗るメールやメッセージからは、ログインしないでください。届いたら情報システムの担当に知らせてください。
+新しい発表があれば、この案内を更新します。（12月30日時点）</pre>
+<p><strong>Googleか、契約している販売会社への問い合わせの例</strong></p>
+<pre style="margin:0 0 28px;padding:18px 20px;border:1px solid #d9dcdf;border-radius:8px;white-space:pre-wrap;font-family:inherit;font-size:15px;line-height:1.9">12月29日に公表された、Geminiの検証環境への侵入について伺います。
+1. 当社の契約（契約名と組織のドメイン）のデータは、侵入された環境に置かれていましたか。
+2. モデルの重みのデータが複製されたかを、公表する予定はありますか。
+3. 当社のデータが対象と分かった場合、どの宛先に、どの方法で通知されますか。
+4. 当社の側で必要な設定の変更があれば、教えてください。</pre>
+<p>1つ目は、公式の説明では兆候が無いとされている点です。取引先や監査の担当に答える記録が要る会社は、文書で残しておくと説明が早く済みます。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">Geminiとの会話やパスワードは漏れましたか？</div><p class="a">Googleは、利用者のデータに不正に触れられた兆候は無いと説明しています。12月30日に読んだ発表の中に、パスワードの変更を求める文はありません。侵入されたのは、モデルを置いた独立した検証環境です。</p></div>
+<div class="faq"><div class="q">Gemini APIを組み込んだ自社の製品は、作り直しが必要ですか？</div><p class="a">公表された内容では必要ありません。Googleは、モデルが改ざんされた兆候は無いとしています。続報でモデルの差し替えや停止が案内されたときに備えて、どの機能がどのモデルを呼んでいるかの一覧を作っておきます。</p></div>
+<div class="faq"><div class="q">ClaudeやChatGPTに切り替えたほうが安全ですか？</div><p class="a">今回の件だけを理由に切り替えることは勧めません。Googleは、自社とほかのAIの会社に対して、モデルのコードへの侵入や持ち出しの試みがいくつもあったと書いています。比べるなら、データの扱い、通知の約束、管理者の機能の3つを同じ表に並べます。</p></div>
+<div class="faq"><div class="q">Google Workspaceの管理者が、今すぐ変える設定はありますか？</div><p class="a">この件のためにGoogleが求めた設定の変更は、12月30日の時点で見つかりませんでした。先に確かめるのは、重要な通知が届くメイン管理者と予備のメールアドレスです。2段階認証を使っていない管理者がいれば、一緒に直します。</p></div>
+<div class="faq"><div class="q">取引先から影響を聞かれたら、どう答えますか？</div><p class="a">公表された事実と、自社の使い方を分けて答えます。Googleが示した内容、自社の契約の種類、Geminiに入れているデータの種類、続報を見ている担当者の4つです。影響は無いと言い切らず、確認した日を付けます。</p></div>
+<div class="faq"><div class="q">Mistralの事故と関係がありますか？</div><p class="a">分かっていません。フランスのMistralも、数日前に検証環境の事故を公表しました。ITdailyは、ロイターが2つの件のつながりを確かめられなかったと伝えています。</p></div>
+
+<h2 id="next">次の一歩は何から始めればよいですか？</h2>
+<p class="answer">管理コンソールの連絡先情報を開き、メイン管理者の名前を確かめます。数分で終わります。サービスの変更や、サポートからの連絡もここに届きます。データの事故の通知がどこに届くかは、Googleか販売会社に聞きます。</p>
+<p>次に、社内への案内を出します。検証環境の点検は、年明けの最初の週に担当者を決めて始めます。Geminiを社内に広げる途中の会社は、<a href="gemini-dounyu.html">Geminiを安全に導入する手順</a>の利用範囲の決め方も一緒に見直してください。</p>
+<p data-next-links>Geminiを社内で使うための研修で学ぶことと演習は、<a href="https://kenshu.techworker.co.jp/program/#gemini">Geminiの法人研修</a>に載せています。</p>
+<div class="tw-lead" data-offer="ai-contract-pack" data-campaign="gemini-code-ryushutsu-houjin" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<ul>
+<li>公式の発表：<a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/" target="_blank" rel="noopener noreferrer">Google「Unauthorized exfiltration from a testing environment」</a>、<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm" target="_blank" rel="noopener noreferrer">AlphabetのForm 8-K</a>（ともに2026年12月29日）</li>
+<li>モデルの公開日：<a href="https://ai.google.dev/gemini-api/docs/changelog" target="_blank" rel="noopener noreferrer">Gemini APIの変更履歴</a>、<a href="https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/" target="_blank" rel="noopener noreferrer">9to5Google</a></li>
+<li>重みと守りの段階：<a href="https://deepmind.google/blog/updating-the-frontier-safety-framework/" target="_blank" rel="noopener noreferrer">Google DeepMind</a>、<a href="https://storage.googleapis.com/deepmind-media/gemini/gemini_4_carbon_safety_report.pdf" target="_blank" rel="noopener noreferrer">Gemini 4 Carbonの安全の報告書（PDF）</a>の46ページ（紙面の番号）、<a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach" target="_blank" rel="noopener noreferrer">The Next Web</a>、<a href="https://tech.yahoo.com/ai/gemini/articles/fbi-investigates-hack-stole-code-203457973.html" target="_blank" rel="noopener noreferrer">Decrypt</a>（フィナンシャル・タイムズの報道の引用を含む）、<a href="https://itdaily.com/blogs/security/google-stolen-gemini-code-model-weights/" target="_blank" rel="noopener noreferrer">ITdaily</a>（RANDの基準が5段階あること、ロイターの取材の引用を含む）</li>
+<li>契約の条件：<a href="https://cloud.google.com/terms/data-processing-addendum" target="_blank" rel="noopener noreferrer">Cloud Data Processing Addendum</a>の7.2と13、<a href="https://cloud.google.com/terms/service-terms" target="_blank" rel="noopener noreferrer">Google Cloudのサービス別の条件</a>、<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini APIの追加条件</a>、<a href="https://business.safety.google/processorterms/" target="_blank" rel="noopener noreferrer">Googleが処理者となる製品のデータ処理の条項</a></li>
+<li>個人のアプリと会社のアプリの扱い：<a href="https://support.google.com/gemini/answer/13594961?hl=ja" target="_blank" rel="noopener noreferrer">Geminiアプリのプライバシー ハブ</a>、<a href="https://support.google.com/a/answer/15706919?hl=en" target="_blank" rel="noopener noreferrer">Workspaceの生成AIのプライバシー ハブ</a></li>
+<li>設定：<a href="https://knowledge.workspace.google.com/admin/getting-started/ensure-you-receive-critical-notifications-and-updates-for-your-google-workspace-account?hl=ja" target="_blank" rel="noopener noreferrer">Workspaceの重要な通知を受け取る</a>、<a href="https://cloud.google.com/resource-manager/docs/managing-notification-contacts" target="_blank" rel="noopener noreferrer">Google Cloudの重要な連絡先</a>、<a href="https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys?hl=ja" target="_blank" rel="noopener noreferrer">サービス アカウントの鍵の管理</a></li>
+</ul>
+<p>確認日は2026年12月30日です。発表の翌日にまとめたため、今後の公表で内容が変わる場合があります。契約の条件は要約です。判断に使うときは、自社の契約の文面を確かめてください。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>Geminiの社内の決まりを、一緒に作ります。</h3>
+    <p>入れてよい情報、管理者の設定、事故の知らせが来たときの動き方まで、情シスと現場の担当者が一緒に決める研修です。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=gemini-code-ryushutsu-houjin&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../gemini/">← Gemini ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="gemini-houjin-keiyaku.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">Geminiの法人契約の選び方</div></a>
+    <a href="gemini-dounyu.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">Geminiを安全に導入する手順</div></a>
+    <a href="coding-agent-shanai-donyu.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">コーディングエージェントの社内導入</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Googleとの提携・後援・承認を受けたものではありません。GeminiとGoogle Workspaceは、Google LLCの商標です。その他の製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
