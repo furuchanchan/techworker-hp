@@ -619,6 +619,7 @@ test('ヒンバンAI の資料のメール2種は、見本の帳票の実演と�
     const mail = calls.find((c) => c.url === 'https://api.resend.com/emails').body;
     for (const part of [mail.text, mail.html]) {
       assert.ok(part.includes('弊社の見本の帳票で品番の照合と下書きを実演します'), body.inquiry_type);
+      assert.ok(part.includes('無料お試し（60分') && !part.includes('事前デモ'), body.inquiry_type); // サイト・営業資料と同じ呼び名（2026-12-29）
       assert.ok(part.includes('秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます'), body.inquiry_type);
       assert.ok(!/お持ちいただければ|2週間の無料検証/.test(part), body.inquiry_type);
     }
