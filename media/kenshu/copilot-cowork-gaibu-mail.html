@@ -152,6 +152,7 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p>反対の見方もあります。承認が必要にすると、予約タスクが承認待ちで止まり、持ち主が見るまでメールが出ません。社外への定型の連絡をCoworkに任せたい部署では、手間が増えます。TechWorkerは、その部署の予約タスクの本文を何回か人が見て、同じ形で送れると確かめてから、その取引先のドメインを制限の例外で許可にすることを勧めます。例外の許可が既定の許可と同じく、1回の承認で予約タスクを動かせるかは、告知に書かれていません。設定が届いたら確かめます。</p>
 <p>社外とのやりとりが決まった取引先に限られる部署では、制限にして、その取引先のドメインを承認が必要の例外にする手もあります。一覧に無い社外のアドレスにはCoworkから送れなくなり、一覧の取引先へは送るたびに利用者が確かめます。この設定を部署やグループごとに変えられるかは、告知に書かれていません。</p>
 
+<p>メールのほかに、どの操作を人の承認に入れるかは<a href="ai-agent-shonin-hani.html">AIエージェントの承認の決め方</a>で、操作ごとの一覧にしています。</p>
 <h2 id="claude">ClaudeのMicrosoft 365コネクタとは、何が違いますか？</h2>
 <p class="answer">Copilot Coworkは宛先が社外かどうかで分けます。ClaudeのMicrosoft 365コネクタは、メールを送る道具ごとに、常に許可・毎回確かめる・ブロックの3つから選びます。両方を使う会社は2つの管理画面で別々に決めます。</p>
 <div class="tbl-wrap">
@@ -179,9 +180,8 @@ fbq('init','1264057945446029');fbq('track','PageView');
 <p>1から4は、設定が届く前に進められます。Coworkを誰が使えるかは、使用量課金の支出ポリシーで決まります。使える人と料金の仕組みは<a href="copilot-cowork-toha.html">Copilot Coworkとは</a>にまとめています。</p>
 <p>2027年1月末からは、Copilotのライセンスを持つ全員にCoworkの入口が出て、支出ポリシーの無い人は既定で申請できるようになります。申請できる人の決め方は<a href="copilot-cowork-access-yokyu.html">Copilot Coworkのアクセス要求の設定</a>にまとめています。</p>
 
-<!-- reskilling:start -->
-<aside class="mid-cta" data-reskilling data-cta-placement="reskilling"><div class="mc-body"><div class="mc-k">2027年3月開講の公開講座</div><div class="mc-t">Microsoft 365 Copilot 業務エージェント構築 実践公開講座</div><div class="mc-d">見積依頼の受付から上長の承認、台帳への転記までを、Copilot Studio と Power Automate でつなぐ講座です。全4回・10時間40分のオンラインライブで、演習用の Microsoft 365 環境を使います。受講料は1名280,000円（税別）／税込308,000円で、演習環境の費用を含みます。1名から申し込めて、申込締切は2027年1月15日（金）です。</div><div class="mc-d"><a href="https://kenshu.techworker.co.jp/contact/?q=subsidy&amp;utm_source=media&amp;utm_medium=article&amp;utm_campaign=reskilling_202703&amp;utm_content=copilot-cowork-gaibu-mail#apply" data-cta-offer="reskilling_subsidy">助成金の参考試算と研修のサンプル資料</a>は、研修サイトで受け取れます。金額は人材開発支援助成金の要件を満たす場合の参考試算で、申請と受給の可否は管轄の労働局の審査で決まります。</div></div><a href="https://kenshu.techworker.co.jp/reskilling/?utm_source=media&amp;utm_medium=article&amp;utm_campaign=reskilling_202703&amp;utm_content=copilot-cowork-gaibu-mail" class="btn" data-cta-offer="reskilling_course">講座の詳細を見る <i>→</i></a></aside>
-<!-- reskilling:end -->
+<p data-next-links>Copilot で作るエージェントの例として、<a href="/media/agents/inquiry-email-reply-draft-copilot-agent-builder">問い合わせメールへの返信を社内の文例で下書きするエージェント</a>と<a href="/media/agents/internal-notice-audience-writer-copilot">社内のお知らせ文を読み手に合わせて書き分けるエージェント</a>の作り方を公開しています。Microsoft 365 Copilot を社内で使い続けるための研修のカリキュラムと進め方は、<a href="https://kenshu.techworker.co.jp/copilot/">Copilot研修（法人向け）</a>のページに載せています。</p>
+
 <h2 id="faq">よくある質問</h2>
 <div class="faq"><div class="q">何もしないと、Coworkは勝手に社外へメールを送りますか？</div><p class="a">既定の許可でも、社外へ出る前に利用者に確かめます。ただし予約タスクは、利用者が1回承認すると、そのタスクの以後の実行では止まらずに送ります。</p></div>
 <div class="faq"><div class="q">社内宛てのメールも止まりますか？</div><p class="a">この設定の対象は社外宛てだけです。社外かどうかはテナントの承認済みドメインに入っているかで決まります。社内宛てにも、この設定とは別に、送る前の利用者への確認があります。下書きを作ることは、どの設定でも許されます。</p></div>

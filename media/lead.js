@@ -4,7 +4,8 @@
    その場で資料のリンクを出す。計測: media_lead_view（枠が見えた）・media_calc_use（試算を触った）・media_lead_open（入力を開いた）・media_lead_start（入力を始めた）・generate_lead（送れた）。
    2026-11-20: 稟議パックの記事の途中（data-pos="mid"）は、入力の要らない安全度チェック（研修サイト /check/）への案内に替えた。
    11/11〜11/19 に入力の枠は213回見られて入力開始0、申込みに届いた1件は安全度チェックを通っていたため。資料の枠は記事の後ろに残す（途中の枠しか無い記事には本文の最後に足す）。
-   計測: media_check_view（案内が見えた）・media_check_click（押した）。 */
+   計測: media_check_view（案内が見えた）・media_check_click（押した）。
+   2026-12-27: Copilot の記事の途中は、どの資料の枠でも、質問の窓（assets/ask/ask.js）を開く案内に替えた。資料の枠は記事の後ろに残す。計測: media_ask_view・media_ask_click。 */
 (function () {
   "use strict";
   if (window.__twLead) return;
@@ -71,17 +72,17 @@ img: "/library/figs/gyomuzu/accounting.png",
       nl: "gyomuzu"
     },
     "hinban-demo": {
-      title: "ヒンバンAI（受注AI）— 御社のFAX・注文書で無料デモ検証",
-      sub: "左にFAX原本、右にAIの品番・掛率照合と確認ボタン。今の販売管理を替えずに外付け導入できます",
+      title: "ヒンバンAI（受注AI）— 見本の帳票で無料の実演",
+      sub: "左にFAX原本、右にAIの品番・掛率照合と確認ボタン。今の販売管理は入れ替えません。お使いの販売管理に取り込めるかどうかは、導入の前に確かめます",
       points: [
         "取引先のFAX・メール形式はそのまま、AIが明細を下書きし「迷う行だけ」を人が数秒で確認",
-        "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（導入前に実帳票で無料検証）",
-        "お申し込み後、御社の実際の注文書（見本可）を使った無料デモ検証と導入資料をご案内します"
+        "得意先ごとの略称・特値期限・掛率・相当品をAI商品台帳で自動照合（本導入の前に1か月の精度検証（有料）で確かめます）",
+        "弊社の見本の帳票で実演し（60分・無料）、導入資料をご案内します。御社の帳票は秘密保持契約の後に1〜3件でお試しいただけます"
       ],
       img: "/media/gyomuzu/figs/quotation-draft-review-process-map-source.png",
       imgAlt: "ヒンバンAIの実際の操作画面。左にFAX注文書の原本、右にAIが照合した品番候補・数量・未確認項目と承認ボタンが並んでいます。",
       logos: [["/assets/copilot/microsoft/excel.svg", "Excel"], ["/assets/logos/gmail.png", "メール"]],
-      cta: "無料デモ検証を申し込む",
+      cta: "無料の実演を申し込む",
       url: "https://hinban.techworker.co.jp/?utm_source=techworker_media&utm_medium=lead_form&utm_campaign=hinban_demo",
       nl: "juchu"
     }
@@ -122,6 +123,7 @@ img: "/library/figs/gyomuzu/accounting.png",
     ".tw-lead .tl-done a.tl-open{display:inline-block;margin:10px 0 6px;background:var(--electric-dark,#0047C2);color:#fff;text-decoration:none;font-weight:700;border-radius:8px;padding:12px 20px}" +
     ".tw-lead .tl-err{grid-column:1/-1;color:#B42318;font-size:13px;margin:0}" +
     ".tw-lead a.tl-go{display:inline-block;margin:2px 0 12px;background:var(--electric,#005EFF);color:#fff;text-decoration:none;font-size:15px;font-weight:700;border-radius:8px;padding:12px 20px}" +
+    ".tw-lead .tl-ask{word-break:auto-phrase}.tw-lead .tl-ask+.tl-row{margin:14px 0 12px}" +
     ".tw-lead .tl-calc{margin:14px 0 4px;padding:16px;border-radius:10px;background:#f4f5f7}" +
     ".tw-lead .tl-ch{font-size:15px;font-weight:700;color:var(--ink,#0D1117);margin:0 0 10px}" +
     ".tw-lead .tl-cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}" +
@@ -249,19 +251,41 @@ img: "/library/figs/gyomuzu/accounting.png",
     var a = el("a", { class: "tl-go", href: u, "data-cta-offer": "training_check", "data-cta-placement": "article_mid" }, "安全度チェックを始める");
     a.addEventListener("click", function () { ev("media_check_click", { lead_pos: "mid", campaign: camp, transport_type: "beacon" }); });
     box.appendChild(a);
+    box.appendChild(packNote(packId));
+    onSeen(box, function () { ev("media_check_view", { lead_pos: "mid", campaign: camp }); });
+  }
+
+  function packNote(packId, what) {
     var fine = el("p", { class: "tl-fine" });
-    fine.appendChild(document.createTextNode("料金比較表と稟議書の雛形は、"));
+    fine.appendChild(document.createTextNode((what || "料金比較表と稟議書の雛形") + "は、"));
     fine.appendChild(el("a", { href: "#" + packId }, "この記事の後ろの枠"));
     fine.appendChild(document.createTextNode("で受け取れます。"));
-    box.appendChild(fine);
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (x) {
-          if (x.isIntersecting) { ev("media_check_view", { lead_pos: "mid", campaign: camp }); io.disconnect(); }
-        });
-      }, { threshold: 0.5 });
-      io.observe(box);
-    }
+    return fine;
+  }
+
+  // 枠が半分見えたら1回だけ呼ぶ
+  function onSeen(box, fn) {
+    if (!("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { fn(); io.disconnect(); } });
+    }, { threshold: 0.5 });
+    io.observe(box);
+  }
+
+  // Copilot の記事か。記事の頭の対象読者のリンクが指すラボで見る（ラボとの一致は scripts/check_media_audiences.py が確かめている）
+  function isCopilotArticle() { return !!document.querySelector('.article-audience a[href^="/media/copilot/"]'); }
+
+  // Copilot の記事の途中：質問の窓を開く案内。窓は data-ask-open を押されると開く
+  function renderAsk(box, camp, packId) {
+    var pack = box.dataset.offer === "ai-contract-pack" ? "" : OFFERS[box.dataset.offer].title;
+    var p = { cta_placement: "article_mid", cta_offer: "ask", lead_pos: "mid", campaign: camp };
+    box.appendChild(el("p", { class: "tl-title tl-ask" }, "この記事で分からない所を、そのまま聞けます"));
+    var row = el("div", { class: "tl-row" }), b = el("button", { type: "button", "data-ask-open": "article_mid" }, "質問する");
+    b.addEventListener("click", function () { ev("media_ask_click", p); });
+    row.appendChild(b);
+    box.appendChild(row);
+    box.appendChild(packNote(packId, pack));
+    onSeen(box, function () { ev("media_ask_view", p); });
   }
 
   // 途中の枠と同じ資料を渡す、記事の後ろの枠
@@ -270,9 +294,11 @@ img: "/library/figs/gyomuzu/accounting.png",
     for (var i = 0; i < all.length; i++) if (all[i] !== box) return all[i];
     return null;
   }
-  // 途中の枠しか無い記事には、本文の最後に資料の枠を足す（途中を安全度チェックに替えても資料を受け取れるように）
+  // 途中の枠を、資料の代わりに案内（Copilot の記事は質問の窓、ほかの稟議パックの記事は安全度チェック）にするか
+  function isGuide(box) { return box.dataset.pos === "mid" && (isCopilotArticle() || box.dataset.offer === "ai-contract-pack"); }
+  // 途中の枠しか無い記事には、本文の最後に資料の枠を足す（途中を案内に替えても資料を受け取れるように）
   function ensurePackBox(box) {
-    if (box.dataset.pos !== "mid" || box.dataset.offer !== "ai-contract-pack" || packBoxFor(box) || !box.parentNode) return;
+    if (!isGuide(box) || packBoxFor(box) || !box.parentNode) return;
     var e = document.createElement("div");
     e.className = "tw-lead";
     e.setAttribute("data-offer", box.dataset.offer);
@@ -287,9 +313,9 @@ img: "/library/figs/gyomuzu/accounting.png",
     var camp = box.dataset.campaign || location.pathname;
     var pos = box.dataset.pos || "";
     box.setAttribute("id", box.id || "tw-lead-" + pos);
-    if (pos === "mid" && box.dataset.offer === "ai-contract-pack") {
+    if (isGuide(box)) {
       var pack = packBoxFor(box);
-      if (pack) { renderCheck(box, camp, pack.id || "tw-lead-" + (pack.dataset.pos || "")); return; }
+      if (pack) { (isCopilotArticle() ? renderAsk : renderCheck)(box, camp, pack.id || "tw-lead-" + (pack.dataset.pos || "")); return; }
     }
     if (done()) { renderDone(box, offer); return; }
 
@@ -401,14 +427,7 @@ img: "/library/figs/gyomuzu/accounting.png",
         });
     });
 
-    if ("IntersectionObserver" in window) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (x) {
-          if (x.isIntersecting) { ev("media_lead_view", { lead_offer: box.dataset.offer, lead_pos: pos, campaign: camp }); io.disconnect(); }
-        });
-      }, { threshold: 0.5 });
-      io.observe(box);
-    }
+    onSeen(box, function () { ev("media_lead_view", { lead_offer: box.dataset.offer, lead_pos: pos, campaign: camp }); });
   }
 
   function init() {

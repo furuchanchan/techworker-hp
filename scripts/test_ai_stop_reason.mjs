@@ -13,6 +13,9 @@ const LEDGER = readFileSync(new URL('../sokutou/ledger/demo.json', import.meta.u
 const KNOWLEDGE = JSON.stringify({ service: '見本', items: [{ id: 'a', url: 'https://techworker.co.jp/a', title: '題', page: '頁', text: '本文' }] });
 const ASSETS = { fetch: async (u) => new Response(String(u.url || u).includes('ledger') ? LEDGER : KNOWLEDGE) };
 
+// 質問の窓の回数（D1）は、いつも上限の内とする。上限は test_ask_limit.mjs で確かめる
+const D1 = { prepare: () => ({ bind: () => ({ first: async () => 2 }) }) };
+
 // answer は形の整った答え。途中で止まった返事は、形が整っていても使わないことを確かめる
 const TARGETS = {
   ask: { mod: ask, path: '/api/ask', field: 'reason', status: 502, body: { messages: [{ role: 'user', text: SECRET }] }, answer: { answer: '答え', sources: ['a'], unknown: false } },
@@ -33,7 +36,7 @@ async function run(t, stop, text) {
     const request = new Request('https://techworker.co.jp' + t.path, {
       method: 'POST', headers: { Origin: 'https://techworker.co.jp', 'Content-Type': 'application/json' }, body: JSON.stringify(t.body),
     });
-    const res = await t.mod.onRequestPost({ request, env: { ANTHROPIC_API_KEY: 'k', ASSESS_LIMIT: kv, ASSETS } });
+    const res = await t.mod.onRequestPost({ request, env: { ANTHROPIC_API_KEY: 'k', ASSESS_LIMIT: kv, INQUIRIES: D1, ASSETS } });
     return { status: res.status, got: await res.json(), logs: logs.join('\n'), m };
   } finally {
     globalThis.fetch = saved.fetch; console.error = saved.error; console.log = saved.log;

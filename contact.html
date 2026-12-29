@@ -222,7 +222,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
                 <option value="cases" selected>生成AI活用事例集（2026年版）</option>
                 <option value="kenshu">生成AI研修のご案内</option>
                 <option value="copilot">Copilot 定着支援のご案内（活用事例7件・研修メニュー）</option>
-                <option value="hinban">ヒンバンAI（卸・商社の見積のAI）サービス概要資料</option>
+                <option value="hinban">ヒンバンAI（卸・商社の受注と見積のAI）サービス概要資料</option>
                 <option value="gyomuzu">ギョウムズAI（業務図とAIの仕組み）サービス概要資料</option>
                 <option value="uketsugi">ウケツギAI（承継の引き継ぎ）サービス紹介資料</option>
               </select>
@@ -400,7 +400,7 @@ if(params.get('type')){
   });
 })();
 
-/* Form submit — POSTs JSON to /contact (Cloudflare Pages Function → Notion + Slack), fires fbq Lead */
+/* Form submit — POSTs JSON to /contact (Cloudflare Pages Function → D1 + Slack), fires fbq Lead */
 async function handleSubmit(e){
   e.preventDefault();
   var type=document.getElementById('inquiryType').value;
