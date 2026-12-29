@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="juchu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴【2026年12月】 — TechWorker</title>
+<meta name="description" content="FAX注文書のAI自動入力は、文字を読む精度より、得意先・商品マスタの品番に直せるか、人が確かめる画面、販売管理の取込形式で選びます。7製品の照合と連携方式、弥生販売・商奉行・PCA商魂など6製品の取込、卸の注文で止まる行を公式情報で比べます。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/juchu/fax-chumon-ai-hikaku">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴【2026年12月】">
+<meta property="og:description" content="FAX注文書のAI自動入力は、文字を読む精度より、得意先・商品マスタの品番に直せるか、人が確かめる画面、販売管理の取込形式で選びます。7製品の照合と連携方式、弥生販売・商奉行・PCA商魂など6製品の取込、卸の注文で止まる行を公式情報で比べます。">
+<meta property="og:image" content="https://techworker.co.jp/media/juchu/covers/fax-chumon-ai-hikaku.png">
+<meta property="og:url" content="https://techworker.co.jp/media/juchu/fax-chumon-ai-hikaku">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴【2026年12月】">
+<meta name="twitter:description" content="FAX注文書のAI自動入力は、文字を読む精度より、得意先・商品マスタの品番に直せるか、人が確かめる画面、販売管理の取込形式で選びます。7製品の照合と連携方式、弥生販売・商奉行・PCA商魂など6製品の取込、卸の注文で止まる行を公式情報で比べます。">
+<meta name="twitter:image" content="https://techworker.co.jp/media/juchu/covers/fax-chumon-ai-hikaku.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴", "description": "FAX注文書のAI自動入力は、文字を読む精度より、得意先・商品マスタの品番に直せるか、人が確かめる画面、販売管理の取込形式で選びます。7製品の照合と連携方式、弥生販売・商奉行・PCA商魂など6製品の取込、卸の注文で止まる行を公式情報で比べます。", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "inLanguage": "ja", "image": ["https://techworker.co.jp/media/juchu/covers/fax-chumon-ai-hikaku.png", "https://techworker.co.jp/media/juchu/figs/fax-chumon-ai-hikaku-answer.png", "https://techworker.co.jp/media/juchu/figs/fax-chumon-ai-hikaku-renkei.png", "https://techworker.co.jp/media/juchu/figs/fax-chumon-ai-hikaku-wana.png"], "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company.html", "image": "https://techworker.co.jp/assets/author-furuno.jpg", "sameAs": ["https://x.com/koutarou_furuno"], "affiliation": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/"}}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/ogp.png", "width": 1200, "height": 630}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://techworker.co.jp/media/juchu/fax-chumon-ai-hikaku"}, "citation": [{"@type": "CreativeWork", "name": "AI inside「DX Suite AI-OCR」", "url": "https://dx-suite.com/aiocr/"}, {"@type": "CreativeWork", "name": "インフォディオ「スマートOCR 注文書」", "url": "https://www.smartocr.jp/usecase/order.html"}, {"@type": "CreativeWork", "name": "パナソニック デジタル「WisOCR for 注文書」", "url": "https://www.panasonic.com/jp/business/its/wisocr/order-eff-sol.html"}, {"@type": "CreativeWork", "name": "受発注バスターズ株式会社「受発注バスターズ」", "url": "https://batton.co.jp/service/order-busters/"}, {"@type": "CreativeWork", "name": "goooods株式会社「グッズ受発注AIエージェント」", "url": "https://goooods.com/f/ai-agent/wholesale-3"}, {"@type": "CreativeWork", "name": "シジャム・ビーティービー「DocAI for 受注」", "url": "https://www.doc-ai.jp/"}, {"@type": "CreativeWork", "name": "弥生販売 サポート情報 ID 20348", "url": "https://support.yayoi-kk.co.jp/subcontents.html?page_id=20348"}, {"@type": "CreativeWork", "name": "OBC「商蔵奉行クラウド API・CSV連携」", "url": "https://www.obc.co.jp/bugyo-cloud/akikura/function/api"}, {"@type": "CreativeWork", "name": "ピー・シー・エー「PCA 商魂・商管シリーズ 汎用データレイアウト」", "url": "https://pca.jp/area_support/pdf/datalayout_konkanDX.pdf"}, {"@type": "CreativeWork", "name": "アイル「アラジンオフィス 卸・商社向け」", "url": "https://aladdin-office.com/wholesale"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "AI-OCRと受発注に特化したAIは、何が違いますか？", "acceptedAnswer": {"@type": "Answer", "text": "汎用のAI-OCRは、帳票の文字を読んでデータにする所までが中心です。受発注に特化した製品は、得意先・商品マスタとの照合、人が確かめる画面、基幹システムに取り込む形式の出力までを公式に載せています。汎用のAI-OCRにも、マスタや業務システムとつなぐ機能を足した製品があります。"}}, {"@type": "Question", "name": "今の販売管理システムを替えずに、FAX注文書のAIを入れられますか？", "acceptedAnswer": {"@type": "Answer", "text": "販売管理に受注伝票の取込機能があれば、替えずに入れられます。弥生販売、商奉行、PCA商魂、アラジンオフィス、SMILE Vは、公式にCSVなどのファイルの取込を載せています。販売管理から見本のCSVを書き出し、その形に合わせて出力を作ります。"}}, {"@type": "Question", "name": "CSV・API・RPAのどれで連携するのがよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "販売管理に受注の取込機能があればCSVから始めます。APIは販売管理が公開していて取込を自動で回したいとき、RPAは取込機能が無いときの手です。RPAは販売管理の画面が変わると止まるため、保守の担当を決めておきます。"}}, {"@type": "Question", "name": "AIが読んだ注文は、人が確かめなくてもよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "確かめる所は残します。品番がマスタに無い行、入数と単位を取り違えた行、値上げ前の単価の行は、文字が正しく読めていても起きます。比べる製品ごとに、人の確認に回った行の数と、確認にかかった分数を数えて決めます。"}}, {"@type": "Question", "name": "試すとき、実際の注文書を最初から渡してよいですか？", "acceptedAnswer": {"@type": "Answer", "text": "最初は架空の見本や、得意先名と単価を伏せた表で始めます。注文書には得意先の名前や特値が入っているので、実際の注文書を渡すのは、秘密保持契約を結び、扱いの範囲を決めた後にします。"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "受注AIラボ", "item": "https://techworker.co.jp/media/juchu/"}, {"@type": "ListItem", "position": 4, "name": "FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴", "item": "https://techworker.co.jp/media/juchu/fax-chumon-ai-hikaku"}]}</script>
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+
+<div class="subnav" style="margin-top:0">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../juchu/">受注AIラボ</a>
+    <nav aria-label="メディアの行き先"><a href="index.html">記事一覧</a><a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=fax-chumon-ai-hikaku&amp;utm_content=nav_cta" class="subnav__cta">ヒンバンAIを見る</a></nav>
+  </div>
+</div>
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../juchu/">受注AIラボ</a><span class="sep">/</span>FAX注文書のAIの比較</nav>
+  <img class="art-hero-cover" src="covers/fax-chumon-ai-hikaku.png" alt="FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">比較と選び方</div>
+  <h1>FAX注文書のAI自動入力ツール比較｜販売管理との連携方式（CSV・API・RPA）の選び方と、卸の品番照合の落とし穴</h1>
+  <p class="dek">FAX注文書のAIは、汎用のAI-OCR、受発注に特化したAI-OCR、RPAで画面に入力する型、卸の品番辞書で受注と見積を扱う型に分かれます。品番・マスタの照合、確認の画面、販売管理への渡し方を、各社の公式ページと販売管理6製品の取込の資料で比べ、卸の注文で止まりやすい行と導入前に確かめることをまとめます。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.29</span><span class="dot">·</span><span>読了 12分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/juchu/?audience=operations#articles">業務責任者</a></p>
+</header>
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#hikaku">FAX注文書のAIは、どの製品をどう比べますか？</a>
+      <a href="#hanbai">販売管理システムごとに、取り込み方はどう違いますか？</a>
+      <a href="#hoshiki">CSV・API・RPAは、どう選びますか？</a>
+      <a href="#wana">卸の注文で、AIが読めても止まるのはどんな行ですか？</a>
+      <a href="#check">導入の前に、何を確かめますか？</a>
+      <a href="#hinban">ヒンバンAIは、何をしますか？</a>
+      <a href="#faq">よくある質問</a>
+      <a href="#next">今週できる次の一歩は何ですか？</a>
+      <a href="#sources">出典と確認範囲</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>FAX注文書のAIは文字を読む精度だけで選ぶと、販売管理に取り込む手前で止まります。得意先・商品マスタの品番に直せるか、人が原本と並べて確かめる画面があるか、今の販売管理の取込形式で渡せるかの3つで選びます。汎用のAI-OCRは文字をデータにする所までが中心で、品番の照合と取込の形は別に確かめる必要があります。</p>
+<figure class="fig-inline"><a href="figs/fax-chumon-ai-hikaku-answer.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/fax-chumon-ai-hikaku-answer-m.png" width="960" height="1378"><img src="figs/fax-chumon-ai-hikaku-answer.png" alt="FAX注文書のAIを選ぶ3つの基準。1 品番をマスタに当てる（得意先・商品マスタの品番に直せるか。強調）、2 人が確かめる画面がある（原本と並べて1行ずつ直せるか）、3 販売管理の形式で渡す（今の販売管理の取込形式で出せるか）。" width="1920" height="1080" loading="eager" decoding="async"></picture></a><figcaption>この記事の答えを3つにまとめました。画像を押すと拡大できます。</figcaption></figure>
+<ul>
+<li><strong>製品は4つの型に分かれる：</strong>汎用のAI-OCR、受発注に特化したAI-OCR、RPAで画面に入力する型、卸の品番辞書で受注と見積を続けて扱う型です。</li>
+<li><strong>販売管理への渡し方はCSV・API・RPAの3つ：</strong>この記事で確かめた販売管理6製品のうち5製品は、公式にCSVなどのファイルの取込を載せています。最初に確かめるのは、自社の販売管理の受注の取込機能です。</li>
+<li><strong>卸の注文は、読めても取り込めない行が出る：</strong>旧品番や表記ゆれ、入数の取り違え、値上げ前の単価は、文字が正しく読めていても起きます。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文（日本語）</span>弥生販売は、弥生販売から出力したテキストファイルや、Excelなどの他のソフトウェアで作成したテキストファイルをインポート（取り込み）することができます。</p><footer>出典：<a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=20348" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「台帳や伝票のデータをインポート（取り込み）したい」</a>（ID 20348。2026年12月29日確認）</footer></blockquote>
+<p>この記事は2026年12月29日に各社の公式ページで確かめた事実だけで比べています。料金はプランや枚数で変わるため、比較の軸にしていません。受注伝票をCSVで取り込むときに止まる項目は、<a href="juchu-csv-torikomi.html">受注伝票をCSVで販売管理に取り込む方法</a>で詳しく説明しています。</p>
+
+<h2 id="hikaku">FAX注文書のAIは、どの製品をどう比べますか？</h2>
+<p class="answer">型で4つに分け、品番・マスタの照合、確認の画面、販売管理への渡し方の3点を比べます。公式ページで確かめられた記載だけを書き、確かめられなかった所はその旨を書きました。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:22%">製品と提供会社</th><th style="width:28%">品番・マスタの照合</th><th style="width:24%">確認の画面</th><th style="width:26%">販売管理への渡し方</th></tr></thead>
+    <tbody>
+      <tr><td colspan="4"><strong>汎用AI-OCR系</strong></td></tr>
+      <tr><td>DX Suite<br><span style="font-weight:400">AI inside</span></td><td>顧客別の取引条件や在庫を確かめ、ルールで決められない物は根拠を付けて担当者に確認を頼む。品番の照合という言葉での記載は無い</td><td>要確認の箇所を原本と並べて表示</td><td>Web API（追加料金なし）。ERPなどの基幹システムへの登録</td></tr>
+      <tr><td>スマートOCR<br><span style="font-weight:400">インフォディオ</span></td><td>商品マスタと連動して注文データを補い、表記ゆれを補正。マスタはCSVで取り込む</td><td>修正の一覧を管理し、誤認識を辞書に登録</td><td>CSV出力、API</td></tr>
+      <tr><td colspan="4"><strong>受発注特化AI-OCR・連携系</strong></td></tr>
+      <tr><td>WisOCR for 注文書<br><span style="font-weight:400">パナソニック デジタル</span></td><td>AIマスター検索で値を補う。2026年11月からは、基幹システムから出したデータと照らして一致・不一致を判定する照合機能も提供</td><td>照合の結果を一覧で確認。修正の履歴を学習</td><td>販売管理へ連携するデータを出力。APIサービス</td></tr>
+      <tr><td>受発注バスターズ<br><span style="font-weight:400">受発注バスターズ株式会社</span></td><td>基幹システムの得意先・商品マスタにひも付け、入力の揺れや略称でもマスタの候補を出す</td><td>帳票とデータを1つの画面で照らし合わせる</td><td>基幹システムに合わせた形式のExcel・CSV・TSV</td></tr>
+      <tr><td>グッズ受発注AIエージェント<br><span style="font-weight:400">goooods株式会社</span></td><td>商品マスタ・注文履歴・取引先ごとのルールを使って品番に直し、取り込み用のデータまで作る</td><td>迷った注文には要確認が付き、人が確認するまで取り込まない</td><td>基幹システムに取り込むデータを作る</td></tr>
+      <tr><td colspan="4"><strong>RPA画面入力型</strong></td></tr>
+      <tr><td>DocAI for 受注＋JobAuto<br><span style="font-weight:400">シジャム・ビーティービー</span></td><td>得意先・商品マスタと照らしてコードを付ける</td><td>原本と結果を並べて表示し、気になる箇所だけ直す</td><td>RPAのJobAutoが画面を操作して入力・登録する。対応できる販売管理は個別に確認</td></tr>
+      <tr><td colspan="4"><strong>卸の品番辞書・見積一貫型</strong></td></tr>
+      <tr><td>ヒンバンAI<br><span style="font-weight:400">TechWorker（本記事の運営会社）</span></td><td>得意先ごとの呼び名と入数をまとめた品番辞書で、自社の品番と数量に直す。決められない行は理由を付けて人に聞く</td><td>FAXや写真から読んだ行は、原本と見比べて人が1行ずつ確かめる</td><td>承認した明細を、販売管理に取り込むCSV・Excelで渡す。形式は導入時に御社の見本CSVに合わせて設計する</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="source-note">出典：各社の公式ページ（2026年12月29日確認）。WisOCRの照合機能はパナソニック デジタルの2026年10月22日の発表によります。精度の数字はどれも各社の発表で、第三者の検証ではないため載せていません。</p>
+<p>表のとおり、受発注に特化した製品の多くは、マスタとの照合と確認の画面を公式に載せています。品番に直す機能があるかどうかでは、もう差が付きにくくなっています。比べるときは、自社の注文書で直せなかった行が何行あり、人の確認に何分かかったかを、同じ注文書で数えるのが確実です。</p>
+<p>汎用のAI-OCRもマスタや業務システムとつなぐ機能を足しています。DX Suiteは基幹システムへの連携まで、スマートOCRは商品マスタとの突き合わせまでを公式に載せています。どの型を選んでも、取り込む前に人が確かめる所は残ります。AI-OCRを入れても全件の目視が終わらない理由は、<a href="ai-ocr-full-visual-check.html">受注AIとは</a>で説明しています。</p>
+
+<h2 id="hanbai">販売管理システムごとに、取り込み方はどう違いますか？</h2>
+<p class="answer">弥生販売、商奉行、PCA商魂、アラジンオフィス、SMILE Vは、公式ページや公式の資料にCSVなどのファイルの取込を載せています。APIは製品によって公開の範囲が違い、電二郎は受注の取込方式の記載を確かめられませんでした。</p>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:24%">販売管理</th><th style="width:40%">ファイルの取込（公式の記載）</th><th style="width:36%">APIほか</th></tr></thead>
+    <tbody>
+      <tr><td>弥生販売<br><span style="font-weight:400">弥生</span></td><td>受注伝票を含む8つの伝票を、CSV・タブ・スペース区切りで取り込める。受注伝票は51列のうち14項目が必須</td><td>複数のCSVをまとめて取り込む自動インポートツール。公開APIは公式で確かめられず</td></tr>
+      <tr><td>商奉行<br><span style="font-weight:400">OBC</span></td><td>奉行クラウドの自動連携エージェントが、指定のフォルダに置いたCSVを受け入れる（商蔵奉行クラウドの公式ページの記載）</td><td>API連携。奉行APIコネクトサービスに、商奉行クラウドとつなぐ他社の連携サービスを掲載</td></tr>
+      <tr><td>PCA商魂<br><span style="font-weight:400">ピー・シー・エー</span></td><td>汎用データ受入でCSV・タブ区切りを受け入れる。受注明細データは57列のうち5項目に値が要る</td><td>PCA商魂DX クラウドは Web-API での連携の記載あり</td></tr>
+      <tr><td>アラジンオフィス<br><span style="font-weight:400">アイル</span></td><td>マスタをExcelやCSVで取り込め、項目の対応づけを設定できる。卸・商社向けにWeb-EDIやCSVの取込</td><td>EDI-Masterとの連携で受注データを交換</td></tr>
+      <tr><td>SMILE V 2nd Edition 販売<br><span style="font-weight:400">OSK</span></td><td>CSVの入出力による連携（販売代理店の大塚商会の公式ページの記載）</td><td>Web受注など他社のシステムとのAPI連携に言及</td></tr>
+      <tr><td>電二郎<br><span style="font-weight:400">パティオシステムズ</span></td><td>受注のCSV取込は、公式ページで確かめられず</td><td>電材EDIサービスとのEDI連携、中小企業共通EDIの認証</td></tr>
+    </tbody>
+  </table>
+</div>
+<p class="source-note">弥生販売の列の数は弥生販売 27（Ver.30.0.1）、PCA商魂の列の数は汎用データレイアウト第14版によります。公式で確かめられなかった物は、無いという意味ではありません。導入の前に、提供元か販売店に確かめてください。</p>
+<p>取り込みで止まりやすいのは、得意先コードや商品コードが販売管理の台帳に無い行です。弥生販売の受注伝票では、得意先コードと商品コードに台帳に登録済みのコードを入れ、納入期日も必須です。PCA商魂・商管シリーズは台帳に無いコードの行を受け入れません。どのAIを選んでも、注文書の言葉を台帳のコードに直す所が要になります。</p>
+
+<h2 id="hoshiki">CSV・API・RPAは、どう選びますか？</h2>
+<p class="answer">販売管理に受注の取込機能があればCSVから始めます。APIは販売管理が公開していて、取込を自動で回したいとき、RPAは取込機能が無いときの手です。</p>
+<figure class="fig-inline"><a href="figs/fax-chumon-ai-hikaku-renkei.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/fax-chumon-ai-hikaku-renkei-m.png" width="960" height="1433"><img src="figs/fax-chumon-ai-hikaku-renkei.png" alt="販売管理への渡し方は3つ。CSV（取込機能で読み込む。販売管理の受注の取込に形式を合わせる。強調）、API（外から書き込む。販売管理がAPIを公開しているときに使う）、RPA（画面に代わりに打つ。取込機能が無いときの手。画面が変わると止まる）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>受注AIラボの整理です。画像を押すと拡大できます。</figcaption></figure>
+<div class="tbl-wrap">
+  <table>
+    <thead><tr><th style="width:18%">方式</th><th style="width:41%">向いている場面</th><th style="width:41%">気を付けること</th></tr></thead>
+    <tbody>
+      <tr><td>CSV取込</td><td>販売管理に受注伝票の取込機能がある。今の販売管理を替えずに始めたい</td><td>必須の項目と台帳のコードを、販売管理の見本の形にそろえる。取り込みの実行は人が行う</td></tr>
+      <tr><td>API</td><td>販売管理がAPIを公開していて、取込を自動で回したい</td><td>つなぐ開発と保守の費用がかかる。誤った行が入ったときに戻す手順を先に決める</td></tr>
+      <tr><td>RPA画面入力</td><td>取込機能が無いか、使えない契約になっている</td><td>販売管理の画面が変わると止まる。入力の速さは画面の操作の速さで決まる</td></tr>
+    </tbody>
+  </table>
+</div>
+<p>CSVで始めるときは、販売管理から見本のCSVを1つ書き出し、その形に合わせてAIの出力を作ります。弥生販売は、台帳や伝票から書き出したテキストファイルはそのまま取り込める形式だとしています。見本があれば、列の順番や日付の書き方の違いで止まる所を、導入の前に洗い出せます。</p>
+<p>取り込んだ後の戻し方も確かめます。弥生販売は、取り込んだ内容だけを後から取り消すことはできないとして、取り込む前のバックアップを求めています。APIで自動にするほど、誤った行が入る前に人が止める所が大事になります。</p>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="fax-chumon-ai-hikaku" data-pos="mid"></div>
+
+<h2 id="wana">卸の注文で、AIが読めても止まるのはどんな行ですか？</h2>
+<p class="answer">商品マスタに無い品番の行、入数と単位を取り違えた行、値上げ前の単価のままの行です。どれも文字が正しく読めていても起きるので、AIの読み取りの精度とは別に、照合と確認の仕組みで防ぎます。</p>
+<figure class="fig-inline"><a href="figs/fax-chumon-ai-hikaku-wana.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/fax-chumon-ai-hikaku-wana-m.png" width="960" height="1491"><img src="figs/fax-chumon-ai-hikaku-wana.png" alt="卸の注文で止まりやすい3つ。1 品番がマスタに無い（全角・ハイフン・旧品番で自社の品番と合わない）、2 入数と単位の取り違え（箱とバラを取り違えると数量が入数の倍だけずれる）、3 値上げ前の単価のまま（旧単価や原価割れの行をそのまま受けてしまう。強調）。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption>受注AIラボの整理です。画像を押すと拡大できます。</figcaption></figure>
+<ol>
+<li><strong>品番がマスタに無い：</strong>得意先の注文書には、全角とハイフンの違い、メーカーの旧品番、JANコード、得意先だけの呼び名が混ざります。廃番になった品番は、代わりの品番に置き換える前に得意先の了承が要ります。直し方は<a href="hinban-hyoki-yure-shogo.html">注文書の品番の表記ゆれを照合する方法</a>と<a href="haiban-hinban-chumon.html">廃番の品番で注文が来たらどうする？</a>で説明しています。</li>
+<li><strong>入数と単位の取り違え：</strong>2箱と書かれた注文を2個で受けると、数量が入数の倍だけずれます。得意先ごとに箱とバラのどちらで書くかが違うので、入数を品番の表に持たせて照らします。換算の決め方は<a href="tani-irisu-kansan.html">受注の単位換算ミスを防ぐ方法</a>にまとめています。</li>
+<li><strong>値上げ前の単価のまま：</strong>仕入先が値上げした後も、注文書や得意先の単価が古いまま届くことがあります。旧単価や原価割れの行に印が付かないと、粗利の減った受注がそのまま販売管理に入ります。旧単価で受けてよいかの判断は<a href="neage-mae-chumon-tanka.html">値上げ前の注文は旧単価で受けていい？</a>で扱っています。</li>
+</ol>
+<p>3つとも、AIに全部を任せるより、決められない行だけを理由付きで人に回す方が速く終わります。製品を比べるときは、人に回った行に、なぜ止めたかの理由が書かれているかを見ます。</p>
+
+<h2 id="check">導入の前に、何を確かめますか？</h2>
+<p class="answer">販売管理の取込の形、品番の表、確かめる人と分数の3つをそろえてから、製品を同じ注文書で比べます。</p>
+<ol>
+<li>販売管理から受注伝票の見本のCSVを1つ書き出し、必須の項目と、得意先コード・商品コードの形を確かめます。</li>
+<li>得意先ごとの呼び名、入数、旧品番を書いた品番の表があるかを確かめます。無ければ、注文の多い得意先から作ります。</li>
+<li>注文書を見て直すのは誰か、1枚に今何分かかっているかを測ります。</li>
+<li>比べる製品に、同じ注文書を入れます。最初は架空の見本や、得意先名と単価を伏せた表で始め、実際の注文書を渡すのは秘密保持契約を結んだ後にします。</li>
+<li>製品ごとに、直せなかった行の数、人の確認に回った行の数、確認にかかった分数を数えます。</li>
+<li>旧単価や原価割れの行、マスタに無い品番の行が、取り込みの前に止まるかを確かめます。</li>
+<li>取り込んだ後に誤りが見つかったとき、誰がどう戻すかを決めます。</li>
+</ol>
+
+<h2 id="hinban">ヒンバンAIは、何をしますか？</h2>
+<p class="answer">卸・商社のFAXやメールの注文書を、自社の品番辞書で品番と数量に直し、人が1行ずつ確かめて承認した明細を、今の販売管理に取り込むCSV・Excelで渡します。入口は受注の確認で、同じ品番辞書を見積にも使えます。</p>
+<p>TechWorkerの<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=fax-chumon-ai-hikaku&amp;utm_content=body">ヒンバンAI</a>は、50社超・研修2,500名以上の生成AIの定着支援の実務から、卸の受注と見積に絞って切り出したサービスです。届いた注文書を、得意先ごとの呼び名と入数をまとめた品番辞書で自社の品番と数量に直し、決められない行は理由を付けて人に聞きます。FAXや写真から読んだ行は、原本と見比べて人が1行ずつ確かめます。</p>
+<ul>
+<li><strong>受注の確認：</strong>入数に合わない数量や、前の注文とほぼ同じ注文は、承認の前に知らせます。迷った行で人が選んだ答えは、御社の品番辞書に残ります。</li>
+<li><strong>販売管理への渡し方：</strong>承認した明細は今の販売管理に取り込むCSV・Excelで渡します。販売管理に直接は書き込みません。形式は導入時に御社の見本CSVに合わせて設計します。</li>
+<li><strong>見積・値上げ：</strong>同じ品番辞書を見積にも使えます。原価割れや旧単価の行は、担当が理由を選ぶまで、承認も販売管理への出力もできません。</li>
+<li><strong>導入前の検証：</strong>返す数を、AIが品番を決めた行の間違いの数、人の確認に回った行の数、確認にかかった分数の3つと先に決めてあります。御社の登録の結果と突き合わせて、この3つを出します。</li>
+</ul>
+<p data-rel-links>最初は弊社の見本の帳票で実演します。進め方は<a href="https://hinban.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=fax-chumon-ai-hikaku&amp;utm_content=body2">ヒンバンAIのページ</a>に載せています。FAX受注をやめずに自動化する全体の手順は<a href="fax-juchu-jidouka.html">FAX受注をやめずに自動化する手順</a>をご覧ください。</p>
+
+<h2 id="faq">よくある質問</h2>
+<div class="faq"><div class="q">AI-OCRと受発注に特化したAIは、何が違いますか？</div><p class="a">汎用のAI-OCRは、帳票の文字を読んでデータにする所までが中心です。受発注に特化した製品は、得意先・商品マスタとの照合、人が確かめる画面、基幹システムに取り込む形式の出力までを公式に載せています。汎用のAI-OCRにも、マスタや業務システムとつなぐ機能を足した製品があります。</p></div>
+<div class="faq"><div class="q">今の販売管理システムを替えずに、FAX注文書のAIを入れられますか？</div><p class="a">販売管理に受注伝票の取込機能があれば、替えずに入れられます。弥生販売、商奉行、PCA商魂、アラジンオフィス、SMILE Vは、公式にCSVなどのファイルの取込を載せています。販売管理から見本のCSVを書き出し、その形に合わせて出力を作ります。</p></div>
+<div class="faq"><div class="q">CSV・API・RPAのどれで連携するのがよいですか？</div><p class="a">販売管理に受注の取込機能があればCSVから始めます。APIは販売管理が公開していて取込を自動で回したいとき、RPAは取込機能が無いときの手です。RPAは販売管理の画面が変わると止まるため、保守の担当を決めておきます。</p></div>
+<div class="faq"><div class="q">AIが読んだ注文は、人が確かめなくてもよいですか？</div><p class="a">確かめる所は残します。品番がマスタに無い行、入数と単位を取り違えた行、値上げ前の単価の行は、文字が正しく読めていても起きます。比べる製品ごとに、人の確認に回った行の数と、確認にかかった分数を数えて決めます。</p></div>
+<div class="faq"><div class="q">試すとき、実際の注文書を最初から渡してよいですか？</div><p class="a">最初は架空の見本や、得意先名と単価を伏せた表で始めます。注文書には得意先の名前や特値が入っているので、実際の注文書を渡すのは、秘密保持契約を結び、扱いの範囲を決めた後にします。</p></div>
+
+<h2 id="next">今週できる次の一歩は何ですか？</h2>
+<p class="answer">販売管理から受注伝票の見本のCSVを1つ書き出し、直せない行が多い得意先の注文書を3枚選びます。</p>
+<ol>
+<li>販売管理の受注伝票の取込機能があるかと、必須の項目を確かめます。</li>
+<li>過去1か月の注文書から、品番を直す作業や入数の換算に時間がかかった得意先を3社選びます。</li>
+<li>この記事の比較表から2〜3製品を選び、同じ条件の見本で、直せなかった行の数と確認の分数を比べます。</li>
+</ol>
+<div class="tw-lead" data-offer="hinban-demo" data-campaign="fax-chumon-ai-hikaku" data-pos="end"></div>
+
+<h2 id="sources">出典と確認範囲</h2>
+<p class="source-note">確認日：2026年12月29日。製品の機能と連携の方式は、各社の公式ページの記載によります。精度や削減率の数字は各社の発表で、第三者の検証ではないため載せていません。料金はプランや枚数で変わるため、比較の軸にしていません。fax2orderは提供会社の公式ページを確かめられなかったため、比較表に入れていません。販売管理の取込は各社の公式ページと公式の資料によります。SMILE Vは開発元のOSKのページを開けなかったため、販売代理店の大塚商会の公式ページで確かめました。公式で確かめられなかった物は、無いという意味ではありません。4つの型、3つの基準、止まりやすい3つの行、導入前の確認の手順は受注AIラボの整理です。</p>
+<ol class="source-list"><li><a href="https://dx-suite.com/aiocr/" target="_blank" rel="noopener noreferrer">AI inside「DX Suite AI-OCR」</a></li><li><a href="https://dx-suite.com/solution/work-001/" target="_blank" rel="noopener noreferrer">AI inside「DX Suite 受注業務」</a></li><li><a href="https://www.smartocr.jp/usecase/order.html" target="_blank" rel="noopener noreferrer">インフォディオ「スマートOCR 注文書」</a></li><li><a href="https://www.smartocr.jp/technology/function/master/" target="_blank" rel="noopener noreferrer">インフォディオ「スマートOCR マスター機能」</a></li><li><a href="https://www.panasonic.com/jp/business/its/wisocr/order-eff-sol.html" target="_blank" rel="noopener noreferrer">パナソニック デジタル「WisOCR for 注文書」</a></li><li><a href="https://prtimes.jp/main/html/rd/p/000000107.000177871.html" target="_blank" rel="noopener noreferrer">パナソニック デジタル「WisOCR 照合機能」の発表</a>（2026年10月22日）</li><li><a href="https://batton.co.jp/service/order-busters/" target="_blank" rel="noopener noreferrer">受発注バスターズ株式会社「受発注バスターズ」</a></li><li><a href="https://goooods.com/f/ai-agent/wholesale-3" target="_blank" rel="noopener noreferrer">goooods株式会社「グッズ受発注AIエージェント」</a></li><li><a href="https://www.doc-ai.jp/" target="_blank" rel="noopener noreferrer">シジャム・ビーティービー「DocAI for 受注」</a></li><li><a href="https://jobauto.jp/docai-order/" target="_blank" rel="noopener noreferrer">シジャム・ビーティービー「JobAuto 注文書の入力」</a></li><li><a href="https://support.yayoi-kk.co.jp/subcontents.html?page_id=20348" target="_blank" rel="noopener noreferrer">弥生販売 サポート情報「台帳や伝票のデータをインポート（取り込み）したい」</a>（ID 20348）</li><li><a href="https://dlstore-cdn.yayoi-kk.co.jp/27/dealing/Import_Export.pdf" target="_blank" rel="noopener noreferrer">弥生「弥生販売 インポート/エクスポート項目一覧（弥生販売 27 Ver.30.0.1）」</a></li><li><a href="https://www.yayoi-kk.co.jp/products/linkage/auto-importtool/" target="_blank" rel="noopener noreferrer">弥生「弥生販売 自動インポートツール」</a></li><li><a href="https://www.obc.co.jp/bugyo-cloud/akikura/function/api" target="_blank" rel="noopener noreferrer">OBC「商蔵奉行クラウド API・CSV連携」</a></li><li><a href="https://www.obc.co.jp/bugyo-cloud/apiservice" target="_blank" rel="noopener noreferrer">OBC「奉行APIコネクトサービス」</a></li><li><a href="https://pca.jp/p-tips/onepoint/kon25060201.html" target="_blank" rel="noopener noreferrer">ピー・シー・エー「商魂／商管 汎用データ受入」</a></li><li><a href="https://pca.jp/area_support/pdf/datalayout_konkanDX.pdf" target="_blank" rel="noopener noreferrer">ピー・シー・エー「PCA 商魂・商管シリーズ 汎用データレイアウト」</a>（第14版）</li><li><a href="https://pca.jp/area_top/yamato/html/tkk.html" target="_blank" rel="noopener noreferrer">ピー・シー・エー「PCA商魂DX クラウド」の連携の案内</a></li><li><a href="https://aladdin-office.com/wholesale" target="_blank" rel="noopener noreferrer">アイル「アラジンオフィス 卸・商社向け」</a></li><li><a href="https://aladdin-office.com/cooperation/edi-master" target="_blank" rel="noopener noreferrer">アイル「アラジンオフィス EDI-Master連携」</a></li><li><a href="https://www.otsuka-shokai.co.jp/erpnavi/product/smilev-sales/" target="_blank" rel="noopener noreferrer">大塚商会「SMILE V 2nd Edition 販売」</a></li><li><a href="https://www.patiosystems.co.jp/products/denjiro/denjiro.html" target="_blank" rel="noopener noreferrer">パティオシステムズ「電二郎」</a></li><li><a href="https://hinban.techworker.co.jp/" target="_blank" rel="noopener noreferrer">TechWorker「ヒンバンAI」</a>（2026年12月29日確認）</li></ol>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="back-list"><a href="../juchu/">← 受注AIラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="juchu-csv-torikomi.html" class="related-card"><span class="rc-cat">販売管理への取り込み</span><div class="rc-title">受注伝票をCSVで販売管理に取り込む方法｜FAX・メールの注文で止まる項目と、人に回す行の分け方</div></a>
+    <a href="ai-ocr-full-visual-check.html" class="related-card"><span class="rc-cat">受注AI</span><div class="rc-title">受注AIとは｜AI-OCRを入れても全件目視が終わらない構造と、確認を数秒にする設計</div></a>
+  </div>
+</div></section>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">製品</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script src="../lead.js?v=20261202b" defer></script>
+</body>
+</html>
