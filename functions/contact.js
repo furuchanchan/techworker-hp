@@ -1,4 +1,5 @@
 import { recordStop } from './_ai_stop.js';
+import { countUp } from './_count.js';
 
 // 問い合わせの置き場は D1「techworker-inquiries」（binding INQUIRIES、表の形は scripts/inquiries_schema.sql）。
 // 社内の読み書きは ~/scripts/hp_inquiries.py。2026-12-27 に Notion「HP問い合わせ管理」から移した
@@ -434,8 +435,8 @@ function documentMail(data) {
 
 // 送信の歯止め（2026-12-20）：他人のアドレスを入れて、こちらの名前でメールを飛ばさせる使い方を防ぐ。
 // 同じあて先へは24時間で1通、同じ IP からは1時間に3通まで（相手へのメールの数。受付と社内の通知は止めない）。
-// 数えるのは KV の ASSESS_LIMIT（診断・ソクトウの回数の上限と同じ入れ物。鍵の頭 mail: で分ける）。あて先は SHA-256 にして残す。
-// KV は厳密な排他をしない（ほぼ同時の2通は両方通ることがある）。数えられないとき（KV が無い・読めない）は送らない
+// 24時間の間隔は KV の ASSESS_LIMIT（鍵の頭 mail:。あて先は SHA-256 にして残す）で見る。KV は同時の申込を数え落とすので、
+// 送る直前に D1 の ask_counts で枠を取り、取れた1件だけが送る（2026-12-30。同時の3件で3通出ていた）。数えられないとき（KV・D1 が無い・読めない）は送らない
 const MAIL_PER_ADDRESS_TTL = 86400;
 const MAIL_PER_IP_HOUR = 3;
 const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -449,30 +450,30 @@ async function sendMailGuarded(message, env, ip, what = '') {
   const toHash = await sha256(String(message.to[0]).trim().toLowerCase());
   const toKey = `mail:to:${toHash}`;
   const sentKey = `mail:sent:${toHash}`;
-  const ipKey = `mail:ip:${new Date().toISOString().slice(0, 13)}:${ip || 'unknown'}`;
-  let sentTo, ipCount;
+  let sentTo;
   try {
-    [sentTo, ipCount] = await Promise.all([kv.get(toKey), kv.get(ipKey)]);
+    sentTo = await kv.get(toKey);
   } catch (err) {
     console.error('Mail limit read failed:', err?.message || err);
     return { ok: false, detail: '送った数を数えられない（KV を読めない）' };
   }
-  ipCount = parseInt(ipCount, 10) || 0;
   if (sentTo) {
     let alreadySent = false;
     try { alreadySent = !!what && await kv.get(sentKey) === what; } catch (err) { console.error('Mail sent read failed:', err?.message || err); }
     return { ok: false, limited: true, alreadySent, detail: '同じあて先へ24時間以内に送り済み' };
   }
-  if (ipCount >= MAIL_PER_IP_HOUR) return { ok: false, limited: true, detail: `同じ IP から1時間に${MAIL_PER_IP_HOUR}通を超えた` };
-  // 送る前に数える（送れなかった試みも数に入れ、Resend を叩き続けさせない）
+  // 送る前に数える（送れなかった試みも数に入れ、Resend を叩き続けさせない）。IP はそのまま残さず、鍵つきのハッシュにする
+  const hour = new Date().toISOString().slice(0, 13);
+  const day = hour.slice(0, 10);
   try {
-    await Promise.all([
-      kv.put(toKey, '1', { expirationTtl: MAIL_PER_ADDRESS_TTL }),
-      kv.put(ipKey, String(ipCount + 1), { expirationTtl: 7200 }),
-    ]);
+    if (await countUp(env.INQUIRIES, day, `mail:ip:${await sha256(`${env.RESEND_API_KEY}:${hour}:${ip || 'unknown'}`)}`, MAIL_PER_IP_HOUR) === null) {
+      return { ok: false, limited: true, detail: `同じ IP から1時間に${MAIL_PER_IP_HOUR}通を超えた` };
+    }
+    if (await countUp(env.INQUIRIES, day, toKey, 1) === null) return { ok: false, limited: true, detail: '同じあて先へ24時間以内に送り済み' };
+    await kv.put(toKey, '1', { expirationTtl: MAIL_PER_ADDRESS_TTL });
   } catch (err) {
     console.error('Mail limit write failed:', err?.message || err);
-    return { ok: false, detail: '送った数を数えられない（KV に書けない）' };
+    return { ok: false, detail: '送った数を数えられない（枠を取れない）' };
   }
   const result = await sendMail(message, env.RESEND_API_KEY);
   if (result.ok && what) {
@@ -497,6 +498,7 @@ function invalidFields(data) {
 const INQUIRY_MAP = {
   consultation: '無料相談',
   document:     '資料請求',
+  other:        'その他',
   media_document: '資料請求',
   denzai_demo:  '電材卸の見積の実演',
   denzai_document: '電材卸の資料ダウンロード',
@@ -583,6 +585,9 @@ const SALES_STATUS = '営業（自動判定）';
 const SLACK_SENT = '届いた';
 const SLACK_FAILED = '届かず';
 const SLACK_SKIPPED = '流さず（営業）';
+const SLACK_PENDING = '結果待ち';
+// 行を書いてからメールを送り終えるまで、相談内容に入っている印。送り終えたら結果の1行に書き替わる
+const MAIL_PENDING = 'まだ送っていない（この行のままなら送る途中で止まっている。届いたかを確かめて、手で送る）';
 
 // 各サイトのフォームが本文の頭に入れる定型の1行（site.js の message_prefix。例「資料の請求：…」「ご用件：研修内容・費用を相談したい」「関心のある型：販売パートナー」
 // 「お試し窓の結果：…」はヒンバンAI のお試し直後の欄（hinban_try_deck）が頭に入れる結果の要約。その下に書いた任意の自由記述だけを営業の判定にかける）
@@ -791,7 +796,7 @@ function inquiryRow(data, salesReason, slackStatus) {
     '電話番号': data.phone,
     '部署': data.department,
     '役職': data.position,
-    '問い合わせ種別': data.inquiry_type ? INQUIRY_MAP[data.inquiry_type] || '無料相談' : '',
+    '問い合わせ種別': data.inquiry_type ? INQUIRY_MAP[data.inquiry_type] || data.inquiry_type : '',
     '相談内容': inquiryText(data, salesReason),
     'ステータス': salesReason ? SALES_STATUS : '未対応',
     'Slack通知': slackStatus,
@@ -805,11 +810,8 @@ function inquiryRow(data, salesReason, slackStatus) {
   };
 }
 
-// 書けないときは少し待って2回まで書き直す。id が同じなので、書けていたのに返事だけ落ちた場合も2行にならない
-async function saveInquiry(db, row) {
-  const cols = Object.keys(row);
-  const stmt = db.prepare(`INSERT INTO inquiries (${cols.map((c) => `"${c}"`).join(',')}) VALUES (${cols.map(() => '?').join(',')}) ON CONFLICT("id") DO NOTHING`)
-    .bind(...Object.values(row).map((v) => String(v ?? '')));
+// 書けないときは少し待って2回まで書き直す
+async function runWithRetry(stmt) {
   for (let i = 0; ; i++) {
     try { return await stmt.run(); } catch (err) {
       if (i === 2) throw err;
@@ -818,12 +820,26 @@ async function saveInquiry(db, row) {
   }
 }
 
+// id が同じなので、書けていたのに返事だけ落ちて書き直した場合も2行にならない
+async function saveInquiry(db, row) {
+  const cols = Object.keys(row);
+  const stmt = db.prepare(`INSERT INTO inquiries (${cols.map((c) => `"${c}"`).join(',')}) VALUES (${cols.map(() => '?').join(',')}) ON CONFLICT("id") DO NOTHING`)
+    .bind(...Object.values(row).map((v) => String(v ?? '')));
+  await runWithRetry(stmt);
+}
+
+// 送り終えたメールと Slack の結果を、先に書いた行に足す。書けなくても受付は済んでいるので、送った人には成功を返す（行には「まだ送っていない」「結果待ち」が残る）
+async function saveResult(db, id, text, slackStatus) {
+  const stmt = db.prepare('UPDATE inquiries SET "相談内容" = ?, "Slack通知" = ? WHERE "id" = ?').bind(text, slackStatus, id);
+  try { await runWithRetry(stmt); } catch (err) { console.error('Inquiry result save failed:', id, err?.message || err); }
+}
+
 // 置き場に残せなかった問い合わせを黙って落とさない：残すはずだった行の全部の列を社内（Slack）へ知らせ、送った人には失敗を返す。
 // 長い相談内容も省かず、1通に12個（約1万字）ずつ分けて送る。2件が重なっても分かるよう、どの通にも id と通し番号を付ける
 async function saveFailed(row, err, env, headers) {
   console.error('Inquiry save failed:', err?.message || err);
   const parts = splitText([
-    'HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人の画面には失敗と出ていて、画面での資料の受け渡しもできていません（相談内容に「画面で渡した」とあっても渡っていません）。下の中身を見て、こちらから連絡してください。',
+    'HP の問い合わせを置き場（D1 techworker-inquiries）に保存できませんでした。送った人の画面には失敗と出ていて、資料はメールでも画面でも渡していません。下の中身を見て、こちらから連絡してください。',
     `理由: ${err?.message || err}`,
     ...Object.entries(row).filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`),
   ].join('\n'), 3000);
@@ -985,7 +1001,7 @@ export async function onRequestPost({ request, env }) {
   // 募集の応募：希望の枠を決まった3つに限り、相談内容の1行目に書く。メモ（LinkedIn の URL か3行の実務メモ）は2行目から
   let recruitMemo = '';
   if (data.inquiry_type === RECRUIT_TYPE) {
-    recruitMemo = String(data.message ?? '').trim().slice(0, 1500);
+    recruitMemo = String(data.message ?? '').trim();
     data.slot = RECRUIT_SLOTS[String(data.slot ?? '').trim()] ? String(data.slot).trim() : '';
     data.message = recruitMemo;
   }
@@ -1016,14 +1032,6 @@ export async function onRequestPost({ request, env }) {
   if (data.intent_referrer)       data.intent_referrer       = normalizeReferrer(String(data.intent_referrer));
   if (data.intent_first_referrer) data.intent_first_referrer = normalizeReferrer(String(data.intent_first_referrer));
 
-  // 早見表は Slack・置き場 より先にメールで送り、送れたかを相談内容の1行に足す（人が書いた本文の判定は上で済んでいる）
-  let mail = null;
-  if (HAYAMIHYO[data.inquiry_type]) {
-    mail = await sendMailGuarded(hayamihyoMail(data), env, ip);
-    const line = mail.ok ? `早見表のメール：送った（${mail.id}）` : `早見表のメール：${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で PDF を渡した`;
-    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
-  }
-
   // 営業・売り込みと判定した送信は Slack に流さず、ステータス「営業（自動判定）」で残す。
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは ~/scripts/hp_inquiries.py list で見る）
@@ -1032,18 +1040,35 @@ export async function onRequestPost({ request, env }) {
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
-  // ヒンバンAI のサービス概要資料とセツビAI の導入ガイドは、営業でない申込にだけ、Slack・置き場 より先にメールで送る（送れたかを相談内容の1行に足す）
-  if (Object.hasOwn(DECK_MAILS, data.inquiry_type) && !salesReason) {
-    mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip, data.inquiry_type === 'hinban_deck' ? HINBAN_DECK_PDF : '');
-    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : mail.limited ? `資料のメール：送らず（${mail.detail}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
-    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
+  // メールで送る資料。早見表はいつも、ヒンバンAI・セツビAI・HP 本体の資料は営業でない申込にだけ送る
+  const hayamihyo = Object.hasOwn(HAYAMIHYO, data.inquiry_type);
+  const deck = !salesReason && Object.hasOwn(DECK_MAILS, data.inquiry_type);
+  const hpDocument = !salesReason && isHpDocument(data);
+  const mailLabel = hayamihyo ? '早見表のメール' : deck || hpDocument ? '資料のメール' : '';
+  const asked = String(data.message ?? '').trim();
+  const withMail = (result) => [asked, `${mailLabel}：${result}`].filter(Boolean).join('\n');
+
+  // 問い合わせの行を先に確定してから、メールと Slack を送る（2026-12-30）。書けなければ何も送らずに失敗を返すので、
+  // 申込者が送り直しても、資料も知らせも二重にならない
+  if (mailLabel) data.message = withMail(MAIL_PENDING);
+  const row = inquiryRow(data, salesReason, salesReason ? SLACK_SKIPPED : SLACK_PENDING);
+  try {
+    await saveInquiry(env.INQUIRIES, row);
+  } catch (err) {
+    return saveFailed(row, err, env, { ...CORS, 'Content-Type': 'application/json' });
   }
 
-  // HP 本体の資料請求も、営業でない申込にだけ、Slack・置き場 より先にメールで送る。どの資料かと送れたかを相談内容に足す
-  if (isHpDocument(data) && !salesReason) {
+  // 送れたかを相談内容の1行に書く
+  let mail = null;
+  if (hayamihyo) {
+    mail = await sendMailGuarded(hayamihyoMail(data), env, ip);
+    data.message = withMail(mail.ok ? `送った（${mail.id}）` : `${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で PDF を渡した`);
+  } else if (deck) {
+    mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip, data.inquiry_type === 'hinban_deck' ? HINBAN_DECK_PDF : '');
+    data.message = withMail(mail.ok ? `送った（${mail.id}）` : mail.limited ? `送らず（${mail.detail}）` : `送れず（${mail.detail}）。手で送る`);
+  } else if (hpDocument) {
     mail = await sendMailGuarded(documentMail(data), env, ip);
-    const line = mail.ok ? `資料のメール：送った（${mail.id}）` : `資料のメール：${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で資料を渡した`;
-    data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
+    data.message = withMail(mail.ok ? `送った（${mail.id}）` : `${mail.limited ? '送らず' : '送れず'}（${mail.detail}）。画面で資料を渡した`);
   }
 
   // Slack に届かなくても受付は置き場に残し、送った人には受付の画面を出す。
@@ -1058,13 +1083,7 @@ export async function onRequestPost({ request, env }) {
       slackStatus = SLACK_FAILED;
     }
   }
-
-  const row = inquiryRow(data, salesReason, slackStatus);
-  try {
-    await saveInquiry(env.INQUIRIES, row);
-  } catch (err) {
-    return saveFailed(row, err, env, { ...CORS, 'Content-Type': 'application/json' });
-  }
+  if (mailLabel || !salesReason) await saveResult(env.INQUIRIES, row.id, inquiryText(data, salesReason), slackStatus);
   console.log('Slack result:', slackStatus);
 
   // lead: 申込みとして数えてよいか。営業と判定した送信は false にし、画面側で GA4・Meta の申込みを送らない

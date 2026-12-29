@@ -8,6 +8,7 @@
 // 記事のページで聞かれたときは、その記事の本文（/ask/p/<id>.txt）も読んで答える。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、INQUIRIES（D1。回数の上限 ask_counts。表は scripts/ask_counts.sql。使えなければ AI を呼ばない）、ASSESS_LIMIT（KV。質問の記録）
 import { recordStop } from '../_ai_stop.js';
+import { countUp } from '../_count.js';
 
 const SITES = {
   'https://hinban.techworker.co.jp': 'https://hinban.techworker.co.jp/ask/knowledge.json',
@@ -269,8 +270,6 @@ function sourceOrigin(request) {
 }
 
 // Origin は偽れるので、これが課金の歯止め。数えられないときは AI を呼ばない
-// 上限より少ない時だけ1を足し、足せたら新しい数を、上限なら null を返す。1つの文なので、同時に来ても上限を超えない
-const COUNT_UP = 'INSERT INTO ask_counts (day, who, n) VALUES (?1, ?2, 1) ON CONFLICT (day, who) DO UPDATE SET n = n + 1 WHERE n < ?3 RETURNING n';
 
 // IP はそのまま残さない。日付と合わせ、秘密の鍵つきのハッシュにする（鍵が無いと、IP を総当たりして元に戻せるため）
 async function hashIp(env, day, ip) {
@@ -283,7 +282,7 @@ async function hashIp(env, day, ip) {
 // IP の上限を先に見る。断った分が全体の数を減らさないようにするため
 async function overLimit(env, ip, waitUntil) {
   const day = new Date().toISOString().slice(0, 10);
-  const up = (who, cap) => env.INQUIRIES.prepare(COUNT_UP).bind(day, who, cap).first('n');
+  const up = (who, cap) => countUp(env.INQUIRIES, day, who, cap);
   if (await up(await hashIp(env, day, ip || 'unknown'), LIMIT_PER_IP) === null) return true;
   const all = await up('all', LIMIT_ALL);
   if (all === 1) {

@@ -1493,16 +1493,6 @@
   @keyframes cfPop { 0% { transform: scale(0.5); opacity: 0; } 60% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
   .cf-success h4 { margin-top: 18px; font-size: 22px; color: var(--text); font-weight: 700; }
   .cf-success p { margin-top: 12px; color: var(--text-dim); font-size: 14px; line-height: 1.85; }
-  .cf-success-box {
-    margin: 22px auto 0; max-width: 320px;
-    padding: 14px 18px; background: var(--bg-2);
-    border: 1px solid var(--line); border-radius: 3px;
-  }
-  .cf-success-box .d-label {
-    font-family: var(--mono); font-size: 10px; letter-spacing: 0.2em;
-    color: var(--text-faint); margin-bottom: 4px;
-  }
-  .cf-ref { font-family: var(--mono); font-size: 16px; color: var(--text); font-weight: 600; letter-spacing: 0.05em; }
   .cf-success button { margin-top: 24px; }
 
   /* ----- Scroll CTA ----- */
@@ -2356,11 +2346,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
         <div class="cf-success">
           <div class="cf-check">✓</div>
           <h4>Submission complete</h4>
-          <p>We will reply within 24 hours on business days.<br>A confirmation email has been sent to <strong id="cf-success-email">—</strong>.</p>
-          <div class="cf-success-box">
-            <div class="d-label">REFERENCE</div>
-            <div class="cf-ref" id="cf-ref">—</div>
-          </div>
+          <p>We will reply within 24 hours on business days.</p>
           <button type="button" class="btn-primary" id="cf-done">Close</button>
         </div>
       </div>
@@ -3177,7 +3163,7 @@ Fill in the JSON below per the rules above (no comments):
   const MODES = {
     consult: { eyebrow: 'CONTACT · 30-min free consultation', title: 'Book a consultation', sub: 'A senior team member will hear out your situation directly. Please fill in the form below.' },
     blind: { eyebrow: 'CONTACT · Blind Validation', title: 'Request Blind Validation', sub: 'We run the simulation blind to your past test results. Our team will share the details after you reach out.' },
-    doc: { eyebrow: 'CONTACT · Service deck download', title: 'Download the service deck', sub: 'A download link for the deck (PDF) will be sent to the email address you provide.' }
+    doc: { eyebrow: 'CONTACT · Service deck download', title: 'Download the service deck', sub: 'Tell us where to reach you. Our team will reply by email about the deck.' }
   };
 
   function openModal(mode) {
@@ -3264,13 +3250,6 @@ Fill in the JSON below per the rules above (no comments):
     ).join('');
   }
 
-  function generateRef() {
-    const d = new Date();
-    const ymd = d.getFullYear().toString().slice(-2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
-    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return 'TW-LS-' + ymd + '-' + rand;
-  }
-
   // Open buttons
   document.querySelectorAll('.cta-open-form').forEach(btn => {
     btn.addEventListener('click', () => openModal(btn.dataset.mode));
@@ -3301,6 +3280,8 @@ Fill in the JSON below per the rules above (no comments):
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // 入力の段で Enter を押すと submit が起きる。送信はせず、必須と同意を確かめて確認画面へ進む
+    if (!form.querySelector('[data-step="2"]').classList.contains('active')) { nextBtn.click(); return; }
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<span class="dot"></span>Submitting…';
 
@@ -3363,9 +3344,6 @@ Fill in the JSON below per the rules above (no comments):
       // 営業と自動判定した送信は申込みに数えない（サーバーが lead:false を返す）
       const lead = (await res.json().catch(() => ({}))).lead !== false;
       // Success: show step 3
-      const email = fd.get('email') || '';
-      document.getElementById('cf-success-email').textContent = email;
-      document.getElementById('cf-ref').textContent = generateRef();
       goToStep(3);
       if (lead && typeof gtag === 'function') gtag('event', 'generate_lead', { inquiry_type: 'consultation', source: 'launch-simulation' });
       // Meta Pixel: lead conversion

@@ -17,7 +17,7 @@ CREATE TABLE IF NOT EXISTS inquiries (
   "ステータス"     TEXT NOT NULL DEFAULT '未対応',
   "担当"           TEXT NOT NULL DEFAULT '',   -- だれが持つか
   "対応メモ"       TEXT NOT NULL DEFAULT '',
-  "Slack通知"      TEXT NOT NULL DEFAULT '',
+  "Slack通知"      TEXT NOT NULL DEFAULT '',   -- 届いた／届かず／流さず（営業）／結果待ち（行を書いた後、送り終える前に止まった）
   "ソース"         TEXT NOT NULL DEFAULT '',
   "流入チャネル"   TEXT NOT NULL DEFAULT '',
   "流入元"         TEXT NOT NULL DEFAULT '',

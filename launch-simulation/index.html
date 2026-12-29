@@ -356,9 +356,6 @@ html.js .rvg.show>*:nth-child(5){transition-delay:.36s;}
 @keyframes cfPop{0%{transform:scale(.5);opacity:0;}60%{transform:scale(1.1);}100%{transform:scale(1);opacity:1;}}
 .cf-success h4{margin-top:18px;font-size:22px;color:var(--ink);font-weight:700;}
 .cf-success p{margin-top:12px;color:var(--slate);font-size:14px;line-height:1.85;}
-.cf-success-box{margin:22px auto 0;max-width:320px;padding:14px 18px;background:var(--paper-2);border:1px solid var(--line);border-radius:4px;}
-.cf-success-box .d-label{font-family:var(--en);font-size:10px;letter-spacing:.2em;color:var(--slate);margin-bottom:4px;}
-.cf-ref{font-family:var(--en);font-size:16px;color:var(--ink);font-weight:600;letter-spacing:.04em;}
 .cf-success button{margin-top:24px;padding:12px 22px;font-family:var(--jp);font-size:13.5px;font-weight:600;border-radius:5px;cursor:pointer;border:none;background:var(--electric);color:var(--paper);}
 
 /* ===== RESPONSIVE ===== */
@@ -1152,11 +1149,7 @@ src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"
         <div class="cf-success">
           <div class="cf-check">✓</div>
           <h4>送信完了しました</h4>
-          <p>担当者より24時間以内（営業日）にご返信いたします。<br>あわせて、確認メールを <strong id="cf-success-email">—</strong> にお送りしました。</p>
-          <div class="cf-success-box">
-            <div class="d-label">REFERENCE</div>
-            <div class="cf-ref" id="cf-ref">—</div>
-          </div>
+          <p>担当者より24時間以内（営業日）にご返信いたします。</p>
           <button type="button" id="cf-done">閉じる</button>
         </div>
       </div>
@@ -1328,13 +1321,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
     ).join('');
   }
 
-  function generateRef() {
-    const d = new Date();
-    const ymd = d.getFullYear().toString().slice(-2) + String(d.getMonth()+1).padStart(2,'0') + String(d.getDate()).padStart(2,'0');
-    const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-    return 'TW-DTR-' + ymd + '-' + rand;
-  }
-
   // Open buttons
   document.querySelectorAll('.cta-open-form').forEach(btn => {
     btn.addEventListener('click', () => openModal(btn.dataset.mode));
@@ -1358,6 +1344,8 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
+    // 入力の段で Enter を押すと submit が起きる。送信はせず、必須と同意を確かめて確認画面へ進む
+    if (!form.querySelector('[data-step="2"]').classList.contains('active')) { nextBtn.click(); return; }
     submitBtn.disabled = true;
     submitBtn.innerHTML = '<span class="dot"></span>送信中…';
 
@@ -1408,9 +1396,6 @@ document.querySelectorAll('a[href^="#"]').forEach(function(a){
       // 営業と自動判定した送信は申込みに数えない（サーバーが lead:false を返す）
       const lead = (await res.json().catch(() => ({}))).lead !== false;
       // Success: show step 3
-      const email = fd.get('email') || '';
-      document.getElementById('cf-success-email').textContent = email;
-      document.getElementById('cf-ref').textContent = generateRef();
       goToStep(3);
       if (lead && typeof gtag === 'function') gtag('event', 'generate_lead', { inquiry_type: 'consultation', source: 'digital-twin-research' });
       // Meta Pixel: lead conversion
