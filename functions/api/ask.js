@@ -8,7 +8,7 @@
 // 記事のページで聞かれたときは、その記事の本文（/ask/p/<id>.txt）も読んで答える。
 // 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、INQUIRIES（D1。回数の上限 ask_counts。表は scripts/ask_counts.sql。使えなければ AI を呼ばない）、ASSESS_LIMIT（KV。質問の記録）
 import { recordStop } from '../_ai_stop.js';
-import { countUp } from '../_count.js';
+import { overDayLimit } from '../_count.js';
 
 const SITES = {
   'https://hinban.techworker.co.jp': 'https://hinban.techworker.co.jp/ask/knowledge.json',
@@ -269,29 +269,6 @@ function sourceOrigin(request) {
   } catch { return null; }
 }
 
-// Origin は偽れるので、これが課金の歯止め。数えられないときは AI を呼ばない
-
-// IP はそのまま残さない。日付と合わせ、秘密の鍵つきのハッシュにする（鍵が無いと、IP を総当たりして元に戻せるため）
-async function hashIp(env, day, ip) {
-  const enc = new TextEncoder();
-  const key = await crypto.subtle.importKey('raw', enc.encode(env.ANTHROPIC_API_KEY), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
-  const sig = await crypto.subtle.sign('HMAC', key, enc.encode(`ask:${day}:${ip}`));
-  return [...new Uint8Array(sig)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-
-// IP の上限を先に見る。断った分が全体の数を減らさないようにするため
-async function overLimit(env, ip, waitUntil) {
-  const day = new Date().toISOString().slice(0, 10);
-  const up = (who, cap) => countUp(env.INQUIRIES, day, who, cap);
-  if (await up(await hashIp(env, day, ip || 'unknown'), LIMIT_PER_IP) === null) return true;
-  const all = await up('all', LIMIT_ALL);
-  if (all === 1) {
-    const sweep = env.INQUIRIES.prepare('DELETE FROM ask_counts WHERE day < ?1').bind(day).run().catch((e) => console.error('ask sweep', String(e)));
-    if (waitUntil) waitUntil(sweep); else await sweep;
-  }
-  return all === null;
-}
-
 export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
@@ -324,7 +301,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (!env.ANTHROPIC_API_KEY || !env.ASSESS_LIMIT) return json({ ok: false, reason: 'not_configured' }, 503);
   // 数えられない時は AI を呼ばない（窓は、お問い合わせへの案内を出す）
   let over;
-  try { over = await overLimit(env, request.headers.get('CF-Connecting-IP'), waitUntil); } catch (e) {
+  try { over = await overDayLimit(env, 'ask', request.headers.get('CF-Connecting-IP'), LIMIT_PER_IP, LIMIT_ALL, waitUntil); } catch (e) {
     console.error('ask limit', String(e));
     return json({ ok: false, reason: 'limit_unavailable' }, 503);
   }

@@ -2,6 +2,8 @@
 // 実行: node --test scripts/test_hinban_docs_ask.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { DatabaseSync } from 'node:sqlite';
 import { onRequestPost, onRequestOptions, UNKNOWN, costMicroUsd } from '../functions/api/hinban-docs-ask.js';
 
 const ORIGIN = 'https://hinban.techworker.co.jp';
@@ -28,8 +30,14 @@ const GROUNDED = { grounded: true, statements: [
   { sourceIds: ['D02'], text: '卸売業の電子の受発注は40.3%です。' },
 ] };
 
+// 回数を数える D1（手元の SQLite）は、KV と1組で作る
+const COUNTS = readFileSync(new URL('./ask_counts.sql', import.meta.url), 'utf8');
 class FakeKV {
-  constructor() { this.m = new Map(); this.puts = []; }
+  constructor() {
+    this.m = new Map(); this.puts = [];
+    const db = this.db = new DatabaseSync(':memory:'); db.exec(COUNTS);
+    this.d1 = { prepare: (sql) => ({ bind: (...v) => ({ first: async (c) => db.prepare(sql).get(...v)?.[c] ?? null, run: async () => db.prepare(sql).run(...v) }) }) };
+  }
   async get(k) { return this.m.has(k) ? this.m.get(k) : null; }
   async put(k, v, o) { this.m.set(k, v); this.puts.push({ k, v, o }); }
 }
@@ -53,7 +61,7 @@ async function post(b, { kv = new FakeKV(), ip = '203.0.113.5', origin = ORIGIN,
   if (origin) headers.Origin = origin;
   const request = new Request('https://techworker.co.jp/api/hinban-docs-ask', { method: 'POST', headers, body: typeof b === 'string' ? b : JSON.stringify(b) });
   const pending = [];
-  const res = await onRequestPost({ request, env: { ANTHROPIC_API_KEY: 'k', ASSESS_LIMIT: kv, ...env }, waitUntil: (p) => pending.push(p) });
+  const res = await onRequestPost({ request, env: { ANTHROPIC_API_KEY: 'k', ASSESS_LIMIT: kv, INQUIRIES: kv?.d1, ...env }, waitUntil: (p) => pending.push(p) });
   await Promise.all(pending);
   return res;
 }
@@ -159,7 +167,7 @@ test('1つの IP で1日20回を超えると断る', async () => {
 
 test('全体で1日200回を超えると断る', async () => {
   const kv = new FakeKV();
-  kv.m.set(`hd:all:${new Date().toISOString().slice(0, 10)}`, '200');
+  kv.db.prepare('INSERT INTO ask_counts VALUES (?, ?, 200)').run(new Date().toISOString().slice(0, 10), 'hinban-docs-ask:all');
   fakeFetch();
   assert.equal((await post(body(token()), { kv })).status, 429);
 });

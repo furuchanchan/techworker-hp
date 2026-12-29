@@ -4,6 +4,7 @@
 //   TURNSTILE_SECRET  (任意・設定するとbot検証を強制し公開エンドポイントの乱用を防止)
 
 import { recordStop } from './_ai_stop.js';
+import { overDayLimit } from './_count.js';
 
 // 自サイトのオリジンのみ許可（API課金を伴うため他サイトからの乱用を防ぐ）
 const ALLOWED_ORIGINS = new Set([
@@ -38,17 +39,8 @@ export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
 
-// 1つの IP は1日5回、全体は1日300回まで（日付は UTC）。厳密な排他はしない（上限の目安として十分）
+// 1つの IP は1日5回、全体は1日300回まで（日付は UTC）
 const LIMIT_PER_IP = 5, LIMIT_ALL = 300;
-async function overLimit(env, ip) {
-  if (!env.ASSESS_LIMIT) return true;
-  const day = new Date().toISOString().slice(0, 10);
-  const keys = [`all:${day}`, `ip:${day}:${ip || 'unknown'}`], caps = [LIMIT_ALL, LIMIT_PER_IP];
-  const counts = await Promise.all(keys.map(async (k) => parseInt(await env.ASSESS_LIMIT.get(k), 10) || 0));
-  if (counts.some((n, i) => n >= caps[i])) return true;
-  await Promise.all(keys.map((k, i) => env.ASSESS_LIMIT.put(k, String(counts[i] + 1), { expirationTtl: 172800 })));
-  return false;
-}
 
 async function verifyTurnstile(token, secret, ip) {
   try {
@@ -64,7 +56,7 @@ async function verifyTurnstile(token, secret, ip) {
   }
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const JSON_HEADERS = { ...corsHeaders(request), 'Content-Type': 'application/json; charset=utf-8' };
   const json = (obj, status) =>
     new Response(JSON.stringify(obj), { status: status || 200, headers: JSON_HEADERS });
@@ -101,8 +93,13 @@ export async function onRequestPost({ request, env }) {
     return json({ ok: false, fallback: true, reason: 'not_configured' });
   }
 
-  // 回数の上限（KV の ASSESS_LIMIT）。Origin は偽れるので、これが課金の歯止め。数えられないときは AI を呼ばない
-  if (await overLimit(env, request.headers.get('CF-Connecting-IP'))) {
+  // 回数の上限。数えられないときは AI を呼ばない
+  let over;
+  try { over = await overDayLimit(env, 'assess', request.headers.get('CF-Connecting-IP'), LIMIT_PER_IP, LIMIT_ALL, waitUntil); } catch (e) {
+    console.error('assess limit', String(e));
+    return json({ ok: false, fallback: true, reason: 'limit_unavailable' });
+  }
+  if (over) {
     return json({ ok: false, fallback: true, reason: 'rate_limited' });
   }
 
