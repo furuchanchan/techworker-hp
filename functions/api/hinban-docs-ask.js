@@ -16,7 +16,7 @@ const MONTH_CAP_USD = 20;
 const MAX_Q = 500, MAX_A = 3000, MAX_TURNS = 3;
 const CORPUS_TTL = 5 * 60 * 1000;
 const LOG_TTL = 90 * 86400;
-export const UNKNOWN = '資料にありません。営業資料と Docs には、この質問に答える記載がありませんでした。くわしくは事前デモ（無料・60分）でお答えします。';
+export const UNKNOWN = '資料にありません。営業資料と Docs には、この質問に答える記載がありませんでした。くわしくは無料お試し（60分）でお答えします。';
 const DOC_ID = /^D\d{2}$/, DOC_PATH = /^[a-z0-9/-]*$/;
 
 const OUTPUT_FORMAT = {

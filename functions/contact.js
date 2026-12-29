@@ -186,7 +186,7 @@ function hayamihyoMail(data) {
 const HINBAN_DECK_PDF = 'https://hinban.techworker.co.jp/dl/94645831a0/HinbanAI_ServiceOverview_TechWorker.pdf';
 const HINBAN_DEMO = 'https://hinban.techworker.co.jp/contact.html';
 const HINBAN_TEL = '090-9258-5636';
-// 60分の事前デモの予約ページ（Google カレンダー。2026-12-25 から資料のメールに載せる。FAX「値上げのお願い文」の申込には載せない）
+// 無料お試し（60分）の予約ページ（Google カレンダー。2026-12-25 から資料のメールに載せる。FAX「値上げのお願い文」の申込には載せない）
 const HINBAN_BOOKING = 'https://calendar.app.google/Brhn6QYFKuccQ97v8';
 
 // 値上げのページからの資料請求へのメール。資料のリンクは hinban_deck と同じ。新旧単価表（Excel）はページで配っているので、ページの URL を載せる。携帯番号と返す日数は書かない
@@ -224,7 +224,7 @@ function hinbanDeckMail(data) {
     '資料（PDF）は次のリンクからダウンロードできます。',
     HINBAN_DECK_PDF,
     '',
-    '60分の事前デモ（無料・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。',
+    '無料お試し（60分・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。',
     ...(book ? ['空いている日時は次のページで選べます。', HINBAN_BOOKING, 'フォームから申し込む場合は、次のページからどうぞ。'] : []),
     HINBAN_DEMO,
     '',
@@ -240,7 +240,7 @@ function hinbanDeckMail(data) {
   const html = [
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(who)}</p>`,
     `<p>ヒンバンAI のサービス概要資料をお申し込みいただき、ありがとうございます。<br>資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
-    `<p>60分の事前デモ（無料・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。<br>${book ? `${a(HINBAN_BOOKING, '空いている日時から60分の事前デモを選ぶ')}<br>${a(HINBAN_DEMO, 'フォームから申し込む')}` : a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
+    `<p>無料お試し（60分・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。<br>${book ? `${a(HINBAN_BOOKING, '空いている日時から無料お試し（60分）を選ぶ')}<br>${a(HINBAN_DEMO, 'フォームから申し込む')}` : a(HINBAN_DEMO, '無料お試し（60分）を申し込む')}</p>`,
     `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
     `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
     '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
@@ -273,7 +273,7 @@ function hinbanTryDeckMail(data) {
     HINBAN_DECK_PDF,
     ...(tried ? ['', '先ほどお試しいただいた結果', ...(industry ? [`見本：${industry}`] : []), ...(summary ? [summary] : [])] : []),
     '',
-    '60分の事前デモ（無料・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の実際の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。',
+    '無料お試し（60分・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の実際の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。',
     HINBAN_DEMO,
     '',
     `お電話でのご相談も受け付けています。${HINBAN_TEL}（平日 9:00〜18:00）`,
@@ -290,7 +290,7 @@ function hinbanTryDeckMail(data) {
     `<p>${escapeHtml(data.company)}<br>${escapeHtml(who)}</p>`,
     `<p>ヒンバンAI をお試しいただき、ありがとうございます。<br>サービス概要資料（PDF）は次のリンクからダウンロードできます。<br>${a(HINBAN_DECK_PDF, HINBAN_DECK_PDF)}</p>`,
     ...(tried ? [`<p><b>先ほどお試しいただいた結果</b>${industry ? `<br>見本：${escapeHtml(industry)}` : ''}${summary ? `<br>${br(summary)}` : ''}</p>`] : []),
-    `<p>60分の事前デモ（無料・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の実際の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。<br>${a(HINBAN_DEMO, '60分の事前デモを申し込む')}</p>`,
+    `<p>無料お試し（60分・オンライン）では、弊社の見本の帳票で品番の照合と下書きを実演します。御社の実際の見積依頼や FAX がどこまで読めるかは、秘密保持契約の後に、御社の帳票1〜3件でお試しいただけます。<br>${a(HINBAN_DEMO, '無料お試し（60分）を申し込む')}</p>`,
     `<p>お電話でのご相談も受け付けています。${a(`tel:${HINBAN_TEL.replace(/-/g, '')}`, HINBAN_TEL)}（平日 9:00〜18:00）</p>`,
     `<p>株式会社TechWorker<br>電話 ${HINBAN_TEL}<br>${a('https://hinban.techworker.co.jp/', 'https://hinban.techworker.co.jp/')}</p>`,
     '<p style="color:#666;font-size:12px">お心当たりが無い場合は、このメールを破棄してください。</p>',
