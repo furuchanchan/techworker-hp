@@ -17,5 +17,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      # 2つの試験（test_ask_limit・test_functions_build）が同じ wrangler を npx で同時に入れ、
+      # 書いている途中の workerd を起動して spawn ETXTBSY で落ちるので、先に1回だけ入れておく
+      - name: Install wrangler for tests
+        run: npx --yes wrangler@3.90.0 --version
       - name: Function tests
         run: node --test scripts/test_*.mjs
