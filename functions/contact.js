@@ -440,11 +440,15 @@ const MAIL_PER_ADDRESS_TTL = 86400;
 const MAIL_PER_IP_HOUR = 3;
 const sha256 = async (s) => [...new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s)))].map((b) => b.toString(16).padStart(2, '0')).join('');
 
-async function sendMailGuarded(message, env, ip) {
+// what（送る資料の URL）を渡すと、送れた時だけ mail:sent: に残し、止めた時に「同じ資料を送り済みか」を alreadySent で返す。
+// 歯止めの mail:to: は送る前に、資料の種類をまたいで数えるので、それだけでは送り済みと言えない（送信に失敗した・別の資料を送った）
+async function sendMailGuarded(message, env, ip, what = '') {
   if (!env.RESEND_API_KEY) return { ok: false, detail: 'RESEND_API_KEY が無い' };
   const kv = env.ASSESS_LIMIT;
   if (!kv) return { ok: false, detail: '送った数を数えられない（ASSESS_LIMIT が無い）' };
-  const toKey = `mail:to:${await sha256(String(message.to[0]).trim().toLowerCase())}`;
+  const toHash = await sha256(String(message.to[0]).trim().toLowerCase());
+  const toKey = `mail:to:${toHash}`;
+  const sentKey = `mail:sent:${toHash}`;
   const ipKey = `mail:ip:${new Date().toISOString().slice(0, 13)}:${ip || 'unknown'}`;
   let sentTo, ipCount;
   try {
@@ -454,7 +458,11 @@ async function sendMailGuarded(message, env, ip) {
     return { ok: false, detail: '送った数を数えられない（KV を読めない）' };
   }
   ipCount = parseInt(ipCount, 10) || 0;
-  if (sentTo) return { ok: false, limited: true, detail: '同じあて先へ24時間以内に送り済み' };
+  if (sentTo) {
+    let alreadySent = false;
+    try { alreadySent = !!what && await kv.get(sentKey) === what; } catch (err) { console.error('Mail sent read failed:', err?.message || err); }
+    return { ok: false, limited: true, alreadySent, detail: '同じあて先へ24時間以内に送り済み' };
+  }
   if (ipCount >= MAIL_PER_IP_HOUR) return { ok: false, limited: true, detail: `同じ IP から1時間に${MAIL_PER_IP_HOUR}通を超えた` };
   // 送る前に数える（送れなかった試みも数に入れ、Resend を叩き続けさせない）
   try {
@@ -466,7 +474,12 @@ async function sendMailGuarded(message, env, ip) {
     console.error('Mail limit write failed:', err?.message || err);
     return { ok: false, detail: '送った数を数えられない（KV に書けない）' };
   }
-  return sendMail(message, env.RESEND_API_KEY);
+  const result = await sendMail(message, env.RESEND_API_KEY);
+  if (result.ok && what) {
+    // 残せなくても、送れたことは変わらない（次の請求の画面が「お送りできませんでした」の方になり、PDF はどちらでも開ける）
+    try { await kv.put(sentKey, what, { expirationTtl: MAIL_PER_ADDRESS_TTL }); } catch (err) { console.error('Mail sent write failed:', err?.message || err); }
+  }
+  return result;
 }
 
 function invalidFields(data) {
@@ -1021,7 +1034,7 @@ export async function onRequestPost({ request, env }) {
 
   // ヒンバンAI のサービス概要資料とセツビAI の導入ガイドは、営業でない申込にだけ、Slack・置き場 より先にメールで送る（送れたかを相談内容の1行に足す）
   if (Object.hasOwn(DECK_MAILS, data.inquiry_type) && !salesReason) {
-    mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip);
+    mail = await sendMailGuarded(DECK_MAILS[data.inquiry_type](data), env, ip, data.inquiry_type === 'hinban_deck' ? HINBAN_DECK_PDF : '');
     const line = mail.ok ? `資料のメール：送った（${mail.id}）` : mail.limited ? `資料のメール：送らず（${mail.detail}）` : `資料のメール：送れず（${mail.detail}）。手で送る`;
     data.message = [String(data.message ?? '').trim(), line].filter(Boolean).join('\n');
   }
@@ -1057,11 +1070,13 @@ export async function onRequestPost({ request, env }) {
   // lead: 申込みとして数えてよいか。営業と判定した送信は false にし、画面側で GA4・Meta の申込みを送らない
   // （2026-10-20〜26 は generate_lead 11件がすべて営業の送信で、本物の申込みは0件だった）
   // mailed: 早見表・ヒンバンAI の資料をメールで送れたか。早見表は送れなかったときだけ pdf を付け、画面で PDF を開けるようにする。
-  // ヒンバンAI の資料は送れなくても画面で PDF を渡さない（画面はお礼のページへ移り、人が送る）
+  // ヒンバンAI の資料（hinban_deck）も、送れなかったときだけ、画面の文を選ぶ印 reason（already：同じ資料を24時間以内に送り済み／unsent：送れていない）と
+  // pdf を付け、お礼のページ（sokumitsu-site の public/thanks.html・public/neage/thanks/）で PDF を開けるようにする（2026-12-30）
   // HP 本体の資料請求は、送れなかったとき url を付け、画面で資料を渡す
   const mailResult = !mail ? {} : mail.ok ? { mailed: true }
     : HAYAMIHYO[data.inquiry_type] ? { mailed: false, pdf: HAYAMIHYO[data.inquiry_type].pdf }
-    : isHpDocument(data) ? { mailed: false, url: DOCS[data.doc].url } : { mailed: false };
+    : isHpDocument(data) ? { mailed: false, url: DOCS[data.doc].url }
+    : data.inquiry_type === 'hinban_deck' ? { mailed: false, reason: mail.alreadySent ? 'already' : 'unsent', pdf: HINBAN_DECK_PDF } : { mailed: false };
   // 募集の応募は申込み（リード）に数えない
   return new Response(JSON.stringify({ success: true, lead: !salesReason && data.inquiry_type !== RECRUIT_TYPE, ...mailResult }), {
     status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },

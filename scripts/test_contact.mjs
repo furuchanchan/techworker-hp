@@ -590,16 +590,19 @@ test('ヒンバンAI の資料の申込でも、営業と判定したらメー�
   assert.ok(!calls.some((c) => c.url.startsWith('https://hooks.slack.test')));
 });
 
-test('ヒンバンAI の資料は、Resend が断っても受付は成功にし、送れなかったことを置き場に残す（画面で PDF は渡さない）', async () => {
+const UNSENT = { success: true, lead: true, mailed: false, reason: 'unsent', pdf: DECK_PDF };
+const ALREADY = { ...UNSENT, reason: 'already' };
+
+test('ヒンバンAI の資料は、Resend が断っても受付は成功にし、送れなかったことを置き場に残す、画面で PDF を渡す', async () => {
   let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { status: 429, body: { statusCode: 429, name: 'daily_quota_exceeded' } } });
   let res = await postForm(DECK, { RESEND_API_KEY: 'r' });
   assert.equal(res.status, 200);
-  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false });
+  assert.deepEqual(await res.json(), UNSENT);
   assert.match(savedMessage(calls), /^資料のメール：送れず（Resend 429 daily_quota_exceeded）。手で送る$/);
 
   calls = fakeFetch({ 'https://hooks.slack.test': {} });
   res = await postForm(DECK);
-  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: false });
+  assert.deepEqual(await res.json(), UNSENT);
   assert.match(savedMessage(calls), /送れず（RESEND_API_KEY が無い）/);
 });
 
@@ -1161,9 +1164,45 @@ test('歯止め：同じあて先へは24時間で1通。2通目は送らず、�
   // ヒンバンAI の資料・早見表も同じ歯止めにかかる（あて先は種類をまたいで1通）
   calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: 'em_3' } } });
   const deck = await postForm({ ...DECK, email: 'test@example.com' }, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
-  assert.deepEqual(await deck.json(), { success: true, lead: true, mailed: false });
+  // 送ったのは別の資料なので、画面には「お送り済み」と出さない
+  assert.deepEqual(await deck.json(), UNSENT);
   assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
   assert.match(savedMessage(calls), /資料のメール：送らず（同じあて先へ24時間以内に送り済み）$/);
+});
+
+test('ヒンバンAI の資料：初回は送り、24時間以内の2回目は送らずに「送り済み」の印と PDF を返す（値上げのページからも同じ）', async () => {
+  const kv = memKV();
+  let calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: 'em_a1' } } });
+  let res = await postForm(DECK, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+  assert.deepEqual(await res.json(), { success: true, lead: true, mailed: true });
+  assert.ok([...kv.map.entries()].every(([k, v]) => !`${k} ${v}`.includes(DECK.email)));
+  for (const form of [DECK, { ...NEAGE, email: ` ${DECK.email.toUpperCase()} ` }]) {
+    calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: 'em_a2' } } });
+    res = await postForm(form, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+    assert.deepEqual(await res.json(), ALREADY);
+    assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+    assert.match(savedMessage(calls), /資料のメール：送らず（同じあて先へ24時間以内に送り済み）$/);
+  }
+});
+
+test('ヒンバンAI の資料：1回目の送信に失敗した人の2回目は、歯止めで止めても「送り済み」とは返さない', async () => {
+  const kv = memKV();
+  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { status: 500 } });
+  let res = await postForm(DECK, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+  assert.deepEqual(await res.json(), UNSENT);
+  const calls = fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: 'em_a3' } } });
+  res = await postForm(DECK, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+  assert.deepEqual(await res.json(), UNSENT);
+  assert.ok(!calls.some((c) => c.url.startsWith('https://api.resend.com')));
+});
+
+test('ヒンバンAI の資料：2回目でも、営業と判定した送信には印も PDF も返さない', async () => {
+  const kv = memKV();
+  fakeFetch({ 'https://hooks.slack.test': {}, 'https://api.resend.com': { body: { id: 'em_a4' } } });
+  await postForm(DECK, { RESEND_API_KEY: 'r', ASSESS_LIMIT: kv });
+  fakeFetch({ 'https://api.anthropic.com': SALES_VERDICT });
+  const res = await postForm({ ...DECK, message: '貴社のお役に立てると思い、広告枠のご提案です' }, { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a', ASSESS_LIMIT: kv });
+  assert.deepEqual(await res.json(), { success: true, lead: false });
 });
 
 test('歯止め：同じ IP からは1時間に3通まで。4通目は送らない', async () => {
