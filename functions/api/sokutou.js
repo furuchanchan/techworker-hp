@@ -1,9 +1,10 @@
 // ソクトウAI：商品ページの質問に、商品台帳だけを根拠に答える。
 // 役割の分け方：AI は「どの品番の・どの項目を見せるか」と短い答えの文を決める。
 // 表の値は、この関数が台帳から写す。答えの文に台帳に無い数字・品番があれば、文を捨てて表だけを返す。
-// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV。回数の上限。無ければ AI を呼ばない）
+// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、INQUIRIES（D1。回数の上限を数える。無ければ AI を呼ばない）
 // 台帳は公開している /sokutou/ledger/<名前>.json を1つの元にする（見本ページの仕様表も同じ物を読む）。
 import { recordStop } from '../_ai_stop.js';
+import { overDayLimit } from '../_count.js';
 
 const LEDGER_NAMES = ['demo'];
 const loaded = {};
@@ -199,22 +200,11 @@ function isAllowedSource(request) {
   try { return ALLOWED_ORIGINS.has(new URL(request.headers.get('Referer') || '').origin); } catch { return false; }
 }
 
-// Origin は偽れるので、これが課金の歯止め。数えられないときは AI を呼ばない
-async function overLimit(env, ip) {
-  if (!env.ASSESS_LIMIT) return true;
-  const day = new Date().toISOString().slice(0, 10);
-  const ks = [`sk:all:${day}`, `sk:ip:${day}:${ip || 'unknown'}`], caps = [LIMIT_ALL, LIMIT_PER_IP];
-  const counts = await Promise.all(ks.map(async (k) => parseInt(await env.ASSESS_LIMIT.get(k), 10) || 0));
-  if (counts.some((n, i) => n >= caps[i])) return true;
-  await Promise.all(ks.map((k, i) => env.ASSESS_LIMIT.put(k, String(counts[i] + 1), { expirationTtl: 172800 })));
-  return false;
-}
-
 export async function onRequestOptions({ request }) {
   return new Response(null, { status: 204, headers: corsHeaders(request) });
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   const headers = { ...corsHeaders(request), 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' };
   const json = (obj, status) => new Response(JSON.stringify(obj), { status: status || 200, headers });
   if (!isAllowedSource(request)) return json({ ok: false, reason: 'forbidden' }, 403);
@@ -225,7 +215,12 @@ export async function onRequestPost({ request, env }) {
   const req = buildRequest(body || {}, ledger);
   if (req.error) return json({ ok: false, reason: req.error }, 400);
   if (!env.ANTHROPIC_API_KEY) return json({ ok: false, reason: 'not_configured' }, 503);
-  if (await overLimit(env, request.headers.get('CF-Connecting-IP'))) return json({ ok: false, reason: 'rate_limited' }, 429);
+  let over;
+  try { over = await overDayLimit(env, 'sokutou', request.headers.get('CF-Connecting-IP'), LIMIT_PER_IP, LIMIT_ALL, waitUntil); } catch (e) {
+    console.error('sokutou limit', String(e));
+    return json({ ok: false, reason: 'limit_unavailable' }, 503);
+  }
+  if (over) return json({ ok: false, reason: 'rate_limited' }, 429);
 
   let resp;
   try {

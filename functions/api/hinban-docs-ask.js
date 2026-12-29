@@ -4,8 +4,10 @@
 // 答えの元：hinban.techworker.co.jp の Docs が組み上げのたびに書き出す ask/corpus.json（sokumitsu-site の src/docs_site.py）。
 //   営業資料の本番の PDF が替わると、Orca の定期実行の前さばき（sokumitsu-site の src/docs_follow.sh）が取り込み直して公開し、ここは次の質問から新しい資料で答える。
 // Docs の URL は知った人だけが見る物なので、このリポジトリ（公開）には合言葉を書かない。画面から届いた page の形を確かめて、その道筋の corpus.json を読む。
-// 歯止め：1つの IP で1日20回・全体で1日200回（UTC）、月の利用額 $20 まで（KV ASSESS_LIMIT、hd: で始まる名前）。数えられないときは AI を呼ばない。
-// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV）。どちらも ask.js と同じ物。
+// 歯止め：1つの IP で1日20回・全体で1日200回（UTC）、月の利用額 $20 まで。回数は D1（_count.js）、額は KV ASSESS_LIMIT（hd: で始まる名前）で数える。数えられないときは AI を呼ばない。
+// 必要な Cloudflare の設定：ANTHROPIC_API_KEY（秘密）、ASSESS_LIMIT（KV）、INQUIRIES（D1）。どれも ask.js と同じ物。
+import { overDayLimit } from '../_count.js';
+
 const ORIGIN = 'https://hinban.techworker.co.jp';
 const PAGE = /^\/docs\/([0-9a-f]{16})\/ask\/?$/;
 const MODEL = 'claude-sonnet-5-5';
@@ -140,16 +142,9 @@ export const costMicroUsd = (u = {}) => Math.ceil(
   (u.input_tokens || 0) * PRICE.input + (u.cache_creation_input_tokens || 0) * PRICE.cacheWrite
   + (u.cache_read_input_tokens || 0) * PRICE.cacheRead + (u.output_tokens || 0) * PRICE.output);
 
-// Origin は偽れるので、回数と月の額が課金の歯止め。数えられないときは AI を呼ばない
-async function overLimit(env, ip, now) {
-  const day = now.toISOString().slice(0, 10), month = day.slice(0, 7);
-  const spent = parseInt(await env.ASSESS_LIMIT.get(`hd:usd:${month}`), 10) || 0;
-  if (spent >= MONTH_CAP_USD * 1e6) return 'month';
-  const ks = [`hd:all:${day}`, `hd:ip:${day}:${ip || 'unknown'}`], caps = [LIMIT_ALL, LIMIT_PER_IP];
-  const counts = await Promise.all(ks.map(async (k) => parseInt(await env.ASSESS_LIMIT.get(k), 10) || 0));
-  if (counts.some((n, i) => n >= caps[i])) return 'day';
-  await Promise.all(ks.map((k, i) => env.ASSESS_LIMIT.put(k, String(counts[i] + 1), { expirationTtl: 172800 })));
-  return null;
+// 月の利用額。答えの後に足すので、同時の分だけ $20 を少し超えうる（1問 約$0.06。回数の上限は超えないので、多くても1日 200問・約$12）
+async function overMonth(env, now) {
+  return (parseInt(await env.ASSESS_LIMIT.get(`hd:usd:${now.toISOString().slice(0, 7)}`), 10) || 0) >= MONTH_CAP_USD * 1e6;
 }
 
 async function addCost(env, now, micro) {
@@ -182,9 +177,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
     return fail('営業資料を読み込めませんでした。時間をおいてお試しください', 502, 'CORPUS_UNAVAILABLE');
   }
   const now = new Date();
-  const limited = await overLimit(env, request.headers.get('CF-Connecting-IP'), now);
-  if (limited === 'month') return fail('今月の質問の受付の上限に達しました。くわしくは担当者にお問い合わせください', 429, 'MONTH_CAP');
-  if (limited === 'day') return fail('本日の質問の回数の上限に達しました。明日またお試しください', 429, 'RATE_LIMITED');
+  let month, day;
+  try {
+    month = await overMonth(env, now);
+    day = !month && await overDayLimit(env, 'hinban-docs-ask', request.headers.get('CF-Connecting-IP'), LIMIT_PER_IP, LIMIT_ALL, waitUntil);
+  } catch (e) {
+    console.error(JSON.stringify({ event: 'docs_ask_limit', kind: String(e) }));
+    return fail('いまは質問を受け付けられません', 503, 'LIMIT_UNAVAILABLE');
+  }
+  if (month) return fail('今月の質問の受付の上限に達しました。くわしくは担当者にお問い合わせください', 429, 'MONTH_CAP');
+  if (day) return fail('本日の質問の回数の上限に達しました。明日またお試しください', 429, 'RATE_LIMITED');
 
   let result, micro = 0, kind = '';
   try {

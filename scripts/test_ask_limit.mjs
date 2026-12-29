@@ -70,7 +70,7 @@ async function flood(ips, { now, d1 = 'ok' } = {}) {
   return { ai: await (await mf.dispatchFetch('http://t/')).json(), got };
 }
 const rows = async () => (await db.prepare('SELECT day, who, n FROM ask_counts ORDER BY day, who').all()).results;
-const total = async () => (await rows()).find((r) => r.who === 'all')?.n;
+const total = async () => (await rows()).find((r) => r.who === 'ask:all')?.n;
 const many = (n, from = 0) => Array.from({ length: n }, (_, i) => `10.0.${Math.floor((from + i) / 250)}.${(from + i) % 250}`);
 
 test('200本を同時に送っても、AI まで届くのは75回ちょうど', async () => {
@@ -88,11 +88,11 @@ test('1つの IP から50本を同時に送ると20回ちょうど。断った�
 });
 
 test('IP は、そのままでも、鍵の無いハッシュでも残さない。日が違えば別の値になる', async () => {
-  const who = async () => (await rows()).find((r) => r.who !== 'all').who;
+  const who = async () => (await rows()).find((r) => r.who !== 'ask:all').who;
   await flood(['10.0.0.1'], { now: Date.parse('2027-01-05T12:00:00Z') });
   const a = await who();
-  assert.match(a, /^[0-9a-f]{64}$/);
-  assert.notEqual(a, createHash('sha256').update('ask:2027-01-05:10.0.0.1').digest('hex'));
+  assert.match(a, /^ask:[0-9a-f]{64}$/);
+  assert.notEqual(a, 'ask:' + createHash('sha256').update('ask:2027-01-05:10.0.0.1').digest('hex'));
   await flood(['10.0.0.1'], { now: Date.parse('2027-01-06T12:00:00Z') });
   assert.notEqual(await who(), a);
 });
