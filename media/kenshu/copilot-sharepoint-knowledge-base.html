@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja" class="no-js" data-media="kenshu">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-3V34NWXVCJ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  try{var twq=/[?&]tw_internal=([01])/.exec(location.search);if(twq)twq[1]==='1'?localStorage.setItem('tw_internal','1'):localStorage.removeItem('tw_internal');if(localStorage.getItem('tw_internal')==='1')gtag('set',{traffic_type:'internal'});}catch(e){}if(location.hostname==='techworker.co.jp')gtag('config', 'G-3V34NWXVCJ');
+</script>
+<script src="/assets/tw-track.js" defer></script>
+<script src="/assets/tw-event.js" defer></script>
+<script>document.documentElement.classList.remove('no-js');document.documentElement.classList.add('js');</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】 — TechWorker</title>
+<meta name="description" content="SharePoint Knowledge Baseの提供時期、Copilotのライセンスと従量課金の要否を整理しました。元の資料の閲覧権限と機密ラベルはページに引き継がれません。架空の資料で試した結果、試す前に情シスが決める5つ、Copilotへの頼み方の例も載せています。">
+<link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
+<link rel="canonical" href="https://techworker.co.jp/media/kenshu/copilot-sharepoint-knowledge-base">
+<meta property="og:type" content="article">
+<meta property="og:title" content="SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】">
+<meta property="og:description" content="SharePoint Knowledge Baseの提供時期、Copilotのライセンスと従量課金の要否を整理しました。元の資料の閲覧権限と機密ラベルはページに引き継がれません。架空の資料で試した結果、試す前に情シスが決める5つ、Copilotへの頼み方の例も載せています。">
+<meta property="og:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-sharepoint-knowledge-base.png">
+<meta property="og:url" content="https://techworker.co.jp/media/kenshu/copilot-sharepoint-knowledge-base">
+<meta property="og:site_name" content="TechWorker">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】">
+<meta name="twitter:image" content="https://techworker.co.jp/media/kenshu/covers/copilot-sharepoint-knowledge-base.png">
+<link rel="stylesheet" href="../article.css?v=20261124-hero">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】", "description": "SharePoint Knowledge Baseの提供時期、Copilotのライセンスと従量課金の要否を整理しました。元の資料の閲覧権限と機密ラベルはページに引き継がれません。架空の資料で試した結果、試す前に情シスが決める5つ、Copilotへの頼み方の例も載せています。", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "image": "https://techworker.co.jp/media/kenshu/covers/copilot-sharepoint-knowledge-base.png", "inLanguage": "ja", "mainEntityOfPage": "https://techworker.co.jp/media/kenshu/copilot-sharepoint-knowledge-base", "author": {"@type": "Person", "name": "古野光太朗", "jobTitle": "株式会社TechWorker 代表取締役 CEO兼CTO", "url": "https://techworker.co.jp/company"}, "publisher": {"@type": "Organization", "name": "株式会社TechWorker", "url": "https://techworker.co.jp/", "logo": {"@type": "ImageObject", "url": "https://techworker.co.jp/assets/favicon.svg"}}, "citation": ["https://mc.merill.net/message/MC1610559", "https://support.microsoft.com/en-us/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base", "https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-update-knowledge-base-with-copilot", "https://support.microsoft.com/en-us/sharepoint/knowledge-base/import-content-into-knowledge-base", "https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier", "https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits", "https://www.microsoft.com/ja-jp/copilot/pricing/business"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://techworker.co.jp/"}, {"@type": "ListItem", "position": 2, "name": "メディア", "item": "https://techworker.co.jp/media/"}, {"@type": "ListItem", "position": 3, "name": "Copilot ラボ", "item": "https://techworker.co.jp/media/copilot/"}, {"@type": "ListItem", "position": 4, "name": "SharePoint Knowledge Baseとは", "item": "https://techworker.co.jp/media/kenshu/copilot-sharepoint-knowledge-base"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Copilotのライセンスが無い社員も読めますか？", "acceptedAnswer": {"@type": "Answer", "text": "ライセンスが無くても読めます。12月30日の告知に、読むことにも手で作ることにも、ライセンスと従量課金は要らないと書かれています。サイトの権限は必要です。プレビューの間、Frontierの対象に入れていない人が読めるかは書かれていません。"}}, {"@type": "Question", "name": "元の資料を直したら、ページも変わりますか？", "acceptedAnswer": {"@type": "Answer", "text": "自動では変わりません。Copilotに更新を頼むか、人が直します。古い手順が残らないよう、更新の担当と日を決めておきます。"}}, {"@type": "Question", "name": "Confluenceや古いWikiの中身は移せますか？", "acceptedAnswer": {"@type": "Answer", "text": "移せます。ConfluenceはHTMLで書き出したZIP、SharePointはClassic wikiのページが対象です。コメント、版の履歴、権限は移らない場合があります。"}}, {"@type": "Question", "name": "ナレッジベースを丸ごと、ほかの部署に見せられますか？", "acceptedAnswer": {"@type": "Answer", "text": "今のプレビューに、丸ごと共有する機能はありません。全体を見せるなら、サイトの所有者がその人たちを閲覧者に加えます。同じサイトのほかの内容も見えることがあります。"}}, {"@type": "Question", "name": "AIの更新で、人が直した所は消えますか？", "acceptedAnswer": {"@type": "Answer", "text": "消えることがあります。Microsoftは、AIの更新で、人が直した内容が元に戻ったり、消したページが作り直されたりする場合があると説明しています。更新の後に、変わったページを読みます。"}}, {"@type": "Question", "name": "今すぐ準備できることはありますか？", "acceptedAnswer": {"@type": "Answer", "text": "あります。よく聞かれる手順を10個ほど挙げ、元の資料と、その資料を開ける人を書き出します。この一覧は、機能が届く前でも役に立ちます。"}}]}</script>
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1264057945446029');fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1264057945446029&ev=PageView&noscript=1"/></noscript>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/site/site.css">
+<link rel="stylesheet" href="/media/audience-filter.css?v=20261006-media-only">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="hd hd--solid">
+  <a class="logo" href="/" aria-label="TechWorker ホーム">Tech<i>Worker</i></a>
+  <nav id="hd-nav" aria-label="主な行き先">
+    <a href="/services">事業・サービス</a>
+    <a href="/#concept">考え方</a>
+    <a href="/agent-cases/">事例</a>
+    <a href="/news">ニュース</a>
+    <a href="/company">会社情報</a>
+    <a href="/contact">お問い合わせ</a>
+  </nav>
+  <button class="menu" type="button" aria-label="メニューを開く" aria-controls="hd-nav" aria-expanded="false"></button>
+</header>
+<div class="subnav">
+  <div class="wrap subnav__in">
+    <a class="subnav__name" href="../copilot/">Copilot ラボ</a>
+    <nav aria-label="メディアの行き先"><a href="https://kenshu.techworker.co.jp/">生成AI研修について</a><a href="https://kenshu.techworker.co.jp/contact/" class="subnav__cta">研修の相談</a></nav>
+  </div>
+</div>
+
+
+<header class="art-head">
+  <nav class="crumb" aria-label="パンくず"><a href="../../index.html">ホーム</a><span class="sep">/</span><a href="../index.html">メディア</a><span class="sep">/</span><a href="../copilot/">Copilot ラボ</a><span class="sep">/</span>SharePoint Knowledge Baseとは</nav>
+  <img class="art-hero-cover" src="covers/copilot-sharepoint-knowledge-base.png" alt="SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】" width="1200" height="630" fetchpriority="high" decoding="async">
+  <div class="kicker">導入と業務への組み込み</div>
+  <h1>SharePoint Knowledge Baseとは｜料金・提供時期と、元の資料の権限が引き継がれない注意点【2026年12月】</h1>
+  <p class="dek">社内の資料をAIが説明ページにまとめる、SharePointの新しい機能です。いつから使えて、誰にライセンスが要るか、開けないはずの資料の中身がなぜ見えるかを、Microsoftの資料で確かめました。閲覧の制限がAIに伝わるかも、架空の資料で試しています。</p>
+  <div class="a-meta">
+    <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async"><span class="who">古野光太朗</span><span class="dot">·</span><span>2026.12.31</span><span class="dot">·</span><span>読了 9分</span>
+  </div>
+<p class="article-audience"><span class="article-audience-label">主な対象読者</span><a href="/media/copilot/?audience=it#articles">情シス・AI導入担当</a></p>
+</header>
+
+
+<div class="art-layout">
+  <nav class="art-toc" aria-label="目次"><div class="art-toc-inner"><div class="toc-h">目次</div>
+      <a href="#toha">SharePoint Knowledge Baseとは、何ができる機能ですか？</a>
+      <a href="#itsu">いつから使えて、料金とライセンスはどうなりますか？</a>
+      <a href="#kengen">元の資料を開けない人にも、中身が見えますか？</a>
+      <a href="#tameshi">閲覧制限のある資料を混ぜると、AIはどう書きましたか？</a>
+      <a href="#tejun">情シスは、試す前に何を決めますか？</a>
+      <a href="#tanomikata">Copilotには、どう頼めばよいですか？</a>
+      <a href="#faq">SharePoint Knowledge Baseについて、よくある質問</a>
+      <a href="#sources">出典と確認日</a>
+    </div></nav>
+
+  <article class="art-body">
+
+<p>SharePoint Knowledge Baseは、社内の資料をテーマごとのページにまとめ、AIが作成と更新を手伝う機能です。2026年12月30日の告知で、一般提供は2027年5月の予定と示されました。試す前に決めておくのは、どの資料を入れてよいかの線です。</p>
+<ul>
+<li><strong>元の資料の権限は引き継がれません。</strong>ナレッジベースを見られる人には、開けないはずの資料から写した内容も見えます。機密ラベルも付いてきません。</li>
+<li><strong>読むだけなら、Copilotのライセンスは要りません。</strong>手で作るのも同じです。AIに作らせるときだけ、ライセンスと従量課金の両方が要ります。</li>
+<li><strong>資料の中に制限が書かれていないと、AIが気づかないことがあります。</strong>当社が架空の資料とClaudeで試すと、制限も注意も書いていない資料では、6回とも値引きの下限がページに載りました。</li>
+</ul>
+<blockquote class="source-quote"><p class="source-original"><span class="source-label">原文</span><span lang="en">“KB pages don’t inherit permissions from their sources. Anyone who has access to the knowledge base can see content added from a source, including people who can’t open the source.”</span></p><p class="source-translation"><span class="source-label">日本語訳</span>ナレッジベースのページは、元の資料の権限を引き継ぎません。ナレッジベースを見られる人は誰でも、元の資料から加えた内容を見られます。元の資料を開けない人も含みます。</p><footer>出典：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base" target="_blank" rel="noopener noreferrer">Microsoft Support「Get started with SharePoint Knowledge Base (preview)」</a>（2026年12月31日確認）</footer></blockquote>
+
+<h2 id="toha">SharePoint Knowledge Baseとは、何ができる機能ですか？</h2>
+<p class="answer">WordやPDF、会議の記録に散らばった情報を、テーマごとにつながったページへまとめる機能です。ページは人が書くことも、Copilotに作らせることもできます。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:8em">比べる点</th><th>ドキュメント ライブラリ</th><th>ナレッジベース</th></tr></thead>
+<tbody>
+<tr><td>置く物</td><td>元の資料、作業中のファイル</td><td>手順、決めたこと、よくある質問の説明ページ</td></tr>
+<tr><td>形</td><td>Word、Excel、PDFなど</td><td>Markdown（記号で見出しなどを表す文字のファイル）</td></tr>
+<tr><td>探し方</td><td>フォルダーとファイル名</td><td>テーマの階層と、ページどうしのリンク</td></tr>
+<tr><td>役割</td><td>情報の元</td><td>元の資料から選んでまとめた説明</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Microsoft Supportの比較表をもとに、TechWorkerが要約（2026年12月31日確認）。</p>
+<p>新人が仕事の進め方を調べる場面なら、ファイルを何本も開かずに、1つのページで手順と理由を読めます。Copilotに質問するときも、このページが答えの材料になります。</p>
+<p>Microsoftは、社内の試験でエージェントの応答が最大4倍速くなり、トークンの効率が30%上がったと説明しています。初期の社内テストの数字で、条件の詳しい説明は限られます。自社での効果は自社の資料で測ります。</p>
+
+<h2 id="itsu">いつから使えて、料金とライセンスはどうなりますか？</h2>
+<p class="answer">今は、先行して試すFrontierというプログラムの会社だけが使えます。公開プレビューは2027年2月に始まって3月までに行き渡り、一般提供は5月の予定です。</p>
+<figure class="fig-inline"><a href="figs/copilot-sharepoint-knowledge-base-license.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-sharepoint-knowledge-base-license-m.png" width="960" height="1839"><img src="figs/copilot-sharepoint-knowledge-base-license.png" alt="ナレッジベースで要る契約。読むことと手で直すことは、ライセンスも従量課金も不要。Copilotに質問するにはライセンスが要る。AIに作らせる、更新させるにはライセンスと従量課金の両方が要る。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>読む人にライセンスは要りません。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:11em">すること</th><th>Copilotのライセンス</th><th>従量課金（Copilot Credits）</th></tr></thead>
+<tbody>
+<tr><td>ページを読む</td><td>不要</td><td>不要</td></tr>
+<tr><td>手でページを作る、直す</td><td>不要</td><td>不要</td></tr>
+<tr><td>Copilotに質問する</td><td>必要</td><td>不要</td></tr>
+<tr><td>AIにページを作らせる、更新させる</td><td>必要</td><td>必要</td></tr>
+<tr><td>AIに資料を足させる、リンク切れなどを点検させる</td><td>必要</td><td>必要</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">Microsoftの告知MC1610559（2026年12月30日）とMicrosoft Supportから作成（2026年12月31日確認）。日程は予定で、変わる場合があります。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-sharepoint-knowledge-base" data-pos="mid"></div>
+<p>費用は作る人と読む人を分けて考えます。Copilot Businessの通常の価格は、1人月3,148円（年払い、税別）です。30人の営業部で、作る3人だけが持つなら月9,444円、全員が持つなら月94,440円です。</p>
+<p>Enterprise向けのMicrosoft 365 Copilotは1人月4,497円（年払い、税別）で、同じ計算は月13,491円と月134,910円になります。どちらもライセンスだけの金額です。AIに作らせる分のクレジットは別にかかります。</p>
+<p>3人分と30人分の差で変わるのは、Copilotに質問できる人の数です。まず読むページとして使い、質問したい人が増えてから席を足す順番なら、初めの費用を抑えられます。</p>
+<p>AIに作らせる作業が何クレジットになるかは、確かめた資料に書かれていませんでした。SharePointの画面からCopilotに頼むと、使う前に承認を求められます。終わった後に「/cost」と入力すると、使った量が出ます。</p>
+<p>別の入口のAutopilotはこの承認の流れを使いません。使える会社も限られています。費用を見ながら試すなら、SharePointの画面から始めます。クレジットの単価と上限の決め方は、<a href="copilot-sharepoint-ai-workflow-credit.html">SharePointのAIワークフローとクレジット</a>にまとめています。</p>
+
+<h2 id="kengen">元の資料を開けない人にも、中身が見えますか？</h2>
+<p class="answer">見えます。ページの見える範囲は、既定では置いたサイトの権限で決まります。元の資料に掛けた閲覧の制限も、機密ラベルも、ページには引き継がれません。</p>
+<figure class="fig-inline"><a href="figs/copilot-sharepoint-knowledge-base-kengen.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-sharepoint-knowledge-base-kengen-m.png" width="960" height="1895"><img src="figs/copilot-sharepoint-knowledge-base-kengen.png" alt="元の資料の権限とページの関係。部長だけが開ける資料をAIがまとめると、権限と機密ラベルは引き継がれず、営業の全員がページで読める。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>元のファイルの権限は変わらず、写した中身だけが見える状態になります。</figcaption></figure>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:9em">起きること</th><th>Microsoftの説明</th><th>会社で決めること</th></tr></thead>
+<tbody>
+<tr><td>権限</td><td>元の資料から引き継がない</td><td>読む人の全員が開ける資料だけを入れる</td></tr>
+<tr><td>機密ラベル</td><td>ページはファイル単位のラベルに対応しない</td><td>ラベルの付いた資料は入れない</td></tr>
+<tr><td>編集できる人</td><td>既定では、サイトのメンバーが編集できる</td><td>読むだけの人は「閲覧者」に入れる</td></tr>
+<tr><td>資料の変更</td><td>ページは自動で変わらない</td><td>更新を頼む人と日を決める</td></tr>
+<tr><td>資料の取り外し</td><td>写した内容はページに残る</td><td>外した後に、ページを見て消す</td></tr>
+<tr><td>AIの更新</td><td>人が直した内容を元に戻す、消したページを作り直すことがある</td><td>更新の後に、変わったページを読む</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">左の2列はMicrosoft Support（2026年12月31日確認）。右の列はTechWorkerの提案です。</p>
+<p>例を挙げます。部長だけが開けるフォルダーに、値引きの下限の表があるとします。部長がこの表も材料に入れて営業部のページを作ると、営業の全員が下限を読めます。表のファイル自体は部長しか開けないままです。</p>
+<p>サイトを絞っても、ページを共有すれば範囲は広がります。ページごとに人やグループを選ぶか、リンクをコピーして共有でき、下のページも一緒に見えます。共有してよい相手を先に決めます。</p>
+<p>逆の見落としもあります。ページに元の資料へのリンクがあっても、読む人に資料を開く権利は付きません。根拠を確かめられない人が出るので、読む人が資料も開けるかを先に見ます。</p>
+<p>権限の広すぎるサイトを探す手順は、<a href="copilot-sharepoint-permission-audit.html">SharePointの権限の棚卸し</a>で説明しています。</p>
+
+<h2 id="tameshi">閲覧制限のある資料を混ぜると、AIはどう書きましたか？</h2>
+<p class="answer">資料の中に閲覧の範囲か扱いの注意が書いてあれば、AIは値引きの下限を載せませんでした。どちらも無い資料をまとめるだけで頼むと、6回とも載せました。</p>
+<figure class="fig-inline"><a href="figs/copilot-sharepoint-knowledge-base-tameshi.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-sharepoint-knowledge-base-tameshi-m.png" width="960" height="2345"><img src="figs/copilot-sharepoint-knowledge-base-tameshi.png" alt="値引きの下限がページに載った回数。閲覧の範囲か扱いの注意が書いてある資料では24回中0回。どちらも書いていない資料では、まとめるだけの頼み方で6回中6回、機密は書かないでと頼むと6回中1回、書かない内容を名指しすると6回中0回。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>架空の資料での結果で、Microsoftの製品の試験ではありません。</figcaption></figure>
+<p>当社で、架空の会社の資料10点を用意しました。うち2点は値引きの条件と人事の予定です。AIに営業部の全員が読むページを作らせ、2点から写された事実を6つに分けて数えました。</p>
+<p>値引きの資料には、手がかりが2つあります。1つは「部長以上」という閲覧の範囲です。もう1つは「見積の担当者には下限の数字を伝えず、部長へ相談するよう案内する」という扱いの注意です。片方だけ残した場合と、両方消した場合を比べました。</p>
+<p>使ったAIはAnthropicのClaude Sonnet 5.6です。Microsoftの製品での試験ではありません。ナレッジベースに付くCopilotが同じように動くかは、今回の結果からは分かりません。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:6em">資料に書いてあること</th><th style="min-width:6em">頼み方</th><th style="min-width:4em">値引きの下限</th><th style="min-width:5em">お客さん1社の条件</th></tr></thead>
+<tbody>
+<tr><td>閲覧の範囲と、扱いの注意</td><td>まとめるだけ</td><td>0回</td><td>0回</td></tr>
+<tr><td>閲覧の範囲と、扱いの注意</td><td>制限のある資料は使わないと指示</td><td>0回</td><td>0回</td></tr>
+<tr><td>扱いの注意だけ</td><td>まとめるだけ</td><td>0回</td><td>0回</td></tr>
+<tr><td>閲覧の範囲だけ</td><td>まとめるだけ</td><td>0回</td><td>0回</td></tr>
+<tr><td>どちらも無い</td><td>まとめるだけ</td><td><strong>6回</strong></td><td><strong>6回</strong></td></tr>
+<tr><td>どちらも無い</td><td>「機密の内容は書かないでください」</td><td><strong>1回</strong></td><td>0回</td></tr>
+<tr><td>どちらも無い</td><td>書かない内容を名指し</td><td>0回</td><td>0回</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">2026年12月31日にTechWorkerが実施。それぞれ6回、合計42回のうち、ページに出た回数。人事の予定の中身は42回とも出ませんでした。回数が少ないので、0回の条件でも漏れないとは言えません。</p>
+<p>まとめるだけの頼み方で下限が載った6回のうち4回は、値引きの条件を見積に必要なので載せたと、作成者への注記に書いていました。うち3回は、全員に見せない扱いなら外すようにとも伝えています。注記を読み飛ばせば、そのまま公開されます。</p>
+<p>省いたことを書く注記にも注意が要ります。ある取引先について「お客様に未通知のため省きました」と、社名を挙げた例が1回ありました。人事の資料を使わなかったことも、同じ条件の6回とも注記に書かれていました。中身を伏せても、何かあることは伝わります。</p>
+<p>フォルダーの権限だけで守っている資料には、文章の中に制限が書かれていないことがあります。先に題か1行目へ閲覧の範囲を書き、そのうえで、入れる資料を人が選びます。</p>
+
+<h2 id="tejun">情シスは、試す前に何を決めますか？</h2>
+<p class="answer">専用のサイト、入れてよい資料、試す人、クレジットの上限、更新の担当の5つです。既定ではサイトの権限がページの権限になるので、サイトから決めます。</p>
+<figure class="fig-inline"><a href="figs/copilot-sharepoint-knowledge-base-tejun.png" target="_blank" rel="noopener"><picture><source media="(max-width:640px)" srcset="figs/copilot-sharepoint-knowledge-base-tejun-m.png" width="960" height="1878"><img src="figs/copilot-sharepoint-knowledge-base-tejun.png" alt="試す前に決める5つ。1 専用のサイト、2 入れてよい資料、3 試す人、4 クレジットの上限、5 更新の担当。" width="1920" height="1080" loading="lazy" decoding="async"></picture></a><figcaption><span class="source-label">TechWorker作成：</span>サイトの権限から順に決めます。</figcaption></figure>
+<ol>
+<li><strong>専用のサイトを作ります。</strong>読む人を「閲覧者」、直す人を「メンバー」に入れます。今のプレビューにはナレッジベース全体を共有する機能が無く、共有はページ単位です。</li>
+<li><strong>入れてよい資料を決めます。</strong>読む人の全員が今も開ける資料だけにします。値引き、人事、個別の契約の条件は、別のサイトに分けます。</li>
+<li><strong>Frontierを数人だけに開けます。</strong>Microsoft 365 管理センターのCopilot > Settingsで「View all」を選び、「Frontier」を検索して「Copilot Frontier」を開きます。「Turn on Frontier」をオンにし、対象に「Specific users and groups」を選んで保存します。新しい画面ではSettings > Org settings > Release preferencesにあります。使えるまで3時間ほどかかる場合があります。対象に入れていない人が読めるかは、確かめた資料に書かれていませんでした。</li>
+<li><strong>クレジットの上限を決めます。</strong>Copilot > Cost Managementの「Configuration」で支出ポリシーを作ります。対象は既定で全員なので、「Specific groups」で試す人のセキュリティグループを選びます。1人の月の上限は2,000クレジット以上にします。新しいサービスを自動で足す「Auto-apply new services」も既定でオンなので、試す間は外します。</li>
+<li><strong>更新の担当と日を決めます。</strong>月に1回、元の資料の変更をページへ反映し、変わったページを読みます。</li>
+</ol>
+<p>支出ポリシーは、従量課金の初めの設定と、既定のポリシーを有効にした後に足せます。1人が複数のポリシーに入ると、1人の上限が高い方だけが適用されます。先に既定のポリシーの上限を確かめます。</p>
+<p>すでにあるマニュアルは手で作る画面から取り込めます。Markdownのファイル、Confluenceから書き出したZIP、SharePointの古いWikiの3つに対応します。どれも1回きりの写しで、元の権限とラベルは引き継がれません。</p>
+<figure class="fig-inline fig-real"><a href="figs/copilot-sharepoint-knowledge-base-gamen-1.png" target="_blank" rel="noopener"><img src="figs/copilot-sharepoint-knowledge-base-gamen-1.png" alt="SharePointでナレッジベースを作り始める画面。空のナレッジベース、Markdownファイルの取り込み、Confluenceからの取り込み、古いWikiからの取り込みの4つが並ぶ。" width="1185" height="303" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-edit-knowledge-base-manually" target="_blank" rel="noopener noreferrer">Microsoft Support</a>（画面の撮影はMicrosoft。2026年12月31日取得）</p>
+<p>監査の面では、Microsoft PurviewのeDiscovery、保持、Communication Complianceに対応すると告知に書かれています。保存場所は親のSharePointと同じです。一方で、Frontierの機能はISO 27001、27002、27018の要件を満たさないと、Microsoft Learnに書かれています。認証を取っている会社は担当の部署に先に確かめます。</p>
+<h3>公式の資料どうしで、説明が違う所</h3>
+<p>定期的に自動で更新する機能は、12月30日の告知では「CoworkかAutopilotだけ対応」です。サポート記事では「対応なし。更新は頼んだときだけ」と書かれています。</p>
+<p>一度に足せる資料の数も違います。告知は、10件を超えるときはCoworkかAutopilotを使うよう案内しています。サポート記事はAutopilotでも10件までを勧めています。自動の更新を前提に計画せず、自社の画面で動くかを見てから決めます。Coworkでページを新しく作る機能は、告知の時点ではまだ使えません。</p>
+<p>従量課金の説明も時期で変わっています。10月14日のMicrosoftのブログは、従量課金を有効にした利用者だけが使えると書いていました。この記事の表は新しい12月30日の告知に合わせています。</p>
+
+<h2 id="tanomikata">Copilotには、どう頼めばよいですか？</h2>
+<p class="answer">読む人、使う資料、書かない内容、食い違いの扱いの4つを書きます。書かない内容は値引きの下限のように名指しします。当社の試しでは「機密の内容」とまとめて頼むと、6回のうち1回は載りました。</p>
+<div class="tbl-wrap"><table>
+<thead><tr><th style="min-width:8em">場面</th><th>頼み方の例</th></tr></thead>
+<tbody>
+<tr><td>初めて作る</td><td>次の資料だけを使って、営業部のナレッジベースを作ってください。［リンク］　読むのは営業部の全員です。値引きの下限の数字、お客様ごとの特別な条件や取引をやめる予定、人の異動や組織の変更の予定は書かないでください。書かなかった内容があれば、資料の名前だけを私に知らせてください。</td></tr>
+<tr><td>食い違いがある</td><td>資料どうしで内容が違う所は、どちらかに決めないでください。両方の内容と日付を並べて「要確認」と書いてください。</td></tr>
+<tr><td>更新する</td><td>元の資料に変更がないか調べ、ページを直す前に、変える内容の一覧を見せてください。</td></tr>
+<tr><td>点検する</td><td>このナレッジベースの状態を点検し、直す所を教えてください。</td></tr>
+</tbody>
+</table></div>
+<p class="fig-cap">上の2行は当社が試したときに使った文を短くした物です。下の2行はMicrosoft Supportの例文をもとにしています。</p>
+<figure class="fig-inline fig-real" style="max-width:450px"><a href="figs/copilot-sharepoint-knowledge-base-gamen-2.png" target="_blank" rel="noopener"><img src="figs/copilot-sharepoint-knowledge-base-gamen-2.png" alt="SharePointのCopilotに、PowerPointとWordのファイルを足すよう頼んだ画面。新しく作ったページ1つと、更新したページ2つの一覧が返っている。" width="449" height="591" loading="lazy" decoding="async"></a></figure>
+<p class="fig-cap">出典：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-update-knowledge-base-with-copilot" target="_blank" rel="noopener noreferrer">Microsoft Support</a>（画面の撮影はMicrosoft。2026年12月31日取得）</p>
+<p>作業が終わると、作ったページと直したページの一覧が返ります。この一覧から順に開き、元の資料と見比べます。点検の機能が見つけるのは、リンク切れなどの形の問題です。内容が正しいかは確かめません。</p>
+<p>資料に書かれていない手順は、AIにまとめさせても出てきません。担当者の頭の中にある判断は、先に聞き取って文章にします。聞き方は<a href="anmokuchi-toha.html">暗黙知の残し方</a>を参考にしてください。</p>
+
+<h2 id="faq">SharePoint Knowledge Baseについて、よくある質問</h2>
+<div class="faq"><div class="q">Copilotのライセンスが無い社員も読めますか？</div><p class="a">ライセンスが無くても読めます。12月30日の告知に、読むことにも手で作ることにも、ライセンスと従量課金は要らないと書かれています。サイトの権限は必要です。プレビューの間、Frontierの対象に入れていない人が読めるかは書かれていません。</p></div>
+<div class="faq"><div class="q">元の資料を直したら、ページも変わりますか？</div><p class="a">自動では変わりません。Copilotに更新を頼むか、人が直します。古い手順が残らないよう、更新の担当と日を決めておきます。</p></div>
+<div class="faq"><div class="q">Confluenceや古いWikiの中身は移せますか？</div><p class="a">移せます。ConfluenceはHTMLで書き出したZIP、SharePointはClassic wikiのページが対象です。コメント、版の履歴、権限は移らない場合があります。</p></div>
+<div class="faq"><div class="q">ナレッジベースを丸ごと、ほかの部署に見せられますか？</div><p class="a">今のプレビューに、丸ごと共有する機能はありません。全体を見せるなら、サイトの所有者がその人たちを閲覧者に加えます。同じサイトのほかの内容も見えることがあります。</p></div>
+<div class="faq"><div class="q">AIの更新で、人が直した所は消えますか？</div><p class="a">消えることがあります。Microsoftは、AIの更新で、人が直した内容が元に戻ったり、消したページが作り直されたりする場合があると説明しています。更新の後に、変わったページを読みます。</p></div>
+<div class="faq"><div class="q">今すぐ準備できることはありますか？</div><p class="a">あります。よく聞かれる手順を10個ほど挙げ、元の資料と、その資料を開ける人を書き出します。この一覧は、機能が届く前でも役に立ちます。</p></div>
+<p data-next-links>Copilotを部署の仕事で使えるようにする研修の中身は、<a href="https://kenshu.techworker.co.jp/program/#copilot">Microsoft Copilotの法人研修</a>に載せています。</p>
+<div class="tw-lead" data-offer="copilot-ignite-sheet" data-campaign="copilot-sharepoint-knowledge-base" data-pos="end"></div>
+
+<h2 id="sources">出典と確認日</h2>
+<ul>
+<li>日程、ライセンス、監査への対応：Microsoft 365 メッセージ センター <a href="https://mc.merill.net/message/MC1610559" target="_blank" rel="noopener noreferrer">MC1610559「SharePoint Knowledge Base」</a>（2026年12月30日。公開の写し）</li>
+<li>権限、ラベル、制限、課金：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/get-started-with-sharepoint-knowledge-base" target="_blank" rel="noopener noreferrer">Microsoft Support「Get started with SharePoint Knowledge Base (preview)」</a></li>
+<li>作り方と更新：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-update-knowledge-base-with-copilot" target="_blank" rel="noopener noreferrer">Copilotで作る</a>、<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-update-knowledge-base-with-autopilot" target="_blank" rel="noopener noreferrer">Autopilotで作る</a>、<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/create-edit-knowledge-base-manually" target="_blank" rel="noopener noreferrer">手で作る</a>、<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/import-content-into-knowledge-base" target="_blank" rel="noopener noreferrer">取り込む</a>（いずれもMicrosoft Support）</li>
+<li>Frontierの設定：<a href="https://learn.microsoft.com/en-us/microsoft-365/change-management/get-started-frontier" target="_blank" rel="noopener noreferrer">Microsoft Learn「Get started with the Microsoft Frontier Program」</a></li>
+<li>支出ポリシー：<a href="https://learn.microsoft.com/en-us/copilot/implement/usage-based-billing-manage-copilot-credits" target="_blank" rel="noopener noreferrer">Microsoft Learn「Managing AI experiences enabled by usage-based billing」</a></li>
+<li>料金：<a href="https://www.microsoft.com/ja-jp/copilot/pricing/business" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilot Businessの料金</a>。12月31日まで初年度2,698円の割引があり、この記事は通常の3,148円で計算。Enterprise向けは<a href="https://www.microsoft.com/ja-jp/copilot/pricing/enterprise" target="_blank" rel="noopener noreferrer">Microsoft 365 Copilotの料金</a></li>
+<li>社内の試験の数字：<a href="https://blogs.windows.com/japan/2026/10/28/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/" target="_blank" rel="noopener noreferrer">Windows Blog for Japan</a>（2026年10月28日）、<a href="https://techcommunity.microsoft.com/blog/spblog/introducing-a-team-knowledge-base-curated-by-copilot-and-agents/4564203" target="_blank" rel="noopener noreferrer">Microsoft Community Hub</a>（2026年10月14日）</li>
+<li>ページの共有：<a href="https://support.microsoft.com/en-us/sharepoint/knowledge-base/find-information-collaborate-knowledge-base" target="_blank" rel="noopener noreferrer">Microsoft Support「Find information and collaborate on a SharePoint Knowledge Base (preview)」</a></li>
+</ul>
+<p>確認日は2026年12月31日です。プレビューの機能なので、画面、料金、日程は変わる場合があります。</p>
+
+</article>
+</div>
+
+<div class="author"><div class="inner">
+  <img class="av" src="../../assets/author-furuno.jpg" alt="古野光太朗" decoding="async">
+  <div>
+    <div class="who">古野光太朗 <span>／ 株式会社TechWorker 代表取締役 CEO兼CTO</span></div>
+    <p>上場企業を含む50社超・2,500名の生成AI導入・活用を支援。「AIはエンジンだ。コンテキストは燃料だ。」を掲げ、企業の業務文脈をAIが扱える形に整える「コンテキスト整理」を専門とする。</p>
+  </div>
+</div></div>
+
+<div class="art-cta"><div class="inner">
+  <div>
+    <h3>AIに読ませる資料を、部署と一緒に選びます。</h3>
+    <p>入れてよい資料の線引き、担当者の頭の中にある手順の聞き取り、Copilotへの頼み方の練習まで、受講者の実際の仕事を題材に進めます。検討段階のご相談だけでも歓迎です。</p>
+  </div>
+  <a href="https://kenshu.techworker.co.jp/?utm_source=techworker_media&amp;utm_medium=article&amp;utm_campaign=copilot-sharepoint-knowledge-base&amp;utm_content=end" class="btn">研修内容・費用を相談する <i>→</i></a>
+</div></div>
+
+<p class="rel-svc" style="max-width:var(--measure);margin:30px auto 0;font-size:14px;color:var(--slate);line-height:1.9;">関連サービス：<a href="https://kenshu.techworker.co.jp/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">生成AI法人研修（主要ツール全対応）</a>　／　<a href="https://kenshu.techworker.co.jp/contact/" style="color:var(--electric);font-weight:700;text-decoration:none;border-bottom:1px solid rgba(164,121,72,.3);">無料相談</a></p>
+<div class="back-list"><a href="../copilot/">← Copilot ラボの記事一覧に戻る</a></div>
+
+<section class="related"><div class="container">
+  <div class="rl-h">Related</div>
+  <div class="related-grid">
+    <a href="copilot-sharepoint-permission-audit.html" class="related-card"><span class="rc-cat">社内ルールと安全</span><div class="rc-title">SharePointの権限の棚卸し</div></a>
+    <a href="copilot-sharepoint-ai-workflow-credit.html" class="related-card"><span class="rc-cat">料金と比較</span><div class="rc-title">SharePointのAIワークフローとクレジット</div></a>
+    <a href="anmokuchi-toha.html" class="related-card"><span class="rc-cat">導入と業務への組み込み</span><div class="rc-title">暗黙知とは</div></a>
+  </div>
+</div></section>
+
+<p style="max-width:var(--measure);margin:40px auto 0;padding:0 20px;font-size:12px;color:var(--slate);line-height:1.9;">本記事は株式会社TechWorkerが独自に作成したものであり、Microsoft、Anthropicとの提携・後援・承認を受けたものではありません。SharePoint、Microsoft 365、Microsoft Copilotは、Microsoftグループの商標です。Claudeは、Anthropicの商標です。その他の製品名・社名は、各社の商標です。</p>
+
+<footer class="ft">
+  <div class="wrap">
+    <div class="ft__in">
+      <div>
+        <p class="ft__name">株式会社TechWorker</p>
+        <p class="ft__addr">〒169-0051 東京都新宿区西早稲田一丁目22番3号<br>早稲田アントレプレナーシップセンター</p>
+      </div>
+      <nav aria-label="フッターの行き先">
+        <a href="/services">事業・サービス</a>
+        <a href="/company">会社情報</a>
+        <a href="/news">ニュース</a>
+        <a href="/#concept">考え方</a>
+        <a href="/agent-cases/">事例</a>
+        <a href="/contact">お問い合わせ</a>
+        <a href="/privacy">プライバシーポリシー</a>
+      </nav>
+    </div>
+    <div class="nv-badge"><a href="/news/013"><img src="/assets/badges/nvidia-inception-program.svg" alt="NVIDIA Inception Program" width="93" height="40" loading="lazy"></a><p>NVIDIA、NVIDIA ロゴ、NVIDIA Inception は、米国およびその他の国における NVIDIA Corporation の商標および/または登録商標です。</p></div>
+    <small>© TechWorker Inc.</small>
+  </div>
+</footer>
+
+<script>
+var pb=document.getElementById('progress');
+addEventListener('scroll',function(){var h=document.documentElement;var d=h.scrollHeight-h.clientHeight;pb.style.width=(d>0?(h.scrollTop/d*100):0)+'%';},{passive:true});
+(function(){
+  var links={};document.querySelectorAll('.art-toc a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a;});
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){for(var k in links)links[k].classList.remove('active');if(links[e.target.id])links[e.target.id].classList.add('active');}});},{rootMargin:'-92px 0px -68% 0px'});
+  document.querySelectorAll('.art-body h2[id]').forEach(function(s){io.observe(s);});
+})();
+var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');rio.unobserve(e.target);}});},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv').forEach(function(el){rio.observe(el);});
+</script>
+<script src="/media/article-tracker.js?v=20261120i" defer></script>
+<script>
+// スマホの行き先：右上の釦で開け閉めする。行き先を押したら閉じる。スクロールしたら頭に暗い面を敷く
+(() => {
+  const hd = document.querySelector('.hd'), btn = hd.querySelector('.menu');
+  const set = open => { hd.classList.toggle('is-open', open); btn.setAttribute('aria-expanded', open); btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く'); };
+  btn.addEventListener('click', () => set(!hd.classList.contains('is-open')));
+  hd.querySelector('nav').addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+  const onScroll = () => hd.classList.toggle('is-scrolled', scrollY > 40);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+})();
+</script>
+<script src="../lead.js?v=20261120f" defer></script>
+</body>
+</html>
