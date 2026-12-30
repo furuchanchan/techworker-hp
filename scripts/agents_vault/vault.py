@@ -22,7 +22,7 @@ DATA = VAULT / "data"
 SCHEMA = json.loads((Path(__file__).parent / "schema.json").read_text())
 SITE = "https://techworker.co.jp"
 BASE = SITE + "/media/agents/"
-CSS_V = "20261123-noline"
+CSS_V = "20261231-howto"
 META_KEYS = {"published_on", "checked_on"}
 
 PRODUCTS = {
@@ -167,6 +167,12 @@ def training_url(entry, content):
     anchor = TRAINING[entry["training"]][1]
     q = f"?utm_source=techworker_media&utm_medium=agents_vault&utm_campaign={entry['slug']}&utm_content={content}"
     return "https://kenshu.techworker.co.jp/program/" + q + (f"#{anchor}" if anchor else "")
+
+
+def text(value, slug):
+    """本文の1文。[言葉](howto:<手順の名前>) は、研修サイトの手順の頁へのリンクにする。"""
+    return re.sub(r"\[([^\]]+)\]\(howto:([a-z0-9-]+)\)", lambda m: f'<a href="https://kenshu.techworker.co.jp/lessons/howto/{m[2]}/'
+                  f'?utm_source=techworker_media&amp;utm_medium=agents_vault&amp;utm_campaign={slug}&amp;utm_content=body">{m[1]}</a>', e(value))
 
 
 def product_chip(entry, feature=True):
@@ -326,9 +332,9 @@ def entry_page(entry, entries):
     ]
     f = entry["flow"]
     p = PRODUCTS[entry["product"]]
-    li = lambda xs: "".join(f"<li>{e(x)}</li>" for x in xs)
+    li = lambda xs: "".join(f"<li>{text(x, slug)}</li>" for x in xs)
     tools = li(f["tools"]) if f["tools"] else "<li>なし（つなぐ道具は使いません）</li>"
-    steps = "".join(f'<li><span class="st-n">{i}</span><div><h3>{e(s["title"])}</h3><p>{e(s["body"])}</p></div></li>' for i, s in enumerate(entry["steps"], 1))
+    steps = "".join(f'<li><span class="st-n">{i}</span><div><h3>{e(s["title"])}</h3><p>{text(s["body"], slug)}</p></div></li>' for i, s in enumerate(entry["steps"], 1))
     admin = "".join(f'<div class="av-row"><h3>{e(a["item"])}</h3><p>{e(a["why"])}</p></div>' for a in entry["admin"])
     pits = "".join(f'<div class="av-row"><h3>{e(x["symptom"])}</h3><p>{e(x["fix"])}</p></div>' for x in entry["pitfalls"])
     meas = "".join(f'<div class="av-meas"><h3>{e(m["metric"])}</h3><p>{e(m["how"])}</p></div>' for m in entry["measure"])

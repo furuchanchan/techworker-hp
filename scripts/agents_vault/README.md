@@ -4,7 +4,7 @@
 
 ## 置き場所
 
-- `media/agents/data/<slug>.json` … 1件の正本。型は `schema.json`。ページはここから毎回作り直す（HTML を手で直さない）。
+- `media/agents/data/<slug>.json` … 1件の正本。型は `schema.json`。ページはここから毎回作り直す（HTML を手で直さない）。steps の body と箇条書きの文では、`[言葉](howto:<手順の名前>)` が研修サイトの手順の頁へのリンクになる。
 - `media/agents/<slug>.html`・`media/agents/index.html` … `vault.py build` が作る。
 - `media/agents/covers/<slug>.png` … 1200×630 の表紙。`vault.py covers` → `cover.cjs` で作る。
 - `media/index.html`・`sitemap.xml` の `<!-- agents-vault:start/end -->` の間 … `vault.py build` が書き換える。印の外は触らない。
