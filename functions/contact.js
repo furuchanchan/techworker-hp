@@ -581,6 +581,7 @@ function computeIntent(data) {
 // 本物の相談を取りこぼす損のほうが、営業が1通混ざる損より大きいため。
 const SALES_MODEL = 'claude-haiku-5-5';
 const SALES_STATUS = '営業（自動判定）';
+const TRAP_REASON = '隠しの欄が埋まっていた（bot か、ブラウザの自動入力）';
 // 「Slack通知」の列の値
 const SLACK_SENT = '届いた';
 const SLACK_FAILED = '届かず';
@@ -944,13 +945,10 @@ export async function onRequestPost({ request, env }) {
     });
   }
 
-  // ハニーポット: 人間には見えない隠しフィールド(website / hp)が埋まっていればbotとみなし、
-  // 成功を装って黙って破棄（保存・通知しない）
-  if ((data.website && String(data.website).trim()) || (data.hp && String(data.hp).trim())) {
-    return new Response(JSON.stringify({ success: true }), {
-      status: 200, headers: { ...CORS, 'Content-Type': 'application/json' },
-    });
-  }
+  // 隠しの欄（website / hp）が埋まっている送信は、bot か、ブラウザの自動入力が欄を埋めた本人。
+  // 見分けられないので捨てずに、営業と同じ扱い（Slack・メールなし、lead: false）で行だけ残す（2026-12-31 まで黙って捨て、
+  // 返事に lead が無いため画面は GA4・Meta の申込みに数えていた）。毎週の HP の回が、この理由の行を見る
+  const trapped = [data.website, data.hp].some((v) => String(v ?? '').trim());
 
   // 必須項目チェック: 全角で入力された電話番号は半角にそろえてから数字の桁数を見る
   for (const k of REQUIRED_FIELDS) data[k] = String(data[k] ?? '').trim();
@@ -1036,12 +1034,13 @@ export async function onRequestPost({ request, env }) {
   // 送った人には受付の画面を出す（公募・協創窓口の「協業のご相談」のような本物を誤って止めても、相手に失敗と見せない。
   // 拾い直しは ~/scripts/hp_inquiries.py list で見る）
   // 募集の応募は営業の判定にかけない（応募者が自分の経歴や会社を書くのは売り込みではない）
-  const verdict = written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
+  const verdict = trapped ? { sales: true, reason: TRAP_REASON }
+    : written && data.inquiry_type !== RECRUIT_TYPE ? await classifySales(data, env) : null;
   console.log('Sales verdict:', verdict ? JSON.stringify(verdict) : 'skipped');
   const salesReason = verdict?.sales ? (verdict.reason || '理由なし') : null;
 
-  // メールで送る資料。早見表はいつも、ヒンバンAI・セツビAI・HP 本体の資料は営業でない申込にだけ送る
-  const hayamihyo = Object.hasOwn(HAYAMIHYO, data.inquiry_type);
+  // メールで送る資料。早見表は隠しの欄が空ならいつも、ヒンバンAI・セツビAI・HP 本体の資料は営業でない申込にだけ送る
+  const hayamihyo = !trapped && Object.hasOwn(HAYAMIHYO, data.inquiry_type);
   const deck = !salesReason && Object.hasOwn(DECK_MAILS, data.inquiry_type);
   const hpDocument = !salesReason && isHpDocument(data);
   const mailLabel = hayamihyo ? '早見表のメール' : deck || hpDocument ? '資料のメール' : '';

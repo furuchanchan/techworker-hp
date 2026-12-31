@@ -864,11 +864,11 @@ test('値上げのページの資料請求も、営業と判定した文は、�
 test('値上げのページの申込でも、ボット対策・送信元・必須の6項目の点検は外れない', async () => {
   const calls = fakeFetch({});
   const env = { RESEND_API_KEY: 'r', ANTHROPIC_API_KEY: 'a' };
-  assert.deepEqual(await (await postForm({ ...NEAGE, website: 'http://bot.example' }, env)).json(), { success: true });
+  assert.deepEqual(await (await postForm({ ...NEAGE, website: 'http://bot.example' }, env)).json(), { success: true, lead: false });
   for (const k of SIX_FIELDS) assert.equal((await postForm({ ...NEAGE, [k]: '' }, env)).status, 400, k);
   const request = new Request('https://techworker.co.jp/contact', { method: 'POST', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify(NEAGE) });
   assert.equal((await onRequestPost({ request, env: { NOTION_API_KEY: 'n', ...env } })).status, 403);
-  assert.equal(calls.length, 0);
+  assert.deepEqual(calls.map((c) => c.url), ['d1']);  // 残るのは、隠しの欄が埋まった1件の行だけ
 });
 
 test('ほかのページ・ほかの受け口・page_url の無い申込は、メールも営業の判定も Slack の件名も変わらない', async () => {
@@ -1452,4 +1452,20 @@ test('同じ IP から違うあて先へ同時に来ても、メールは1時間
   const env = { INQUIRIES: memDB(), RESEND_API_KEY: 'r', ASSESS_LIMIT: slowKV() };
   await Promise.all(Array.from({ length: 8 }, (_, i) => postHp({ ...HP_DOC, email: `u${i}@example.com` }, env, '192.0.2.9')));
   assert.equal(calls.filter((c) => c.url.startsWith(RESEND)).length, 3);
+});
+
+test('隠しの欄が埋まった送信は、捨てずに行だけ残し、申込みに数えず、Slack・メール・AI の判定を呼ばない', async () => {
+  for (const extra of [{ website: 'https://example.com' }, { hp: 'x' }]) {
+    for (const form of [FORM, { ...FORM, inquiry_type: 'copilot_hayamihyo', source: '研修サイト', message: '' }]) {
+      const calls = fakeFetch({});
+      const db = memDB();
+      const res = await post({ INQUIRIES: db, ANTHROPIC_API_KEY: 'a', RESEND_API_KEY: 'r' }, { ...form, ...extra });
+      assert.equal(res.status, 200);
+      assert.deepEqual(await res.json(), { success: true, lead: false });
+      assert.deepEqual(calls.map((c) => c.url), ['d1']);
+      assert.equal(db.db.prepare('SELECT count(*) AS n FROM inquiries').get().n, 1);
+      assert.equal(saved(calls)['ステータス'], '営業（自動判定）');
+      assert.match(saved(calls)['相談内容'], /隠しの欄が埋まっていた/);
+    }
+  }
 });
